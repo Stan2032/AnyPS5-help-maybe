@@ -58,7 +58,7 @@ std::uint32_t WaveLdsScope(const IrProgram& program, const ShaderWorkgroupInputI
     bool writes = false;
     for (const auto* block : program.BlockOrder()) {
         for (const auto* instruction : block->Instructions()) {
-            const auto access = SharedAccessOf(instruction->Opcode());
+            const auto access = WaveLdsAccess(program, *instruction);
             writes |= access != SharedAccess::None && access != SharedAccess::Read;
         }
     }
