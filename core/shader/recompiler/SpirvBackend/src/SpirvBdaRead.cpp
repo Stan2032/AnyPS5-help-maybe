@@ -16,8 +16,9 @@ namespace ShaderRecompiler {
 
 namespace {
 
-void EmitBdaOverflowCheck(SpirvEmitterState& state, std::uint32_t address, std::uint32_t bytes, std::uint32_t instruction) {
-    const auto overflow = Binary(state, spv::OpUGreaterThan, TypeBool(state), address, BdaConstant(state, std::numeric_limits<std::uint64_t>::max() - bytes));
+void EmitBdaOverflowCheck(SpirvEmitterState& state, std::uint32_t address, std::uint32_t bytes, std::uint32_t instruction, std::uint32_t guard = 0u) {
+    auto overflow = Binary(state, spv::OpUGreaterThan, TypeBool(state), address, BdaConstant(state, std::numeric_limits<std::uint64_t>::max() - bytes));
+    if (guard != 0u) overflow = Binary(state, spv::OpLogicalAnd, TypeBool(state), guard, overflow);
     EmitIfCondition(state, overflow, [&] { RecordBdaFault(state, address, ConstantU32(state, bytes), instruction, BdaAbi::FaultReason::Overflow); });
     StopBdaInvocationIf(state, overflow);
 }
@@ -103,16 +104,6 @@ std::uint32_t EmitBdaByteLoop(SpirvEmitterState& state, std::uint32_t address, s
 std::uint32_t EmitBdaBytes(SpirvEmitterState& state, std::uint32_t address, std::uint32_t bytes, std::uint32_t instruction, std::uint32_t accessMask) {
     if (bytes == 1u) return EmitBdaByte(state, address, instruction, accessMask);
     return EmitBdaByteLoop(state, address, ConstantU32(state, bytes), instruction, accessMask);
-}
-
-void EmitBdaStoreAt(SpirvEmitterState& state, std::uint32_t address, std::uint32_t bytes, std::uint32_t pointerType, std::uint32_t value, std::uint32_t instruction, std::uint32_t accessMask) {
-    const auto physical = state.module.AllocateId();
-    state.module.AddFunction(spv::OpFunctionCall, TypeScalarU64(state), physical, state.bdaWritePointerFunction, address, ConstantU32(state, bytes), instruction);
-    EmitIfCondition(state, Binary(state, spv::OpINotEqual, TypeBool(state), physical, BdaConstant(state, 0u)), [&] {
-        const auto pointer = state.module.AllocateId();
-        state.module.AddFunction(spv::OpConvertUToPtr, pointerType, pointer, physical);
-        state.module.AddFunction(spv::OpStore, pointer, value, accessMask, bytes);
-    });
 }
 
 std::uint32_t BdaAddressUnaligned(SpirvEmitterState& state, std::uint32_t address) {
@@ -657,26 +648,16 @@ void EmitBdaWrite(SpirvValueEmitContext& ctx, const IrValue& inst, std::uint32_t
     if (state.bdaWritePointerFunction == 0) ctx.Fail(inst, "BDA write functions are missing");
     const auto instruction = BdaInstructionPc(state, inst);
     if (bits != 8u && bits != 16u && bits != 32u) ctx.Fail(inst, "unsupported BDA write width");
-    const auto storeBytes = [&] {
-        EmitBdaOverflowCheck(state, address, bits / 8u, instruction);
-        const auto function = state.bdaByteWriteFunctions[BdaCoherent(state, inst)];
-        if (function == 0) ctx.Fail(inst, "BDA byte write function is missing");
-        state.module.AddFunction(spv::OpFunctionCall, state.module.Type(spv::OpTypeVoid), state.module.AllocateId(), function, address, value, ConstantU32(state, bits / 8u), instruction);
-    };
-    if (bits != 32u) {
-        storeBytes();
-        return;
-    }
-    const auto unaligned = BdaAddressUnaligned(state, address);
-    EmitIfCondition(state, unaligned, storeBytes);
-    EmitIfCondition(state, Unary(state, spv::OpLogicalNot, TypeBool(state), unaligned), [&] {
-        EmitBdaStoreAt(state, address, 4u, TypePhysicalU32Pointer(state), value, instruction, BdaAccessMask(state, inst));
-    });
+    const auto function = state.bdaByteWriteFunctions[BdaCoherent(state, inst)];
+    if (function == 0) ctx.Fail(inst, "BDA byte write function is missing");
+    EmitBdaOverflowCheck(state, address, bits / 8u, instruction, bits == 32u ? BdaAddressUnaligned(state, address) : 0u);
+    state.module.AddFunction(spv::OpFunctionCall, state.module.Type(spv::OpTypeVoid), state.module.AllocateId(), function, address, value, ConstantU32(state, bits / 8u), instruction);
 }
 
 void DefineBdaByteWriteFunctions(SpirvEmitterState& state) {
     const auto u32 = TypeU32(state);
     const auto u64 = TypeScalarU64(state);
+    const auto boolean = TypeBool(state);
     const auto voidType = state.module.Type(spv::OpTypeVoid);
     const auto byteType = state.module.Type(spv::OpTypeInt, 8u, 0u);
     const auto bytePointer = TypePointer(state, spv::StorageClassPhysicalStorageBuffer, byteType);
@@ -700,6 +681,9 @@ void DefineBdaByteWriteFunctions(SpirvEmitterState& state) {
         const auto counter = state.module.AllocateId();
         state.module.AddFunction(spv::OpVariable, TypePointer(state, spv::StorageClassFunction, u32), counter, spv::StorageClassFunction);
         state.module.AddFunction(spv::OpStore, counter, ConstantU32(state, 0u));
+        const auto wide = Binary(state, spv::OpLogicalAnd, boolean, Binary(state, spv::OpIEqual, boolean, bytes, ConstantU32(state, 4u)), Unary(state, spv::OpLogicalNot, boolean, BdaAddressUnaligned(state, address)));
+        const auto count = Select(state, u32, wide, ConstantU32(state, 1u), bytes);
+        const auto width = Select(state, u32, wide, ConstantU32(state, 4u), ConstantU32(state, 1u));
         const auto header = state.module.AllocateId();
         const auto body = state.module.AllocateId();
         const auto continuation = state.module.AllocateId();
@@ -708,13 +692,32 @@ void DefineBdaByteWriteFunctions(SpirvEmitterState& state) {
         EmitLabel(state, header);
         const auto byte = state.module.AllocateId();
         state.module.AddFunction(spv::OpLoad, u32, byte, counter);
-        const auto pending = Binary(state, spv::OpULessThan, TypeBool(state), byte, bytes);
+        const auto pending = Binary(state, spv::OpULessThan, boolean, byte, count);
         state.module.AddFunction(spv::OpLoopMerge, merge, continuation, spv::LoopControlDontUnrollMask);
         state.module.AddFunction(spv::OpBranchConditional, pending, body, merge);
         EmitLabel(state, body);
         const auto guest = Binary(state, spv::OpIAdd, u64, address, Unary(state, spv::OpUConvert, u64, byte));
-        const auto shifted = Binary(state, spv::OpShiftRightLogical, u32, value, Binary(state, spv::OpShiftLeftLogical, u32, byte, ConstantU32(state, 3u)));
-        EmitBdaStoreAt(state, guest, 1u, bytePointer, Unary(state, spv::OpUConvert, byteType, shifted), instruction, BdaAccessMask(coherent));
+        const auto physical = state.module.AllocateId();
+        state.module.AddFunction(spv::OpFunctionCall, u64, physical, state.bdaWritePointerFunction, guest, width, instruction);
+        EmitIfCondition(state, Binary(state, spv::OpINotEqual, boolean, physical, BdaConstant(state, 0u)), [&] {
+            const auto dwordLabel = state.module.AllocateId();
+            const auto byteLabel = state.module.AllocateId();
+            const auto stored = state.module.AllocateId();
+            state.module.AddFunction(spv::OpSelectionMerge, stored, spv::SelectionControlMaskNone);
+            state.module.AddFunction(spv::OpBranchConditional, wide, dwordLabel, byteLabel);
+            EmitLabel(state, dwordLabel);
+            const auto dwordPointer = state.module.AllocateId();
+            state.module.AddFunction(spv::OpConvertUToPtr, TypePhysicalU32Pointer(state), dwordPointer, physical);
+            state.module.AddFunction(spv::OpStore, dwordPointer, value, BdaAccessMask(coherent), 4u);
+            state.module.AddFunction(spv::OpBranch, stored);
+            EmitLabel(state, byteLabel);
+            const auto shifted = Binary(state, spv::OpShiftRightLogical, u32, value, Binary(state, spv::OpShiftLeftLogical, u32, byte, ConstantU32(state, 3u)));
+            const auto pointer = state.module.AllocateId();
+            state.module.AddFunction(spv::OpConvertUToPtr, bytePointer, pointer, physical);
+            state.module.AddFunction(spv::OpStore, pointer, Unary(state, spv::OpUConvert, byteType, shifted), BdaAccessMask(coherent), 1u);
+            state.module.AddFunction(spv::OpBranch, stored);
+            EmitLabel(state, stored);
+        });
         state.module.AddFunction(spv::OpBranch, continuation);
         EmitLabel(state, continuation);
         state.module.AddFunction(spv::OpStore, counter, Binary(state, spv::OpIAdd, u32, byte, ConstantU32(state, 1u)));
@@ -730,21 +733,9 @@ void EmitBdaStore(SpirvValueEmitContext& ctx, const IrValue& inst, std::uint32_t
     auto& state = ctx.state;
     if (bits != 8u && bits != 16u && bits != 32u) ctx.Fail(inst, "unsupported BDA store width");
     if (state.bdaWritePointerFunction == 0) ctx.Fail(inst, "BDA write functions are missing");
-    const auto instruction = BdaInstructionPc(state, inst);
-    const auto storeBytes = [&] {
-        const auto function = state.bdaByteWriteFunctions[BdaCoherent(state, inst)];
-        if (function == 0) ctx.Fail(inst, "BDA byte write function is missing");
-        state.module.AddFunction(spv::OpFunctionCall, state.module.Type(spv::OpTypeVoid), state.module.AllocateId(), function, address, value, ConstantU32(state, bits / 8u), instruction);
-    };
-    if (bits != 32u) {
-        storeBytes();
-        return;
-    }
-    const auto unaligned = BdaAddressUnaligned(state, address);
-    EmitIfCondition(state, unaligned, storeBytes);
-    EmitIfCondition(state, Unary(state, spv::OpLogicalNot, TypeBool(state), unaligned), [&] {
-        EmitBdaStoreAt(state, address, 4u, TypePhysicalU32Pointer(state), value, instruction, BdaAccessMask(state, inst));
-    });
+    const auto function = state.bdaByteWriteFunctions[BdaCoherent(state, inst)];
+    if (function == 0) ctx.Fail(inst, "BDA byte write function is missing");
+    state.module.AddFunction(spv::OpFunctionCall, state.module.Type(spv::OpTypeVoid), state.module.AllocateId(), function, address, value, ConstantU32(state, bits / 8u), BdaInstructionPc(state, inst));
 }
 
 void EmitBdaDwordWrites(SpirvValueEmitContext& ctx, const IrValue& inst, std::uint32_t address, std::uint32_t offset, std::uint32_t dwords, std::uint32_t value) {
