@@ -1,0 +1,59 @@
+# Compute shader cost bench
+
+Tools for measuring what an AnyPS5 recompiler change does to the compile cost of compute shaders, without a game.
+They were built for upstream issue [#13538](https://github.com/boykopovar/AnyPS5/issues/13538) (table-call compute
+programs whose SPIR-V is too big for drivers to compile). They work for any change to the SPIR-V the recompiler emits.
+
+It measures four things:
+- **Size the driver sees.** Drivers inline every helper function, even `DontInline` ones, so emitted word counts hide most of the cost. `inlined_size.sh` inlines and optimizes a module, then counts instructions.
+- **lavapipe compile time and memory.** Pipeline creation (NIR) plus the LLVM compile at the first dispatch.
+- **RADV compile time and memory with no AMD GPU.** RADV runs through Mesa's amdgpu drm-shim. It only compiles; nothing executes.
+- **Same results.** The program's output and the memory it stores into are hashed, so two recompiler versions can be compared.
+
+The test programs are synthetic table calls: the waterfall `s_swappc_b64` caller from the `SplitTableCallRun` tests, linked to N generated gfx1013 callees. Each callee does K `global_load_dword` and a `global_store_dword` after every S-th load. A configuration is written `N_K_S`, for example `16_8_1`.
+
+## Requirements
+- A configured AnyPS5 build directory (default `<repo>/build`; set `BUILD` to change it), Linux, lavapipe and the Khronos validation layer as in `docs/dev/BUILD.md`.
+- `llvm-mc` with gfx1013 support, `spirv-opt`, `spirv-dis` and `spirv-val` (SPIRV-Tools), `python3`.
+- For RADV: the system RADV driver (`mesa-vulkan-drivers`), `libdrm-dev`, `glslang-tools`, `ninja`, and network access to archive.mesa3d.org for the Mesa source.
+
+Results and builds go to `work/` next to this file (set `WORK` to change it).
+
+## Comparing a branch with main
+```sh
+cd bench/compute-shader-cost
+git checkout main            && ./build_harness.sh main
+git checkout my-branch       && ./build_harness.sh branch
+cfgs="4_8_2 4_8_1 8_8_1 16_8_1"
+./emit_modules.sh main $cfgs && ./emit_modules.sh branch $cfgs
+for c in $cfgs; do echo "$c $(./inlined_size.sh work/modules/main_$c.spv) $(./inlined_size.sh work/modules/branch_$c.spv)"; done
+./check_hashes.sh main branch 1_8_1 2_8_1 4_8_2     # output and stored memory must match
+./lavapipe_ab.sh main branch 4_8_1 4_8_2           # cold lavapipe compile, alternating runs
+radv/build_drm_shim.sh                               # once; prints the shim path
+radv/radv_compare.sh navi21 main branch $cfgs        # RADV pipeline creation, RDNA2
+radv/radv_compare.sh gfx1201 main branch $cfgs       # RDNA4
+./ctest_ab.sh main branch                            # store/BDA/memory ctest subset with validation, per library
+```
+The harness loads `libSceAgcDriver.prx` from its label's folder, so each label is a pair of harness and library.
+`ctest_ab.sh` reuses the test binaries in `BUILD` and swaps only the library.
+
+## Things that will mislead you
+- **lavapipe compiles LLVM at the first dispatch and caches it on disk.** The scripts set `MESA_SHADER_CACHE_DISABLE=true`; without it, a second run takes milliseconds.
+- **Don't estimate a change by stubbing a helper.** `stub_void.py` and `stub_return_zero.py` empty a function, but a constant result makes everything after it dead, so the saving is overstated. On 30 Nov a stubbed lookup suggested −50% RADV memory; the real change saved nothing.
+- **lavapipe executes a load with a lane-uniform address even when its branch is not taken** (`visit_load_global` in Mesa's `lp_bld_nir_soa.c` emits it unmasked). A null pointer in an untaken branch then crashes it, while real GPUs are fine. This is likely why the GPU-only BDA tests skip CPU devices.
+- **RADV through the shim only compiles.** AnyPS5's own Vulkan device crashes under it, because its startup probes dispatch work. So `radv/pipeline_cost` builds the pipeline from the SPIR-V alone, with a layout reflected from the module.
+- **Time varies about ±25% run to run on a shared machine.** Peak memory does not. Repeat the runs you report.
+
+## Files
+| file | what it does |
+|---|---|
+| `gen_callees.py` | writes N gfx1013 callees (assembled with `llvm-mc`) to a program file |
+| `ComputeCostHarness.cpp` | the harness: decode the caller, find and link the table call, recompile, write SPIR-V, prebuild, dispatch twice, report time, RSS and hashes. `BENCH_SPIRV_ONLY=1` stops after writing SPIR-V, `BENCH_PIPELINE_ONLY=1` after pipeline creation, `BENCH_PAGED=1` also builds the StorePages variant, `BENCH_SPIRV_IN=file.spv` builds a given module instead |
+| `build_harness.sh LABEL` | builds the harness for the current checkout (it is copied into `tests/execution` only for the build) |
+| `emit_modules.sh`, `inlined_size.sh`, `function_sizes.sh` | SPIR-V output and size |
+| `lavapipe_ab.sh`, `check_hashes.sh`, `watch.sh` | lavapipe timing, result hashes, RSS watchdog |
+| `radv/build_drm_shim.sh`, `radv/pipeline_cost.cpp`, `radv/radv_compare.sh` | RADV compile cost without an AMD GPU |
+| `ctest_ab.sh` | the same ctest selection against two libraries, with validation-error counts |
+| `clear_dont_inline.py`, `stub_void.py`, `stub_return_zero.py` | SPIR-V edits used by the size tools and for experiments |
+
+First used for [Stan2032/AnyPS5-help-maybe#5](https://github.com/Stan2032/AnyPS5-help-maybe/pull/5), one write lookup per 32-bit BDA store. Its description has the numbers.
