@@ -22,7 +22,7 @@
 - `notes/claude-context`: this branch.
 
 ## Known failing on upstream main (not ours), checked 2026-12-01 at 483b81fb5a4
-- **Claimed by open PRs:**
+- **Claimed by open PRs** (PR numbers last checked live on Nov 29):
   - image_d16_load (#28115);
   - image_filter_mode_three (#27671);
   - gcn_multisample_color_fill (#27800);
