@@ -147,7 +147,7 @@ Replace with:
 ## 8. #13538: the same modules on NVIDIA (GTX 1050) — ready (2026-12-01); post from about 2 Dec morning, or after a reply
 https://github.com/boykopovar/AnyPS5/issues/13538
 
-Why it's needed: it's the first hardware-driver data for these modules, and it's on NVIDIA, where gccody (RTX 3080) and dantdmdarealguy (RTX 5080) report 8–11-minute compiles. Checked against data/gtx1050-results*.txt; thread rechecked at 16:20 UTC on 1 Dec: 30 comments, no replies to Stan; Mesa 16737 unchanged; #22944 head is now d6eaec1b9e (only reorders one call on the shader side, noted in the text); #28235, #22944 and #28469 not merged.
+Bare #5 replaced: upstream would link it to their own #5. Why it's needed: it's the first hardware-driver data for these modules, and it's on NVIDIA, where gccody (RTX 3080) and dantdmdarealguy (RTX 5080) report 8–11-minute compiles. Checked against data/gtx1050-results*.txt; thread rechecked at 16:20 UTC on 1 Dec: 30 comments, no replies to Stan; Mesa 16737 unchanged; #22944 head is now d6eaec1b9e (only reorders one call on the shader side, noted in the text); #28235, #22944 and #28469 not merged.
 
 ```markdown
 The same synthetic modules on NVIDIA hardware: a GeForce GTX 1050, driver 582.67, Windows 11. Median of 4 runs of `vkCreateComputePipelines`, with peak process memory. Each module gets a random `OpSourceExtension` so the driver's shader cache can't serve it.
@@ -158,13 +158,13 @@ The same synthetic modules on NVIDIA hardware: a GeForce GTX 1050, driver 582.67
 | 8 | 1,584 ms, 132 MiB | 388 ms, 81 MiB | 507 ms, 86 MiB |
 | 16 | 5,932 ms, 234 MiB | 895 ms, 103 MiB | 1,389 ms, 114 MiB |
 
-(#22944 is measured at ac8141c. Its later pushes only move one `EmitBdaMarkWritten` call on the shader side, which I'd expect to leave compile time unchanged, but I haven't remeasured.) On this driver the gap grows with size. `main`'s time grows 2.7x and then 3.7x per doubling of callees, and #5's 1.8x and then 2.3x, so #5 is 6.6x faster at 16 callees. #22944 and #5 together measure the same as #5 alone.
+(#22944 is measured at ac8141c. Its later pushes only move one `EmitBdaMarkWritten` call on the shader side, which I'd expect to leave compile time unchanged, but I haven't remeasured.) On this driver the gap grows with size. `main`'s time grows 2.7x and then 3.7x per doubling of callees, and the one-lookup change's 1.8x and then 2.3x, so it is 6.6x faster at 16 callees. #22944 and the one-lookup change together measure the same as the one-lookup change alone.
 
 From the same runs:
 - The fully inlined module (the one that avoids the `copy_prop_vars` blow-up on RADV, above) is 30x and 43x slower on NVIDIA at 4 and 8 callees. So the `APS5_SPIRV_OPT=inline` mode should stay Mesa-only.
 - `DontUnroll` on `note_bda_write`'s probe loop changes nothing here.
 
-This is compile time only, on synthetic modules. If someone who has the 0x1ac4 program on NVIDIA can try #5 merged onto main, that would show whether the trend holds at 2.9M words.
+This is compile time only, on synthetic modules. If someone who has the 0x1ac4 program on NVIDIA can try the one-lookup change merged onto main, that would show whether the trend holds at 2.9M words.
 
 AI-assisted: yes.
 ```
