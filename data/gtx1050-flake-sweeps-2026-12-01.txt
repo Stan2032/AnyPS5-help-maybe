@@ -43,3 +43,12 @@ Load during the sweeps (sampled every 30 s from 18:55:36 to 19:13:44, so sweeps 
   During sweeps 1 and 2 this session only copied files and wrote notes.
   Load at 17:05 (the failing sweep): no other job of this session was running.
   Stan (afterwards): nothing else ran on the PC during any sweep, the failing one included; only the Claude app, and possibly Edge with the Claude extension, were open.
+
+Windows event logs around the failing sweep (17:03 to 17:15), compared with the passing sweeps (18:41 to 19:14)
+  GPU driver (nvlddmkm and Display, any TDR) from 15:30 to 19:30: no events.
+  WindowsUpdateClient: no installs or downloads. The update orchestrator's searches failed 4 times between 15:56 and 16:24, before any test ran.
+  Store and AppX: active in the failing sweep (license checks; Appxsvc started at 17:10:11). Also active in the passing sweeps (Appxsvc started at 18:53:59 and 19:10:16 and stopped at 18:59:29; license checks throughout). So this activity does not set the failing sweep apart.
+  Defender: the only scan ran from 17:13:33 to 17:13:54, after the failing sweep had ended at 17:13:02.
+  Windows Error Reporting at 17:14:12: RADAR_PRE_LEAK_64 for agc_driver_recorder_tests.exe. This is Windows' high-memory heuristic, not a crash. It was probably early in the no-validation sweep, and it is a different executable from the flaky test.
+    The same event fired for claude.exe at 15:39 and for cc1plus.exe at 16:24.
+  Conclusion: no logged Windows activity is unique to the failing sweep. Activity that Windows does not log cannot be ruled out.
