@@ -1,0 +1,44 @@
+GTX 1050: flake sweeps on fork main, plus the agc_driver_bda_device check, 2026-12-01 (Stan's PC, local Claude session)
+
+Machine: same as gtx1050-agc-main-2026-12-01.txt
+  GTX 1050 2 GiB; NVIDIA driver 582.67; Vulkan 1.4.312; validation layer 1.4.363; Windows 11 build 26220; Ryzen 5 3600 (12 threads)
+Tree: main 483b81fb5a4, clean (git status empty)
+  The build is up to date for this tree: a rebuild ran only the always-run steps, in 3.6 s.
+Env: ANYPS5_REQUIRE_VULKAN=1 ANYPS5_NO_SHADER_CACHE=1 VK_INSTANCE_LAYERS=VK_LAYER_KHRONOS_validation VK_LOADER_DEBUG=layer
+Command: ctest --test-dir build -R "^agc_" -V -j <N>
+  -V is kept so that the layer inserts and VUID lines can be counted.
+
+1. agc_driver_bda_device: read from the existing PR 5 run logs, no rerun ("bda|store|_write", with validation)
+  | tree                | device selected                  | "CPU Vulkan device: ... not tested" | "Vulkan BDA allocation and execution tests passed" | result         |
+  | main 483b81fb5a4    | Using "NVIDIA GeForce GTX 1050"  | absent                              | present                                            | Passed, 3.05 s |
+  | main + 40752607e40  | Using "NVIDIA GeForce GTX 1050"  | absent                              | present                                            | Passed, 5.17 s |
+  The validation layer was inserted in both runs. So the multi-dword BDA write cases, which lavapipe skips, ran on NVIDIA and passed on both trees.
+  The time difference is parallel-run noise; it was not measured alone.
+
+2. Six more full sweeps for agc_driver_depth_plane_sampling_per_use
+  | sweep | -j | start (UTC) | passed | failed | skipped | tests with layer inserted | VUID- lines | time      |
+  | 1     | 6  | 18:41:39    | 2,357  | 0      | 43      | 1,716                     | 0           | 5 min 50 s |
+  | 2     | 6  | 18:47:29    | 2,357  | 0      | 43      | 1,716                     | 0           | 5 min 52 s |
+  | 3     | 6  | 18:53:21    | 2,357  | 0      | 43      | 1,716                     | 0           | 5 min 47 s |
+  | 4     | 6  | 18:59:09    | 2,357  | 0      | 43      | 1,716                     | 0           | 5 min 40 s |
+  | 5     | 12 | 19:04:50    | 2,357  | 0      | 43      | 1,716                     | 0           | 4 min 15 s |
+  | 6     | 12 | 19:09:05    | 2,357  | 0      | 43      | 1,716                     | 0           | 4 min 17 s |
+  Every sweep skipped the same 43 tests as the first sweep.
+  No test failed, so no failure messages were recorded. The 20x repeat after a failure (added for sweeps 4 to 6) never triggered.
+
+  agc_driver_depth_plane_sampling_per_use, all runs so far on this PC:
+    failed in 1 of 8 parallel sweeps: the first validation sweep at 17:05, -j6.
+    Passed in the other 7 sweeps: 6 with validation, 1 without.
+    Passed in all 41 solo runs: 1 rerun right after the failure, then 20 with validation and 20 without.
+  Verdict: not reproduced. There is nothing to report unless it fails again.
+
+Load during the sweeps (sampled every 30 s from 18:55:36 to 19:13:44, so sweeps 3 to 6; not sampled during sweeps 1 and 2, or at 17:05 when the failure happened)
+  Total CPU: median 82%, max 96%. Almost all of it was the test processes.
+  Windows Update orchestrator (MoUsoCoreWorker) present from 18:59:45 to 19:04:24, during sweep 4.
+  Other processes, in CPU-seconds summed over the 18 min:
+    Claude desktop app: 28 (ran during all six sweeps)
+    nvcontainer: 11
+    msedge: about 1
+  No build or game ran at the same time.
+  During sweeps 1 and 2 this session only copied files and wrote notes. What Stan was doing on the PC is not known.
+  Load at 17:05 (the failing sweep): no other job of this session was running; Stan's activity is not known.

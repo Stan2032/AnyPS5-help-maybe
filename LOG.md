@@ -3,6 +3,10 @@
 Newest first. One entry per decision or result. Keep each short.
 
 ## 2026-12-01
+- **GTX 1050 follow-ups (local session).** Data: data/gtx1050-flake-sweeps-2026-12-01.txt.
+  - The `agc_driver_bda_device` logs show the GTX 1050 selected, no "CPU Vulkan device ... not tested" line, and "Vulkan BDA allocation and execution tests passed", on both main and PR 5. So the multi-dword BDA writes ran on NVIDIA.
+  - Six more `^agc_` sweeps on main 483b81fb5a4 (4 at -j6, 2 at -j12, with validation): all 2,357/0/43, with no VUID- lines. `agc_driver_depth_plane_sampling_per_use` stays at 1 failure in 8 parallel sweeps and 0 in 41 solo runs. Not reproduced, so not reported.
+  - Windows scripts saved in setup/windows-scripts/. setup/windows.md now records what this PC needed.
 - **18:44 check-in.** #28235 unchanged (head dc4894d199, updated Nov 29). #13538 at 31 comments, no reply to Stan. Mesa 16737 still at 3 notes; no related open MR. All four topic branches merge clean. Fork main synced to 18913472847 (13 commits: CLZERO, relinker, Windows write-watch change plus its revert; nothing touching our branches).
 - **Flake `agc_driver_depth_plane_sampling_per_use` on lavapipe:** 20/20 solo and 20/20 with 6 busy loops on 4 cores (existing `build`, not rebuilt). It fails at the proof after `DrawDepth` releases the GPU mutex (DepthPlaneSampling.cpp, "table over the bound"). Not reproduced on Linux; the GTX 1050 repeat sweeps decide whether it is real. Untested idea: Windows write-watch noise.
 - **PR 5 description:** the GTX 1050 run of `agc_driver_bda_device` also executed the BDA read and multi-dword write cases that lavapipe skips (no "CPU Vulkan device" line; "execution tests passed"), on main and with PR 5. Added.
