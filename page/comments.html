@@ -1,0 +1,109 @@
+<title>Comments to post</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work
+   IDEA a posting queue: each item is a ticket with where it goes, what to do, and the text
+   PICTURE the queue itself, one ticket per comment with status stamp and big actions
+   COLOUR pale pink ground, ink, teal for go, claret for "write it yourself"
+   TYPE Libre Franklin 800 + Libre Franklin
+   LAYOUT title and summary on top, tickets in one column; actions sticky at ticket top on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffe3dc,#1c1512);--card:light-dark(#fff,#261d19);--ink:light-dark(#1a1817,#f3ebe7);--mute:light-dark(#5d5450,#b9aca6);--rule:light-dark(#e7c9c0,#3b2e29);--go:light-dark(#0d7680,#3fb3bd);--own:light-dark(#990f3d,#ff6b97);--done:light-dark(#6b6460,#9c918c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:980px;margin:0 auto}
+h1{font-weight:800;font-size:clamp(32px,5vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px}
+.lead{font-size:17px;max-width:62ch;margin:0;color:var(--mute)}
+.queue{display:grid;gap:20px;margin-top:28px}
+.ticket{background:var(--card);border:1px solid var(--rule);border-radius:10px;overflow:hidden}
+.head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start;padding:20px 22px;border-bottom:1px solid var(--rule)}
+.num{font-weight:800;font-size:34px;line-height:1;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#fff;background:var(--go)}
+.ticket.own .num{background:var(--own)}.ticket.done .num{background:var(--done)}
+h2{font-weight:800;font-size:22px;line-height:1.15;letter-spacing:-.01em;margin:2px 0 6px}
+.where{margin:0;color:var(--mute);font-size:15px;overflow-wrap:anywhere}
+.stamp{display:inline-block;font-weight:600;font-size:13px;padding:2px 10px;border-radius:999px;border:1.5px solid currentColor;margin-bottom:8px;color:var(--go)}
+.ticket.own .stamp{color:var(--own)}.ticket.done .stamp{color:var(--done)}
+.steps{margin:0;padding:16px 22px 4px 44px;font-size:15px}
+.steps li{margin-bottom:6px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;padding:14px 22px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--card);z-index:1;border-bottom:1px solid var(--rule)}
+.btn{font:600 16px/1 "Libre Franklin",sans-serif;min-height:44px;padding:0 18px;border-radius:8px;border:1.5px solid var(--go);display:inline-flex;align-items:center;gap:8px;text-decoration:none;cursor:pointer;background:var(--go);color:#fff}
+.btn.ghost{background:transparent;color:var(--go)}
+.ticket.own .btn{border-color:var(--own);background:var(--own)}.ticket.own .btn.ghost{background:transparent;color:var(--own)}
+.btn:hover{filter:brightness(1.08)}.btn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.copied{font-size:14px;color:var(--mute);align-self:center}
+textarea{display:block;width:100%;border:0;margin:0;padding:18px 22px;font:13.5px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink);background:transparent;resize:vertical;min-height:260px}
+.note{margin:0;padding:14px 22px;font-size:15px;border-top:1px solid var(--rule)}
+.foot{font-size:14px;color:var(--mute);margin-top:22px}
+@media(max-width:600px){.head{grid-template-columns:minmax(0,1fr)}.num{width:40px;height:40px;font-size:24px}textarea{min-height:340px}}
+</style>
+<div class="band"><div class="wrap">
+<h1>Comments to post</h1>
+<p class="lead">One ready to paste. Checked against the live pages on 1 Dec 2026; I recheck before each one is due. Mesa's GitLab is left to Tamalero, who owns that report.</p>
+
+<div class="queue">
+<section class="ticket" id="c13538">
+ <div class="head"><div class="num">1</div><div>
+  <span class="stamp">Ready to paste</span>
+  <h2>AnyPS5 #13538: the one-line RADV fix and the Mesa re-test</h2>
+  <p class="where">boykopovar/AnyPS5 · issue 13538 · Ratchet &amp; Clank compute shader OOM</p>
+ </div></div>
+ <div class="actions">
+  <button class="btn" data-copy="t13538" type="button">Copy comment</button>
+  <a class="btn ghost" href="https://github.com/boykopovar/AnyPS5/issues/13538#new_comment_field">Open the issue</a>
+  <span class="copied" aria-live="polite"></span>
+ </div>
+ <ol class="steps"><li>Tap <b>Copy comment</b>.</li><li>Tap <b>Open the issue</b>, scroll to the comment box at the bottom, paste, press <b>Comment</b>.</li><li>Tell me it's up and I'll watch for replies.</li></ol>
+ <textarea id="t13538" readonly spellcheck="false" aria-label="Comment text for issue 13538">A re-test on Mesa main, and a one-line RADV change that removes the `nir_opt_copy_prop_vars` blow-up on Tamalero&#x27;s reproducer from the Mesa issue (https://gitlab.freedesktop.org/mesa/mesa/-/work_items/16737). That issue already has the diagnosis. Today a RADV developer asked there for a re-test on main now that !46213 has landed, so here it is.
+
+Setup: Mesa main 2f052e90 (2026-12-01, includes !46213), RADV through the amdgpu drm-shim as navi21, release build, shader cache off. Files: `nested-400x160-0calls` and `-1call` from the Mesa issue.
+
+| | peak RSS | pipeline creation | first copy_prop_vars after inlining |
+|---|---|---|---|
+| 0 calls | 949 MiB | 6.7 s | no inlining |
+| 1 call, main | 1,776 MiB | 22.1 s | 16.0 s, +1,415 MiB |
+| 1 call, main + `nir_lower_vars_to_ssa` before `nir_inline_functions` | 949 MiB | 6.6 s | 0.09 s, +0 MiB |
+
+!46213 brings the 1-call case down from the 7.7 GB reported in the Mesa issue. But one inlined call still doubles the memory and triples the time, and all of it is in that one pass. Running `nir_lower_vars_to_ssa` between `nir_lower_returns` and `nir_inline_functions` in `radv_shader_spirv_to_nir` makes the 1-call file cost the same as the 0-call file.
+
+Why it works: `spirv_to_nir` turns every `OpPhi`, every loop&#x27;s break/continue flag and every return value into a function temporary, and inlining copies them into the caller. `copy_prop_vars` runs before `lower_vars_to_ssa`, so it tracks all of them: `gather_vars_written` records each temporary&#x27;s stores at every nesting level, and `clone_copies` clones a table of every variable written so far at every if and loop. Lowering each function to SSA first removes the temporaries before they are copied.
+
+The same holds on AnyPS5-shaped modules: a synthetic table call, 16 callees, each with 8 BDA loads and 8 stores. The first copy_prop_vars goes from 2.69 s and +1,271 MiB to 0.29 s and +69 MiB, and the pipeline peak from 3,108 to 2,587 MiB.
+
+Checks:
+- A Mesa main build with assertions and NIR validation on compiles the test shaders with the reorder.
+- lavapipe built with the same reorder in `vk_nir.c` gives identical output and memory hashes, and the same results on AnyPS5&#x27;s BDA and table-call tests (246 of 248; the 2 failures are known on `main`).
+
+Not tested: a real title. That&#x27;s the missing piece. Could someone who reproduces the OOM build Mesa with the change (`mesa/radv-ssa-before-inline-main.patch` in the folder below) and try the 0x1ac4 program? Tamalero, the re-test request on the Mesa issue was addressed to you, so these numbers and the patch are yours to pass on if they hold up. Mesa asks for comments there in the poster&#x27;s own words, without AI-written text, so I won&#x27;t post them there myself.
+
+On the AnyPS5 side, fewer helper calls per store also shrink this pass: one write lookup per 32-bit store (Stan2032/AnyPS5-help-maybe#5) cuts it by 24% on 25.2.8.
+
+Tools, patches and the counter patch for copy_prop_vars: https://github.com/Stan2032/AnyPS5-help-maybe/tree/bench/compute-shader-cost/bench/compute-shader-cost
+
+AI-assisted: yes.</textarea>
+</section>
+
+
+
+<section class="ticket done" id="c22944">
+ <div class="head"><div class="num">✓</div><div>
+  <span class="stamp">Posted 30 Nov</span>
+  <h2>AnyPS5 #22944: RADV numbers for the written-page change</h2>
+  <p class="where">Still accurate: the PR's latest push changed only two test files.</p>
+ </div></div>
+</section>
+</div>
+<p class="foot">Drafts and their history live on the notes branch of your fork (COMMENTS.md). Patches and tools: the bench/compute-shader-cost branch.</p>
+</div></div>
+<script>
+{
+const msg=(b,t)=>{const s=b.parentElement.querySelector('.copied');s.textContent=t;setTimeout(()=>{s.textContent=''},4000)};
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{
+ const ta=document.getElementById(b.dataset.copy);
+ try{await navigator.clipboard.writeText(ta.value);msg(b,'Copied. Now open the page and paste.')}
+ catch(e){ta.focus();ta.select();try{document.execCommand('copy');msg(b,'Copied.')}catch(e2){msg(b,'Text selected: press Ctrl+C or Copy.')}}
+}));
+}
+</script>
