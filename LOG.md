@@ -3,6 +3,12 @@
 Newest first. One entry per decision or result. Keep each short.
 
 ## 2026-12-01
+- **AnyPS5-side workaround measured.**
+  - Pre-inlining the helpers (clear DontInline, merge-return, inline-exhaustive) makes RADV skip the first copy_prop_vars: 16 callees, Mesa main 3,108 to 2,619 MiB; 25.2.8 5,402 to 4,660 MiB. lavapipe hashes are identical.
+  - `APS5_SPIRV_OPT=full` does not help: SPIRV-Tools respects DontInline, leaving 661 of 804 calls (+1,344 MiB).
+  - AnyPS5's `InlineFunctions()` only flips the DontInline hint (used for NVIDIA mesh shaders).
+  - Release builds have no SPIRV-Tools.
+  - Drafted follow-up comment #5. No PR: maintainers' call, and the queue is blocked.
 - **Mesa 16737 (Tamalero, Oct 31)** already diagnoses copy_prop_vars. Today hakzsam asked for a re-test of main since !46213.
   - Re-tested Tamalero's nested-400x160 files on main 2f052e90: 1 call takes 1,776 MiB and 22.1 s, against 949 MiB and 6.7 s with 0 calls.
   - With SSA before inlining: 949 MiB and 6.6 s. The one-line reorder makes the 1-call case cost the same as the 0-call case.
