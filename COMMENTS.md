@@ -127,7 +127,7 @@ AI-assisted: yes.
 
 ---
 
-## 7. EDIT of Stan's follow-up 7312094575 — ready (2026-12-01)
+## 7. EDIT of Stan's follow-up 7312094575 — DONE by Stan (2026-12-01 14:25 UTC)
 https://github.com/boykopovar/AnyPS5/issues/13538#issuecomment-7312094575
 
 How: on that comment, "..." → Edit. Find the sentence in "Find", replace it with "Replace with", then Update comment. No @mention is added, so nobody is notified; the comment shows "edited", with its history.
@@ -140,4 +140,31 @@ I haven't written one; this is the measurement.
 Replace with:
 ```markdown
 **Edit (Dec 1):** I've since written it as `APS5_SPIRV_OPT=inline` on my fork (Stan2032/AnyPS5-help-maybe#6). Through the recompiler at 16 callees it gives 1,372,692 words in 16.6 s, mostly SPIR-V validation of the one large function, which grows about 4x per doubling. RADV's first copy_prop_vars goes from +1,305 MiB to +12 MiB, and lavapipe gives the same output and memory hashes.
+```
+
+---
+
+## 8. #13538: the same modules on NVIDIA (GTX 1050) — ready (2026-12-01); post from about 2 Dec morning, or after a reply
+https://github.com/boykopovar/AnyPS5/issues/13538
+
+Why it's needed: it's the first hardware-driver data for these modules, and it's on NVIDIA, where gccody (RTX 3080) and dantdmdarealguy (RTX 5080) report 8–11-minute compiles. Checked against data/gtx1050-results*.txt; thread checked at 16:05 UTC on 1 Dec (30 comments, no replies to Stan).
+
+```markdown
+The same synthetic modules on NVIDIA hardware: a GeForce GTX 1050, driver 582.67, Windows 11. Median of 4 runs of `vkCreateComputePipelines`, with peak process memory. Each module gets a random `OpSourceExtension` so the driver's shader cache can't serve it.
+
+| callees (8 loads + 8 stores each) | `main` | one write lookup per 32-bit store (Stan2032/AnyPS5-help-maybe#5) | #22944 |
+|---|---|---|---|
+| 4 | 581 ms, 91 MiB | 216 ms, 71 MiB | 257 ms, 72 MiB |
+| 8 | 1,584 ms, 132 MiB | 388 ms, 81 MiB | 507 ms, 86 MiB |
+| 16 | 5,932 ms, 234 MiB | 895 ms, 103 MiB | 1,389 ms, 114 MiB |
+
+On this driver the gap grows with size. `main`'s time grows 2.7x and then 3.7x per doubling of callees, and #5's 1.8x and then 2.3x, so #5 is 6.6x faster at 16 callees. #22944 and #5 together measure the same as #5 alone.
+
+From the same runs:
+- The fully inlined module (the one that avoids the `copy_prop_vars` blow-up on RADV, above) is 30x and 43x slower on NVIDIA at 4 and 8 callees. So the `APS5_SPIRV_OPT=inline` mode should stay Mesa-only.
+- `DontUnroll` on `note_bda_write`'s probe loop changes nothing here.
+
+This is compile time only, on synthetic modules. If someone who has the 0x1ac4 program on NVIDIA can try #5 merged onto main, that would show whether the trend holds at 2.9M words.
+
+AI-assisted: yes.
 ```
