@@ -72,6 +72,7 @@ What these showed on 2026-12-01 (16 callees x 8 loads + 8 stores, navi21 through
 | `radv/build_pipeline_cost_windows.sh`, `nvidia/run.bat`, `nvidia/README.txt` | `pipeline_cost.exe` (MinGW, needs only the driver's vulkan-1.dll) and a kit to measure a Windows GPU: zip the .exe, `run.bat`, `README.txt` and a `modules/` folder from `emit_modules.sh` |
 | `mesa/copyprop-trace-25.2.8.patch`, `mesa/radv-ssa-before-inline-main.patch`, `mesa/nested_vs_flat.py` | measuring Mesa's `copy_prop_vars`, and the proposed reorder |
 | `ctest_ab.sh` | the same ctest selection against two libraries, with validation-error counts |
+| `clear_dont_inline_one.py IN OUT NAME` | clears `DontInline` on one named function only, so `spirv-opt --inline-entry-points-exhaustive` inlines just that helper (add `--merge-return` for helpers with early returns in loops) |
 | `clear_dont_inline.py`, `stub_void.py`, `stub_return_zero.py` | SPIR-V edits used by the size tools and for experiments |
 
 First used for [Stan2032/AnyPS5-help-maybe#5](https://github.com/Stan2032/AnyPS5-help-maybe/pull/5), one write lookup per 32-bit BDA store. Its description has the numbers.
