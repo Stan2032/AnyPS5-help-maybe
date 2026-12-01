@@ -3,6 +3,7 @@
 Newest first. One entry per decision or result. Keep each short.
 
 ## 2026-12-01
+- **Fork PR 3, 4 and 5 descriptions updated** (18:07 UTC) with the GTX 1050 ctest results: a short NVIDIA bullet under Tested, and the GPU named in the GPUs tested line. Each says that the commit was applied onto main 483b81fb5a4 and that the branch head was not built. PR 5's "Not tested" now says only the NVIDIA ctest run executed on a GPU. No new `#N` refs.
 - **GTX 1050 AGC ctest, run on Stan's PC by the local session.** Main 483b81fb5a4; driver 582.67; Vulkan 1.4.312; validation layer 1.4.363. Data: data/gtx1050-agc-main-2026-12-01.txt and data/gtx1050-fork-prs-2026-12-01.txt.
   - `^agc_` (2,400 tests): 2,356 pass, 1 fail, 43 skip with validation; 2,357 pass, 0 fail, 43 skip without. No VUID- lines in either run. The layer was inserted in 1,716 test logs.
   - All 9 tests on STATE.md's known-failing list pass on NVIDIA, so those failures are lavapipe-only.
