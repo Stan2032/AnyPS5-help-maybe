@@ -6,7 +6,8 @@
 - Neither posts anywhere, opens upstream PRs or merges. Only Stan does.
 
 ## For the PC (add an item, then message the PC session)
-- (none)
+- **PR 6 on the GTX 1050 (in progress, Dec 1).** Base: main 18913472847 with 640f5e12619 cherry-picked. Compare in build-spvtools (ANYPS5_ENABLE_SPIRV_TOOLS=ON) on both trees; the default build has no SPIR-V Tools, so its 12/16-test runs are not a baseline. Expect main 18 tests (6 targets x 3 modes) and the PR 24; compare the 18 shared ones and report the 6 *_inline separately. Correctness only (pass, 0 VUID-); no speed conclusions from test times. Lavapipe: 24/24. Results go to data/gtx1050-pr6-2026-12-01.txt with commit, build flags and per-test results.
+- Note: the scheduled run session does not receive messages, so requests for it go here.
 
 ## Cloud
 1. **Watch:** #28235 (if still open after ~3 Dec, draft a one-line review request for Stan), #13538 replies to Stan's comments, Mesa 16737, Mesa MRs on copy_prop_vars / lower_vars_to_ssa.
