@@ -41,48 +41,15 @@ textarea{display:block;width:100%;border:0;margin:0;padding:18px 22px;font:13.5p
 </style>
 <div class="band"><div class="wrap">
 <h1>Comments to post</h1>
-<p class="lead">One ready to paste. Checked against the live pages on 1 Dec 2026; I recheck before each one is due. Mesa's GitLab is left to Tamalero, who owns that report.</p>
+<p class="lead">Nothing to post right now. New comments will appear here, ready to copy, with the page to paste them on.</p>
 
 <div class="queue">
-<section class="ticket" id="c13538">
- <div class="head"><div class="num">1</div><div>
-  <span class="stamp">Ready to paste</span>
+<section class="ticket done" id="c13538">
+ <div class="head"><div class="num">✓</div><div>
+  <span class="stamp">Posted 1 Dec</span>
   <h2>AnyPS5 #13538: the one-line RADV fix and the Mesa re-test</h2>
-  <p class="where">boykopovar/AnyPS5 · issue 13538 · Ratchet &amp; Clank compute shader OOM</p>
+  <p class="where">Posted as comment 7311086629. I'm watching it and Mesa 16737 for replies.</p>
  </div></div>
- <div class="actions">
-  <button class="btn" data-copy="t13538" type="button">Copy comment</button>
-  <a class="btn ghost" href="https://github.com/boykopovar/AnyPS5/issues/13538#new_comment_field">Open the issue</a>
-  <span class="copied" aria-live="polite"></span>
- </div>
- <ol class="steps"><li>Tap <b>Copy comment</b>.</li><li>Tap <b>Open the issue</b>, scroll to the comment box at the bottom, paste, press <b>Comment</b>.</li><li>Tell me it's up and I'll watch for replies.</li></ol>
- <textarea id="t13538" readonly spellcheck="false" aria-label="Comment text for issue 13538">A re-test on Mesa main, and a one-line RADV change that removes the `nir_opt_copy_prop_vars` blow-up on Tamalero&#x27;s reproducer from the Mesa issue (https://gitlab.freedesktop.org/mesa/mesa/-/work_items/16737). That issue already has the diagnosis. Today a RADV developer asked there for a re-test on main now that !46213 has landed, so here it is.
-
-Setup: Mesa main 2f052e90 (2026-12-01, includes !46213), RADV through the amdgpu drm-shim as navi21, release build, shader cache off. Files: `nested-400x160-0calls` and `-1call` from the Mesa issue.
-
-| | peak RSS | pipeline creation | first copy_prop_vars after inlining |
-|---|---|---|---|
-| 0 calls | 949 MiB | 6.7 s | no inlining |
-| 1 call, main | 1,776 MiB | 22.1 s | 16.0 s, +1,415 MiB |
-| 1 call, main + `nir_lower_vars_to_ssa` before `nir_inline_functions` | 949 MiB | 6.6 s | 0.09 s, +0 MiB |
-
-!46213 brings the 1-call case down from the 7.7 GB reported in the Mesa issue. But one inlined call still doubles the memory and triples the time, and all of it is in that one pass. Running `nir_lower_vars_to_ssa` between `nir_lower_returns` and `nir_inline_functions` in `radv_shader_spirv_to_nir` makes the 1-call file cost the same as the 0-call file.
-
-Why it works: `spirv_to_nir` turns every `OpPhi`, every loop&#x27;s break/continue flag and every return value into a function temporary, and inlining copies them into the caller. `copy_prop_vars` runs before `lower_vars_to_ssa`, so it tracks all of them: `gather_vars_written` records each temporary&#x27;s stores at every nesting level, and `clone_copies` clones a table of every variable written so far at every if and loop. Lowering each function to SSA first removes the temporaries before they are copied.
-
-The same holds on AnyPS5-shaped modules: a synthetic table call, 16 callees, each with 8 BDA loads and 8 stores. The first copy_prop_vars goes from 2.69 s and +1,271 MiB to 0.29 s and +69 MiB, and the pipeline peak from 3,108 to 2,587 MiB.
-
-Checks:
-- A Mesa main build with assertions and NIR validation on compiles the test shaders with the reorder.
-- lavapipe built with the same reorder in `vk_nir.c` gives identical output and memory hashes, and the same results on AnyPS5&#x27;s BDA and table-call tests (246 of 248; the 2 failures are known on `main`).
-
-Not tested: a real title. That&#x27;s the missing piece. Could someone who reproduces the OOM build Mesa with the change (`mesa/radv-ssa-before-inline-main.patch` in the folder below) and try the 0x1ac4 program? Tamalero, the re-test request on the Mesa issue was addressed to you, so these numbers and the patch are yours to pass on if they hold up. Mesa asks for comments there in the poster&#x27;s own words, without AI-written text, so I won&#x27;t post them there myself.
-
-On the AnyPS5 side, fewer helper calls per store also shrink this pass: one write lookup per 32-bit store (Stan2032/AnyPS5-help-maybe#5) cuts it by 24% on 25.2.8.
-
-Tools, patches and the counter patch for copy_prop_vars: https://github.com/Stan2032/AnyPS5-help-maybe/tree/bench/compute-shader-cost/bench/compute-shader-cost
-
-AI-assisted: yes.</textarea>
 </section>
 
 

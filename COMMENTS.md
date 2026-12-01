@@ -17,7 +17,7 @@ https://github.com/boykopovar/AnyPS5/pull/22944
 
 ---
 
-## 2. #13538: a one-line RADV change that removes the copy_prop_vars blow-up — ready (2026-12-01, 3rd version)
+## 2. #13538: a one-line RADV change that removes the copy_prop_vars blow-up — POSTED 2026-12-01 by Stan (comment 7311086629, the version before the Tamalero hand-off line). Watch for replies.
 https://github.com/boykopovar/AnyPS5/issues/13538
 
 Checked live on 2026-12-01:
