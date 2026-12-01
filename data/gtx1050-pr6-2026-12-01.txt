@@ -1,0 +1,54 @@
+GTX 1050: fork PR 6 (topic/shader-spirv-opt-inline, APS5_SPIRV_OPT=inline), 2026-12-01
+
+Machine: Windows 11 Pro 10.0.26220, AMD Ryzen 5 3600, NVIDIA GeForce GTX 1050 (2 GiB)
+Driver: NVIDIA 582.67 (Vulkan API 1.4.312). Validation layer: VulkanSDK 1.4.363.1.
+Toolchain: WinLibs GCC, Ninja, Release.
+
+Commits
+  main:   18913472847 (origin/main; fast-forwarded from 483b81fb5a4, 13 commits, no AGC/shader/Vulkan paths)
+  PR 6:   640f5e12619, one commit; merge base 483b81fb5a4. Applied with "git cherry-pick -n" onto 18913472847, clean.
+          Touches: libSceAgcDriver/CMakeLists.txt (adds the "inline" mode to agc_add_spirv_mode_tests),
+          tests/SpirvOptimizer.cpp, recompiler SpirvBackend/src/SpirvOptimizer.cpp, docs/dev/ENVIRONMENT.md.
+
+Build flags (the only valid comparison)
+  Separate build dir build-spvtools: -G Ninja -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON -DANYPS5_ENABLE_SPIRV_TOOLS=ON
+  Log check: SpirvOptimizer.cpp was compiled in both the PR and the main build of build-spvtools.
+  Targets built: agc_driver_constant_store_tests agc_spirv_dump_tests agc_spirv_narrow_constant_store_tests
+                 agc_spirv_optimizer_tests agc_split_table_call_tests agc_spirv13_image_tests
+  Times: configure 73 s; PR build 518 s (cold dir, 1170 steps) + 4 s (spirv13_image); main rebuild 80 s (incremental).
+
+Env (every run): ANYPS5_REQUIRE_VULKAN=1 ANYPS5_NO_SHADER_CACHE=1 VK_INSTANCE_LAYERS=VK_LAYER_KHRONOS_validation VK_LOADER_DEBUG=layer, ctest -j6
+Regex: ^agc_(driver_constant_store|spirv13_image|spirv_dump|spirv_narrow_constant_store|spirv_optimizer|split_table_call)
+
+Results (build-spvtools)
+                          tests  passed  failed  skipped  layer inserted  VUID- lines
+  main 18913472847          18     18      0       0          3              0
+  main + 640f5e12619        24     24      0       0          4              0
+  No "was not found but was requested by env var VK_INSTANCE_LAYERS" lines in either log.
+
+Common 18 (default / _full / _none of each of the 6 targets): pass on both main and PR.
+  agc_driver_constant_store{,_full,_none}
+  agc_spirv13_image{,_full,_none}
+  agc_spirv_dump{,_full,_none}
+  agc_spirv_narrow_constant_store{,_full,_none}
+  agc_spirv_optimizer{,_full,_none}
+  agc_split_table_call{,_full,_none}
+
+The 6 new *_inline tests (PR only): all pass.
+  agc_driver_constant_store_inline        Passed   GTX 1050 selected; "constant store Vulkan readback passed"
+  agc_spirv13_image_inline                Passed   no Vulkan instance
+  agc_spirv_dump_inline                   Passed   no Vulkan instance
+  agc_spirv_narrow_constant_store_inline  Passed   no Vulkan instance
+  agc_spirv_optimizer_inline              Passed   no Vulkan instance; "SPIR-V optimizer checks passed"
+  agc_split_table_call_inline             Passed   no Vulkan instance
+
+Limits (plain)
+  - Only agc_driver_constant_store* creates a Vulkan device. The other 5 targets are CPU-side SPIR-V tests, so
+    only 1 of the 6 inline tests runs a shader on the GTX 1050. The test log does not show whether inlining
+    actually changed that test's shaders (no optimizer logging), so that part is not verified.
+  - Correctness only. No speed conclusions from test times. No title or large-module run.
+  - Lavapipe (cloud session) gave 24/24.
+
+Not a valid baseline: the first two runs used the default build (ANYPS5_ENABLE_SPIRV_TOOLS=OFF), where
+SpirvOptimizer.cpp is not compiled: main 12/12, PR 16/16 (spirv_optimizer and spirv13_image not registered).
+Logs: logs\main-1891347284-spvtools, logs\pr6-640f5e1261-spvtools (local PC only).
