@@ -3,6 +3,15 @@
 Newest first. One entry per decision or result. Keep each short.
 
 ## 2026-12-01
+- **GTX 1050 AGC ctest, run on Stan's PC by the local session.** Main 483b81fb5a4; driver 582.67; Vulkan 1.4.312; validation layer 1.4.363. Data: data/gtx1050-agc-main-2026-12-01.txt and data/gtx1050-fork-prs-2026-12-01.txt.
+  - `^agc_` (2,400 tests): 2,356 pass, 1 fail, 43 skip with validation; 2,357 pass, 0 fail, 43 skip without. No VUID- lines in either run. The layer was inserted in 1,716 test logs.
+  - All 9 tests on STATE.md's known-failing list pass on NVIDIA, so those failures are lavapipe-only.
+  - New flake, load only: `agc_driver_depth_plane_sampling_per_use` ("took the full walk instead of the fast proof"). It failed in 1 of 2 parallel sweeps and 0 of 41 solo runs. Not filed.
+  - Fork PRs 3, 4 and 5, each applied onto main with cherry-pick -n: each matches main on its focused and wider test sets, with no VUID- lines.
+    - PR 5: 270/0/3 of 273.
+    - PR 3: 27/27.
+    - PR 4: 60/0/1 of 61; main has 59/0/1 of 60. The extra test is PR 4's new one.
+  - Build times (-j8, Ryzen 5 3600, 16 GB): clone 23 min; configure 2.5 min; first build 55 min; rebuild after a PR swap 2 to 15 min.
 - **GTX 1050 runs 1 and 2** (driver 582.67). PR #5 is 2.7x, 4.1x and 6.6x faster at 4, 8 and 16 callees; pre-inlining is 30–43x slower; the DontUnroll note loop has no effect. Stan's local PC session is setting up the AnyPS5 toolchain (WinLibs 15.2.0 r7, Vulkan SDK 1.4.363.1, Defender exclusion; Smart App Control was already off).
 - **AnyPS5-side workaround measured.**
   - Pre-inlining the helpers (clear DontInline, merge-return, inline-exhaustive) makes RADV skip the first copy_prop_vars: 16 callees, Mesa main 3,108 to 2,619 MiB; 25.2.8 5,402 to 4,660 MiB. lavapipe hashes are identical.

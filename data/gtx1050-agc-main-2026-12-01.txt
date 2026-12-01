@@ -1,0 +1,87 @@
+GTX 1050 AGC ctest on fork main, 2026-12-01 (Stan's PC, local Claude session)
+
+Machine
+  GPU: NVIDIA GeForce GTX 1050, 2 GiB; the only Vulkan device
+  NVIDIA driver: 582.67; Vulkan 1.4.312 (driver apiVersion)
+  Validation layer: VK_LAYER_KHRONOS_validation 1.4.363 (LunarG SDK 1.4.363.1); registered in HKLM only; VK_LAYER_PATH and VK_ADD_LAYER_PATH unset
+  OS: Windows 11 Insider Preview build 26220
+  CPU and RAM: Ryzen 5 3600 (6 cores, 12 threads); 16 GB RAM
+  Toolchain: WinLibs GCC 15.2.0 r7 (x86_64-ucrt-posix-seh), with its CMake 4.3.1 and Ninja 1.13.2; Python 3.13.17; Git for Windows 2.56.0
+
+Tree and build
+  Commit: fork main 483b81fb5a4 (the upstream commit STATE.md checked)
+  Configure: setup/windows.md, plus -DPython3_EXECUTABLE; Release; -DBUILD_TESTING=ON
+  Build: --parallel 8
+  Times:
+    full recursive clone: 23 min 20 s
+    configure: 2 min 34 s (FFmpeg download OK with SSL_CERT_FILE set)
+    first build: 55 min 10 s (12,944 steps)
+    total: about 81 min
+
+Test command
+  ctest --test-dir build -R "^agc_" -V -j 6; each failure is then rerun alone
+  Env (AGENTS.md): ANYPS5_REQUIRE_VULKAN=1 ANYPS5_NO_SHADER_CACHE=1 VK_LOADER_DEBUG=layer
+  Validation run only: VK_INSTANCE_LAYERS=VK_LAYER_KHRONOS_validation
+
+Results (2,400 tests)
+  | run           | passed | failed | skipped | tests with layer inserted | "not found" | VUID- lines | time       |
+  | validation    | 2,356  | 1      | 43      | 1,716                     | 0           | 0           | 7 min 11 s |
+  | no validation | 2,357  | 0      | 43      | 0                         | 0           | 0           | 5 min 32 s |
+
+The one failure: agc_driver_depth_plane_sampling_per_use (validation sweep only, 3.0 s)
+  Message: AGC graphics: table over the bound: a hit after its depth plane was drawn again took the full walk instead of the fast proof
+  It passed when rerun alone right after the sweep.
+  40 more solo runs (20 with validation, 20 without): 40 passed.
+  So it fails only under parallel load: 1 of 2 sweeps, 0 of 41 solo runs. Not on STATE.md's list.
+
+STATE.md's "known failing on upstream main" list (lavapipe runs): all pass here, in both sweeps
+  agc_driver_image_d16_load, agc_driver_image_filter_mode_three,
+  agc_driver_gcn_multisample_color_fill, agc_driver_upload_cache_read_only_flush,
+  agc_driver_write_back_guest_newer, agc_driver_flat_aperture_lds_bounds,
+  agc_driver_draw_recipe_data, agc_driver_depth_fewer_samples,
+  agc_driver_dumped_constant_capture
+
+Skipped (exit code 77; the same 43 in both sweeps; the device log reports mesh=0 on this GPU)
+  agc_driver_compare_helpers_read_trap
+  agc_driver_dma_buf_chunk_window
+  agc_driver_draw_allocations
+  agc_driver_draw_allocations_draw_pipeline
+  agc_driver_draw_allocations_plan_verify
+  agc_driver_f16_scalar_arithmetic_nan
+  agc_driver_flexible_dma_buf_bind_failure
+  agc_driver_float16_nan_probe
+  agc_driver_float16_native
+  agc_driver_float16_unused_nan_payloads
+  agc_driver_host_import_dma_buf_watch
+  agc_driver_host_write_shadowed_unit
+  agc_driver_idle_store_over_unmap
+  agc_driver_label_trap_committer_resolve
+  agc_driver_layered_volume_mesh
+  agc_driver_mesh
+  agc_driver_mesh_barycentric_emulation
+  agc_driver_mesh_draw_relocation
+  agc_driver_mesh_index_cache
+  agc_driver_mesh_provoking_layer
+  agc_driver_mesh_provoking_vertex
+  agc_driver_mesh_vector_window_waves
+  agc_driver_mesh_vector_window_writes
+  agc_driver_mesh_waves
+  agc_driver_msaa_dcc_compared_import_2
+  agc_driver_msaa_dcc_compared_import_4
+  agc_driver_msaa_dcc_compared_import_8
+  agc_driver_native_depth_driver_queued_fill
+  agc_driver_optimize_on_fiber
+  agc_driver_packed_float16_native
+  agc_driver_partially_committed_volume_page_samples
+  agc_driver_present_upscale
+  agc_driver_sample_order_grid_reference
+  agc_driver_scattered_runs
+  agc_driver_selected_dma_buf_list_refusal
+  agc_driver_sparse_dma_buf_import
+  agc_driver_stencil_ref_export
+  agc_driver_tessellation_geometry
+  agc_driver_vertex_elected_atomic_max
+  agc_host_import_retire_snapshot
+  agc_host_import_sparse
+  agc_worker_affinity
+  agc_worker_affinity_explicit
