@@ -178,3 +178,20 @@ So it matches the Mesa reorder (25.2.8: 4,673 MiB; main: 2,587 MiB) on unmodifie
 
 - On NVIDIA, main's time grows about 2.7x and then 3.7x per doubling of callees; PR #5's grows about 1.8x and then 2.3x. So PR #5's advantage grows with size.
 - #22944 + #5 measures the same as #5 alone.
+
+**Run 3** (data/gtx1050-results3-2026-12-01.txt): which helpers' calls NVIDIA pays for. PR #5 modules with one helper inlined at a time (spirv-opt; lavapipe hashes identical). Noisy (±25%) because the local session's GPU tests probably ran at the same time. Medians:
+
+| | 8 callees | 16 callees | main fn words / calls in main (16) |
+|---|---|---|---|
+| PR #5 as emitted | 596 ms | 1,525 ms | 51,262 / 512 |
+| merge-return only | 564 | 1,758 | ~same |
+| record_bda_fault inlined | 2,670 | 7,231 | 88,126 / 256 |
+| write_bda_bytes inlined | 3,435 | 8,963 | 115,262 / 512 |
+| read_bda_span_stop inlined | 2,357 | 6,765 | 119,614 / 1,024 |
+
+**Reading, with run 2:**
+- Inlining any helper makes NVIDIA 4–6x slower, even the one that halves the call count. So the call count is not the cost.
+- Main-function size alone is not it either: #22944's main is the same size as upstream's (60,734 vs 61,378 words, 3,809 blocks each) yet compiles 4.3x faster.
+- What #22944 and PR #5 remove are the 128 `note_bda_write` call sites (a loop with atomics), plus PR #5's 128 `get_bda_write_pointer` sites. Every slow variant puts atomic code into main.
+- Working hypothesis, black-box only: NVIDIA's cost follows how much atomic, memory-writing helper code main reaches, inline or through those calls.
+- **Practical rule:** on NVIDIA keep the helpers out of line, and cut per-store lookup and note sites, which is what PR #5 and #22944 do. Never pre-inline there.

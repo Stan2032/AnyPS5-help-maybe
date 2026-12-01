@@ -1,0 +1,82 @@
+started 01/12/2026 17:56:58.73 
+round=1 cfg=8_8_1 label=base 
+PIPELINE device="NVIDIA GeForce GTX 1050" vendor=0x10de driver=0x9190c000 api=0x00404138 words=36850 create_ms=515.3 rss_before_mib=45.7 rss_peak_mib=81.4
+round=1 cfg=8_8_1 label=mr 
+PIPELINE device="NVIDIA GeForce GTX 1050" vendor=0x10de driver=0x9190c000 api=0x00404138 words=36976 create_ms=550.2 rss_before_mib=45.2 rss_peak_mib=81.3
+round=1 cfg=8_8_1 label=fault 
+PIPELINE device="NVIDIA GeForce GTX 1050" vendor=0x10de driver=0x9190c000 api=0x00404138 words=54730 create_ms=2623.9 rss_before_mib=45.4 rss_peak_mib=117.5
+round=1 cfg=8_8_1 label=write 
+PIPELINE device="NVIDIA GeForce GTX 1050" vendor=0x10de driver=0x9190c000 api=0x00404138 words=66071 create_ms=3034.4 rss_before_mib=45.7 rss_peak_mib=130.6
+round=1 cfg=8_8_1 label=span 
+PIPELINE device="NVIDIA GeForce GTX 1050" vendor=0x10de driver=0x9190c000 api=0x00404138 words=68351 create_ms=2029.0 rss_before_mib=45.8 rss_peak_mib=113.3
+round=1 cfg=8_8_1 label=span 
+PIPELINE device="NVIDIA GeForce GTX 1050" vendor=0x10de driver=0x9190c000 api=0x00404138 words=68351 create_ms=2027.8 rss_before_mib=45.8 rss_peak_mib=113.4
+round=1 cfg=8_8_1 label=write 
+PIPELINE device="NVIDIA GeForce GTX 1050" vendor=0x10de driver=0x9190c000 api=0x00404138 words=66071 create_ms=3064.4 rss_before_mib=45.8 rss_peak_mib=130.6
+round=1 cfg=8_8_1 label=fault 
+PIPELINE device="NVIDIA GeForce GTX 1050" vendor=0x10de driver=0x9190c000 api=0x00404138 words=54730 create_ms=2717.2 rss_before_mib=45.4 rss_peak_mib=118.0
+round=1 cfg=8_8_1 label=mr 
+PIPELINE device="NVIDIA GeForce GTX 1050" vendor=0x10de driver=0x9190c000 api=0x00404138 words=36976 create_ms=450.3 rss_before_mib=45.2 rss_peak_mib=81.4
+round=1 cfg=8_8_1 label=base 
+PIPELINE device="NVIDIA GeForce GTX 1050" vendor=0x10de driver=0x9190c000 api=0x00404138 words=36850 create_ms=583.4 rss_before_mib=45.2 rss_peak_mib=81.0
+round=1 cfg=16_8_1 label=base 
+PIPELINE device="NVIDIA GeForce GTX 1050" vendor=0x10de driver=0x9190c000 api=0x00404138 words=60785 create_ms=1292.3 rss_before_mib=45.5 rss_peak_mib=102.9
+round=1 cfg=16_8_1 label=mr 
+PIPELINE device="NVIDIA GeForce GTX 1050" vendor=0x10de driver=0x9190c000 api=0x00404138 words=60911 create_ms=1346.7 rss_before_mib=45.6 rss_peak_mib=103.6
+round=1 cfg=16_8_1 label=fault 
+PIPELINE device="NVIDIA GeForce GTX 1050" vendor=0x10de driver=0x9190c000 api=0x00404138 words=97097 create_ms=6433.3 rss_before_mib=46.1 rss_peak_mib=199.3
+round=1 cfg=16_8_1 label=write 
+PIPELINE device="NVIDIA GeForce GTX 1050" vendor=0x10de driver=0x9190c000 api=0x00404138 words=122006 create_ms=8813.0 rss_before_mib=46.5 rss_peak_mib=231.2
+round=1 cfg=16_8_1 label=span 
+PIPELINE device="NVIDIA GeForce GTX 1050" vendor=0x10de driver=0x9190c000 api=0x00404138 words=126462 create_ms=6782.6 rss_before_mib=46.5 rss_peak_mib=203.3
+round=1 cfg=16_8_1 label=span 
+PIPELINE device="NVIDIA GeForce GTX 1050" vendor=0x10de driver=0x9190c000 api=0x00404138 words=126462 create_ms=6718.8 rss_before_mib=46.4 rss_peak_mib=203.3
+round=1 cfg=16_8_1 label=write 
+PIPELINE device="NVIDIA GeForce GTX 1050" vendor=0x10de driver=0x9190c000 api=0x00404138 words=122006 create_ms=9113.0 rss_before_mib=46.4 rss_peak_mib=231.3
+round=1 cfg=16_8_1 label=fault 
+PIPELINE device="NVIDIA GeForce GTX 1050" vendor=0x10de driver=0x9190c000 api=0x00404138 words=97097 create_ms=8028.8 rss_before_mib=46.2 rss_peak_mib=199.4
+round=1 cfg=16_8_1 label=mr 
+PIPELINE device="NVIDIA GeForce GTX 1050" vendor=0x10de driver=0x9190c000 api=0x00404138 words=60911 create_ms=2198.2 rss_before_mib=45.6 rss_peak_mib=102.3
+round=1 cfg=16_8_1 label=base 
+PIPELINE device="NVIDIA GeForce GTX 1050" vendor=0x10de driver=0x9190c000 api=0x00404138 words=60785 create_ms=2078.4 rss_before_mib=45.6 rss_peak_mib=103.1
+round=2 cfg=8_8_1 label=base 
+PIPELINE device="NVIDIA GeForce GTX 1050" vendor=0x10de driver=0x9190c000 api=0x00404138 words=36850 create_ms=741.4 rss_before_mib=45.2 rss_peak_mib=80.8
+round=2 cfg=8_8_1 label=mr 
+PIPELINE device="NVIDIA GeForce GTX 1050" vendor=0x10de driver=0x9190c000 api=0x00404138 words=36976 create_ms=718.2 rss_before_mib=45.2 rss_peak_mib=81.3
+round=2 cfg=8_8_1 label=fault 
+PIPELINE device="NVIDIA GeForce GTX 1050" vendor=0x10de driver=0x9190c000 api=0x00404138 words=54730 create_ms=3496.4 rss_before_mib=45.3 rss_peak_mib=117.5
+round=2 cfg=8_8_1 label=write 
+PIPELINE device="NVIDIA GeForce GTX 1050" vendor=0x10de driver=0x9190c000 api=0x00404138 words=66071 create_ms=3804.8 rss_before_mib=45.8 rss_peak_mib=130.4
+round=2 cfg=8_8_1 label=span 
+PIPELINE device="NVIDIA GeForce GTX 1050" vendor=0x10de driver=0x9190c000 api=0x00404138 words=68351 create_ms=2707.7 rss_before_mib=45.8 rss_peak_mib=113.4
+round=2 cfg=8_8_1 label=span 
+PIPELINE device="NVIDIA GeForce GTX 1050" vendor=0x10de driver=0x9190c000 api=0x00404138 words=68351 create_ms=2685.9 rss_before_mib=45.8 rss_peak_mib=113.6
+round=2 cfg=8_8_1 label=write 
+PIPELINE device="NVIDIA GeForce GTX 1050" vendor=0x10de driver=0x9190c000 api=0x00404138 words=66071 create_ms=3930.8 rss_before_mib=45.7 rss_peak_mib=131.3
+round=2 cfg=8_8_1 label=fault 
+PIPELINE device="NVIDIA GeForce GTX 1050" vendor=0x10de driver=0x9190c000 api=0x00404138 words=54730 create_ms=1437.4 rss_before_mib=45.4 rss_peak_mib=118.1
+round=2 cfg=8_8_1 label=mr 
+PIPELINE device="NVIDIA GeForce GTX 1050" vendor=0x10de driver=0x9190c000 api=0x00404138 words=36976 create_ms=576.9 rss_before_mib=45.2 rss_peak_mib=81.3
+round=2 cfg=8_8_1 label=base 
+PIPELINE device="NVIDIA GeForce GTX 1050" vendor=0x10de driver=0x9190c000 api=0x00404138 words=36850 create_ms=609.7 rss_before_mib=45.3 rss_peak_mib=81.1
+round=2 cfg=16_8_1 label=base 
+PIPELINE device="NVIDIA GeForce GTX 1050" vendor=0x10de driver=0x9190c000 api=0x00404138 words=60785 create_ms=1772.4 rss_before_mib=45.5 rss_peak_mib=103.0
+round=2 cfg=16_8_1 label=mr 
+PIPELINE device="NVIDIA GeForce GTX 1050" vendor=0x10de driver=0x9190c000 api=0x00404138 words=60911 create_ms=2168.1 rss_before_mib=45.5 rss_peak_mib=103.5
+round=2 cfg=16_8_1 label=fault 
+PIPELINE device="NVIDIA GeForce GTX 1050" vendor=0x10de driver=0x9190c000 api=0x00404138 words=97097 create_ms=8920.5 rss_before_mib=46.1 rss_peak_mib=199.2
+round=2 cfg=16_8_1 label=write 
+PIPELINE device="NVIDIA GeForce GTX 1050" vendor=0x10de driver=0x9190c000 api=0x00404138 words=122006 create_ms=11316.0 rss_before_mib=46.4 rss_peak_mib=231.3
+round=2 cfg=16_8_1 label=span 
+PIPELINE device="NVIDIA GeForce GTX 1050" vendor=0x10de driver=0x9190c000 api=0x00404138 words=126462 create_ms=8213.6 rss_before_mib=46.5 rss_peak_mib=203.3
+round=2 cfg=16_8_1 label=span 
+PIPELINE device="NVIDIA GeForce GTX 1050" vendor=0x10de driver=0x9190c000 api=0x00404138 words=126462 create_ms=6745.5 rss_before_mib=46.4 rss_peak_mib=202.9
+round=2 cfg=16_8_1 label=write 
+PIPELINE device="NVIDIA GeForce GTX 1050" vendor=0x10de driver=0x9190c000 api=0x00404138 words=122006 create_ms=6272.5 rss_before_mib=46.5 rss_peak_mib=231.3
+round=2 cfg=16_8_1 label=fault 
+PIPELINE device="NVIDIA GeForce GTX 1050" vendor=0x10de driver=0x9190c000 api=0x00404138 words=97097 create_ms=5074.6 rss_before_mib=46.2 rss_peak_mib=199.3
+round=2 cfg=16_8_1 label=mr 
+PIPELINE device="NVIDIA GeForce GTX 1050" vendor=0x10de driver=0x9190c000 api=0x00404138 words=60911 create_ms=868.9 rss_before_mib=45.6 rss_peak_mib=103.5
+round=2 cfg=16_8_1 label=base 
+PIPELINE device="NVIDIA GeForce GTX 1050" vendor=0x10de driver=0x9190c000 api=0x00404138 words=60785 create_ms=875.6 rss_before_mib=45.6 rss_peak_mib=103.1
+finished 01/12/2026 17:59:38.12 
