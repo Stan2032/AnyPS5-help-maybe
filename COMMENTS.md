@@ -82,3 +82,32 @@ Facts he can use (all measured 2026-12-01):
   - The RADV code differs by about +0.2% instructions.
 - ANV (danielalvarez8607's case) uses the same order in brw/vk_nir. Untested.
 - If Stan proposes the change as an MR, it is one line. Any commit needs `Assisted-by: LLM` (Mesa's rule), and the code comment should be his own or none.
+
+---
+
+## 5. #13538 follow-up: an AnyPS5-side way past the pass on current Mesa — ready (2026-12-01); suggest posting after a reply to #2 or after about a day
+https://github.com/boykopovar/AnyPS5/issues/13538
+
+```markdown
+A follow-up: on current Mesa, AnyPS5 can avoid that `copy_prop_vars` blow-up itself by inlining the helpers before the driver sees the module. RADV runs the first `copy_prop_vars` only when `nir_inline_functions` makes progress, so a module with no calls skips it.
+
+`APS5_SPIRV_OPT=full` does not do this. SPIRV-Tools skips functions marked `DontInline` (9 of the 10 functions here), so at 16 callees 661 of the 804 calls remain, and the pass still grows by +1,344 MiB on Mesa main.
+
+Clearing `DontInline` and then running `spirv-opt --merge-return --inline-entry-points-exhaustive --eliminate-dead-functions` leaves no calls. Same synthetic module as above (16 callees), RADV through the drm-shim:
+
+| | Mesa main 2f052e90 | Mesa 25.2.8 |
+|---|---|---|
+| as emitted | 3,108 MiB, 64 s; first copy_prop_vars +1,271 MiB | 5,402 MiB, 88 s; +1,416 MiB |
+| pre-inlined | 2,619 MiB, 67 s; +12 MiB | 4,660 MiB, 102 s; +79 MiB |
+
+That is about what the one-line Mesa change gives, but on unmodified drivers. On lavapipe the pre-inlined module gives the same output and memory hashes as the emitted one (1 and 4 callees).
+
+Costs:
+- The module grows 20x (70,839 to 1,399,444 words).
+- spirv-opt takes 1.3 s and 204 MiB at 16 callees, growing about linearly.
+- Pipeline creation is 5–16% slower.
+
+It needs a build with `ANYPS5_ENABLE_SPIRV_TOOLS=ON` (release builds don't have it). It should apply only to drivers that inline everything anyway (Mesa); on NVIDIA the calls are kept on purpose (see #27811). An opt-in mode for source builds could get testers past this on RADV until Mesa changes. I haven't written one; this is the measurement.
+
+AI-assisted: yes.
+```
