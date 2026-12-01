@@ -35,6 +35,7 @@
   - draw_recipe_data (flaky; #28235).
 - **Lavapipe device limit:** depth_fewer_samples.
 - **Rare flake:** dumped_constant_capture (1 of 2 parallel sweeps).
+- **NVIDIA (GTX 1050, Windows) flake:** depth_plane_sampling_per_use failed 1 of 8 parallel ^agc_ sweeps (17:05 Dec 1), 0 of 41 solo runs; 0 of 40 on lavapipe here (solo and loaded). No logged Windows event explains it. Not reported; report only if it recurs.
 
 ## Open choices for Stan
 - Reword the fork PR bodies so they don't cross-reference upstream pages? (A `#N` mention in a fork PR shows on the upstream page.)
