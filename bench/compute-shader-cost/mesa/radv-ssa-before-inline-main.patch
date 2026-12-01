@@ -1,15 +1,10 @@
 --- a/src/amd/vulkan/radv_shader.c
 +++ b/src/amd/vulkan/radv_shader.c
-@@ -575,6 +575,12 @@
+@@ -575,6 +575,7 @@
        NIR_PASS(_, nir, nir_lower_variable_initializers, nir_var_function_temp);
        NIR_PASS(_, nir, nir_lower_returns);
  
-+      /* Lower each function's temporaries (phis, loop and return flags from
-+       * spirv_to_nir) before inlining, so every inlined copy is already SSA
-+       * and nir_opt_copy_prop_vars below does not track them.
-+       */
 +      NIR_PASS(_, nir, nir_lower_vars_to_ssa);
-+
        progress = false;
        NIR_PASS(progress, nir, nir_inline_functions);
  
