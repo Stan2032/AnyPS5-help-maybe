@@ -89,7 +89,17 @@ The `arr` part stays at 6 MiB or less.
 The whole pipeline barely changes because these synthetic programs peak later, in ACO.
 - No Mesa driver lowers to SSA before inlining. The `vk_nir.c` runtime, Intel, GL and DXIL all go `lower_returns` → `inline_functions`.
 - Mesa `main` (2f052e90, 2026-12-01) still runs copy_prop_vars right after inlining. Its `nir_opt_copy_prop_vars.c` was reworked in 2026: storage reuse (Aug 6), "use temporary deref paths for alias invalidation" (Nov 16), and "don't create a copies array just to kill nothing" (Nov 16).
-- Measuring Mesa `main` itself is next.
+- Mesa `main` itself (2f052e90, built here with libdrm 2.4.133 in a private prefix), 16 callees:
+
+  | | stock | SSA before inlining |
+  |---|---|---|
+  | first copy_prop | 2.69 s, +1,271 MiB | 0.29 s, +69 MiB |
+  | whole pipeline | 64.2 s, 3,108 MiB | 65.1 s, 2,587 MiB |
+
+  At 8 callees: first copy_prop 0.51 s, +277 MiB stock, against 0.10 s, +32 MiB; whole-pipeline peak 644 against 637 MiB. The pass's 2026 rework did not remove the quadratic.
+- Mesa `main` cut the later (ACO) peak a lot compared with 25.2.8 (5,405 to 3,108 MiB at 16 callees). So on current Mesa the copy_prop stage is a bigger share of the total.
+- 25.2.8 whole pipeline at 16 callees: 79.6 s, 5,405 MiB stock against 80.2 s, 4,673 MiB with SSA before inlining.
+- The patch is `scratchpad/radv-ssa-before-inline.patch`: one `NIR_PASS(_, nir, nir_lower_vars_to_ssa)` between `nir_lower_returns` and `nir_inline_functions`.
 
 **Micro-benchmark** (GLSL, 256 branches, each calling an inlined helper with a loop and an early return; same instruction, deref and temp counts in both shapes):
 
