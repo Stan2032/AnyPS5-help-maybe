@@ -2,14 +2,22 @@
 // and the process's peak RSS. The pipeline layout is reflected from the module's descriptor bindings, so it works on
 // any recompiled AnyPS5 compute module. Use it with Mesa's drm-shim to measure RADV without an AMD GPU (see README).
 //
-// usage: pipeline_cost module.spv [-w SUBGROUP] [-s ID=VALUE]... [-p PUSH_BYTES]
+// usage: pipeline_cost module.spv [-w SUBGROUP] [-s ID=VALUE]... [-p PUSH_BYTES] [-k]
 //   -w  required subgroup size (default 32; 0 leaves it to the driver)
 //   -s  specialization constant, repeatable (for example -s 8239=1 for StorePages)
 //   -p  push constant bytes in the layout (default 256, capped at the device limit)
+//   -k  keep the module as is; by default an OpSourceExtension with a random nonce is added so that a driver's own
+//       shader cache (NVIDIA's, for one) cannot serve the pipeline from an earlier run
+// Builds on Linux and, with build_pipeline_cost_windows.sh, as a Windows .exe that loads vulkan-1.dll.
 // It enables every Vulkan 1.1-1.3 core feature the device has; a module that needs an extension feature beyond that
 // fails to build.
 #include <vulkan/vulkan.h>
+#ifdef _WIN32
+#include <windows.h>
+#include <psapi.h>
+#else
 #include <sys/resource.h>
+#endif
 #include <algorithm>
 #include <chrono>
 #include <cstdio>
@@ -18,6 +26,7 @@
 #include <fstream>
 #include <iterator>
 #include <map>
+#include <random>
 #include <string>
 #include <vector>
 
@@ -26,9 +35,30 @@
 namespace {
 
 double MaxRssMiB() {
+#ifdef _WIN32
+    PROCESS_MEMORY_COUNTERS counters{};
+    GetProcessMemoryInfo(GetCurrentProcess(), &counters, sizeof(counters));
+    return counters.PeakWorkingSetSize / (1024.0 * 1024.0);
+#else
     rusage usage{};
     getrusage(RUSAGE_SELF, &usage);
     return usage.ru_maxrss / 1024.0;
+#endif
+}
+
+void AddNonce(std::vector<std::uint32_t>& words) {
+    std::size_t at = 5;
+    while (at < words.size() && (words[at] >> 16) != 0) {
+        const std::uint32_t op = words[at] & 0xffff;
+        if (op != 17 && op != 10 && op != 11 && op != 14 && op != 15 && op != 16 && op != 331) break;
+        at += words[at] >> 16;
+    }
+    std::random_device device;
+    const std::string text = "pipeline_cost nonce " + std::to_string(device()) + "-" + std::to_string(device());
+    std::vector<std::uint32_t> instruction((text.size() + 4) / 4 + 1, 0u);
+    std::memcpy(&instruction[1], text.data(), text.size());
+    instruction[0] = (static_cast<std::uint32_t>(instruction.size()) << 16) | 4u;
+    words.insert(words.begin() + static_cast<std::ptrdiff_t>(at), instruction.begin(), instruction.end());
 }
 
 struct Binding {
@@ -86,12 +116,15 @@ bool Reflect(const std::vector<std::uint32_t>& words, std::map<std::uint32_t, st
 }
 
 int main(int argc, char** argv) {
-    if (argc < 2) { std::fprintf(stderr, "usage: pipeline_cost module.spv [-w SUBGROUP] [-s ID=VALUE]... [-p PUSH_BYTES]\n"); return 1; }
+    if (argc < 2) { std::fprintf(stderr, "usage: pipeline_cost module.spv [-w SUBGROUP] [-s ID=VALUE]... [-p PUSH_BYTES] [-k]\n"); return 1; }
     std::uint32_t subgroup = 32, pushBytes = 256;
     std::vector<VkSpecializationMapEntry> entries;
     std::vector<std::uint32_t> values;
-    for (int i = 2; i + 1 < argc; i += 2) {
+    bool keep = false;
+    for (int i = 2; i < argc; i += 2) {
         const std::string flag = argv[i];
+        if (flag == "-k") { keep = true; --i; continue; }
+        if (i + 1 >= argc) { std::fprintf(stderr, "%s wants a value\n", flag.c_str()); return 1; }
         if (flag == "-w") subgroup = static_cast<std::uint32_t>(std::atoi(argv[i + 1]));
         else if (flag == "-p") pushBytes = static_cast<std::uint32_t>(std::atoi(argv[i + 1]));
         else if (flag == "-s") {
@@ -109,6 +142,8 @@ int main(int argc, char** argv) {
     std::memcpy(words.data(), bytes.data(), bytes.size());
     std::map<std::uint32_t, std::map<std::uint32_t, Binding>> reflected;
     if (!Reflect(words, reflected)) return 1;
+    const std::size_t moduleWords = words.size();
+    if (!keep) AddNonce(words);
 
     VkApplicationInfo app{VK_STRUCTURE_TYPE_APPLICATION_INFO};
     app.apiVersion = VK_API_VERSION_1_3;
@@ -174,7 +209,7 @@ int main(int argc, char** argv) {
     CHECK(vkCreatePipelineLayout(device, &layoutInfo, nullptr, &layout));
 
     VkShaderModuleCreateInfo moduleInfo{VK_STRUCTURE_TYPE_SHADER_MODULE_CREATE_INFO};
-    moduleInfo.codeSize = bytes.size();
+    moduleInfo.codeSize = words.size() * 4u;
     moduleInfo.pCode = words.data();
     VkShaderModule module;
     CHECK(vkCreateShaderModule(device, &moduleInfo, nullptr, &module));
@@ -198,7 +233,7 @@ int main(int argc, char** argv) {
     VkPipeline pipeline;
     CHECK(vkCreateComputePipelines(device, VK_NULL_HANDLE, 1, &pipelineInfo, nullptr, &pipeline));
     const double ms = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - start).count();
-    std::printf("PIPELINE device=\"%s\" words=%zu create_ms=%.1f rss_before_mib=%.1f rss_peak_mib=%.1f\n", properties.deviceName, words.size(), ms, rssBefore, MaxRssMiB());
+    std::printf("PIPELINE device=\"%s\" words=%zu create_ms=%.1f rss_before_mib=%.1f rss_peak_mib=%.1f\n", properties.deviceName, moduleWords, ms, rssBefore, MaxRssMiB());
     vkDestroyPipeline(device, pipeline, nullptr);
     vkDestroyShaderModule(device, module, nullptr);
     vkDestroyPipelineLayout(device, layout, nullptr);

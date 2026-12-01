@@ -42,7 +42,8 @@ The harness loads `libSceAgcDriver.prx` from its label's folder, so each label i
 - **Don't estimate a change by stubbing a helper.** `stub_void.py` and `stub_return_zero.py` empty a function, but a constant result makes everything after it dead, so the saving is overstated. On 30 Nov a stubbed lookup suggested −50% RADV memory; the real change saved nothing.
 - **lavapipe executes a load with a lane-uniform address even when its branch is not taken** (`visit_load_global` in Mesa's `lp_bld_nir_soa.c` emits it unmasked). A null pointer in an untaken branch then crashes it, while real GPUs are fine. This is likely why the GPU-only BDA tests skip CPU devices.
 - **RADV through the shim only compiles.** AnyPS5's own Vulkan device crashes under it, because its startup probes dispatch work. So `radv/pipeline_cost` builds the pipeline from the SPIR-V alone, with a layout reflected from the module.
-- **Time varies about ±25% run to run on a shared machine.** Peak memory does not. Repeat the runs you report.
+- **Time varies up to 2x run to run on a shared machine** (10.9 s and 26.8 s for one module). Peak memory moves about 3%. Repeat and alternate the runs you report.
+- **A driver's own shader cache can serve a repeated module.** `pipeline_cost` adds a random `OpSourceExtension` to each module unless given `-k`.
 
 ## Files
 | file | what it does |
@@ -53,6 +54,7 @@ The harness loads `libSceAgcDriver.prx` from its label's folder, so each label i
 | `emit_modules.sh`, `inlined_size.sh`, `function_sizes.sh` | SPIR-V output and size |
 | `lavapipe_ab.sh`, `check_hashes.sh`, `watch.sh` | lavapipe timing, result hashes, RSS watchdog |
 | `radv/build_drm_shim.sh`, `radv/pipeline_cost.cpp`, `radv/radv_compare.sh` | RADV compile cost without an AMD GPU |
+| `radv/build_pipeline_cost_windows.sh`, `nvidia/run.bat`, `nvidia/README.txt` | `pipeline_cost.exe` (MinGW, needs only the driver's vulkan-1.dll) and a kit to measure a Windows GPU: zip the .exe, `run.bat`, `README.txt` and a `modules/` folder from `emit_modules.sh` |
 | `ctest_ab.sh` | the same ctest selection against two libraries, with validation-error counts |
 | `clear_dont_inline.py`, `stub_void.py`, `stub_return_zero.py` | SPIR-V edits used by the size tools and for experiments |
 
