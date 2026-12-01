@@ -17,43 +17,47 @@ https://github.com/boykopovar/AnyPS5/pull/22944
 
 ---
 
-## 2. #13538: which helper loop costs RADV the most after copy_prop_vars — ready for review (2026-12-01)
+## 2. #13538: what makes the first copy_prop_vars quadratic, and a three-line RADV change — ready for review (2026-12-01)
 https://github.com/boykopovar/AnyPS5/issues/13538
 
-Checked against the live thread on 2026-12-01:
-- The real OOM is in `nir_opt_copy_prop_vars`, which runs before any unrolling, so DontUnroll cannot touch it.
-- hugodearaujo (Nov 10): DontUnroll on the one-pass loop with FAULT_DEFER took 837 s down to 172 s, with the peak almost unchanged (12.0 to 11.7 GiB).
-- Tamalero (Nov 4): "what remains is simply the number of inlined lookups."
-- Nobody has mentioned `note_bda_write` or #22944 in the thread.
-- `note_bda_write` has been upstream since Oct 10, so the reported shaders have it.
+Supersedes the earlier note-loop draft, which is now one line at the end. Every number below is in FINDINGS.md.
+
+Checked against the thread on 2026-12-01:
+- **The OOM stage.** The real OOM is in the first copy_prop_vars after inlining (issue body: nir_compare_deref_paths under copy_prop_vars_cf_node on 25.2.8, gather_vars_written on 26.2.6). Heaptrack put gather_vars_written at 4.46 GB.
+- **Nesting.** Tamalero measured an average store nesting of 159.
+- **Nobody has looked at the pass order** (SSA before inlining) or at clone_copies.
 
 ```markdown
-Which BDA helper loop costs RADV the most once a program gets past `nir_opt_copy_prop_vars`. These are compile-only numbers: RADV (Mesa 25.2.8, ACO) through Mesa's amdgpu drm-shim as navi21, so no AMD GPU and no title, with the shader cache off. The programs are synthetic table calls: the `SplitTableCallRun` caller linked to N gfx1013 callees, each with 8 `global_load_dword` and 8 `global_store_dword`, recompiled by `main` 76d0a4a7dcd. Unlike the Ratchet shader, they get through `copy_prop_vars` in about a second. Their time goes later, into NIR's loop unrolling, and their peak into ACO's spiller. So this is about the cost that remains after the switches that get past `copy_prop_vars`, not about that OOM.
+Why the first `nir_opt_copy_prop_vars` after inlining blows up, and a three-line RADV change that cuts its memory by 18x on a synthetic module. This is compile-only: RADV built from Mesa main 2f052e90 (and 25.2.8), through Mesa's amdgpu drm-shim as navi21, with the shader cache off. The module is a synthetic table call with N callees, each with 8 `global_load_dword` and 8 `global_store_dword`, recompiled by AnyPS5 `main`. It is not a title.
 
-Peak memory with one loop at a time marked `DontUnroll`:
+I added counters to the pass. Most of its memory goes to `clone_copies`. At every if and every loop, it clones a hash table with one entry per variable written so far. `spirv_to_nir` creates its own temporaries for every `OpPhi`, two for every loop (`loop_break`, `loop_continue`) and one for each return value, and they never leave that table. Inlining copies them once per helper call. So the cloned entries grow as (ifs and loops) x (inlined temporaries), and both grow with the number of BDA helper calls:
 
-| loop marked `DontUnroll` | 8 callees | 16 callees |
-|---|---|---|
-| none (`main`) | 1,251 MiB | 5,402 MiB |
-| `note_bda_write`'s probe loop | 749 MiB | 2,882 MiB |
-| store-page probe | 1,217 MiB | 5,334 MiB |
-| binary search in the lookup | 1,251 MiB | 5,402 MiB |
+| callees | temporaries after inlining | cloned table entries | first copy_prop_vars (Mesa main) |
+|---|---|---|---|
+| 8 | 6,689 | 2.0M | 0.51 s, +277 MiB |
+| 16 | 13,209 | 10.1M | 2.69 s, +1,271 MiB |
 
-The note loop is bounded by the constant `WrittenPageProbes` (8). So NIR unrolls its body, four atomics and nested branches, eight times at every note site, and `main` has two note sites per 32-bit store. In the same runs, pipeline creation took 15 s instead of 27 s at 8 callees, and 57 s instead of 97 s at 16 callees.
+Lowering each function to SSA before inlining removes the temporaries before they are copied. That is one `NIR_PASS(_, nir, nir_lower_vars_to_ssa);` between `nir_lower_returns` and `nir_inline_functions` in `radv_shader_spirv_to_nir`. At 16 callees it gives 0.29 s and +69 MiB, against 2.69 s and +1,271 MiB. The whole pipeline peaks at 2,587 MiB instead of 3,108, at the same time.
 
-In an earlier run (`main`: 5,446 MiB at 16 callees), marking only the lookup's one-pass loop gave 5,040 MiB and 51 s down to 40 s. That matches hugodearaujo's result: much less time, about the same peak. Marking all four lookup loops gave 2,733 MiB, so the note loop is nearly all of the memory. Marking the one-pass loop also crashes lavapipe. lavapipe loads through a lane-uniform address even in a branch no lane takes, so the null pointer of an unmapped page segfaults it. With only the note loop marked, lavapipe gives the same output and stored-memory hashes as `main`.
+The per-if write sets from `gather_vars_written` (the top allocator in the heaptrack above) shrink less: by 43% here. In a GLSL test with deep else-if nesting, the pass's memory drops 2.8x. The titles nest about 159 levels deep, so I'd expect their gain to fall somewhere between 2.8x and 18x. I can't measure it without the shaders.
 
-#22944 removes this loop and gets a similar result (2,533 MiB at 16 callees). Until it lands, `DontUnroll` on that one `OpLoopMerge` gives most of the same memory saving. Together with one write lookup per 32-bit store (Stan2032/AnyPS5-help-maybe#5), it reaches 2,113 MiB.
+Checks:
+- A Mesa main build with assertions and NIR validation on compiles every test module with the reorder.
+- lavapipe built with the same reorder in `vk_nir.c` gives the same output and stored-memory hashes as without it, and the same results on AnyPS5's BDA and table-call tests (246 of 248; the 2 failures are known on `main`).
+- The final RADV code differs by +0.2% instructions, mostly register numbering.
 
-Not measured: real hardware, NVIDIA, AMD's own driver, any title, and the runtime cost of keeping the loop. The tools are at https://github.com/Stan2032/AnyPS5-help-maybe/tree/bench/compute-shader-cost/bench/compute-shader-cost.
+Could someone who reproduces the OOM try the patch on the real module? It is `mesa/radv-ssa-before-inline-main.patch` in the folder below, which also has the counter patch for 25.2.8. If it holds on a title, it belongs in Mesa, and I'll file it there.
+
+On the AnyPS5 side, fewer helper calls per store also shrink this stage: one write lookup per 32-bit store (Stan2032/AnyPS5-help-maybe#5) cuts it from +1,417 to +1,077 MiB (−24%) on 25.2.8. Later in the pipeline, marking `note_bda_write`'s 8-probe loop `DontUnroll` cuts RADV's overall peak from 5,402 to 2,882 MiB on 25.2.8. That helps only once copy_prop_vars is passed.
+
+Tools and patches: https://github.com/Stan2032/AnyPS5-help-maybe/tree/bench/compute-shader-cost/bench/compute-shader-cost
 
 AI-assisted: yes.
 ```
 
 Before Stan posts:
-- re-read the live thread;
-- if the GTX 1050 results are in, add them as one line.
-- Open question: is the "Until it lands" sentence a suggestion Stan is comfortable making, given that #22944 is someone else's PR?
+- Re-read the thread.
+- Optionally add the GTX 1050 kit results as one line. They don't affect this finding: NVIDIA's compiler is not Mesa.
 
 ---
 
@@ -68,7 +72,7 @@ Target: https://gitlab.freedesktop.org/mesa/mesa/-/issues (Stan would file it; C
 ## 4. Mesa issue: RADV's first copy_prop_vars after inlining is quadratic in inlined temporaries — drafting (2026-12-01)
 Target: https://gitlab.freedesktop.org/mesa/mesa/-/issues (Stan files it; Claude cannot reach GitLab's web UI).
 
-**Status:** waiting on the lavapipe execution check of the reorder (same NIR pass order, run with AnyPS5's output-hash checks). Then Stan decides: an issue, or an MR with the patch.
+**Status:** checks done. Best order: post comment 2 first, so people who have the titles can test on real shaders, then file this issue with their result.
 
 ```markdown
 ### RADV: first nir_opt_copy_prop_vars after nir_inline_functions grows quadratically with the inlined function temporaries
@@ -92,7 +96,8 @@ With `nir_lower_vars_to_ssa` before `nir_inline_functions`, at N = 16 on main: 0
 **Checks.**
 - A `debugoptimized` build of main with `b_ndebug=false` compiles every test module with the reorder, with no validation failure.
 - The final code differs slightly (+0.2% instructions, mostly register numbering).
-- [lavapipe execution check: TBD]
+- lavapipe built with the same reorder in `vk_nir.c` gives the same output and stored-memory hashes in AnyPS5's checks, and the same ctest results (246 of 248, with 2 failures known on AnyPS5 main).
+- The per-if/loop write sets from `gather_vars_written` shrink 43% (16 callees: 816k to 468k entries). In a GLSL test with deep else-if nesting the pass's memory drops 2.8x (+257 to +93 MiB).
 
 No other driver runs `nir_lower_vars_to_ssa` before inlining; `vk_nir.c`, Intel and GL have the same order. So the change may suit the common path too.
 
