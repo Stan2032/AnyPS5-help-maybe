@@ -62,3 +62,44 @@ Target: https://gitlab.freedesktop.org/mesa/mesa/-/issues (Stan would file it; C
 
 - **Needs** a minimal SPIR-V repro, small enough to attach, and a check against current Mesa `main`. Our evidence so far is from 25.2.8.
 - **Why it matters.** It is the reason AnyPS5 cannot mark the outer BDA lookup loop DontUnroll, and probably why its GPU-only BDA fault tests skip on CPU.
+
+---
+
+## 4. Mesa issue: RADV's first copy_prop_vars after inlining is quadratic in inlined temporaries — drafting (2026-12-01)
+Target: https://gitlab.freedesktop.org/mesa/mesa/-/issues (Stan files it; Claude cannot reach GitLab's web UI).
+
+**Status:** waiting on the lavapipe execution check of the reorder (same NIR pass order, run with AnyPS5's output-hash checks). Then Stan decides: an issue, or an MR with the patch.
+
+```markdown
+### RADV: first nir_opt_copy_prop_vars after nir_inline_functions grows quadratically with the inlined function temporaries
+
+**Summary.** For SPIR-V modules that call small helper functions thousands of times, the `nir_opt_copy_prop_vars` call right after `nir_inline_functions` in `radv_shader_spirv_to_nir` grows faster than quadratically with module size. Lowering each function's temporaries to SSA before inlining (one `nir_lower_vars_to_ssa` between `nir_lower_returns` and `nir_inline_functions`) cuts that pass's memory by 18x on the case below.
+
+**Why it grows.** `spirv_to_nir` creates function temporaries for every `OpPhi` (`phi`), two for every loop (`loop_break`, `loop_continue`) and the return values (`return_tmp`). Inlining copies them into the caller once per call. `copy_prop_vars_cf_node` then clones the `copies` hash table at every if and loop (`clone_copies`), and that table holds an entry for every variable written so far. These temporaries are never killed, so the cloned entries grow as (if/loop nodes) x (inlined temporaries). Both grow with the number of inlined calls.
+
+**Case.** Compute shaders from a PS5 emulator (AnyPS5), where every guest memory access calls bounds-checking helpers marked `DontInline`: 1,500 to 7,000 call sites in real titles, with modules of 1.5 to 7 M words. Real titles reach more than 16 GB in this pass (Mesa 25.2.8 and 26.2.6). Below is a synthetic module of the same shape (N callees, each with 8 loads and 8 stores through these helpers), on Mesa main 2f052e90, RADV via `amdgpu_noop_drm_shim` as navi21, with the shader cache off.
+
+| N | temps after inlining | if/loop clones | cloned table entries | first copy_prop_vars |
+|---|---|---|---|---|
+| 4 | 3,278 | 8k | 0.5M | 0.2 s, +100 MiB |
+| 8 | 6,689 | 16k | 2.0M | 0.5 s, +277 MiB |
+| 16 | 13,209 | 31k | 10.1M | 2.7 s, +1,271 MiB |
+
+(Temp and clone counts come from 25.2.8 with counters added; timings come from main.)
+
+With `nir_lower_vars_to_ssa` before `nir_inline_functions`, at N = 16 on main: 0.29 s and +69 MiB, against 2.69 s and +1,271 MiB. Whole pipeline: 2,587 MiB peak against 3,108, at the same time (65 s against 64 s). On 25.2.8, the cloned entries go from 10.1M to 0.145M.
+
+**Checks.**
+- A `debugoptimized` build of main with `b_ndebug=false` compiles every test module with the reorder, with no validation failure.
+- The final code differs slightly (+0.2% instructions, mostly register numbering).
+- [lavapipe execution check: TBD]
+
+No other driver runs `nir_lower_vars_to_ssa` before inlining; `vk_nir.c`, Intel and GL have the same order. So the change may suit the common path too.
+
+Patch (main):
+(radv-ssa-before-inline.patch)
+
+Reproducer: the SPIR-V modules and a standalone pipeline-creation tool are at https://github.com/Stan2032/AnyPS5-help-maybe/tree/bench/compute-shader-cost/bench/compute-shader-cost.
+
+AI-assisted: yes.
+```
