@@ -18,6 +18,7 @@
 | 2 | topic/shader-flat-lds-wave-order | Closed, superseded by #28316 |
 
 ## Other branches
+- `topic/shader-spirv-opt-inline` (local only, 640f5e12619): opt-in `APS5_SPIRV_OPT=inline`. Tested and measured; PR text in pr/shader-spirv-opt-inline.md. Push and fork draft PR wait on Stan's OK (the push was blocked by the permission check).
 - `bench/compute-shader-cost`: measurement tools (pushed, approved).
 - `scratch/p22944-plus-5` (42522f52c3a): local only. It is #22944 (ac8141c) plus #5, without the note call.
 - `notes/claude-context`: this branch.
