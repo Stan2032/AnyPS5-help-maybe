@@ -43,3 +43,52 @@ The OpLoopMerge lines in `main`'s `SpirvBdaLookup.cpp` are 102 (store-page probe
 
 ## NVIDIA constraints on `read_bda_span`
 From #5022, #22774 and #27811: `load_bda_span` must stay a separate DontInline call at nesting depth 0.
+
+## The OOM stage itself: the first `nir_opt_copy_prop_vars` call (2026-12-01)
+Measured with Mesa 25.2.8 RADV, with timing, peak memory and write-set counters added around the pass (scratchpad patch `nir_opt_copy_prop_vars.c`; `COPYPROP_TRACE=1`).
+
+**Scaling of the first call on `main` modules:**
+
+| callees | temps | derefs | time | memory growth | if/loop nodes | write-set entries | entries per node |
+|---|---|---|---|---|---|---|---|
+| 4 | 3,278 | 36k | 0.2 s | +100 MiB | 4,118 | 130k | 31.5 |
+| 8 | 6,689 | 72k | 0.6 s | +333 MiB | 8,304 | 312k | 37.6 |
+| 16 | 13,209 | 142k | 3.1–3.8 s | +1,417 MiB | 16,496 | 816k | 49.5 |
+
+Memory grows about as N^2.1.
+
+**Where the temps come from:** none are AnyPS5 variables. They are `vtn`'s own:
+- `loop_break` and `loop_continue`, one pair per SPIR-V loop, always;
+- `phi`, one per OpPhi;
+- `return` and `return_tmp`.
+
+Inlining multiplies them by the number of helper copies.
+
+**Cost model, from the Mesa code** (`gather_vars_written`): every if and loop node keeps a hash set of every deref written inside it, held for the whole pass. So the cost is about writes × nesting depth.
+
+**Nesting in our programs grows with the callee count.** The maximum depth of `main` is 10, 16 and 24 at 4, 8 and 16 callees, and callee k sits about k levels deep. The nesting comes from `LinkCalls`' compare chain: each guard is `if (phi(..., true))`. There is no early return in these programs; that is a different source of depth than Tamalero's early returns (average store depth 159, or 38 without them).
+
+**Micro-benchmark** (GLSL, 256 branches, each calling an inlined helper with a loop and an early return; same instruction, deref and temp counts in both shapes):
+
+| | else-if chain | sequential ifs |
+|---|---|---|
+| copy_prop first call | 488 ms, +257 MiB | 28 ms, +18 MiB |
+| write-set entries | 962,688 | 16,128 |
+| whole pipeline | 10.8 s | 4.5 s |
+
+**First copy_prop call at 16 callees, by variant:**
+
+| variant | memory growth |
+|---|---|
+| `main` | +1,417 MiB |
+| PR #5 | +1,077 MiB (−24%) |
+| #22944 | +1,263 MiB (−11%) |
+| #22944 + PR #5 | +1,000 MiB (−29%) |
+| DontUnroll on the note loop | no change (expected: unrolling comes later) |
+
+**Real tables are larger.** GT7 has 163 targets (Café) and 310 (Garage), and Ratchet 74 (64 linked). If depth keeps growing one level per callee, the chain's share grows far beyond our 16-callee case. That is extrapolation; it needs a depth count on a real module.
+
+**Upstream work in the same area** (checked 2026-12-01):
+- #28376 and #24906: run-time callee addresses. Both keep the compare chain.
+- #28279, #28280 and #28289 (Remi-Bon): the opt-in split path (`APS5_SPLIT_TABLE_CALLS`), which builds one pipeline per callee and so avoids the chain.
+- Nobody changes the chain's nesting.
