@@ -148,3 +148,22 @@ So it matches the Mesa reorder (25.2.8: 4,673 MiB; main: 2,587 MiB) on unmodifie
 **Correctness:** lavapipe output and memory hashes are identical to stock at 1_8_1 and 4_8_1 (harness with `BENCH_SPIRV_IN`).
 
 **Already in AnyPS5:** `APS5_SPIRV_OPT=full` (`SpirvOptimizer.cpp`) runs merge-return + inline-exhaustive + the full pipeline, but only in builds with `ANYPS5_ENABLE_SPIRV_TOOLS=ON` (OFF by default). The code comment says the default leaves inlining to the driver because inlining costs ~10x size and ~20x optimizer time. The question is whether `full` (or an inline-only mode for Mesa drivers) avoids the OOM on a real title: measuring with an ON build next.
+
+## NVIDIA GTX 1050 (Stan's PC, Windows 11 Insider build 26220, 2026-12-01): first hardware-driver numbers
+`pipeline_cost.exe` kit, 4 runs each (2 rounds, alternating order), with a cache-busting nonce. Raw data: data/gtx1050-results-2026-12-01.txt. Driver version: still to get from Stan's nvidia-smi.
+
+**Median `vkCreateComputePipelines` time and peak RSS:**
+
+| | 4 callees | 8 callees |
+|---|---|---|
+| main | 615 ms, 90 MiB | 1,428 ms, 131 MiB |
+| PR #5 | 214 ms (x0.35), 71 MiB | 383 ms (x0.27), 81 MiB |
+| #22944 (ac8141c) | 255 ms (x0.41), 72 MiB | 500 ms (x0.35), 85 MiB |
+| note-loop DontUnroll | 565 ms (x0.92), 91 MiB | 1,436 ms (x1.01), 130 MiB |
+| pre-inlined (no calls) | 18.4 s (x29.9), 727 MiB | 61.7 s (x43.2), 2,312 MiB |
+
+**Takeaways:**
+- On NVIDIA, PR #5 is the biggest win measured so far, and the ratio grows with size. This fits #6706 (NVIDIA time tracks the number of calls).
+- Pre-inlining is catastrophic on NVIDIA, so fork PR 6 must stay Mesa-only.
+- DontUnroll on the note loop does nothing on NVIDIA.
+- Spread between runs is small: ±10% for main, ±5% for the others.
