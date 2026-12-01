@@ -13,7 +13,7 @@ https://github.com/boykopovar/AnyPS5/pull/22944
 - **Possible follow-up**, only if one of these happens:
   - remeasuring 6c246d9 changes the numbers;
   - someone asks.
-- **Plan.** Remeasure before claiming anything new.
+- **Plan.** Nothing to remeasure: 6c246d9 changed only two test files (SampleBitDescriptor.cpp, F64LdexpDirectedRounding.cpp), so its shaders are the same as at ac8141c (checked 2026-12-01).
 
 ---
 
@@ -43,7 +43,7 @@ The note loop is bounded by the constant `WrittenPageProbes` (8). So NIR unrolls
 
 In an earlier run (`main`: 5,446 MiB at 16 callees), marking only the lookup's one-pass loop gave 5,040 MiB and 51 s down to 40 s. That matches hugodearaujo's result: much less time, about the same peak. Marking all four lookup loops gave 2,733 MiB, so the note loop is nearly all of the memory. Marking the one-pass loop also crashes lavapipe. lavapipe loads through a lane-uniform address even in a branch no lane takes, so the null pointer of an unmapped page segfaults it. With only the note loop marked, lavapipe gives the same output and stored-memory hashes as `main`.
 
-#22944 (at ac8141c76cc) removes this loop and gets a similar result (2,533 MiB at 16 callees). Until it lands, `DontUnroll` on that one `OpLoopMerge` gives most of the same memory saving. Together with one write lookup per 32-bit store (Stan2032/AnyPS5-help-maybe#5), it reaches 2,113 MiB.
+#22944 removes this loop and gets a similar result (2,533 MiB at 16 callees). Until it lands, `DontUnroll` on that one `OpLoopMerge` gives most of the same memory saving. Together with one write lookup per 32-bit store (Stan2032/AnyPS5-help-maybe#5), it reaches 2,113 MiB.
 
 Not measured: real hardware, NVIDIA, AMD's own driver, any title, and the runtime cost of keeping the loop. The tools are at https://github.com/Stan2032/AnyPS5-help-maybe/tree/bench/compute-shader-cost/bench/compute-shader-cost.
 

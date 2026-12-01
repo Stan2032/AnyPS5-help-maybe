@@ -6,7 +6,7 @@
    - Open a fork draft PR only if it holds up.
    - Check whether it still helps on top of #22944, which removes the note loop.
 2. **#13538 comment** (COMMENTS.md #2). Finish it once item 1 settles.
-3. **Remeasure #22944 at 6c246d9.** Only needed if we will quote it again.
+3. ~~Remeasure #22944 at 6c246d9~~: not needed, that push changed only tests.
 4. **Mesa issue candidate** (COMMENTS.md #3). Write a minimal repro and check it on current Mesa.
 5. **After #28235 merges:**
    - open fork #3 and #4 upstream;
