@@ -3,6 +3,12 @@
 Newest first. One entry per decision or result. Keep each short.
 
 ## 2026-12-01
+- **copy_prop_vars, the real OOM stage.** Instrumented Mesa. The first call after inlining is quadratic: if/loop clones x the vtn temps inlined into the caller.
+  - Lowering helpers to SSA before inlining (RADV, one line) cuts that call's memory 18x on Mesa main (16 callees: +1,271 to +69 MiB) and 10x on 25.2.8.
+  - Validation build OK. lavapipe with the same reorder gives identical hashes and ctest results.
+  - Patches and tools are on bench/compute-shader-cost under mesa/.
+  - The nesting hypothesis (compare chain) was tested and withdrawn.
+- **Built Mesa main** (2f052e90) with libdrm 2.4.133 in a private prefix, and lavapipe 25.2.8 with llvm-20-dev.
 - **Daily AGC sweep on main 483b81fb5a4** (lavapipe, `ctest -R '^agc_' -j6`, 2,338 tests, twice).
   - All failures are known: depth_fewer_samples, flat_aperture_lds_bounds, gcn_multisample_color_fill, image_d16_load, image_filter_mode_three, upload_cache_read_only_flush, write_back_guest_newer, and draw_recipe_data (1 of 2 runs).
   - New flake: `agc_driver_dumped_constant_capture` failed once (1 of 2 sweeps; 0 of 60 solo runs, idle or under CPU load). It failed on the `known.served` counter check ("waited for the GPU instead of reading the dumped words"), not on data. No issue or PR names it. Upstream CI now retries a failed test once (#28454). Not worth a report unless it recurs.

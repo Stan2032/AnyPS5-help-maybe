@@ -1,6 +1,6 @@
 # TODO (in order)
 
-1. **#13538 comment** (COMMENTS.md #2): waiting on Stan.
+1. **#13538 comment** (COMMENTS.md #2, rewritten around copy_prop_vars): waiting on Stan. Then the Mesa issue (#4), with any result from someone who tries the patch on a title.
    - Add one line once his GTX 1050 kit results arrive.
    - Re-read the live thread just before he posts.
 2. **GTX 1050 results** (kit sent 2026-12-01, untested on Windows): read `results.txt` when Stan sends it.
