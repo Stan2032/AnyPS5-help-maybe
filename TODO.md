@@ -1,18 +1,20 @@
 # TODO (in order)
 
-1. **#13538 comment** (COMMENTS.md #2, rewritten around copy_prop_vars): waiting on Stan. Then the Mesa issue (#4), with any result from someone who tries the patch on a title.
-   - Add one line once his GTX 1050 kit results arrive.
-   - Re-read the live thread just before he posts.
-2. **GTX 1050 results** (kit sent 2026-12-01, untested on Windows): read `results.txt` when Stan sends it.
-   - If the .exe fails, fix it from what it printed.
-3. **Note-loop DontUnroll as a PR?** Held.
-   - It is a one-word change. It sits behind the upstream queue (#28235, then #3/#4, then #5), and #22944 removes the loop altogether. Revisit if #22944 stalls or closes.
-   - Before any PR, run `agc_driver_bda_device` and the BDA ctest set on it. lavapipe hashes already match.
-4. **Mesa issue candidate** (COMMENTS.md #3). Write a minimal repro and check it on current Mesa.
-5. **After #28235 merges:**
-   - open fork #3 and #4 upstream;
-   - then #5, if Stan agrees.
-6. **After #28316 merges:** follow up on the WaveLdsScope debt entry.
-7. **Daily:** re-check for a new AGC failure on `main`.
+## Roles (Stan, 2026-12-01: both sessions keep working on a schedule)
+- **Cloud session** ("Work session", session_0125gxvaRgLMwjs53eqvUzya): watches upstream and Mesa, keeps the fork branches healthy, syncs fork main, measures on lavapipe and RADV through the drm-shim, drafts comments for Stan, and keeps these notes. Runs every 6 h.
+- **PC session** ("AnyPS5 AGC testing on Windows", session_0125gxvd74UvPFHQeoXg7xKv): GTX 1050 / Windows tests on request. It takes work only from "For the PC" below or from a direct message, and pushes results to `data/` here. Nothing for it means it stays idle.
+- Neither posts anywhere, opens upstream PRs or merges. Only Stan does.
 
-Done: per-loop DontUnroll on RADV (2026-12-01; see LOG); Windows `pipeline_cost` kit (2026-12-01); #22944 at 6c246d9 needs no remeasure.
+## For the PC (add an item, then message the PC session)
+- (none)
+
+## Cloud
+1. **Watch:** #28235 (if still open after ~3 Dec, draft a one-line review request for Stan), #13538 replies to Stan's comments, Mesa 16737, Mesa MRs on copy_prop_vars / lower_vars_to_ssa.
+2. **After #28235 merges:** open fork #3 and #4 upstream; then #5 and #6 if Stan agrees. Rebase each first; ask the PC session for an NVIDIA retest of the rebased commits.
+3. **Note-loop DontUnroll as a PR?** Held. A one-word change behind the queue; #22944 removes the loop. Revisit if #22944 stalls or closes. Before any PR, run `agc_driver_bda_device` and the BDA ctest set on it.
+4. **Mesa candidate** (COMMENTS.md #3, lavapipe unmasked uniform load): minimal repro on current Mesa. Facts only for Stan; Mesa forbids AI-written comments.
+5. **After #28316 merges:** follow up on the WaveLdsScope debt entry.
+6. **Daily:** re-check for a new AGC failure on `main` (lavapipe).
+7. **Next topic** when the queue is quiet: an upstream issue where a title fails in AGC or the shader recompiler and the failure can be reproduced in tests here. Check overlap, then write it here for Stan before starting a branch.
+
+Done: #13538 comments 2, 5 (edited) and 8 posted; GTX 1050 kit, PR runs and flake sweeps (data/); fork PR 6.
