@@ -114,7 +114,7 @@ AI-assisted: yes.
 
 ---
 
-## 6. #13538 short follow-up: the opt-in inline mode now exists — ready (2026-12-01); post after a reply, or from about 2 Dec 14:00 UTC
+## 6. #13538 short follow-up — REPLACED by edit 7 (Stan prefers fixing his own recent comment in place). Kept as a fallback if an edit isn't possible.
 https://github.com/boykopovar/AnyPS5/issues/13538
 
 Why it's worth posting (Stan, 2026-12-01: follow-ups are fine when actually helpful): it corrects the follow-up's "I haven't written one", and it gives testers who build from source something they can use today. Recheck the thread and the numbers right before posting.
@@ -123,4 +123,21 @@ Why it's worth posting (Stan, 2026-12-01: follow-ups are fine when actually help
 I've since written the opt-in mode as Stan2032/AnyPS5-help-maybe#6 (`APS5_SPIRV_OPT=inline`, needs `ANYPS5_ENABLE_SPIRV_TOOLS`). Through the recompiler at 16 callees: 1,372,692 words in 16.6 s, mostly SPIR-V validation of the one large function, which grows about 4x per doubling. RADV's first copy_prop_vars goes from +1,305 MiB to +12 MiB, and lavapipe gives the same output and memory hashes.
 
 AI-assisted: yes.
+```
+
+---
+
+## 7. EDIT of Stan's follow-up 7312094575 — ready (2026-12-01)
+https://github.com/boykopovar/AnyPS5/issues/13538#issuecomment-7312094575
+
+How: on that comment, "..." → Edit. Find the sentence in "Find", replace it with "Replace with", then Update comment. No @mention is added, so nobody is notified; the comment shows "edited", with its history.
+
+Find:
+```text
+I haven't written one; this is the measurement.
+```
+
+Replace with:
+```markdown
+**Edit (Dec 1):** I've since written it as `APS5_SPIRV_OPT=inline` on my fork (Stan2032/AnyPS5-help-maybe#6). Through the recompiler at 16 callees it gives 1,372,692 words in 16.6 s, mostly SPIR-V validation of the one large function, which grows about 4x per doubling. RADV's first copy_prop_vars goes from +1,305 MiB to +12 MiB, and lavapipe gives the same output and memory hashes.
 ```
