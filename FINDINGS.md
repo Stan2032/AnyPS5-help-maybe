@@ -150,7 +150,7 @@ So it matches the Mesa reorder (25.2.8: 4,673 MiB; main: 2,587 MiB) on unmodifie
 **Already in AnyPS5:** `APS5_SPIRV_OPT=full` (`SpirvOptimizer.cpp`) runs merge-return + inline-exhaustive + the full pipeline, but only in builds with `ANYPS5_ENABLE_SPIRV_TOOLS=ON` (OFF by default). The code comment says the default leaves inlining to the driver because inlining costs ~10x size and ~20x optimizer time. The question is whether `full` (or an inline-only mode for Mesa drivers) avoids the OOM on a real title: measuring with an ON build next.
 
 ## NVIDIA GTX 1050 (Stan's PC, Windows 11 Insider build 26220, 2026-12-01): first hardware-driver numbers
-`pipeline_cost.exe` kit, 4 runs each (2 rounds, alternating order), with a cache-busting nonce. Raw data: data/gtx1050-results-2026-12-01.txt. Driver version: still to get from Stan's nvidia-smi.
+`pipeline_cost.exe` kit, 4 runs each (2 rounds, alternating order), with a cache-busting nonce. Raw data: data/gtx1050-results-2026-12-01.txt. Driver 582.67, Vulkan 1.4.312 (both read by pipeline_cost in run 2).
 
 **Median `vkCreateComputePipelines` time and peak RSS:**
 
@@ -167,3 +167,14 @@ So it matches the Mesa reorder (25.2.8: 4,673 MiB; main: 2,587 MiB) on unmodifie
 - Pre-inlining is catastrophic on NVIDIA, so fork PR 6 must stay Mesa-only.
 - DontUnroll on the note loop does nothing on NVIDIA.
 - Spread between runs is small: ±10% for main, ±5% for the others.
+
+**Run 2** (data/gtx1050-results2-2026-12-01.txt). Same kit, plus 16 callees and #22944 + PR #5. Median of 4:
+
+| callees | main | PR #5 | #22944 | #22944 + #5 |
+|---|---|---|---|---|
+| 4 | 581 ms, 91 MiB | 216 ms (2.7x), 71 | 257 ms (2.3x), 72 | 214 ms, 71 |
+| 8 | 1,584 ms, 132 MiB | 388 ms (4.1x), 81 | 507 ms (3.1x), 86 | 396 ms, 80 |
+| 16 | 5,932 ms, 234 MiB | 895 ms (6.6x), 103 | 1,389 ms (4.3x), 114 | 910 ms, 101 |
+
+- On NVIDIA, main's time grows about 2.7x and then 3.7x per doubling of callees; PR #5's grows about 1.8x and then 2.3x. So PR #5's advantage grows with size.
+- #22944 + #5 measures the same as #5 alone.

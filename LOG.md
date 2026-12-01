@@ -3,6 +3,7 @@
 Newest first. One entry per decision or result. Keep each short.
 
 ## 2026-12-01
+- **GTX 1050 runs 1 and 2** (driver 582.67). PR #5 is 2.7x, 4.1x and 6.6x faster at 4, 8 and 16 callees; pre-inlining is 30–43x slower; the DontUnroll note loop has no effect. Stan's local PC session is setting up the AnyPS5 toolchain (WinLibs 15.2.0 r7, Vulkan SDK 1.4.363.1, Defender exclusion; Smart App Control was already off).
 - **AnyPS5-side workaround measured.**
   - Pre-inlining the helpers (clear DontInline, merge-return, inline-exhaustive) makes RADV skip the first copy_prop_vars: 16 callees, Mesa main 3,108 to 2,619 MiB; 25.2.8 5,402 to 4,660 MiB. lavapipe hashes are identical.
   - `APS5_SPIRV_OPT=full` does not help: SPIRV-Tools respects DontInline, leaving 661 of 804 calls (+1,344 MiB).
