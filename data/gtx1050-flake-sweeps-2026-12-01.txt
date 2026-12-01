@@ -40,5 +40,6 @@ Load during the sweeps (sampled every 30 s from 18:55:36 to 19:13:44, so sweeps 
     nvcontainer: 11
     msedge: about 1
   No build or game ran at the same time.
-  During sweeps 1 and 2 this session only copied files and wrote notes. What Stan was doing on the PC is not known.
-  Load at 17:05 (the failing sweep): no other job of this session was running; Stan's activity is not known.
+  During sweeps 1 and 2 this session only copied files and wrote notes.
+  Load at 17:05 (the failing sweep): no other job of this session was running.
+  Stan (afterwards): nothing else ran on the PC during any sweep, the failing one included; only the Claude app, and possibly Edge with the Claude extension, were open.
