@@ -45,7 +45,7 @@ Checks:
 - A Mesa main build with assertions and NIR validation on compiles the test shaders with the reorder.
 - lavapipe built with the same reorder in `vk_nir.c` gives identical output and memory hashes, and the same results on AnyPS5's BDA and table-call tests (246 of 248; the 2 failures are known on `main`).
 
-Not tested: a real title. That's the missing piece. Could someone who reproduces the OOM build Mesa with the change (`mesa/radv-ssa-before-inline-main.patch` in the folder below) and try the 0x1ac4 program? A result on the real shader would help most on the Mesa issue. Mesa asks for comments there in your own words, without AI-written text.
+Not tested: a real title. That's the missing piece. Could someone who reproduces the OOM build Mesa with the change (`mesa/radv-ssa-before-inline-main.patch` in the folder below) and try the 0x1ac4 program? Tamalero, the re-test request on the Mesa issue was addressed to you, so these numbers and the patch are yours to pass on if they hold up. Mesa asks for comments there in the poster's own words, without AI-written text, so I won't post them there myself.
 
 On the AnyPS5 side, fewer helper calls per store also shrink this pass: one write lookup per 32-bit store (Stan2032/AnyPS5-help-maybe#5) cuts it by 24% on 25.2.8.
 
@@ -64,7 +64,7 @@ Target: https://gitlab.freedesktop.org/mesa/mesa/-/issues (Stan would file it; C
 
 ---
 
-## 4. Mesa 16737: Stan's own reply to hakzsam — FACTS ONLY, Stan writes it
+## 4. Mesa 16737 — DROPPED (Stan won't write GitLab comments, 2026-12-01). Comment 2 hands the result to Tamalero instead. Facts kept below for reference.
 https://gitlab.freedesktop.org/mesa/mesa/-/work_items/16737
 
 **Mesa policy** (`docs/submittingpatches.rst`): "AI shouldn't be used to generate code comments, commit messages, and Gitlab comments... all text should be their own words". `AGENTS.md` also says AI agents must not post comments or open merge requests. So no drafted text here: Stan writes it.
