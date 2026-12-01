@@ -144,7 +144,7 @@ Replace with:
 
 ---
 
-## 8. #13538: the same modules on NVIDIA (GTX 1050) — ready (2026-12-01); post from about 2 Dec morning, or after a reply
+## 8. #13538: the same modules on NVIDIA (GTX 1050) — POSTED 2026-12-01 by Stan (comment 7317119543, corrected version without bare #5)
 https://github.com/boykopovar/AnyPS5/issues/13538
 
 Bare #5 replaced: upstream would link it to their own #5. Why it's needed: it's the first hardware-driver data for these modules, and it's on NVIDIA, where gccody (RTX 3080) and dantdmdarealguy (RTX 5080) report 8–11-minute compiles. Checked against data/gtx1050-results*.txt; thread rechecked at 16:20 UTC on 1 Dec: 30 comments, no replies to Stan; Mesa 16737 unchanged; #22944 head is now d6eaec1b9e (only reorders one call on the shader side, noted in the text); #28235, #22944 and #28469 not merged.

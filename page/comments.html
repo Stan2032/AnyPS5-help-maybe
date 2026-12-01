@@ -41,37 +41,15 @@ textarea{display:block;width:100%;border:0;margin:0;padding:18px 22px;font:13.5p
 </style>
 <div class="band"><div class="wrap">
 <h1>Comments to post</h1>
-<p class="lead">One new comment with your GTX 1050 results, best posted from tomorrow morning (or sooner if someone replies). Rechecked 1 Dec, 16:20 UTC: no replies, nothing merged.</p>
+<p class="lead">Nothing to post. Your three #13538 comments are up, and the follow-up has been edited. New comments will appear here when the thread calls for one.</p>
 
 <div class="queue">
-<section class="ticket" id="c13538d">
- <div class="head"><div class="num">1</div><div>
-  <span class="stamp">Ready · post from 2 Dec morning, or after a reply</span>
+<section class="ticket done" id="c13538d">
+ <div class="head"><div class="num">✓</div><div>
+  <span class="stamp">Posted 1 Dec</span>
   <h2>AnyPS5 #13538: the same modules on NVIDIA (your GTX 1050)</h2>
-  <p class="where">First real-driver numbers: PR 5 is 2.7–6.6x faster on NVIDIA, where people report 8–11 minute compiles.</p>
+  <p class="where">Comment 7317119543, the corrected version. I'm watching for replies, especially from NVIDIA users with the real shader.</p>
  </div></div>
- <div class="actions">
-  <button class="btn" data-copy="t13538d" type="button">Copy comment</button>
-  <a class="btn ghost" href="https://github.com/boykopovar/AnyPS5/issues/13538#new_comment_field">Open the issue</a>
-  <span class="copied" aria-live="polite"></span>
- </div>
- <textarea id="t13538d" readonly spellcheck="false" aria-label="NVIDIA comment for issue 13538">The same synthetic modules on NVIDIA hardware: a GeForce GTX 1050, driver 582.67, Windows 11. Median of 4 runs of `vkCreateComputePipelines`, with peak process memory. Each module gets a random `OpSourceExtension` so the driver&#x27;s shader cache can&#x27;t serve it.
-
-| callees (8 loads + 8 stores each) | `main` | one write lookup per 32-bit store (Stan2032/AnyPS5-help-maybe#5) | #22944 |
-|---|---|---|---|
-| 4 | 581 ms, 91 MiB | 216 ms, 71 MiB | 257 ms, 72 MiB |
-| 8 | 1,584 ms, 132 MiB | 388 ms, 81 MiB | 507 ms, 86 MiB |
-| 16 | 5,932 ms, 234 MiB | 895 ms, 103 MiB | 1,389 ms, 114 MiB |
-
-(#22944 is measured at ac8141c. Its later pushes only move one `EmitBdaMarkWritten` call on the shader side, which I&#x27;d expect to leave compile time unchanged, but I haven&#x27;t remeasured.) On this driver the gap grows with size. `main`&#x27;s time grows 2.7x and then 3.7x per doubling of callees, and the one-lookup change&#x27;s 1.8x and then 2.3x, so it is 6.6x faster at 16 callees. #22944 and the one-lookup change together measure the same as the one-lookup change alone.
-
-From the same runs:
-- The fully inlined module (the one that avoids the `copy_prop_vars` blow-up on RADV, above) is 30x and 43x slower on NVIDIA at 4 and 8 callees. So the `APS5_SPIRV_OPT=inline` mode should stay Mesa-only.
-- `DontUnroll` on `note_bda_write`&#x27;s probe loop changes nothing here.
-
-This is compile time only, on synthetic modules. If someone who has the 0x1ac4 program on NVIDIA can try the one-lookup change merged onto main, that would show whether the trend holds at 2.9M words.
-
-AI-assisted: yes.</textarea>
 </section>
 <section class="ticket done" id="e13538b">
  <div class="head"><div class="num">✓</div><div>
