@@ -3,6 +3,8 @@
 Newest first. One entry per decision or result. Keep each short.
 
 ## 2026-12-01
+- **RADV, PR #5 plus DontUnroll on the note loop.** 8_8_1: 820 to 551 MiB; 16_8_1: 3,349 to 2,113 MiB. lavapipe hashes are identical at 1_8_1, 2_8_2 and 4_8_1. u_page 16_8_1: 5,334 MiB against 5,402 (−1%).
+- **#13538 thread.** The real OOM is in copy_prop_vars, before unrolling; hugodearaujo's one-pass-loop DontUnroll cut time but not peak. Our win applies after that stage. `note_bda_write` has been upstream since Oct 10.
 - **Windows build of `pipeline_cost`** (MinGW, imports only vulkan-1.dll). It adds a nonce OpSourceExtension so that driver caches miss (validated on lavapipe). Kit for Stan's GTX 1050: main / pr5 / u_note / p22944.
 - **Made this branch** (`notes/claude-context`), at Stan's request.
 - **Live check of upstream:**
