@@ -32,17 +32,17 @@ Why the first `nir_opt_copy_prop_vars` after inlining blows up, and a three-line
 
 I added counters to the pass. Most of its memory goes to `clone_copies`. At every if and every loop, it clones a hash table with one entry per variable written so far. `spirv_to_nir` creates its own temporaries for every `OpPhi`, two for every loop (`loop_break`, `loop_continue`) and one for each return value, and they never leave that table. Inlining copies them once per helper call. So the cloned entries grow as (ifs and loops) x (inlined temporaries), and both grow with the number of BDA helper calls:
 
-| callees | temporaries after inlining | cloned table entries | first copy_prop_vars (Mesa main) |
+| callees | temporaries after inlining (25.2.8) | cloned table entries (25.2.8) | first copy_prop_vars (Mesa main) |
 |---|---|---|---|
 | 8 | 6,689 | 2.0M | 0.51 s, +277 MiB |
 | 16 | 13,209 | 10.1M | 2.69 s, +1,271 MiB |
 
 Lowering each function to SSA before inlining removes the temporaries before they are copied. That is one `NIR_PASS(_, nir, nir_lower_vars_to_ssa);` between `nir_lower_returns` and `nir_inline_functions` in `radv_shader_spirv_to_nir`. At 16 callees it gives 0.29 s and +69 MiB, against 2.69 s and +1,271 MiB. The whole pipeline peaks at 2,587 MiB instead of 3,108, at the same time.
 
-The per-if write sets from `gather_vars_written` (the top allocator in the heaptrack above) shrink less: by 43% here. In a GLSL test with deep else-if nesting, the pass's memory drops 2.8x. The titles nest about 159 levels deep, so I'd expect their gain to fall somewhere between 2.8x and 18x. I can't measure it without the shaders.
+The per-if write sets from `gather_vars_written` (the top allocator in the heaptrack earlier in this thread) shrink less: by 43% here. In a GLSL test with deep else-if nesting, the pass's memory drops 2.8x. The titles nest about 159 levels deep, so I'd expect their gain to fall somewhere between 2.8x and 18x. I can't measure it without the shaders.
 
 Checks:
-- A Mesa main build with assertions and NIR validation on compiles every test module with the reorder.
+- A Mesa main build with assertions and NIR validation on compiles the 1- and 4-callee modules and the GLSL test with the reorder.
 - lavapipe built with the same reorder in `vk_nir.c` gives the same output and stored-memory hashes as without it, and the same results on AnyPS5's BDA and table-call tests (246 of 248; the 2 failures are known on `main`).
 - The final RADV code differs by +0.2% instructions, mostly register numbering.
 
@@ -94,7 +94,7 @@ Target: https://gitlab.freedesktop.org/mesa/mesa/-/issues (Stan files it; Claude
 With `nir_lower_vars_to_ssa` before `nir_inline_functions`, at N = 16 on main: 0.29 s and +69 MiB, against 2.69 s and +1,271 MiB. Whole pipeline: 2,587 MiB peak against 3,108, at the same time (65 s against 64 s). On 25.2.8, the cloned entries go from 10.1M to 0.145M.
 
 **Checks.**
-- A `debugoptimized` build of main with `b_ndebug=false` compiles every test module with the reorder, with no validation failure.
+- A `debugoptimized` build of main with `b_ndebug=false` (NIR validation on) compiles the 1- and 4-callee modules and a GLSL test with the reorder, with no validation failure.
 - The final code differs slightly (+0.2% instructions, mostly register numbering).
 - lavapipe built with the same reorder in `vk_nir.c` gives the same output and stored-memory hashes in AnyPS5's checks, and the same ctest results (246 of 248, with 2 failures known on AnyPS5 main).
 - The per-if/loop write sets from `gather_vars_written` shrink 43% (16 callees: 816k to 468k entries). In a GLSL test with deep else-if nesting the pass's memory drops 2.8x (+257 to +93 MiB).
