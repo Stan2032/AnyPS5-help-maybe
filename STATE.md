@@ -21,8 +21,17 @@
 - `scratch/p22944-plus-5` (42522f52c3a): local only. It is #22944 (ac8141c) plus #5, without the note call.
 - `notes/claude-context`: this branch.
 
-## Known failing on upstream main (not ours)
-`agc_driver_flat_aperture_lds_bounds` (until #28316 merges) and `agc_driver_write_back_guest_newer`.
+## Known failing on upstream main (not ours), checked 2026-12-01 at 483b81fb5a4
+- **Claimed by open PRs:**
+  - image_d16_load (#28115);
+  - image_filter_mode_three (#27671);
+  - gcn_multisample_color_fill (#27800);
+  - upload_cache_read_only_flush (#28086);
+  - write_back_guest_newer (#28124);
+  - flat_aperture_lds_bounds (#28316);
+  - draw_recipe_data (flaky; #28235).
+- **Lavapipe device limit:** depth_fewer_samples.
+- **Rare flake:** dumped_constant_capture (1 of 2 parallel sweeps).
 
 ## Open choices for Stan
 - Reword the fork PR bodies so they don't cross-reference upstream pages? (A `#N` mention in a fork PR shows on the upstream page.)

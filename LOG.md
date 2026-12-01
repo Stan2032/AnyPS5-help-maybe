@@ -3,6 +3,9 @@
 Newest first. One entry per decision or result. Keep each short.
 
 ## 2026-12-01
+- **Daily AGC sweep on main 483b81fb5a4** (lavapipe, `ctest -R '^agc_' -j6`, 2,338 tests, twice).
+  - All failures are known: depth_fewer_samples, flat_aperture_lds_bounds, gcn_multisample_color_fill, image_d16_load, image_filter_mode_three, upload_cache_read_only_flush, write_back_guest_newer, and draw_recipe_data (1 of 2 runs).
+  - New flake: `agc_driver_dumped_constant_capture` failed once (1 of 2 sweeps; 0 of 60 solo runs, idle or under CPU load). It failed on the `known.served` counter check ("waited for the GPU instead of reading the dumped words"), not on data. No issue or PR names it. Upstream CI now retries a failed test once (#28454). Not worth a report unless it recurs.
 - **06:44 check-in.** #28235 unchanged. Branches merge clean. Fork main synced (483b81fb5a4). #22944's new head 6c246d9 changes only two tests, so our ac8141c numbers stand.
 - **RADV, PR #5 plus DontUnroll on the note loop.** 8_8_1: 820 to 551 MiB; 16_8_1: 3,349 to 2,113 MiB. lavapipe hashes are identical at 1_8_1, 2_8_2 and 4_8_1. u_page 16_8_1: 5,334 MiB against 5,402 (−1%).
 - **#13538 thread.** The real OOM is in copy_prop_vars, before unrolling; hugodearaujo's one-pass-loop DontUnroll cut time but not peak. Our win applies after that stage. `note_bda_write` has been upstream since Oct 10.
