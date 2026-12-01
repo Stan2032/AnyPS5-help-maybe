@@ -28,7 +28,7 @@ Checked against the live thread on 2026-12-01:
 - `note_bda_write` has been upstream since Oct 10, so the reported shaders have it.
 
 ```markdown
-Which BDA helper loop costs RADV the most once a program gets past `nir_opt_copy_prop_vars`. These are compile-only numbers: RADV (Mesa 25.2.8, ACO) through Mesa's amdgpu drm-shim as navi21, so no AMD GPU and no title, with the shader cache off. The programs are synthetic table calls: the `SplitTableCallRun` caller linked to N gfx1013 callees, each with 8 `global_load_dword` and 8 `global_store_dword`, recompiled by `main` 76d0a4a7dcd. Unlike the Ratchet shader, they get through `copy_prop_vars` in about a second. They peak later, in NIR loop unrolling and ACO's spiller. So this is about the cost that remains after the switches that get past `copy_prop_vars`, not about that OOM.
+Which BDA helper loop costs RADV the most once a program gets past `nir_opt_copy_prop_vars`. These are compile-only numbers: RADV (Mesa 25.2.8, ACO) through Mesa's amdgpu drm-shim as navi21, so no AMD GPU and no title, with the shader cache off. The programs are synthetic table calls: the `SplitTableCallRun` caller linked to N gfx1013 callees, each with 8 `global_load_dword` and 8 `global_store_dword`, recompiled by `main` 76d0a4a7dcd. Unlike the Ratchet shader, they get through `copy_prop_vars` in about a second. Their time goes later, into NIR's loop unrolling, and their peak into ACO's spiller. So this is about the cost that remains after the switches that get past `copy_prop_vars`, not about that OOM.
 
 Peak memory with one loop at a time marked `DontUnroll`:
 
@@ -36,14 +36,14 @@ Peak memory with one loop at a time marked `DontUnroll`:
 |---|---|---|
 | none (`main`) | 1,251 MiB | 5,402 MiB |
 | `note_bda_write`'s probe loop | 749 MiB | 2,882 MiB |
-| store-page probe in the lookup | 1,217 MiB | 5,334 MiB |
+| store-page probe | 1,217 MiB | 5,334 MiB |
 | binary search in the lookup | 1,251 MiB | 5,402 MiB |
 
-The note loop is bounded by the constant `WrittenPageProbes` (8). So NIR unrolls its body, four atomics and nested branches, eight times at every note site, and `main` has two note sites per 32-bit store. In the same runs, pipeline creation took 15 s instead of 25 s at 8 callees, and 57 s instead of 97 s at 16 callees.
+The note loop is bounded by the constant `WrittenPageProbes` (8). So NIR unrolls its body, four atomics and nested branches, eight times at every note site, and `main` has two note sites per 32-bit store. In the same runs, pipeline creation took 15 s instead of 27 s at 8 callees, and 57 s instead of 97 s at 16 callees.
 
 In an earlier run (`main`: 5,446 MiB at 16 callees), marking only the lookup's one-pass loop gave 5,040 MiB and 51 s down to 40 s. That matches hugodearaujo's result: much less time, about the same peak. Marking all four lookup loops gave 2,733 MiB, so the note loop is nearly all of the memory. Marking the one-pass loop also crashes lavapipe. lavapipe loads through a lane-uniform address even in a branch no lane takes, so the null pointer of an unmapped page segfaults it. With only the note loop marked, lavapipe gives the same output and stored-memory hashes as `main`.
 
-#22944 removes this loop and gets a similar result (2,533 MiB at 16 callees). Until it lands, `DontUnroll` on that one `OpLoopMerge` gives most of the same memory saving. Together with one write lookup per 32-bit store (Stan2032/AnyPS5-help-maybe#5), it reaches 2,113 MiB.
+#22944 (at ac8141c76cc) removes this loop and gets a similar result (2,533 MiB at 16 callees). Until it lands, `DontUnroll` on that one `OpLoopMerge` gives most of the same memory saving. Together with one write lookup per 32-bit store (Stan2032/AnyPS5-help-maybe#5), it reaches 2,113 MiB.
 
 Not measured: real hardware, NVIDIA, AMD's own driver, any title, and the runtime cost of keeping the loop. The tools are at https://github.com/Stan2032/AnyPS5-help-maybe/tree/bench/compute-shader-cost/bench/compute-shader-cost.
 
