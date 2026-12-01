@@ -114,7 +114,13 @@ AI-assisted: yes.
 
 ---
 
-## 6. Conditional reply on #13538 — only if someone asks about an inline mode or about pre-inlining
-Do not post unprompted (Stan, 2026-12-01: no spam). Recheck the numbers before use.
+## 6. #13538 short follow-up: the opt-in inline mode now exists — ready (2026-12-01); post after a reply, or from about 2 Dec 14:00 UTC
+https://github.com/boykopovar/AnyPS5/issues/13538
 
-> I've since written the opt-in mode as Stan2032/AnyPS5-help-maybe#6 (`APS5_SPIRV_OPT=inline`, needs `ANYPS5_ENABLE_SPIRV_TOOLS`). Through the recompiler at 16 callees: 1,372,692 words in 16.6 s, mostly SPIR-V validation of the one large function, which grows about 4x per doubling. RADV's first copy_prop_vars goes from +1,305 MiB to +12 MiB, and lavapipe gives the same output and memory hashes.
+Why it's worth posting (Stan, 2026-12-01: follow-ups are fine when actually helpful): it corrects the follow-up's "I haven't written one", and it gives testers who build from source something they can use today. Recheck the thread and the numbers right before posting.
+
+```markdown
+I've since written the opt-in mode as Stan2032/AnyPS5-help-maybe#6 (`APS5_SPIRV_OPT=inline`, needs `ANYPS5_ENABLE_SPIRV_TOOLS`). Through the recompiler at 16 callees: 1,372,692 words in 16.6 s, mostly SPIR-V validation of the one large function, which grows about 4x per doubling. RADV's first copy_prop_vars goes from +1,305 MiB to +12 MiB, and lavapipe gives the same output and memory hashes.
+
+AI-assisted: yes.
+```

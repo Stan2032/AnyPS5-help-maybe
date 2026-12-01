@@ -41,9 +41,24 @@ textarea{display:block;width:100%;border:0;margin:0;padding:18px 22px;font:13.5p
 </style>
 <div class="band"><div class="wrap">
 <h1>Comments to post</h1>
-<p class="lead">Nothing to post. Both comments on #13538 are up and checked against the live thread (1 Dec, 14:30 UTC). A reply is drafted in the notes, to use only if someone asks about an inline mode.</p>
+<p class="lead">One short follow-up, best posted after someone replies or from about 2 Dec. Checked against the live thread on 1 Dec, 14:30 UTC; I recheck before it's due.</p>
 
 <div class="queue">
+<section class="ticket" id="c13538c">
+ <div class="head"><div class="num">1</div><div>
+  <span class="stamp">Ready · post after a reply, or from 2 Dec</span>
+  <h2>AnyPS5 #13538: the opt-in inline mode now exists</h2>
+  <p class="where">Three sentences. Corrects “I haven't written one” in your follow-up and points testers at fork PR 6.</p>
+ </div></div>
+ <div class="actions">
+  <button class="btn" data-copy="t13538c" type="button">Copy comment</button>
+  <a class="btn ghost" href="https://github.com/boykopovar/AnyPS5/issues/13538#new_comment_field">Open the issue</a>
+  <span class="copied" aria-live="polite"></span>
+ </div>
+ <textarea id="t13538c" readonly spellcheck="false" aria-label="Short follow-up for issue 13538">I&#x27;ve since written the opt-in mode as Stan2032/AnyPS5-help-maybe#6 (`APS5_SPIRV_OPT=inline`, needs `ANYPS5_ENABLE_SPIRV_TOOLS`). Through the recompiler at 16 callees: 1,372,692 words in 16.6 s, mostly SPIR-V validation of the one large function, which grows about 4x per doubling. RADV&#x27;s first copy_prop_vars goes from +1,305 MiB to +12 MiB, and lavapipe gives the same output and memory hashes.
+
+AI-assisted: yes.</textarea>
+</section>
 <section class="ticket done" id="c13538b">
  <div class="head"><div class="num">✓</div><div>
   <span class="stamp">Posted 1 Dec</span>
