@@ -10,13 +10,12 @@ Newest first. One entry per decision or result. Keep each short.
   - #22944: new head 6c246d9; Stan's RADV comment is up.
   - #28200: closed, fixed by #28163.
   - #13538: gccody reports that the RTX 3080 stalls too.
-- **Per-loop DontUnroll, RADV navi21, 8_8_1.**
+- **Per-loop DontUnroll, RADV navi21.** Rows are 8_8_1 unless named.
 
   | Variant | Time | Peak RSS |
   |---|---|---|
   | `main` | 26.8 s | 1,250.5 MiB |
   | u_note (`note_bda_write` probe loop only) | 14.6 s | 748.6 MiB |
-
   | `main` 16_8_1 | 97.5 s | 5,402 MiB |
   | u_note 16_8_1 | 57.4 s | 2,882 MiB |
   | u_search 8_8_1 | 24.7 s | 1,250.8 MiB (no change) |
