@@ -3,6 +3,7 @@
 Newest first. One entry per decision or result. Keep each short.
 
 ## 2026-12-01
+- **Windows build of `pipeline_cost`** (MinGW, imports only vulkan-1.dll). It adds a nonce OpSourceExtension so that driver caches miss (validated on lavapipe). Kit for Stan's GTX 1050: main / pr5 / u_note / p22944.
 - **Made this branch** (`notes/claude-context`), at Stan's request.
 - **Live check of upstream:**
   - #28235: still waiting on a maintainer.
@@ -16,7 +17,11 @@ Newest first. One entry per decision or result. Keep each short.
   | `main` | 26.8 s | 1,250.5 MiB |
   | u_note (`note_bda_write` probe loop only) | 14.6 s | 748.6 MiB |
 
-  That is almost all of V2's gain (762 MiB with all four loops), from the one loop that does not crash lavapipe.
+  | `main` 16_8_1 | 97.5 s | 5,402 MiB |
+  | u_note 16_8_1 | 57.4 s | 2,882 MiB |
+  | u_search 8_8_1 | 24.7 s | 1,250.8 MiB (no change) |
+
+  u_note gives almost all of V2's gain (762 and 2,733 MiB with all four loops), and lavapipe passes with it. Why: the loop is bounded by the constant `WrittenPageProbes` (8), so NIR unrolls its 4 atomics and nested ifs 8 times at every note site.
   - `main`'s peak RSS was 1,294.7 MiB in earlier runs, so peak RSS is not exactly repeatable: it moves by about 3%.
 
 ## 2026-11-30
