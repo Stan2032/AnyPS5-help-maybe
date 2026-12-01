@@ -1,0 +1,31 @@
+# Log
+
+Newest first. One entry per decision or result. Keep each short.
+
+## 2026-12-01
+- **Made this branch** (`notes/claude-context`), at Stan's request.
+- **Live check of upstream:**
+  - #28235: still waiting on a maintainer.
+  - #22944: new head 6c246d9; Stan's RADV comment is up.
+  - #28200: closed, fixed by #28163.
+  - #13538: gccody reports that the RTX 3080 stalls too.
+- **Per-loop DontUnroll, RADV navi21, 8_8_1.**
+
+  | Variant | Time | Peak RSS |
+  |---|---|---|
+  | `main` | 26.8 s | 1,250.5 MiB |
+  | u_note (`note_bda_write` probe loop only) | 14.6 s | 748.6 MiB |
+
+  That is almost all of V2's gain (762 MiB with all four loops), from the one loop that does not crash lavapipe.
+  - `main`'s peak RSS was 1,294.7 MiB in earlier runs, so peak RSS is not exactly repeatable: it moves by about 3%.
+
+## 2026-11-30
+- **Fork PR #5** (one write lookup per 32-bit store): measured on RADV. 16_8_1 went from 5,446 to 3,391 MiB.
+- **Tools** pushed to `bench/compute-shader-cost`.
+- **#22944 + #5** measured together. They add up (2,057 MiB), with matching hashes.
+- **V1 and V2** (DontUnroll on the outer loop, or on all four loops): big RADV gains, but they crash lavapipe. The root cause is Mesa's unmasked uniform global load.
+
+## 2026-11-29
+- **Fork #2 closed:** #28316 duplicates it.
+- **Fork #3 and #4** made as drafts, queued behind #28235.
+- **#28200:** answered.

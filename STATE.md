@@ -1,0 +1,29 @@
+# State (checked 2026-12-01)
+
+## Upstream (boykopovar/AnyPS5)
+- **#28235** (Stan's first PR, test fix, head dc4894d199): open. Two contributor approvals, plus one Windows/AMD run that passed. No maintainer activity. Upstream allows 1 open PR per author until one merges, so everything below waits on it.
+- **#22944** (Ketz7, written-page bits): open. Head moved from ac8141c76cc (which we measured) to 6c246d9 on Nov 30. CodeRabbit raised two minor points. Stan posted our RADV comment on Nov 30.
+- **#28316** (peacocksir, flat LDS ordering): open. It supersedes fork #2. Our extra WaveLdsScope change is the debt entry it records; follow up after it merges.
+- **#13538** (RADV compile OOM): open. The newest comment is gccody's, Nov 30: on an RTX 3080, the 0x1ac4 compile had not returned after 8 min, so NVIDIA is slow on it too.
+- **#28200**: closed. The reporter confirmed that #28163 fixed it. Nothing left to do.
+
+## Fork PRs (Stan2032/AnyPS5-help-maybe), all drafts
+| # | Branch | Upstream plan |
+|---|---|---|
+| 1 | ccr-a0f6b9a2-wgezat | Is #28235 |
+| 3 | topic/agc-draw-key-point-registers | Open upstream after #28235 merges |
+| 4 | topic/agc-draw-snapshot-epoch-zero | Open with #3 |
+| 5 | topic/shader-bda-store-one-lookup (40752607e40) | Stan's call; after #3 and #4 |
+| 2 | topic/shader-flat-lds-wave-order | Closed, superseded by #28316 |
+
+## Other branches
+- `bench/compute-shader-cost`: measurement tools (pushed, approved).
+- `scratch/p22944-plus-5` (42522f52c3a): local only. It is #22944 (ac8141c) plus #5, without the note call.
+- `notes/claude-context`: this branch.
+
+## Known failing on upstream main (not ours)
+`agc_driver_flat_aperture_lds_bounds` (until #28316 merges) and `agc_driver_write_back_guest_newer`.
+
+## Open choices for Stan
+- Reword the fork PR bodies so they don't cross-reference upstream pages? (A `#N` mention in a fork PR shows on the upstream page.)
+- The fork description text (the proxy blocks Claude from setting it).
