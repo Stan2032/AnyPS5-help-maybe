@@ -1,6 +1,6 @@
 # Findings
 
-All numbers come from the scripts on `bench/compute-shader-cost`. Configs are written N_K_S: N callees, K stores per callee, StorePages S (1 = spec constant 8239 off, 2 = on). Each callee also does 8 loads. Time varies by up to about 2x on this shared machine (the same module took 10.9 s and 26.8 s); peak RSS moves by about 3% (1,250 vs 1,295 MiB).
+All numbers come from the scripts on `bench/compute-shader-cost`. Configs are written N_K_S: N callees, K `global_load_dword` per callee, a `global_store_dword` after every S-th load (16_8_1 = 16 callees, 8 loads + 8 stores each; 16_8_2 = 8 loads + 4 stores). RADV runs leave spec constants (StorePages is 8239) at their module defaults. Time varies by up to about 2x on this shared machine (the same module took 10.9 s and 26.8 s); peak RSS moves by about 3% (1,250 vs 1,295 MiB).
 
 ## #13538: what RADV spends on BDA-heavy programs
 - **Setup.** RADV, Mesa 25.2.8 / ACO, through `amdgpu_noop_drm_shim` (navi21 and gfx1201). `MESA_SHADER_CACHE_DISABLE=true`.
