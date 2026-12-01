@@ -16,9 +16,10 @@
 | 4 | topic/agc-draw-snapshot-epoch-zero | Open with #3 |
 | 5 | topic/shader-bda-store-one-lookup (40752607e40) | Stan's call; after #3 and #4 |
 | 2 | topic/shader-flat-lds-wave-order | Closed, superseded by #28316 |
+| 6 | topic/shader-spirv-opt-inline | Opt-in inline mode for Mesa drivers; Stan's call, after #5 |
 
 ## Other branches
-- `topic/shader-spirv-opt-inline` (local only, 640f5e12619): opt-in `APS5_SPIRV_OPT=inline`. Tested and measured; PR text in pr/shader-spirv-opt-inline.md. Push and fork draft PR wait on Stan's OK (the push was blocked by the permission check).
+- `topic/shader-spirv-opt-inline` (640f5e12619): opt-in `APS5_SPIRV_OPT=inline`, fork draft PR 6 (pushed with Stan's OK, 2026-12-01). Upstream only on his call, after the queue.
 - `bench/compute-shader-cost`: measurement tools (pushed, approved).
 - `scratch/p22944-plus-5` (42522f52c3a): local only. It is #22944 (ac8141c) plus #5, without the note call.
 - `notes/claude-context`: this branch.

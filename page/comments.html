@@ -73,7 +73,7 @@ Costs:
 - spirv-opt takes 1.3 s and 204 MiB at 16 callees, growing about linearly.
 - Pipeline creation is 5–16% slower.
 
-It needs a build with `ANYPS5_ENABLE_SPIRV_TOOLS=ON` (release builds don&#x27;t have it). It should apply only to drivers that inline everything anyway (Mesa); on NVIDIA the calls are kept on purpose (see #27811). An opt-in mode for source builds could get testers past this on RADV until Mesa changes. I haven&#x27;t written one; this is the measurement.
+It needs a build with `ANYPS5_ENABLE_SPIRV_TOOLS=ON` (release builds don&#x27;t have it). It should apply only to drivers that inline everything anyway (Mesa); on NVIDIA the calls are kept on purpose (see #27811). I&#x27;ve written that as an opt-in mode, `APS5_SPIRV_OPT=inline`, on my fork (Stan2032/AnyPS5-help-maybe#6). It inlines every helper and runs no other passes. Through the recompiler at 16 callees it gives 1.37M words in 16.6 s (most of that is SPIR-V validation of the one large function, which grows about 4x per doubling), and RADV&#x27;s first copy_prop_vars goes from +1,305 MiB to +12 MiB. On a module the size of the 0x1ac4 program the validation could take minutes; nobody has tried it on a title yet.
 
 AI-assisted: yes.</textarea>
 </section>
