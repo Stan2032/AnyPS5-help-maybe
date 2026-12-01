@@ -158,7 +158,7 @@ The same synthetic modules on NVIDIA hardware: a GeForce GTX 1050, driver 582.67
 | 8 | 1,584 ms, 132 MiB | 388 ms, 81 MiB | 507 ms, 86 MiB |
 | 16 | 5,932 ms, 234 MiB | 895 ms, 103 MiB | 1,389 ms, 114 MiB |
 
-(#22944 is measured at ac8141c; its later pushes move one `EmitBdaMarkWritten` call and change no shader cost in any material way.) On this driver the gap grows with size. `main`'s time grows 2.7x and then 3.7x per doubling of callees, and #5's 1.8x and then 2.3x, so #5 is 6.6x faster at 16 callees. #22944 and #5 together measure the same as #5 alone.
+(#22944 is measured at ac8141c. Its later pushes only move one `EmitBdaMarkWritten` call on the shader side, which I'd expect to leave compile time unchanged, but I haven't remeasured.) On this driver the gap grows with size. `main`'s time grows 2.7x and then 3.7x per doubling of callees, and #5's 1.8x and then 2.3x, so #5 is 6.6x faster at 16 callees. #22944 and #5 together measure the same as #5 alone.
 
 From the same runs:
 - The fully inlined module (the one that avoids the `copy_prop_vars` blow-up on RADV, above) is 30x and 43x slower on NVIDIA at 4 and 8 callees. So the `APS5_SPIRV_OPT=inline` mode should stay Mesa-only.
