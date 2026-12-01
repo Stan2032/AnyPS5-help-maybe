@@ -41,7 +41,7 @@ textarea{display:block;width:100%;border:0;margin:0;padding:18px 22px;font:13.5p
 </style>
 <div class="band"><div class="wrap">
 <h1>Comments to post</h1>
-<p class="lead">One new comment with your GTX 1050 results, best posted from tomorrow morning (or sooner if someone replies). Checked against the live thread on 1 Dec, 16:05 UTC.</p>
+<p class="lead">One new comment with your GTX 1050 results, best posted from tomorrow morning (or sooner if someone replies). Rechecked 1 Dec, 16:20 UTC: no replies, nothing merged.</p>
 
 <div class="queue">
 <section class="ticket" id="c13538d">
@@ -63,7 +63,7 @@ textarea{display:block;width:100%;border:0;margin:0;padding:18px 22px;font:13.5p
 | 8 | 1,584 ms, 132 MiB | 388 ms, 81 MiB | 507 ms, 86 MiB |
 | 16 | 5,932 ms, 234 MiB | 895 ms, 103 MiB | 1,389 ms, 114 MiB |
 
-On this driver the gap grows with size. `main`&#x27;s time grows 2.7x and then 3.7x per doubling of callees, and #5&#x27;s 1.8x and then 2.3x, so #5 is 6.6x faster at 16 callees. #22944 and #5 together measure the same as #5 alone.
+(#22944 is measured at ac8141c; its later pushes move one `EmitBdaMarkWritten` call and change no shader cost in any material way.) On this driver the gap grows with size. `main`&#x27;s time grows 2.7x and then 3.7x per doubling of callees, and #5&#x27;s 1.8x and then 2.3x, so #5 is 6.6x faster at 16 callees. #22944 and #5 together measure the same as #5 alone.
 
 From the same runs:
 - The fully inlined module (the one that avoids the `copy_prop_vars` blow-up on RADV, above) is 30x and 43x slower on NVIDIA at 4 and 8 callees. So the `APS5_SPIRV_OPT=inline` mode should stay Mesa-only.
