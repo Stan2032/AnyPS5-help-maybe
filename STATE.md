@@ -4,7 +4,7 @@
 - **#28235** (Stan's first PR, test fix, head dc4894d199): open. Two contributor approvals, plus one Windows/AMD run that passed. No maintainer activity. Upstream allows 1 open PR per author until one merges, so everything below waits on it.
 - **#22944** (Ketz7, written-page bits): open. Head moved from ac8141c76cc (which we measured) to 6c246d9 on Nov 30. CodeRabbit raised two minor points. Stan posted our RADV comment on Nov 30.
 - **#28316** (peacocksir, flat LDS ordering): open. It supersedes fork #2. Our extra WaveLdsScope change is the debt entry it records; follow up after it merges.
-- **#13538** (RADV compile OOM): open. Stan posted the copy_prop_vars re-test and patch on Dec 1 (comment 7311086629). Watch for anyone testing the patch on a title.
+- **#13538** (RADV compile OOM): open. Stan posted the copy_prop_vars re-test and patch on Dec 1 (comment 7311086629), and the pre-inlining follow-up (7312094575). After them, dantdmdarealguy (Dec 1, RTX 5080, driver 621.14): the 0x1ac4 module (2.97M words) now compiles in 11.2 min at a 32 GB peak on NVIDIA. The cost is per callee (34 callees; image sample switches and BDA calls). Upstream PR 28469 cuts it ~30%. No reply to Stan's comments yet. Watch for anyone testing the patch on a title.
 - **Mesa 16737** (Tamalero's report, gitlab.freedesktop.org): hakzsam asked for a re-test of main on Dec 1. Stan will not post on GitLab. Read it with the saved token: `curl https://gitlab.freedesktop.org/api/v4/projects/mesa%2Fmesa/issues/16737/notes?sort=desc`. Previously: The newest comment is gccody's, Nov 30: on an RTX 3080, the 0x1ac4 compile had not returned after 8 min, so NVIDIA is slow on it too.
 - **#28200**: closed. The reporter confirmed that #28163 fixed it. Nothing left to do.
 

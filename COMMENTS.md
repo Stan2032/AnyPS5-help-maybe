@@ -85,7 +85,7 @@ Facts he can use (all measured 2026-12-01):
 
 ---
 
-## 5. #13538 follow-up: an AnyPS5-side way past the pass on current Mesa — ready (2026-12-01); suggest posting after a reply to #2 or after about a day
+## 5. #13538 follow-up: an AnyPS5-side way past the pass on current Mesa — POSTED 2026-12-01 by Stan (comment 7312094575). He posted the version that says "I haven't written one; this is the measurement"; that line is out of date since fork PR 6. Not worth a third comment on its own. Mention PR 6 only if someone replies or asks. The text below is the later draft, kept for reference.
 https://github.com/boykopovar/AnyPS5/issues/13538
 
 ```markdown
@@ -111,3 +111,10 @@ It needs a build with `ANYPS5_ENABLE_SPIRV_TOOLS=ON` (release builds don't have 
 
 AI-assisted: yes.
 ```
+
+---
+
+## 6. Conditional reply on #13538 — only if someone asks about an inline mode or about pre-inlining
+Do not post unprompted (Stan, 2026-12-01: no spam). Recheck the numbers before use.
+
+> I've since written the opt-in mode as Stan2032/AnyPS5-help-maybe#6 (`APS5_SPIRV_OPT=inline`, needs `ANYPS5_ENABLE_SPIRV_TOOLS`). Through the recompiler at 16 callees: 1,372,692 words in 16.6 s, mostly SPIR-V validation of the one large function, which grows about 4x per doubling. RADV's first copy_prop_vars goes from +1,305 MiB to +12 MiB, and lavapipe gives the same output and memory hashes.
