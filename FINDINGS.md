@@ -66,7 +66,30 @@ Inlining multiplies them by the number of helper copies.
 
 **Cost model, from the Mesa code** (`gather_vars_written`): every if and loop node keeps a hash set of every deref written inside it, held for the whole pass. So the cost is about writes × nesting depth.
 
-**Nesting in our programs grows with the callee count.** The maximum depth of `main` is 10, 16 and 24 at 4, 8 and 16 callees, and callee k sits about k levels deep. The nesting comes from `LinkCalls`' compare chain: each guard is `if (phi(..., true))`. There is no early return in these programs; that is a different source of depth than Tamalero's early returns (average store depth 159, or 38 without them).
+**Withdrawn: nesting from the compare chain.** The SPIR-V block order made call depth look like it grew one level per callee. An experiment where callees return directly to the call site, flattening that apparent depth, left NIR's write sets unchanged (129,816 against 129,822 entries). So this nesting is not the driver in AnyPS5's modules. Tamalero's early-return depth (average store depth 159, or 38 without early returns) is a separate matter.
+
+**The actual quadratic is the `clone_copies` hash tables.** At every if and loop, the pass clones a table with one entry per variable written so far, and vtn's temps never leave it.
+
+| callees | if/loop clones | cloned table entries |
+|---|---|---|
+| 4 | 8k | 0.5M |
+| 8 | 16k | 2.0M |
+| 16 | 31k | 10.1M |
+
+The `arr` part stays at 6 MiB or less.
+
+**Test: lower each helper to SSA before inlining** (patched RADV 25.2.8; `nir_lower_vars_to_ssa` after `nir_lower_returns`, before `nir_inline_functions`). At 16 callees:
+
+| | stock | SSA before inlining |
+|---|---|---|
+| cloned entries | 10.1M | 0.145M |
+| first copy_prop call | 3.4 s, +1,417 MiB | 0.96 s, +135 MiB |
+| whole pipeline, 8 callees | 18.1 s, 1,254 MiB | 15.9 s, 1,244 MiB |
+
+The whole pipeline barely changes because these synthetic programs peak later, in ACO.
+- No Mesa driver lowers to SSA before inlining. The `vk_nir.c` runtime, Intel, GL and DXIL all go `lower_returns` → `inline_functions`.
+- Mesa `main` (2f052e90, 2026-12-01) still runs copy_prop_vars right after inlining. Its `nir_opt_copy_prop_vars.c` was reworked in 2026: storage reuse (Aug 6), "use temporary deref paths for alias invalidation" (Nov 16), and "don't create a copies array just to kill nothing" (Nov 16).
+- Measuring Mesa `main` itself is next.
 
 **Micro-benchmark** (GLSL, 256 branches, each calling an inlined helper with a loop and an early return; same instruction, deref and temp counts in both shapes):
 
