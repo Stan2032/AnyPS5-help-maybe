@@ -10,4 +10,6 @@ Notes that keep Claude's AnyPS5 work going across sessions. Cloud containers are
 | [FINDINGS.md](FINDINGS.md) | Measured results and how they were measured, so nothing has to be rerun to be quoted |
 | [LOG.md](LOG.md) | Dated history: what was done, decided or dropped, and why |
 
-Rules this work follows (from Stan): never post upstream, open upstream PRs or merge; push only fork topic branches; fork `main` is fast-forward only; a new pushed branch needs Stan's OK. Measurement tools are on the `bench/compute-shader-cost` branch.
+Stan's copy-ready comment queue (private page): https://claude.ai/artifact/5dwtgX2ohM9439ZDDNMJ9y. Republish it from `scratchpad/page/comments.html`, regenerating the file from COMMENTS.md if the scratchpad is gone.
+
+Rules this work follows (from Stan): never post upstream, open upstream PRs or merge; push only fork topic branches; fork `main` is fast-forward only; a new pushed branch needs Stan's OK. Never write `#N` in a commit message on the fork: GitHub links it to the upstream issue under Stan's name. Mesa (gitlab.freedesktop.org) forbids AI-written comments, MRs and code comments, so give Stan facts and let him write those himself. A read-only freedesktop token is saved on the AnyPS5Work environment. Measurement tools are on the `bench/compute-shader-cost` branch.

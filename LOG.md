@@ -3,6 +3,12 @@
 Newest first. One entry per decision or result. Keep each short.
 
 ## 2026-12-01
+- **Mesa 16737 (Tamalero, Oct 31)** already diagnoses copy_prop_vars. Today hakzsam asked for a re-test of main since !46213.
+  - Re-tested Tamalero's nested-400x160 files on main 2f052e90: 1 call takes 1,776 MiB and 22.1 s, against 949 MiB and 6.7 s with 0 calls.
+  - With SSA before inlining: 949 MiB and 6.6 s. The one-line reorder makes the 1-call case cost the same as the 0-call case.
+- **Mesa policy:** no AI-written comments, MRs or code comments, so the Mesa reply is facts-only for Stan to write. Removed the code comment from the patch.
+- **Comment queue page** published: https://claude.ai/artifact/5dwtgX2ohM9439ZDDNMJ9y
+- **My fork commits that named #13538 show on the upstream issue.** Stopped doing that.
 - **copy_prop_vars, the real OOM stage.** Instrumented Mesa. The first call after inlining is quadratic: if/loop clones x the vtn temps inlined into the caller.
   - Lowering helpers to SSA before inlining (RADV, one line) cuts that call's memory 18x on Mesa main (16 callees: +1,271 to +69 MiB) and 10x on 25.2.8.
   - Validation build OK. lavapipe with the same reorder gives identical hashes and ctest results.
