@@ -3,6 +3,9 @@
 Newest first. One entry per decision or result. Keep each short.
 
 ## 2026-12-01
+- **18:44 check-in.** #28235 unchanged (head dc4894d199, updated Nov 29). #13538 at 31 comments, no reply to Stan. Mesa 16737 still at 3 notes; no related open MR. All four topic branches merge clean. Fork main synced to 18913472847 (13 commits: CLZERO, relinker, Windows write-watch change plus its revert; nothing touching our branches).
+- **Flake `agc_driver_depth_plane_sampling_per_use` on lavapipe:** 20/20 solo and 20/20 with 6 busy loops on 4 cores (existing `build`, not rebuilt). It fails at the proof after `DrawDepth` releases the GPU mutex (DepthPlaneSampling.cpp, "table over the bound"). Not reproduced on Linux; the GTX 1050 repeat sweeps decide whether it is real. Untested idea: Windows write-watch noise.
+- **PR 5 description:** the GTX 1050 run of `agc_driver_bda_device` also executed the BDA read and multi-dword write cases that lavapipe skips (no "CPU Vulkan device" line; "execution tests passed"), on main and with PR 5. Added.
 - **Fork PR 3, 4 and 5 descriptions updated** (18:07 UTC) with the GTX 1050 ctest results: a short NVIDIA bullet under Tested, and the GPU named in the GPUs tested line. Each says that the commit was applied onto main 483b81fb5a4 and that the branch head was not built. PR 5's "Not tested" now says only the NVIDIA ctest run executed on a GPU. No new `#N` refs.
 - **GTX 1050 AGC ctest, run on Stan's PC by the local session.** Main 483b81fb5a4; driver 582.67; Vulkan 1.4.312; validation layer 1.4.363. Data: data/gtx1050-agc-main-2026-12-01.txt and data/gtx1050-fork-prs-2026-12-01.txt.
   - `^agc_` (2,400 tests): 2,356 pass, 1 fail, 43 skip with validation; 2,357 pass, 0 fail, 43 skip without. No VUID- lines in either run. The layer was inserted in 1,716 test logs.
