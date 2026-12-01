@@ -125,3 +125,26 @@ The whole pipeline barely changes because these synthetic programs peak later, i
 - #28376 and #24906: run-time callee addresses. Both keep the compare chain.
 - #28279, #28280 and #28289 (Remi-Bon): the opt-in split path (`APS5_SPLIT_TABLE_CALLS`), which builds one pipeline per callee and so avoids the chain.
 - Nobody changes the chain's nesting.
+
+## AnyPS5-side workaround: inline the helpers before the driver sees the module (2026-12-01)
+RADV runs that first `copy_prop_vars` only when `nir_inline_functions` makes progress. A module with no `OpFunctionCall` skips it.
+
+**Method:** clear `DontInline`, then `spirv-opt --merge-return --inline-entry-points-exhaustive --eliminate-dead-functions`. `--merge-return` is needed: without it, `read_bda_span_stop` stays as 128 calls and nothing improves (+1,271 MiB, as with stock).
+
+**Results at 16 callees:**
+
+| Mesa | stock | pre-inlined |
+|---|---|---|
+| main 2f052e90 | 2.69 s, +1,271 MiB in copy_prop; 3,108 MiB, 64 s | 0.22 s, +12 MiB; 2,619 MiB, 67 s |
+| 25.2.8 | 4.5 s, +1,416 MiB; 5,402 MiB, 88 s | 0.41 s, +79 MiB; 4,660 MiB, 102 s |
+
+So it matches the Mesa reorder (25.2.8: 4,673 MiB; main: 2,587 MiB) on unmodified drivers.
+
+**Costs:**
+- The module is 20x bigger (70,839 to 1,399,444 words).
+- spirv-opt takes 1.3 s and 204 MiB at 16 callees, growing linearly.
+- Pipeline creation is 5–16% slower.
+
+**Correctness:** lavapipe output and memory hashes are identical to stock at 1_8_1 and 4_8_1 (harness with `BENCH_SPIRV_IN`).
+
+**Already in AnyPS5:** `APS5_SPIRV_OPT=full` (`SpirvOptimizer.cpp`) runs merge-return + inline-exhaustive + the full pipeline, but only in builds with `ANYPS5_ENABLE_SPIRV_TOOLS=ON` (OFF by default). The code comment says the default leaves inlining to the driver because inlining costs ~10x size and ~20x optimizer time. The question is whether `full` (or an inline-only mode for Mesa drivers) avoids the OOM on a real title: measuring with an ON build next.
