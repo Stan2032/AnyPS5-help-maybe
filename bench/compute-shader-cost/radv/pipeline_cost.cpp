@@ -233,7 +233,7 @@ int main(int argc, char** argv) {
     VkPipeline pipeline;
     CHECK(vkCreateComputePipelines(device, VK_NULL_HANDLE, 1, &pipelineInfo, nullptr, &pipeline));
     const double ms = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - start).count();
-    std::printf("PIPELINE device=\"%s\" words=%zu create_ms=%.1f rss_before_mib=%.1f rss_peak_mib=%.1f\n", properties.deviceName, moduleWords, ms, rssBefore, MaxRssMiB());
+    std::printf("PIPELINE device=\"%s\" vendor=0x%04x driver=0x%08x api=0x%08x words=%zu create_ms=%.1f rss_before_mib=%.1f rss_peak_mib=%.1f\n", properties.deviceName, properties.vendorID, properties.driverVersion, properties.apiVersion, moduleWords, ms, rssBefore, MaxRssMiB());
     vkDestroyPipeline(device, pipeline, nullptr);
     vkDestroyShaderModule(device, module, nullptr);
     vkDestroyPipelineLayout(device, layout, nullptr);
