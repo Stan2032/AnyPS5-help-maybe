@@ -1,0 +1,90 @@
+--- a/src/compiler/nir/nir_opt_copy_prop_vars.c	2026-12-01 10:13:25.981070190 +0000
++++ b/src/compiler/nir/nir_opt_copy_prop_vars.c	2026-12-01 10:39:06.627154221 +0000
+@@ -1,3 +1,8 @@
++#include <stdio.h>
++#include <stdlib.h>
++#include <time.h>
++#include <sys/resource.h>
++static unsigned long long copyprop_clones, copyprop_ht_entries, copyprop_arr_bytes;
+ /*
+  * Copyright © 2016 Intel Corporation
+  *
+@@ -1361,6 +1366,9 @@
+    clones->ht = _mesa_hash_table_clone(copies->ht, state->mem_ctx);
+ 
+    util_dynarray_clone(&clones->arr, state->mem_ctx, &copies->arr);
++   copyprop_clones++;
++   copyprop_ht_entries += copies->ht->entries;
++   copyprop_arr_bytes += copies->arr.size;
+ }
+ 
+ /* Returns an existing struct for reuse or creates a new on if they are
+@@ -1507,6 +1515,16 @@
+    list_inithead(&state.unused_copy_structs_list);
+ 
+    gather_vars_written(&state, NULL, &impl->cf_node);
++   if (getenv("COPYPROP_TRACE")) {
++      unsigned long long entries = 0, nodes = 0, maxset = 0;
++      hash_table_foreach(state.vars_written_map, e) {
++         struct vars_written *w = e->data;
++         nodes++;
++         entries += w->derefs->entries;
++         if (w->derefs->entries > maxset) maxset = w->derefs->entries;
++      }
++      fprintf(stderr, "WRITTEN nodes=%llu entries=%llu maxset=%llu\n", nodes, entries, maxset);
++   }
+ 
+    copy_prop_vars_cf_node(&state, NULL, &impl->cf_node);
+ 
+@@ -1521,10 +1539,40 @@
+ nir_opt_copy_prop_vars(nir_shader *shader)
+ {
+    bool progress = false;
++   static int calls = 0;
++   const bool trace = getenv("COPYPROP_TRACE") != NULL;
++   struct timespec t0, t1;
++   struct rusage r0, r1;
++   unsigned instrs = 0, derefs = 0, vars = 0;
++   if (trace) {
++      nir_foreach_function_impl(impl, shader) {
++         nir_foreach_block(block, impl) {
++            nir_foreach_instr(instr, block) {
++               instrs++;
++               if (instr->type == nir_instr_type_deref) derefs++;
++            }
++         }
++         nir_foreach_function_temp_variable(var, impl) vars++;
++         if (calls == 0 && getenv("COPYPROP_NAMES")) {
++            nir_foreach_function_temp_variable(var, impl)
++               fprintf(stderr, "TEMP %s %s\n", var->name ? var->name : "(null)", glsl_get_type_name(var->type));
++         }
++      }
++      clock_gettime(CLOCK_MONOTONIC, &t0);
++      getrusage(RUSAGE_SELF, &r0);
++   }
+ 
+    nir_foreach_function_impl(impl, shader) {
+       progress |= nir_copy_prop_vars_impl(impl);
+    }
+ 
++   if (trace) {
++      clock_gettime(CLOCK_MONOTONIC, &t1);
++      getrusage(RUSAGE_SELF, &r1);
++      fprintf(stderr, "CLONES n=%llu ht_entries=%llu arr_mib=%.1f\n", copyprop_clones, copyprop_ht_entries, copyprop_arr_bytes / 1048576.0);
++      copyprop_clones = copyprop_ht_entries = copyprop_arr_bytes = 0;
++      fprintf(stderr, "COPYPROP call=%d instrs=%u derefs=%u temps=%u ms=%.1f maxrss_mib=%ld->%ld progress=%d\n", ++calls, instrs, derefs, vars,
++              (t1.tv_sec - t0.tv_sec) * 1e3 + (t1.tv_nsec - t0.tv_nsec) / 1e6, r0.ru_maxrss / 1024, r1.ru_maxrss / 1024, progress);
++   }
+    return progress;
+ }
+--- a/src/amd/vulkan/radv_shader.c	2026-12-01 10:40:02.379630458 +0000
++++ b/src/amd/vulkan/radv_shader.c	2026-12-01 10:40:02.397243378 +0000
+@@ -436,6 +436,8 @@
+        */
+       NIR_PASS(_, nir, nir_lower_variable_initializers, nir_var_function_temp);
+       NIR_PASS(_, nir, nir_lower_returns);
++      if (getenv("RADV_SSA_BEFORE_INLINE"))
++         NIR_PASS(_, nir, nir_lower_vars_to_ssa);
+       bool progress = false;
+       NIR_PASS(progress, nir, nir_inline_functions);
+       if (progress) {

@@ -45,6 +45,21 @@ The harness loads `libSceAgcDriver.prx` from its label's folder, so each label i
 - **Time varies up to 2x run to run on a shared machine** (10.9 s and 26.8 s for one module). Peak memory moves about 3%. Repeat and alternate the runs you report.
 - **A driver's own shader cache can serve a repeated module.** `pipeline_cost` adds a random `OpSourceExtension` to each module unless given `-k`.
 
+## Mesa's `copy_prop_vars` after inlining (the stage where #13538's titles run out of memory)
+`mesa/copyprop-trace-25.2.8.patch` (apply to Mesa 25.2.8 and rebuild RADV) adds two things:
+- `COPYPROP_TRACE=1` prints, for each `nir_opt_copy_prop_vars` call, its time, its peak-RSS change, the per-if/loop write sets (`WRITTEN`), and the hash-table entries cloned at ifs and loops (`CLONES`).
+- `RADV_SSA_BEFORE_INLINE=1` runs `nir_lower_vars_to_ssa` before `nir_inline_functions`.
+
+`mesa/radv-ssa-before-inline-main.patch` is that reorder as a plain change against Mesa main.
+
+`mesa/nested_vs_flat.py N nested|flat` writes a GLSL compute shader with N branches calling one helper, as an else-if chain or as sequential ifs. Compile it with `glslangValidator -V --target-env vulkan1.3`.
+
+What these showed on 2026-12-01 (16 callees x 8 loads + 8 stores, navi21 through the drm-shim):
+- The first call after inlining costs 2.7 s and +1,271 MiB on Mesa main (+1,417 MiB on 25.2.8).
+- It is quadratic: every if and loop clones a table with one entry per function temporary written so far. Those are spirv_to_nir's `phi`, `loop_break`, `loop_continue` and `return_tmp` temporaries, times the inlined copies.
+- With the reorder: 0.29 s and +69 MiB.
+- lavapipe built with the same reorder in `vk_nir.c` gives the same output hashes and the same ctest results (246 of 248, with the 2 failures known on main).
+
 ## Files
 | file | what it does |
 |---|---|
@@ -55,6 +70,7 @@ The harness loads `libSceAgcDriver.prx` from its label's folder, so each label i
 | `lavapipe_ab.sh`, `check_hashes.sh`, `watch.sh` | lavapipe timing, result hashes, RSS watchdog |
 | `radv/build_drm_shim.sh`, `radv/pipeline_cost.cpp`, `radv/radv_compare.sh` | RADV compile cost without an AMD GPU |
 | `radv/build_pipeline_cost_windows.sh`, `nvidia/run.bat`, `nvidia/README.txt` | `pipeline_cost.exe` (MinGW, needs only the driver's vulkan-1.dll) and a kit to measure a Windows GPU: zip the .exe, `run.bat`, `README.txt` and a `modules/` folder from `emit_modules.sh` |
+| `mesa/copyprop-trace-25.2.8.patch`, `mesa/radv-ssa-before-inline-main.patch`, `mesa/nested_vs_flat.py` | measuring Mesa's `copy_prop_vars`, and the proposed reorder |
 | `ctest_ab.sh` | the same ctest selection against two libraries, with validation-error counts |
 | `clear_dont_inline.py`, `stub_void.py`, `stub_return_zero.py` | SPIR-V edits used by the size tools and for experiments |
 
