@@ -1,15 +1,18 @@
 # TODO (in order)
 
-1. **Per-loop DontUnroll on RADV.** Measure u_note, u_search and u_page against `main` at 8_8_1 and 16_8_1.
-   - If one lavapipe-safe loop carries the gain, try it on a branch.
-   - Then run the lavapipe hashes, `agc_driver_bda_device` and the BDA ctest set.
-   - Open a fork draft PR only if it holds up.
-   - Check whether it still helps on top of #22944, which removes the note loop.
-2. **#13538 comment** (COMMENTS.md #2). Finish it once item 1 settles.
-3. ~~Remeasure #22944 at 6c246d9~~: not needed, that push changed only tests.
+1. **#13538 comment** (COMMENTS.md #2): waiting on Stan.
+   - Add one line once his GTX 1050 kit results arrive.
+   - Re-read the live thread just before he posts.
+2. **GTX 1050 results** (kit sent 2026-12-01, untested on Windows): read `results.txt` when Stan sends it.
+   - If the .exe fails, fix it from what it printed.
+3. **Note-loop DontUnroll as a PR?** Held.
+   - It is a one-word change. It sits behind the upstream queue (#28235, then #3/#4, then #5), and #22944 removes the loop altogether. Revisit if #22944 stalls or closes.
+   - Before any PR, run `agc_driver_bda_device` and the BDA ctest set on it. lavapipe hashes already match.
 4. **Mesa issue candidate** (COMMENTS.md #3). Write a minimal repro and check it on current Mesa.
 5. **After #28235 merges:**
    - open fork #3 and #4 upstream;
    - then #5, if Stan agrees.
 6. **After #28316 merges:** follow up on the WaveLdsScope debt entry.
-7. **Later:** a Windows build of `pipeline_cost` so Stan's GTX 1050 can give NVIDIA numbers.
+7. **Daily:** re-check for a new AGC failure on `main`.
+
+Done: per-loop DontUnroll on RADV (2026-12-01; see LOG); Windows `pipeline_cost` kit (2026-12-01); #22944 at 6c246d9 needs no remeasure.
