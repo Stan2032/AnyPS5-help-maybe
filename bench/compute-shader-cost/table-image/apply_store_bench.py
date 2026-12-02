@@ -24,6 +24,10 @@ int benchTableStores(std::uint32_t count, bool distinct) {
     const auto compiled = CompileTable(TableRequest(code, userData));
     const auto ms = std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now() - start).count();
     const auto* table = TableBinding(*compiled.result, DescriptorRole::ImageStorageTable);
+    if (const char* out = std::getenv("APS5_BENCH_SPV"); out != nullptr) {
+        std::ofstream file(out, std::ios::binary);
+        file.write(reinterpret_cast<const char*>(compiled.result->spirv.data()), static_cast<std::streamsize>(compiled.result->spirv.size() * 4u));
+    }
     std::cout << "stores=" << count << " distinct=" << distinct << " spirv_words=" << compiled.result->spirv.size() << " recompile_ms=" << ms << " storage_table=" << (table != nullptr ? table->count : 0u) << "\n";
     return 0;
 }
@@ -37,7 +41,8 @@ hook = '''        using namespace ShaderRecompiler;
 anchor = "        using namespace ShaderRecompiler;\n        if (argc == 2 && std::string_view(argv[1]) == \"--table-keep\") {"
 assert s.count(anchor) == 1
 s = s.replace(anchor, hook + anchor[len("        using namespace ShaderRecompiler;\n"):], 1)
-if "#include <chrono>" not in s:
-    s = "#include <chrono>\n" + s
+for header in ("<chrono>", "<fstream>", "<cstdlib>"):
+    if "#include " + header not in s:
+        s = "#include " + header + "\n" + s
 open(p, "w").write(s)
 print("applied")

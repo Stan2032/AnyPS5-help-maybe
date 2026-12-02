@@ -1,0 +1,64 @@
+diff --git a/src/compiler/nir/nir_lower_vars_to_ssa.c b/src/compiler/nir/nir_lower_vars_to_ssa.c
+index ae7ec1cf..3da0ae7f 100644
+--- a/src/compiler/nir/nir_lower_vars_to_ssa.c
++++ b/src/compiler/nir/nir_lower_vars_to_ssa.c
+@@ -1,3 +1,6 @@
++extern unsigned long long phib_steps, phib_cached, phib_calls;
++#include <stdio.h>
++#include <stdlib.h>
+ /*
+  * Copyright © 2014 Intel Corporation
+  *
+@@ -874,6 +877,12 @@ nir_lower_vars_to_ssa_impl(nir_function_impl *impl)
+          }
+       }
+ 
++      if (getenv("LVSSA_TRACE")) {
++         unsigned nstores = node->stores.table ? node->stores.entries : 0;
++         fprintf(stderr, "LVSSA var=%s mode=0x%x stores=%u blocks=%u\n",
++                 node->path.path[0]->var->name ? node->path.path[0]->var->name : "(null)",
++                 (unsigned)node->path.path[0]->var->data.mode, nstores, state.impl->num_blocks);
++      }
+       node->pb_value =
+          nir_phi_builder_add_value(state.phi_builder,
+                                    glsl_get_vector_elements(node->type),
+@@ -884,6 +893,9 @@ nir_lower_vars_to_ssa_impl(nir_function_impl *impl)
+    rename_variables(&state);
+ 
+    nir_phi_builder_finish(state.phi_builder);
++   if (getenv("LVSSA_TRACE"))
++      fprintf(stderr, "LVSSA_DONE blocks=%u lookups=%llu walk_steps=%llu cached_entries=%llu\n", state.impl->num_blocks, phib_calls, phib_steps, phib_cached);
++   phib_steps = phib_cached = phib_calls = 0;
+ 
+    nir_progress(true, impl, nir_metadata_control_flow);
+ 
+diff --git a/src/compiler/nir/nir_phi_builder.c b/src/compiler/nir/nir_phi_builder.c
+index e9f6ca7f..a22612c3 100644
+--- a/src/compiler/nir/nir_phi_builder.c
++++ b/src/compiler/nir/nir_phi_builder.c
+@@ -183,6 +183,7 @@ nir_phi_builder_value_set_block_def(struct nir_phi_builder_value *val,
+    _mesa_hash_table_insert(&val->ht, INDEX_TO_KEY(block->index), def);
+ }
+ 
++unsigned long long phib_steps, phib_cached, phib_calls;
+ nir_def *
+ nir_phi_builder_value_get_block_def(struct nir_phi_builder_value *val,
+                                     nir_block *block)
+@@ -193,7 +194,9 @@ nir_phi_builder_value_get_block_def(struct nir_phi_builder_value *val,
+    nir_block *dom = block;
+    struct hash_entry *he = NULL;
+ 
++   phib_calls++;
+    while (dom != NULL) {
++      phib_steps++;
+       he = _mesa_hash_table_search(&val->ht, INDEX_TO_KEY(dom->index));
+       if (he != NULL)
+          break;
+@@ -263,6 +266,7 @@ nir_phi_builder_value_get_block_def(struct nir_phi_builder_value *val,
+          break;
+ 
+       nir_phi_builder_value_set_block_def(val, dom, def);
++      phib_cached++;
+    }
+ 
+    return def;

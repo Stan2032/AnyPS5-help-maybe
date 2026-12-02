@@ -76,3 +76,15 @@ What these showed on 2026-12-01 (16 callees x 8 loads + 8 stores, navi21 through
 | `clear_dont_inline.py`, `stub_void.py`, `stub_return_zero.py` | SPIR-V edits used by the size tools and for experiments |
 
 First used for [Stan2032/AnyPS5-help-maybe#5](https://github.com/Stan2032/AnyPS5-help-maybe/pull/5), one write lookup per 32-bit BDA store. Its description has the numbers.
+
+## Which variables survive to the post-inline lower_vars_to_ssa (2 Dec)
+
+`mesa/lvssa-trace-main.patch` (on Mesa main 2f052e90) prints, with `LVSSA_TRACE=1`, every variable `nir_lower_vars_to_ssa` lowers (`LVSSA var=... stores=... blocks=...`), and per call the phi-builder lookups, dominator-walk steps and cached entries (`LVSSA_DONE`). With `RADV_SSA_BEFORE_INLINE=1` (radv-ssa-before-inline patch), on the table-call modules:
+
+| callees | post-inline vars | blocks | lookups | walk steps | create, peak |
+|---|---|---|---|---|---|
+| 4 | 385 | 11,810 | 2,550 | 7,660 | 3.0 s, 209 MiB |
+| 8 | 769 | 23,824 | 5,870 | 17,296 | 9.6 s, 637 MiB |
+| 16 | 1,537 | 47,312 | 14,814 | 42,328 | 55.3 s, 2,588 MiB |
+
+At 16 callees the leftovers are 1,536 `return_tmp` (created by `nir_inline_functions`, one per inlined call of a value-returning helper; 1 to 4 stores each) and one former `Private` global (385 stores). The walks stay at about 3 steps per lookup, so on these modules this pass is cheap; the real 0x1ac4 program's runaway in it is not reproduced here.
