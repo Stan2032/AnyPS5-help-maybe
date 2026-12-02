@@ -180,7 +180,7 @@ Could you capture the request of the program that fails? One more run with `APS5
 AI-assisted: yes.
 ```
 
-## 10. PR 28469: the write side and RADV compile time — READY (drafted 2 Dec)
+## 10. PR 28469: the write side and RADV compile time — POSTED 2 Dec by Stan (~13:46 UTC; newest comment on the PR when checked)
 https://github.com/boykopovar/AnyPS5/pull/28469
 
 Why it's needed: 28469's body measures table-image reads on an RTX 5090. JJenkx wrote "Not measured: RADV pipeline compile time", and AMD is "Not measured". Writes are the shape of 12089 (Mafia: 1.36M pre-optimizer words from 28 table-image writes); only CodeRabbit linked it. Our data covers both gaps and checks the one risk we know from 13538: RADV inlining the new DontInline functions into a copy_prop_vars blow-up. It doesn't happen at this size.
@@ -204,6 +204,28 @@ I took the `image_store` program from `verifyImageTableRegistration`, repeated t
 The 28-store rows are three runs each; the others are one run. Time varies by up to a third between runs on this machine; memory doesn't.
 
 On `main` each table-image store adds about 117k words; with the shared mode-switch function it adds about 1,250. RADV inlines the `DontInline` functions, and in #13538 that kind of inlining made Mesa's first `nir_opt_copy_prop_vars` quadratic. That doesn't show here: create time and peak memory both drop. This is synthetic; a replay of the saved #12089 request (`shader_1d80027000.req`) on this branch would show what it does for Mafia.
+
+AI-assisted: yes.
+```
+
+## 11. #13538: which variables are left after the reorder; PR 5 on the real program — READY (drafted 2 Dec 22:30 UTC)
+https://github.com/boykopovar/AnyPS5/issues/13538
+
+Why it's needed: Tamalero (@Stan2032) wrote "I haven't found out yet which variables those are". We traced it, and we have a tool that answers it on the real program in one run. dantdmdarealguy (@Stan2032) tested PR 5 on the real modules, and acknowledging that it doesn't help this title is the honest close.
+Checked:
+- Thread at 22:25 UTC: 34 comments, the last 10:21 UTC (Stan's PDF). Mesa 16737: 4 notes, unchanged.
+- Numbers from the LVSSA runs (bench README, 57bf2ef454a).
+- Private emitters checked in SpirvBdaFault.cpp and SpirvFlowEmitter.cpp on main fc294cbbb53.
+- PR 5 description updated with dantdm's result.
+
+```markdown
+@Tamalero thanks for running it on the real program. On which variables are left: with the reorder, every function's own locals are already SSA, so what reaches the post-inline `nir_lower_vars_to_ssa` (the one right after `nir_lower_global_vars_to_local`) is what inlining and that pass create. I traced it on the synthetic table-call modules (Mesa main 2f052e90, navi21 through the drm-shim, reorder on). At 16 callees it lowers 1,537 variables in the inlined main (47,312 blocks):
+- 1,536 `return_tmp`, which `nir_inline_functions` creates, one per inlined call of a value-returning helper, with 1 to 4 stores each;
+- one former `Private` global with 385 stores. AnyPS5 emits the BDA "faulted" flags and the loop guards as `Private`, so no pass before inlining can lower them.
+
+On these modules the phi builder stays cheap: about 3 dominator-walk steps per lookup, growing linearly (7,660, 17,296 and 42,328 steps at 4, 8 and 16 callees). So the runaway you see needs something only the real program has. One candidate: `nir_phi_builder_value_get_block_def` walks up the dominator tree to the nearest definition and caches it in every block it passes. A value with a path that never stores it, or with a phi at an enclosing loop header whose preheader has no definition, walks to the top of the function, so at about a million blocks each such variable costs memory in proportion to the tree depth. [This patch](https://github.com/Stan2032/AnyPS5-help-maybe/blob/bench/compute-shader-cost/bench/compute-shader-cost/mesa/lvssa-trace-main.patch) (`LVSSA_TRACE=1`) prints every variable that pass lowers and the walk steps per call, so one run on 0x1ac4 would show whether it's the `return_tmp`s or the globals, and whether the walks are long.
+
+@dantdmdarealguy thanks, that settles it for this title. The one-lookup change only touches stores, and 0x1ac4 has 6. I've added that to its description.
 
 AI-assisted: yes.
 ```

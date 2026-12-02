@@ -41,32 +41,33 @@ textarea{display:block;width:100%;border:0;margin:0;padding:18px 22px;font:13.5p
 </style>
 <div class="band"><div class="wrap">
 <h1>Comments to post</h1>
-<p class="lead">One to post: measurements for PR #28469 showing it also shrinks table-image writes (the Mafia shape) and speeds up RADV compiles. The PR has no write or AMD numbers yet.</p>
+<p class="lead">One to post: a reply on #13538 to the two people who @-mentioned you. Your #28469 comment is up.</p>
 
 <div class="queue">
-<section class="ticket" id="c28469">
+<section class="ticket" id="c13538e">
  <div class="head"><div class="num">1</div><div>
-  <span class="stamp">Ready · drafted 2 Dec</span>
-  <h2>AnyPS5 PR #28469: the write side and RADV compile time</h2>
-  <p class="where">The PR measures reads on an RTX 5090; a tester noted RADV compile time is "Not measured". Our numbers: 28 table-image stores go from 3.28M to 84k SPIR-V words, and RADV builds them 2.5–3.2× faster with 27% less memory. Mafia (#12089) is this shape.</p>
+  <span class="stamp">Ready · thread checked 22:25 UTC</span>
+  <h2>AnyPS5 #13538: reply to Tamalero and dantdmdarealguy</h2>
+  <p class="where">Both @-mentioned you. Tamalero asked which variables are left after your reorder; we traced it (inlining's <code>return_tmp</code>s plus <code>Private</code> globals) and link a patch that answers it on the real shader in one run. And we acknowledge PR 5 doesn't help this title.</p>
  </div></div>
- <div class="actions"><button class="btn" data-copy="t28469" type="button">Copy text</button><a class="btn ghost" href="https://github.com/boykopovar/AnyPS5/pull/28469" target="_blank" rel="noopener">Open #28469</a><span class="copied" aria-live="polite"></span></div>
- <ol class="steps"><li>Open the PR's Conversation tab and scroll to the end: if someone has already posted write-side or RADV numbers, tell me first.</li><li>Copy, paste as a new comment, post.</li></ol>
- <textarea id="t28469" aria-label="Comment text for PR #28469">Numbers for the write side, since the description measures reads. Table-image `image_store` sites are what make the Mafia program in #12089 large (1.36M of its pre-optimizer words come from 28 table-image writes).
+ <div class="actions"><button class="btn" data-copy="t13538e" type="button">Copy text</button><a class="btn ghost" href="https://github.com/boykopovar/AnyPS5/issues/13538" target="_blank" rel="noopener">Open #13538</a><span class="copied" aria-live="polite"></span></div>
+ <ol class="steps"><li>I checked the thread at 22:25 UTC: no new comments since the PDF. Copy, paste as a new comment, post.</li></ol>
+ <textarea id="t13538e" aria-label="Comment text for #13538">@Tamalero thanks for running it on the real program. On which variables are left: with the reorder, every function&#x27;s own locals are already SSA, so what reaches the post-inline `nir_lower_vars_to_ssa` (the one right after `nir_lower_global_vars_to_local`) is what inlining and that pass create. I traced it on the synthetic table-call modules (Mesa main 2f052e90, navi21 through the drm-shim, reorder on). At 16 callees it lowers 1,537 variables in the inlined main (47,312 blocks):
+- 1,536 `return_tmp`, which `nir_inline_functions` creates, one per inlined call of a value-returning helper, with 1 to 4 stores each;
+- one former `Private` global with 385 stores. AnyPS5 emits the BDA &quot;faulted&quot; flags and the loop guards as `Private`, so no pass before inlining can lower them.
 
-I took the `image_store` program from `verifyImageTableRegistration`, repeated the store N times, and recompiled it on `main` fc294cbbb53 and on `main` with this PR merged (cbde7360081), without SPIR-V Tools. I then built each pipeline with RADV (Mesa main 2f052e90, navi21) through Mesa&#x27;s amdgpu drm-shim, so this is compile only, no GPU:
+On these modules the phi builder stays cheap: about 3 dominator-walk steps per lookup, growing linearly (7,660, 17,296 and 42,328 steps at 4, 8 and 16 callees). So the runaway you see needs something only the real program has. One candidate: `nir_phi_builder_value_get_block_def` walks up the dominator tree to the nearest definition and caches it in every block it passes. A value with a path that never stores it, or with a phi at an enclosing loop header whose preheader has no definition, walks to the top of the function, so at about a million blocks each such variable costs memory in proportion to the tree depth. [This patch](https://github.com/Stan2032/AnyPS5-help-maybe/blob/bench/compute-shader-cost/bench/compute-shader-cost/mesa/lvssa-trace-main.patch) (`LVSSA_TRACE=1`) prints every variable that pass lowers and the walk steps per call, so one run on 0x1ac4 would show whether it&#x27;s the `return_tmp`s or the globals, and whether the walks are long.
 
-| table-image stores | `main`: words, RADV create, peak RSS | this PR |
-|---|---|---|
-| 8 | 938,641, 0.97 s, 99 MiB | 58,627, 0.45 s, 79 MiB |
-| 16 | 1,876,157, 3.6 s, 180 MiB | 68,623, 1.2 s, 137 MiB |
-| 28 | 3,282,437, 7.1-9.7 s, 303 MiB | 83,623, 2.3-3.2 s, 222 MiB |
-
-The 28-store rows are three runs each; the others are one run. Time varies by up to a third between runs on this machine; memory doesn&#x27;t.
-
-On `main` each table-image store adds about 117k words; with the shared mode-switch function it adds about 1,250. RADV inlines the `DontInline` functions, and in #13538 that kind of inlining made Mesa&#x27;s first `nir_opt_copy_prop_vars` quadratic. That doesn&#x27;t show here: create time and peak memory both drop. This is synthetic; a replay of the saved #12089 request (`shader_1d80027000.req`) on this branch would show what it does for Mafia.
+@dantdmdarealguy thanks, that settles it for this title. The one-lookup change only touches stores, and 0x1ac4 has 6. I&#x27;ve added that to its description.
 
 AI-assisted: yes.</textarea>
+</section>
+<section class="ticket done" id="c28469">
+ <div class="head"><div class="num">✓</div><div>
+  <span class="stamp">Posted 2 Dec</span>
+  <h2>AnyPS5 PR #28469: the write side and RADV compile time</h2>
+  <p class="where">Up as the newest comment. Watching for a Mafia replay or a merge.</p>
+ </div></div>
 </section>
 <section class="ticket done" id="c28515">
  <div class="head"><div class="num">✓</div><div>
