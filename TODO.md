@@ -56,7 +56,7 @@ Rewritten 2 Dec at Stan's request: one list for the cloud session (CLOUD) and th
    - Note-loop DontUnroll: 22944 removes the loop.
    - Mesa lavapipe uniform-load candidate (COMMENTS.md #3): facts only; Mesa forbids AI-written comments.
 5. **Not doable here:**
-   - About 31 issues need readings from Sony firmware modules, the largest single cluster. REVERSE_ENGINEERING.md: work only from firmware you own (your own console's dump). Doable only if Stan has one; asked him 2 Dec.
+   - About 31 issues need readings from Sony firmware modules, the largest single cluster. REVERSE_ENGINEERING.md: work only from firmware you own (your own console's dump). Stan has none (2 Dec), so this stays parked.
    - macOS (~8 issues): no Mac.
 
 ## Watch (every CLOUD run)
