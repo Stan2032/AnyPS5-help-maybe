@@ -57,6 +57,7 @@ Rewritten 2 Dec at Stan's request: one list for the cloud session (CLOUD) and th
 ## Watch (every CLOUD run)
 - 28235: if still open after ~3 Dec, draft a one-line review request for Stan.
 - 13538: replies to Stan's three comments.
+- 28515: Stan asked for the failing .req on 2 Dec (thread at 4 comments, 12:22 UTC). When a file appears, start W4.
 - Mesa: 16737, and MRs on copy_prop_vars / lower_vars_to_ssa.
 - Fork branches 3-6 merge clean with main; fork main fast-forward sync.
 - Daily: lavapipe ^agc_ on main for new failures (STATE.md has the known list).
