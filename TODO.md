@@ -28,7 +28,7 @@ Rewritten 2 Dec at Stan's request: one list for the cloud session (CLOUD) and th
 
 | # | Owner | Step | Done when |
 |---|---|---|---|
-| W3 | Stan | Post COMMENTS.md #9 on 28515, asking for `APS5_DUMP_SHADERS=failed` (the shader_<address>_failed.req file). Re-read the thread first. | Posted, or someone else asked |
+| W3 | Stan | Post COMMENTS.md #9 on 28515, asking for `APS5_DUMP_SHADERS=failed` (the shader_<address>_failed.req file). Re-read the thread first. | **Done 2 Dec 12:22 UTC** |
 | W4 | CLOUD | When a .req appears on 28515 (or 7345): replay with agc_shader_replay on main and on 21776; find the exact check that rejects it; write the smallest change plus a test; offer it to the 21776 author, or as a follow-up PR if 21776 merges. | Root cause named, with a replay |
 | W5 | CLOUD | Meanwhile, without a dump: build a synthetic program in a recompiler test with the visible 28515 shape (a waterfall loop with s_ff1 / v_readlane and a loop-carried descriptor), and check whether 21776 rejects it. Stop if it turns into guesswork. | Rejected or accepted, with the test |
 
