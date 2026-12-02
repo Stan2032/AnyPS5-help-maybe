@@ -1,0 +1,25 @@
+Table-image image_store size and RADV compile time, main vs main + PR 28469 (2 Dec, cloud container)
+
+Program: verifyImageTableRegistration's image_store program (agc_shader_memory_tests), store repeated N times
+  hook: bench/compute-shader-cost/table-image/apply_store_bench.py (local only, not committed to any topic branch)
+Trees: upstream main fc294cbbb53; main + pull/28469 head cbde7360081 (local merge 4bb577ae59e, clean)
+Build: Release, ANYPS5_ENABLE_SPIRV_TOOLS=OFF (as release builds), ANYPS5_NO_SHADER_CACHE=1
+Distinct data registers (vdata v2..v30) give identical word counts to identical stores.
+
+SPIR-V words (recompiler output)
+| stores | main      | PR 28469 |
+| 1      | 118,315   | 49,881   |
+| 2      | 235,505   | 51,131   |
+| 4      | 469,885   | 53,631   |
+| 8      | 938,641   | 58,627   |
+| 16     | 1,876,157 | 68,623   |
+| 28     | 3,282,437 | 83,623   |
+Per extra store: main ~117,190 words; PR ~1,250. spirv-val --target-env vulkan1.3: main_28 and pr_28 valid.
+
+RADV (Mesa main 2f052e90, navi21, amdgpu drm-shim, MESA_SHADER_CACHE_DISABLE=true, pipeline_cost; compile only)
+| stores | main create_ms, peak MiB         | PR create_ms, peak MiB         |
+| 4      | 216.5, 56.8                      | 199.7 (303.9 in a first run), 48.3 |
+| 8      | 970.0, 99.4                      | 445.7, 78.9                    |
+| 16     | 3624.2, 179.9                    | 1186.4, 136.5                  |
+| 28     | 7302.1 / 7124.5 / 9720.1, 303.4  | 2288.2 / 2873.9 / 3219.7, 221.7 |
+No copy_prop_vars blow-up from the DontInline shared functions at this size.

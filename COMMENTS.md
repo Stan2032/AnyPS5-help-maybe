@@ -179,3 +179,31 @@ Could you capture the request of the program that fails? One more run with `APS5
 
 AI-assisted: yes.
 ```
+
+## 10. PR 28469: the write side and RADV compile time — READY (drafted 2 Dec)
+https://github.com/boykopovar/AnyPS5/pull/28469
+
+Why it's needed: 28469's body measures table-image reads on an RTX 5090. JJenkx wrote "Not measured: RADV pipeline compile time", and AMD is "Not measured". Writes are the shape of 12089 (Mafia: 1.36M pre-optimizer words from 28 table-image writes); only CodeRabbit linked it. Our data covers both gaps and checks the one risk we know from 13538: RADV inlining the new DontInline functions into a copy_prop_vars blow-up. It doesn't happen at this size.
+Checked:
+- Numbers from scratchpad tbench/radv.txt plus repeats (data/table-image-stores-2026-12-02.txt).
+- Thread read 2 Dec: no write or RADV numbers.
+- Commits: main fc294cbbb53; PR head cbde7360081 (merged cleanly onto that main); Mesa main 2f052e90.
+- Re-read the thread just before posting.
+
+```markdown
+Numbers for the write side, since the description measures reads. Table-image `image_store` sites are what make the Mafia program in #12089 large (1.36M of its pre-optimizer words come from 28 table-image writes).
+
+I took the `image_store` program from `verifyImageTableRegistration`, repeated the store N times, and recompiled it on `main` fc294cbbb53 and on `main` with this PR merged (cbde7360081), without SPIR-V Tools. I then built each pipeline with RADV (Mesa main 2f052e90, navi21) through Mesa's amdgpu drm-shim, so this is compile only, no GPU:
+
+| table-image stores | `main`: words, RADV create, peak RSS | this PR |
+|---|---|---|
+| 8 | 938,641, 0.97 s, 99 MiB | 58,627, 0.45 s, 79 MiB |
+| 16 | 1,876,157, 3.6 s, 180 MiB | 68,623, 1.2 s, 137 MiB |
+| 28 | 3,282,437, 7.1-9.7 s, 303 MiB | 83,623, 2.3-3.2 s, 222 MiB |
+
+The 28-store rows are three runs each; the others are one run. Time varies by up to a third between runs on this machine; memory doesn't.
+
+On `main` each table-image store adds about 117k words; with the shared mode-switch function it adds about 1,250. RADV inlines the `DontInline` functions, and in #13538 that kind of inlining made Mesa's first `nir_opt_copy_prop_vars` quadratic. That doesn't show here: create time and peak memory both drop. This is synthetic; a replay of the saved #12089 request (`shader_1d80027000.req`) on this branch would show what it does for Mafia.
+
+AI-assisted: yes.
+```

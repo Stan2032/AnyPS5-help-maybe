@@ -41,9 +41,33 @@ textarea{display:block;width:100%;border:0;margin:0;padding:18px 22px;font:13.5p
 </style>
 <div class="band"><div class="wrap">
 <h1>Comments to post</h1>
-<p class="lead">Nothing to post. Your #28515 request is up, and your #13538 comments are all up. New comments will appear here when a thread calls for one.</p>
+<p class="lead">One to post: measurements for PR #28469 showing it also shrinks table-image writes (the Mafia shape) and speeds up RADV compiles. The PR has no write or AMD numbers yet.</p>
 
 <div class="queue">
+<section class="ticket" id="c28469">
+ <div class="head"><div class="num">1</div><div>
+  <span class="stamp">Ready · drafted 2 Dec</span>
+  <h2>AnyPS5 PR #28469: the write side and RADV compile time</h2>
+  <p class="where">The PR measures reads on an RTX 5090; a tester noted RADV compile time is "Not measured". Our numbers: 28 table-image stores go from 3.28M to 84k SPIR-V words, and RADV builds them 2.5–3.2× faster with 27% less memory. Mafia (#12089) is this shape.</p>
+ </div></div>
+ <div class="actions"><button class="btn" data-copy="t28469" type="button">Copy text</button><a class="btn ghost" href="https://github.com/boykopovar/AnyPS5/pull/28469" target="_blank" rel="noopener">Open #28469</a><span class="copied" aria-live="polite"></span></div>
+ <ol class="steps"><li>Open the PR's Conversation tab and scroll to the end: if someone has already posted write-side or RADV numbers, tell me first.</li><li>Copy, paste as a new comment, post.</li></ol>
+ <textarea id="t28469" aria-label="Comment text for PR #28469">Numbers for the write side, since the description measures reads. Table-image `image_store` sites are what make the Mafia program in #12089 large (1.36M of its pre-optimizer words come from 28 table-image writes).
+
+I took the `image_store` program from `verifyImageTableRegistration`, repeated the store N times, and recompiled it on `main` fc294cbbb53 and on `main` with this PR merged (cbde7360081), without SPIR-V Tools. I then built each pipeline with RADV (Mesa main 2f052e90, navi21) through Mesa&#x27;s amdgpu drm-shim, so this is compile only, no GPU:
+
+| table-image stores | `main`: words, RADV create, peak RSS | this PR |
+|---|---|---|
+| 8 | 938,641, 0.97 s, 99 MiB | 58,627, 0.45 s, 79 MiB |
+| 16 | 1,876,157, 3.6 s, 180 MiB | 68,623, 1.2 s, 137 MiB |
+| 28 | 3,282,437, 7.1-9.7 s, 303 MiB | 83,623, 2.3-3.2 s, 222 MiB |
+
+The 28-store rows are three runs each; the others are one run. Time varies by up to a third between runs on this machine; memory doesn&#x27;t.
+
+On `main` each table-image store adds about 117k words; with the shared mode-switch function it adds about 1,250. RADV inlines the `DontInline` functions, and in #13538 that kind of inlining made Mesa&#x27;s first `nir_opt_copy_prop_vars` quadratic. That doesn&#x27;t show here: create time and peak memory both drop. This is synthetic; a replay of the saved #12089 request (`shader_1d80027000.req`) on this branch would show what it does for Mafia.
+
+AI-assisted: yes.</textarea>
+</section>
 <section class="ticket done" id="c28515">
  <div class="head"><div class="num">✓</div><div>
   <span class="stamp">Posted 2 Dec</span>
