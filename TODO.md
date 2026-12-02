@@ -16,8 +16,7 @@
 4. **Mesa candidate** (COMMENTS.md #3, lavapipe unmasked uniform load): minimal repro on current Mesa. Facts only for Stan; Mesa forbids AI-written comments.
 5. **After #28316 merges:** follow up on the WaveLdsScope debt entry.
 6. **Daily:** re-check for a new AGC failure on `main` (lavapipe).
-7. **Next topic, picked 1 Dec:** upstream issue 27015 (Super Meat Boy 3D compute shader: 13,508 code words become 867,946 SPIR-V words, ~13 ms GPU per frame on an RX 6700 XT; the IR grows ~30x at translation, mostly f16 NaN repair). Same class as 13538, where our tools apply. First: is the program dump attached or reproducible with agc_shader_replay; which open PRs already shrink it (the f16 NaN area has many open PRs, so overlap is the main risk). Findings go here for Stan before any branch.
-   - Checked and skipped: GT7 layered depth (13219) already has two open PRs (24083, 7256). A GTX 1050 baseline-sweep issue is possible from data/ (Stan's call); a Pascal one already exists (Quadro P3200, 26284).
+7. **Current topic (2 Dec): f16 NaN repair elimination, issue 27015.** See SURVEY.md for why and what is in flight. Re-run the survey before the next pick.
 8. **Next topic** after that, when the queue is quiet: an upstream issue where a title fails in AGC or the shader recompiler and the failure can be reproduced in tests here. Check overlap, then write it here for Stan before starting a branch.
 
 Done: #13538 comments 2, 5 (edited) and 8 posted; GTX 1050 kit, PR runs and flake sweeps (data/); fork PR 6.
