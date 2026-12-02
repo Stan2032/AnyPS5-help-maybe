@@ -16,7 +16,7 @@
 4. **Mesa candidate** (COMMENTS.md #3, lavapipe unmasked uniform load): minimal repro on current Mesa. Facts only for Stan; Mesa forbids AI-written comments.
 5. **After #28316 merges:** follow up on the WaveLdsScope debt entry.
 6. **Daily:** re-check for a new AGC failure on `main` (lavapipe).
-7. **Current topic (2 Dec): f16 NaN repair elimination, issue 27015.** See SURVEY.md for why and what is in flight. Re-run the survey before the next pick.
+7. **Current topic (2 Dec): waterfall loops over per-lane T#** (several titles abort on every GPU; two stalled PRs, 6488 and 21776). See SURVEY.md "Most issues fixed in one go". f16 NaN size (27015) is parked: low impact.
 8. **Next topic** after that, when the queue is quiet: an upstream issue where a title fails in AGC or the shader recompiler and the failure can be reproduced in tests here. Check overlap, then write it here for Stan before starting a branch.
 
 Done: #13538 comments 2, 5 (edited) and 8 posted; GTX 1050 kit, PR runs and flake sweeps (data/); fork PR 6.

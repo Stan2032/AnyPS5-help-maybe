@@ -2,6 +2,20 @@
 
 292 open issues; 163 mention a title (PPSA/CUSA). Ranked by activity; checked for open PRs with search/issues. Refresh this before each new pick.
 
+## Most issues fixed in one go (all 292 open issues, 2 Dec)
+Stan's measure: which single fix resolves the most issues at once, among fixes we can do.
+
+| Shared cause | Open issues | Doable by us? |
+|---|---|---|
+| Exports that "need readings from the firmware module" | ~31 (21754-21882, 25862-25866, 26320, 27423, 28498, 28574, 13680, 13682, 15133, 15134) | No: needs Sony firmware modules we don't have |
+| Per-GPU baseline sweep failures | ~20 reports | Mostly already fixed: agc_driver_store_over_untracked (in 14 reports) was fixed by 22764, merged 27 Nov; reports predate it. Many repeats are environment skips |
+| **Waterfall loops over per-lane T# (recompiler aborts "GetImageResource dword 0 is not a valid runtime value")** | **RE4 7345, PPSA01859 28515 (on main 483b81fb5a4), 6191, 15780 (perf fallback); possibly 2715, 7459, 21586** | **Yes: recompiler, testable on lavapipe; GTX 1050 for NVIDIA** |
+| Giant compute shader compile | ~8 | Partly; many PRs in flight |
+| CPU submission cost | ~15 | ~100 PRs in flight |
+| macOS | ~8 | No Mac |
+
+Waterfall status: first landed as f234476b2, reverted in 353094a25 (14 Oct) because agc_driver_waterfall_images failed SPIR-V validation (VUID-StandaloneSpirv-DerivativeGroupQuadsKHR-10151). Two open PRs with the same title, neither merged after weeks: 6488 (Oct) and 21776 (Nov). Next: fetch both (refs/pull/N/head), find why each is stuck (conflicts, the VUID, review), test them against the issue chains (7345 ReadFirstLane over an interpolated-offset load; 28515 ReadLane/FindILsb loop). Help land one; no third competing PR unless both are dead.
+
 ## Ranked by impact (2 Dec)
 Impact = titles affected x severity (stops > wrong output > slow) x GPUs affected. Clusters group issues with one root cause; counts are from issue texts, so they are lower bounds. "Claimed" = open upstream PRs on the mechanism.
 
