@@ -41,9 +41,21 @@ textarea{display:block;width:100%;border:0;margin:0;padding:18px 22px;font:13.5p
 </style>
 <div class="band"><div class="wrap">
 <h1>Comments to post</h1>
-<p class="lead">Nothing to post. Your three #13538 comments are up, and the follow-up has been edited. New comments will appear here when the thread calls for one.</p>
+<p class="lead">One to post: a short request on #28515 for the shader file that would let anyone reproduce PPSA01859's abort without the game. Your #13538 comments are all up.</p>
 
 <div class="queue">
+<section class="ticket" id="c28515">
+ <div class="head"><div class="num">1</div><div>
+  <span class="stamp">Ready · drafted 2 Dec</span>
+  <h2>AnyPS5 #28515: ask for the failing shader request</h2>
+  <p class="where">PPSA01859 still aborts with the waterfall PR #21776 merged on top (tested by the reporter); a collaborator says that PR doesn't cover this case. Nobody has the shader, so nobody can see why. One run with <code>APS5_DUMP_SHADERS=failed</code> captures it.</p>
+ </div></div>
+ <div class="actions"><button class="btn" data-copy="t28515" type="button">Copy text</button><a class="btn ghost" href="https://github.com/boykopovar/AnyPS5/issues/28515" target="_blank" rel="noopener">Open #28515</a><span class="copied" aria-live="polite"></span></div>
+ <ol class="steps"><li>Open the issue and scroll to the end: if someone has already asked for the dump, don't post.</li><li>Copy, paste as a new comment, post.</li></ol>
+ <textarea id="t28515" aria-label="Comment text for #28515">Could you capture the request of the program that fails? One more run with `APS5_DUMP_SHADERS=failed` saves only the requests that fail, as `shader_&lt;address&gt;_failed.req` (here `shader_21703e4e00_failed.req`, or whatever address that run reports). With that file attached (zipped), the recompiler error replays offline with `agc_shader_replay`, without the game, so anyone can see which part of this loop #21776&#x27;s per-lane table match rejects.
+
+AI-assisted: yes.</textarea>
+</section>
 <section class="ticket done" id="c13538d">
  <div class="head"><div class="num">✓</div><div>
   <span class="stamp">Posted 1 Dec</span>

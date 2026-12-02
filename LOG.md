@@ -2,6 +2,11 @@
 
 Newest first. One entry per decision or result. Keep each short.
 
+## 2026-12-02
+- **Survey and impact ranking** (SURVEY.md): 292 open issues. Impact = issues one fix resolves. Waterfall per-lane T# picked; f16 NaN size parked.
+- **W2:** 21776 already has 0-VUID runs on six 32-lane GPUs, so the GTX 1050 run was cancelled. PPSA01859 (28515) still aborts with 21776 merged locally; the collaborator says it is not covered. Drafted COMMENTS.md #9, asking for the failing .req (`APS5_DUMP_SHADERS=failed`); page republished (v15).
+- Corrections: 21776 is not merged upstream (the reporter merged it locally); 6488 is abandoned.
+
 ## 2026-12-01
 - **GTX 1050, fork PR 6 (`APS5_SPIRV_OPT=inline`)** (data/gtx1050-pr6-2026-12-01.txt): build with `ANYPS5_ENABLE_SPIRV_TOOLS=ON`, 640f5e12619 on main 18913472847. Main 18/18 pass, PR 24/24 pass, 0 VUID- in both. The 18 shared tests match, and all 6 `*_inline` tests pass. Only `agc_driver_constant_store_inline` runs on the GPU (readback passed); the other 5 are CPU-side. Correctness only. The default build has SPIR-V Tools off, so its earlier 12/16 runs don't count.
 - **GTX 1050 flake sweeps** (data/gtx1050-flake-sweeps-2026-12-01.txt): 6 more ^agc_ sweeps on main 483b81fb5a4, each 2,357/0/43 with 0 VUID-. depth_plane_sampling_per_use: 1 of 8 parallel sweeps overall, 0 of 41 solo. Dropped unless it recurs. An NVIDIA sweep of 18913472847 was proposed and declined: its 13 commits touch no AGC code.

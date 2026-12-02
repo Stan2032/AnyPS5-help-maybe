@@ -22,18 +22,18 @@ Rewritten 2 Dec at Stan's request: one list for the cloud session (CLOUD) and th
 - **History:** first landed as f234476b2, then reverted in 353094a25 (14 Oct) for VUID-StandaloneSpirv-DerivativeGroupQuadsKHR-10151 in agc_driver_waterfall_images.
 - **Live PR: 21776** (relativespace2K): opened 16 Nov, 35 comments, head d0ac694b301 of 28 Nov, merges clean with main.
   - 6488 is abandoned: head of 19 Oct, conflicts in 8 files.
-- **Gap we can fill:** 21776's execution test (tests/execution/WaterfallImages.cpp, target agc_driver_waterfall_images_tests) skips when the host subgroup has fewer than 32 lanes. Upstream CI's lavapipe has 8, so CI never executes it; the GTX 1050 has 32.
+- **Checked 2 Dec (W2 done):** 21776 is open, not merged, not draft (labels: unblocks title, review queue). MarcZX10 approved on 20 Nov and re-reviewed through 28 Nov with no blocking findings. No maintainer has commented yet. It was already run on 32-lane hardware with 0 VUIDs and no DerivativeGroupQuads: GTX 1050 Ti, RTX 2060, RTX 4060, RTX 5070 Ti, plus RADV on RX 7900 XT and RX 9070 XT. So our GTX 1050 run (old W1) would add nothing: **W1 cancelled.** No title has been run on the branch.
+- **28515 is not covered by 21776:** the reporter merged 21776 onto main locally (836c2a6be4) and PPSA01859 still aborts with the same error. oneandonlydean (collaborator) replied that it "does not cover this case" and kept the issue open. Nobody has the program: there is no dump in the thread.
+- **Why the match might fail:** 21776's MatchLaneTableRead accepts ReadLane/ReadFirstLane over [SelectU32(c, ] CompositeExtract(LoadBufferU32xN) [, other]). The visible part of the 28515 chain has that inner shape (ReadLane(SelectU32(LogicalAnd, CompositeExtractU32x4(LoadBufferU32x4, ...), Phi), FindILsb32(Phi))), so the rejection is probably later (MayHoldDescriptor, the loop-carried Phi, or the long condition). Unproven without the request.
 
 | # | Owner | Step | Done when |
 |---|---|---|---|
-| W1 | PC | Build pull/21776/head (d0ac694b301) merged with current main. Run `ctest -R "waterfall|lane_table|agc_shader_memory|agc_shader_disk_cache" -V` with validation (AGENTS.md env), then the same set on plain main. Record per test: pass, fail or skip; whether the waterfall test actually ran; and every VUID- line, especially DerivativeGroupQuads. | data/gtx1050-pr21776-<date>.txt pushed |
-| W2 | CLOUD | Read the 21776 review thread (web-fetch): what reviewers still ask for, what is unresolved, and whether any 32-lane or NVIDIA result is already there. | Summary in LOG.md |
-| W3 | CLOUD | Check whether 21776's plan covers the 7345 and 28515 chains (7345: ReadFirstLane over a load at an interpolated offset; 28515: a ReadLane/FindILsb loop). Build recompiler tests for those shapes if they can be written without the titles' dumps. | Covered or not covered, with the test |
-| W4 | CLOUD | If W1-W3 give evidence the thread lacks, draft one comment on 21776 for Stan. Otherwise draft nothing. | Draft on the comment page, or "nothing to add" |
+| W3 | Stan | Post COMMENTS.md #9 on 28515, asking for `APS5_DUMP_SHADERS=failed` (the shader_<address>_failed.req file). Re-read the thread first. | Posted, or someone else asked |
+| W4 | CLOUD | When a .req appears on 28515 (or 7345): replay with agc_shader_replay on main and on 21776; find the exact check that rejects it; write the smallest change plus a test; offer it to the 21776 author, or as a follow-up PR if 21776 merges. | Root cause named, with a replay |
+| W5 | CLOUD | Meanwhile, without a dump: build a synthetic program in a recompiler test with the visible 28515 shape (a waterfall loop with s_ff1 / v_readlane and a loop-carried descriptor), and check whether 21776 rejects it. Stop if it turns into guesswork. | Rejected or accepted, with the test |
 
 **Doubts to settle in W:**
-- Is 28515 a waterfall at all? We only have the chain text.
-- Has 21776 already been proven on 32-lane hardware somewhere in its thread?
+- Is 7345 (RE4) covered by 21776? Its body says 7345 is "the shape" it covers, but nobody has run RE4 on the branch.
 - Do the 6191 and 2715 shapes share the mechanism?
 
 ## Next (ranked; re-check each against SURVEY.md before starting)
@@ -63,7 +63,7 @@ Rewritten 2 Dec at Stan's request: one list for the cloud session (CLOUD) and th
 - PC: GTX 1050 ^agc_ only when main changes AGC, shader or Vulkan code.
 
 ## For the PC
-- **W1** above.
+- W1 (GPU run of 21776) cancelled 2 Dec: already covered on GTX 1050 Ti, RTX 2060/4060/5070 Ti in the PR thread.
 - **PR 6 on the GTX 1050** (in progress since 1 Dec).
   - Base: main 18913472847 with 640f5e12619 cherry-picked.
   - Compare both trees in build-spvtools (ANYPS5_ENABLE_SPIRV_TOOLS=ON). The default build has no SPIR-V Tools, so its 12/16-test runs are not a baseline.

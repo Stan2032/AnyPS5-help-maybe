@@ -168,3 +168,14 @@ This is compile time only, on synthetic modules. If someone who has the 0x1ac4 p
 
 AI-assisted: yes.
 ```
+
+## 9. #28515: ask for the failing shader request — READY (drafted 2 Dec)
+https://github.com/boykopovar/AnyPS5/issues/28515
+
+Why it's needed: the reporter tested PR 21776 (merged locally onto main) and PPSA01859 still aborts; oneandonlydean (collaborator) says 21776 "does not cover this case" and keeps the issue open. Nobody has the program, so nobody can see why the lane-table match doesn't take this loop. One run with `APS5_DUMP_SHADERS=failed` gives the file, and `agc_shader_replay` reproduces the error from it without the game. Checked: thread read 2 Dec (3 comments, all 1 Dec; no dump requested or attached); `failed` policy and the `shader_<address>_failed.req` name from ENVIRONMENT.md and ShaderDiagnostics.cpp on main fc294cbbb53. Re-read the thread just before posting: if someone already asked, don't post.
+
+```markdown
+Could you capture the request of the program that fails? One more run with `APS5_DUMP_SHADERS=failed` saves only the requests that fail, as `shader_<address>_failed.req` (here `shader_21703e4e00_failed.req`, or whatever address that run reports). With that file attached (zipped), the recompiler error replays offline with `agc_shader_replay`, without the game, so anyone can see which part of this loop #21776's per-lane table match rejects.
+
+AI-assisted: yes.
+```
