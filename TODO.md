@@ -70,6 +70,7 @@ Rewritten 2 Dec at Stan's request: one list for the cloud session (CLOUD) and th
 - PC: GTX 1050 ^agc_ only when main changes AGC, shader or Vulkan code.
 
 ## For the PC
+- **Fetch three 13538 comments verbatim (2 Dec, quick, no build).** The cloud session cannot read upstream comment bodies. On the PC, unauthenticated: `curl -s https://api.github.com/repos/boykopovar/AnyPS5/issues/comments/<id>` for ids 7332668098 (Tamalero), 7332858725 and 7342346228 (dantdmdarealguy). Save author, created_at and body to data/13538-comments-2026-12-02.md (raw bodies, unedited). They respond to Stan's comments: Tamalero tested the copy_prop reorder on the real 0x1ac4 program; dantdmdarealguy tested PR 5 on the real program.
 - W1 (GPU run of 21776) cancelled 2 Dec: already covered on GTX 1050 Ti, RTX 2060/4060/5070 Ti in the PR thread.
 - **PR 6 on the GTX 1050** (in progress since 1 Dec).
   - Base: main 18913472847 with 640f5e12619 cherry-picked.
