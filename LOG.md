@@ -3,6 +3,10 @@
 Newest first. One entry per decision or result. Keep each short.
 
 ## 2026-12-02
+- **Daily AGC sweep, lavapipe, main b396d834cb0** (`ctest -R '^agc_' -j4`, 2,340 tests, 182 s): 7 failures, all on STATE.md's known list (depth_fewer_samples, flat_aperture_lds_bounds, gcn_multisample_color_fill, image_d16_load, image_filter_mode_three, upload_cache_read_only_flush, write_back_guest_newer). The flaky draw_recipe_data and dumped_constant_capture passed. Nothing new.
+- **13538 thread (via Stan's PDF):** Tamalero ran the reorder on the real 0x1ac4 program: it passes copy_prop_vars, but the growth moves into the post-inline nir_lower_vars_to_ssa (phi builder). dantdmdarealguy: PR 5 changes the real modules about 5%, within noise (6 store sites). Traced which variables are left: return_tmp from nir_inline_functions, plus Private globals (bench mesa/lvssa-trace-main.patch). Not reproduced on synthetic modules (about 3 walk steps per lookup). Stan posted the reply (22:28 UTC). PR 5 description updated.
+- **PR 28469 covers table-image writes:** 28 stores go from 3.28M to 84k words; RADV 2.5-3.2x faster. Stan posted it (~13:46 UTC).
+- **28515:** the reporter captured shader_217207ec00_failed.req but attached no file; Stan asked for the attachment (22:34 UTC).
 - **Survey and impact ranking** (SURVEY.md): 292 open issues. Impact = issues one fix resolves. Waterfall per-lane T# picked; f16 NaN size parked.
 - **W2:** 21776 already has 0-VUID runs on six 32-lane GPUs, so the GTX 1050 run was cancelled. PPSA01859 (28515) still aborts with 21776 merged locally; the collaborator says it is not covered. Drafted COMMENTS.md #9, asking for the failing .req (`APS5_DUMP_SHADERS=failed`); page republished (v15).
 - Corrections: 21776 is not merged upstream (the reporter merged it locally); 6488 is abandoned.
