@@ -2,7 +2,22 @@
 
 292 open issues; 163 mention a title (PPSA/CUSA). Ranked by activity; checked for open PRs with search/issues. Refresh this before each new pick.
 
-## Picked: f16 NaN repair elimination (issue 27015, Super Meat Boy 3D)
+## Ranked by impact (2 Dec)
+Impact = titles affected x severity (stops > wrong output > slow) x GPUs affected. Clusters group issues with one root cause; counts are from issue texts, so they are lower bounds. "Claimed" = open upstream PRs on the mechanism.
+
+| # | Cluster | Titles (issues) | Severity | GPUs | Claimed |
+|---|---|---|---|---|---|
+| 1 | Recompiler cannot resolve an image/buffer descriptor ("GetImageResource dword 0 is not a valid runtime value", T# chains) | RE4 7345, PPSA01859 28515 (on main 483b81fb5a4, 1 Dec), Stray 5879, Ghost of Yotei 2715, 6191, 11469, 7459 | aborts the title | all | ~30 open PRs (16472, 16631, 18106, 18107, 21745, 21763, 26797, 28242, 28483, 6488 ...) |
+| 2 | Giant compute shaders: compile time or memory stops the title | Mafia 12089, Coral Island (12089), FSR4 6118, R&C 13538, Jedi 25019/24525, ProsperoAI 6742; 14160 | stops (watchdog, OOM, device lost) | AMD, NVIDIA, Mesa | many (28469, 24523, 28410, 28414, 20519, 28476, 28296, 24906, 28376, 5925); ours: fork PR 5, 6, Mesa patch |
+| 3 | CPU-side draw/dispatch submission cost | RDR 5345, Stray 24302, GTA V 6754, Guardians 10441, Planet Zoo 17221, A.I.L.A 11205, Code Violet 6257, 7895 and ~10 more | slow (1.7-5 FPS) | all | ~100 open PRs |
+| 4 | GPU sync: label waits, deadlocks | Kena 6558, XPSemu 5437, Demon's Souls 7203, GT7 28461, PPSA38500 27914, Doom 3 8648 | hangs | all | per issue |
+| 5 | Device lost / GPU hang | Ghostrunner, Astro Bot, Onimusha, ReKHCoM, Demon's Souls, Madden, Mafia 28398 | stops | vendor-specific | needs title + hardware |
+| 6 | Unsupported render paths (MSAA, depth, metadata, layered) | ~11 issues, 1-2 titles each | stops | all | many |
+| 7 | f16 NaN repair size (27015) | Super Meat Boy 3D | slow (~13 ms x2) | where the probe emulates | none |
+
+Reading: our earlier pick (row 7) is unclaimed but low impact. Rows 1-3 have the most impact and are crowded, so what we can add there is mostly leverage: tests that show which open PR fixes which failing title, re-measurement, and root causes (as with 13538).
+
+## Earlier pick (now row 7): f16 NaN repair elimination (issue 27015, Super Meat Boy 3D)
 - Two compute programs take ~13 ms GPU each per frame on an RX 6700 XT; one is 13,508 code words, 867,946 SPIR-V words. IR grows ~30x at translation; ~8 IR ops of f16 NaN repair per lane per f16 result (and 0x7fff, ugt 0x7c00, select 0xfe00 / input NaN).
 - Applies on devices whose startup probe reports "f16 to f32 NaN results: emulated".
 - On main, `NanPayloadEliminator` handles only f32 (0x7f800000 patterns); f16 repairs come from Translation/src/FloatInstructions.cpp and ConvertInstructions.cpp. `NanFlagPruner` knows f16 lanes for flags only.
