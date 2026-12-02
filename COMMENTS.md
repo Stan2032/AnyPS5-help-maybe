@@ -230,7 +230,7 @@ On these modules the phi builder stays cheap: about 3 dominator-walk steps per l
 AI-assisted: yes.
 ```
 
-## 12. #28515: please attach the .req file — READY (drafted 2 Dec 22:40 UTC)
+## 12. #28515: please attach the .req file — POSTED 2 Dec by Stan (22:34 UTC)
 https://github.com/boykopovar/AnyPS5/issues/28515
 
 Why it's needed: keksimusmaximus captured `shader_217207ec00_failed.req` (9,788 code words, wave32) and pasted an excerpt plus the error chain, but attached no file, and the replay needs the file. Checked 22:31-22:40 UTC with the page reader: 5 comments, no attachment listed. Re-check that no file is attached before posting; if one is, don't post.
