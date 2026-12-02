@@ -30,7 +30,12 @@ Rewritten 2 Dec at Stan's request: one list for the cloud session (CLOUD) and th
 |---|---|---|---|
 | W3 | Stan | Post COMMENTS.md #9 on 28515, asking for `APS5_DUMP_SHADERS=failed` (the shader_<address>_failed.req file). Re-read the thread first. | **Done 2 Dec 12:22 UTC** |
 | W4 | CLOUD | When a .req appears on 28515 (or 7345): replay with agc_shader_replay on main and on 21776; find the exact check that rejects it; write the smallest change plus a test; offer it to the 21776 author, or as a follow-up PR if 21776 merges. | Root cause named, with a replay |
-| W5 | CLOUD | Meanwhile, without a dump: build a synthetic program in a recompiler test with the visible 28515 shape (a waterfall loop with s_ff1 / v_readlane and a loop-carried descriptor), and check whether 21776 rejects it. Stop if it turns into guesswork. | Rejected or accepted, with the test |
+| W5 | CLOUD | Done 2 Dec: shape read from the full chain in the issue body (below). A synthetic test would be guesswork without the request, so it waits for the .req. | Done |
+
+**28515 shape (from the full chain in the issue body, 2 Dec):**
+- T# dword 0 = ReadLane(SelectU32(c, CompositeExtractU32x4(LoadBufferU32x4(handle, index, imm, imm, pred), imm), Phi), FindILsb32(Phi of ballot masks)).
+- The load's index is loop-carried: a Phi of SelectU32 over ReadConstBuffer (s_buffer_load) at pc 0x113c, 0x1144 and 0x11ac. Their offsets are BitwiseAnd32(ReadLane(X, FindILsb32(mask)), imm), plus an IAdd32 at 0x113c.
+- So this is two-level and bindless-like: a scalar record lookup keyed by one waterfall lane gives an index; a vector load at that index gives the T#; ReadLane makes it uniform. 21776's tests use a lane-varying load offset; this index is uniform per iteration and chained, which is the likely reason it is rejected. Confirm with the .req.
 
 **Doubts to settle in W:**
 - Is 7345 (RE4) covered by 21776? Its body says 7345 is "the shape" it covers, but nobody has run RE4 on the branch.
@@ -41,7 +46,7 @@ Rewritten 2 Dec at Stan's request: one list for the cloud session (CLOUD) and th
    - Issues: Mafia 12089, Coral Island, FSR4 6118, Jedi 25019/24525, R&C 13538 (~8).
    - Many PRs in flight: 28469, 24523, 28410, 28414, 20519, 28476, 24906/28376, 5925.
    - What we add: measure whether those PRs get Mafia-class modules under the timeouts; our Mesa root cause; fork PRs 5 and 6.
-   - First question: does merged 23351 (guest clock held during compute builds) already stop Unreal's watchdog?
+   - Checked 2 Dec: 23351's clock pause is opt-in (`APS5_PAUSE_CLOCK_FOR_PIPELINES=1`) and covers compute builds only. Timed waits keep real time, so Mafia is not fixed by default. Nobody has reported trying it on 12089.
 2. **CLOUD: CPU submission cost** (~15 slow titles). About 100 PRs in flight; only worth it with a measurement nobody has.
 3. **CLOUD: Stan's queue.**
    - After 28235 merges: fork PRs 3 and 4 upstream, then 5 and 6 at his call; PC retests the rebased commits.
@@ -51,7 +56,7 @@ Rewritten 2 Dec at Stan's request: one list for the cloud session (CLOUD) and th
    - Note-loop DontUnroll: 22944 removes the loop.
    - Mesa lavapipe uniform-load candidate (COMMENTS.md #3): facts only; Mesa forbids AI-written comments.
 5. **Not doable here:**
-   - About 31 issues need readings from Sony firmware modules, the largest single cluster.
+   - About 31 issues need readings from Sony firmware modules, the largest single cluster. REVERSE_ENGINEERING.md: work only from firmware you own (your own console's dump). Doable only if Stan has one; asked him 2 Dec.
    - macOS (~8 issues): no Mac.
 
 ## Watch (every CLOUD run)
