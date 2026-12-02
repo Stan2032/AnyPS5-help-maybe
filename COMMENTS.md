@@ -208,7 +208,7 @@ On `main` each table-image store adds about 117k words; with the shared mode-swi
 AI-assisted: yes.
 ```
 
-## 11. #13538: which variables are left after the reorder; PR 5 on the real program — READY (drafted 2 Dec 22:30 UTC)
+## 11. #13538: which variables are left after the reorder; PR 5 on the real program — POSTED 2 Dec by Stan (22:28 UTC)
 https://github.com/boykopovar/AnyPS5/issues/13538
 
 Why it's needed: Tamalero (@Stan2032) wrote "I haven't found out yet which variables those are". We traced it, and we have a tool that answers it on the real program in one run. dantdmdarealguy (@Stan2032) tested PR 5 on the real modules, and acknowledging that it doesn't help this title is the honest close.
@@ -226,6 +226,17 @@ Checked:
 On these modules the phi builder stays cheap: about 3 dominator-walk steps per lookup, growing linearly (7,660, 17,296 and 42,328 steps at 4, 8 and 16 callees). So the runaway you see needs something only the real program has. One candidate: `nir_phi_builder_value_get_block_def` walks up the dominator tree to the nearest definition and caches it in every block it passes. A value with a path that never stores it, or with a phi at an enclosing loop header whose preheader has no definition, walks to the top of the function, so at about a million blocks each such variable costs memory in proportion to the tree depth. [This patch](https://github.com/Stan2032/AnyPS5-help-maybe/blob/bench/compute-shader-cost/bench/compute-shader-cost/mesa/lvssa-trace-main.patch) (`LVSSA_TRACE=1`) prints every variable that pass lowers and the walk steps per call, so one run on 0x1ac4 would show whether it's the `return_tmp`s or the globals, and whether the walks are long.
 
 @dantdmdarealguy thanks, that settles it for this title. The one-lookup change only touches stores, and 0x1ac4 has 6. I've added that to its description.
+
+AI-assisted: yes.
+```
+
+## 12. #28515: please attach the .req file — READY (drafted 2 Dec 22:40 UTC)
+https://github.com/boykopovar/AnyPS5/issues/28515
+
+Why it's needed: keksimusmaximus captured `shader_217207ec00_failed.req` (9,788 code words, wave32) and pasted an excerpt plus the error chain, but attached no file, and the replay needs the file. Checked 22:31-22:40 UTC with the page reader: 5 comments, no attachment listed. Re-check that no file is attached before posting; if one is, don't post.
+
+```markdown
+Thanks! Could you attach `shader_217207ec00_failed.req` itself? GitHub takes it inside a `.zip`. `agc_shader_replay` needs the whole request (the code plus the captured descriptors and memory) to rerun the failing recompile without the game; the excerpt isn't enough to do that.
 
 AI-assisted: yes.
 ```

@@ -41,26 +41,27 @@ textarea{display:block;width:100%;border:0;margin:0;padding:18px 22px;font:13.5p
 </style>
 <div class="band"><div class="wrap">
 <h1>Comments to post</h1>
-<p class="lead">One to post: a reply on #13538 to the two people who @-mentioned you. Your #28469 comment is up.</p>
+<p class="lead">One to post: ask the #28515 reporter to attach the shader file they captured. Your #13538 reply is up.</p>
 
 <div class="queue">
-<section class="ticket" id="c13538e">
+<section class="ticket" id="c28515b">
  <div class="head"><div class="num">1</div><div>
-  <span class="stamp">Ready · thread checked 22:25 UTC</span>
-  <h2>AnyPS5 #13538: reply to Tamalero and dantdmdarealguy</h2>
-  <p class="where">Both @-mentioned you. Tamalero asked which variables are left after your reorder; we traced it (inlining's <code>return_tmp</code>s plus <code>Private</code> globals) and link a patch that answers it on the real shader in one run. And we acknowledge PR 5 doesn't help this title.</p>
+  <span class="stamp">Ready · checked 22:40 UTC</span>
+  <h2>AnyPS5 #28515: please attach the .req file</h2>
+  <p class="where">The reporter captured the failing shader after your request, but pasted only an excerpt, with no file attached. The replay needs the file itself.</p>
  </div></div>
- <div class="actions"><button class="btn" data-copy="t13538e" type="button">Copy text</button><a class="btn ghost" href="https://github.com/boykopovar/AnyPS5/issues/13538" target="_blank" rel="noopener">Open #13538</a><span class="copied" aria-live="polite"></span></div>
- <ol class="steps"><li>I checked the thread at 22:25 UTC: no new comments since the PDF. Copy, paste as a new comment, post.</li></ol>
- <textarea id="t13538e" aria-label="Comment text for #13538">@Tamalero thanks for running it on the real program. On which variables are left: with the reorder, every function&#x27;s own locals are already SSA, so what reaches the post-inline `nir_lower_vars_to_ssa` (the one right after `nir_lower_global_vars_to_local`) is what inlining and that pass create. I traced it on the synthetic table-call modules (Mesa main 2f052e90, navi21 through the drm-shim, reorder on). At 16 callees it lowers 1,537 variables in the inlined main (47,312 blocks):
-- 1,536 `return_tmp`, which `nir_inline_functions` creates, one per inlined call of a value-returning helper, with 1 to 4 stores each;
-- one former `Private` global with 385 stores. AnyPS5 emits the BDA &quot;faulted&quot; flags and the loop guards as `Private`, so no pass before inlining can lower them.
-
-On these modules the phi builder stays cheap: about 3 dominator-walk steps per lookup, growing linearly (7,660, 17,296 and 42,328 steps at 4, 8 and 16 callees). So the runaway you see needs something only the real program has. One candidate: `nir_phi_builder_value_get_block_def` walks up the dominator tree to the nearest definition and caches it in every block it passes. A value with a path that never stores it, or with a phi at an enclosing loop header whose preheader has no definition, walks to the top of the function, so at about a million blocks each such variable costs memory in proportion to the tree depth. [This patch](https://github.com/Stan2032/AnyPS5-help-maybe/blob/bench/compute-shader-cost/bench/compute-shader-cost/mesa/lvssa-trace-main.patch) (`LVSSA_TRACE=1`) prints every variable that pass lowers and the walk steps per call, so one run on 0x1ac4 would show whether it&#x27;s the `return_tmp`s or the globals, and whether the walks are long.
-
-@dantdmdarealguy thanks, that settles it for this title. The one-lookup change only touches stores, and 0x1ac4 has 6. I&#x27;ve added that to its description.
+ <div class="actions"><button class="btn" data-copy="t28515b" type="button">Copy text</button><a class="btn ghost" href="https://github.com/boykopovar/AnyPS5/issues/28515" target="_blank" rel="noopener">Open #28515</a><span class="copied" aria-live="polite"></span></div>
+ <ol class="steps"><li>Glance at the reporter's latest comment: if a <code>.req</code> or <code>.zip</code> is attached after all, don't post; tell me instead and I'll start the replay.</li><li>Otherwise copy, paste as a new comment, post.</li></ol>
+ <textarea id="t28515b" aria-label="Comment text for #28515">Thanks! Could you attach `shader_217207ec00_failed.req` itself? GitHub takes it inside a `.zip`. `agc_shader_replay` needs the whole request (the code plus the captured descriptors and memory) to rerun the failing recompile without the game; the excerpt isn&#x27;t enough to do that.
 
 AI-assisted: yes.</textarea>
+</section>
+<section class="ticket done" id="c13538e">
+ <div class="head"><div class="num">✓</div><div>
+  <span class="stamp">Posted 2 Dec</span>
+  <h2>AnyPS5 #13538: reply to Tamalero and dantdmdarealguy</h2>
+  <p class="where">Up at 22:28 UTC. Watching for Tamalero's run of the trace patch on the real shader.</p>
+ </div></div>
 </section>
 <section class="ticket done" id="c28469">
  <div class="head"><div class="num">✓</div><div>
