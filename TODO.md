@@ -46,6 +46,7 @@ Rewritten 2 Dec at Stan's request: one list for the cloud session (CLOUD) and th
    - Issues: Mafia 12089, Coral Island, FSR4 6118, Jedi 25019/24525, R&C 13538 (~8).
    - Many PRs in flight: 28469, 24523, 28410, 28414, 20519, 28476, 24906/28376, 5925.
    - What we add: measure whether those PRs get Mafia-class modules under the timeouts; our Mesa root cause; fork PRs 5 and 6.
+   - **Measured 2 Dec (data/table-image-stores-2026-12-02.txt):** PR 28469's shared mode-switch functions also cover table-image writes, the 12089 shape. 28 stores: 3,282,437 to 83,623 words. RADV create: 7.1-9.7 s to 2.3-3.2 s; peak 303 to 222 MiB. No copy_prop blow-up. Comment drafted (COMMENTS.md #10). Next: watch 28469 for a Mafia replay or merge; then re-check what's left of 12089 (its 61 later 100-250k-word programs are buffer-load heavy, not table images).
    - Checked 2 Dec: 23351's clock pause is opt-in (`APS5_PAUSE_CLOCK_FOR_PIPELINES=1`) and covers compute builds only. Timed waits keep real time, so Mafia is not fixed by default. Nobody has reported trying it on 12089.
 2. **CLOUD: CPU submission cost** (~15 slow titles). About 100 PRs in flight; only worth it with a measurement nobody has.
 3. **CLOUD: Stan's queue.**
