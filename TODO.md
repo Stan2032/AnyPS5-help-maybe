@@ -64,6 +64,18 @@ Rewritten 2 Dec at Stan's request: one list for the cloud session (CLOUD) and th
 4b. **Homebrew title runs on the PC (proposed 3 Dec; needs Stan's go-ahead and the packages).** Upstream's catalog (`tools/titles.json`, 73 entries) lists freely available homebrew, which `tools/title_run.py` relinks and runs with FPS and shader stats (docs/dev/TRACING.md). No dumps needed. Open issues on catalog titles: VLC PPSA85300 (3), XPSemu PPSA97358 (3), SuperTuxKart PPSA69421 (2), FSR4 Showcase PPSA99011 (6118, compile-time giving up), DOOM PPSA99666 (1). Afterglow PPSA47770 has a 2.5M-word pixel shader (our area). Smoke set: DriftCheck, DOOM, Jelly5, SymphonyStation5, PS5SX2, VLC. First step: find each package's official source (the project's own releases) and check its licence; then the PC session runs `title_run.py --games <dir>` on main.
    - Cloud feasibility (checked 3 Dec): Xvfb and lavapipe are installed, so homebrew can run here in software. Release zips are on GitHub releases, which this session can't download (403). git clones and raw.githubusercontent.com do work, so source is reachable, but building the GPU-heavy ones means cross-building their bundled Mesa/OpenGL stacks (ps5-opengl, PS5_Vulkan): too heavy. Practical path: the PC downloads the GPL release zips and pushes them to a branch the cloud fetches (needs Stan's OK). Titles bundling PS5_Mesa abort on lavapipe (11301) until Mesa merges !45313 (1-bit mesh outputs) and !45970 (empty-exec global loads), both open; build a local lavapipe with both to run them here.
    - Sources: XPSemu ZiZc3/XPSemu (GPL-3.0, bundles PS5_Vulkan RADV); Afterglow DevvNirvana/afterglow (PPSA47770, GPL-3.0, ps5-opengl, the 2.5M-word pixel shader) and HaydenGriffin/afterglow-ps5 (PPSA99481); Jelly5 02dnot/Jelly5 (PPSA99505, GPL-3.0). All build with the public ps5-payload-dev SDK, with no Sony SDK.
+   - **Download list (3 Dec; IDs checked against tools/titles.json; licence from GitHub).** Stan downloads each project's latest release zip from its own Releases page and uploads it here. Priority:
+     1. Afterglow, DevvNirvana/afterglow, PPSA47770.zip, GPL-3.0: the 2.5M-word pixel shader (our area).
+     2. XPSemu, ZiZc3/XPSemu, PPSA97358, GPL-3.0: 3 open issues (5437, 23642, 11301); bundles PS5_Vulkan RADV, so it needs a lavapipe with Mesa !45313 and !45970.
+     3. FSR4 Showcase, BlackBearRevived/ps5-fsr4, PPSA99011, GPL-3.0: 6118 (giant compute builds).
+     4. VLC, ZiZc3/VLC, PPSA85300, GPL-3.0: 3 open issues; smoke set.
+     5. DOOM, lowbit/ps5-doom, PPSA99666.zip, GPL-2.0: linuxdoom on AGC compute; smoke set.
+     6. DriftCheck, felipemelchior/driftcheck5, PPSA98766.zip, GPL-3.0: smoke set (smallest import table).
+     7. SymphonyStation5, TsvetomirGT/SymphonyStation5, PPSA17641.zip, GPL-3.0: smoke set.
+     8. PS5SX2, Swordpdf/PS5SX2, PPSA99203, GPL-3.0: smoke set (most libc imports).
+     9. Jelly5, 02dnot/Jelly5, Jelly5-<version>.zip (folder PPSA99505), GPL-3.0: smoke set.
+     10. SuperTuxKart, Marice/stk-ps5, PPSA69421.zip, GPL-3.0: 2 perf issues.
+     - Left out: vkQuake (mihawk-99/PS5_vkQuake, PPSA99010): no licence in the repo, and it needs id's shareware pak.
 
 ## Watch (every CLOUD run)
 - 28235: no review request (decided 3 Dec). The `review queue` label is automatic: an hourly job labels the oldest 30 PRs that need no author work. 28235 has two approvals and no change requests but isn't labelled yet, probably because of its age, as merges dropped from about 100/day (28 Nov) to 6-9/day (1-2 Dec). Re-check when merges pick up; if it's still not labelled with older PRs cleared, Stan can run `python3 tools/pr_ready.py --explain 28235` (needs an authenticated gh; GraphQL).
