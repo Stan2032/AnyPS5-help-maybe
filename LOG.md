@@ -3,6 +3,7 @@
 Newest first. One entry per decision or result. Keep each short.
 
 ## 2026-12-03
+- **Homebrew in the cloud: assessed.** It would help, with real shareable GPU programs. Running is possible here (Xvfb plus lavapipe), but getting the apps is blocked: GitHub release downloads return 403, and building from source means cross-building their Mesa stacks. 11301 (12 Mesa-bundling homebrew abort on Linux) is two lavapipe bugs (Mesa !45313 and !45970, both open), not AnyPS5's. Our parked lavapipe candidate is Mesa 16728, already filed.
 - **28461 (GT7 garage deadlock: GpuMutex then allocations vs allocations then GpuMutex) is already fixed:** 28465 (oneandonlydean) merged 2 Dec 21:05; the issue waits for the reporter's retest. Nothing for us.
 - **Why merges slowed:** Linux CI tests didn't run on main from 27 Nov to 2 Dec (28555, fixed by 28615), and since 1 Dec almost every merge comes from one collaborator (oneandonlydean). It's maintainer bandwidth, not a code fix.
 - **27015 (Super Meat Boy 3D) closed as not worth pursuing:** the NaN repair is about 7% of the module (the reporter's own correction); the bulk is exact f16-in-f32 FMA emulation on a GPU without VK_KHR_shader_fma. Checked overlap first: no f16 NaN payload work or FAST_F16 exists, and APS5_NAN_SPECULATION already covers packed f16.
