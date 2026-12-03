@@ -346,3 +346,9 @@ Open-PR limit: Stan has 1 open (28235) and none merged, so a second PR would be 
 Branch fix/agc-depth-convert-sticky-bit (local, on main d36a492374d): shader one-liner + debt fragment docs/dev/debt/changes/agc-depth-convert-sticky-bit.md. Stan writes the code comment (CONVENTIONS: debt comments only by a human). PR body is on the page (ticket p28761).
 Checked: d16 main fails on 26.2.6 and Mesa main, change passes on 25.2.8/26.2.6/Mesa main; validation 1.4.363.1 clean; check_conventions and debt_fold --check pass; a comment line passes the checker only with the fragment (tested with temporary commits); no open PR (all 2,274 heads) changes DepthConvert.comp. Thread re-read 12:03 UTC: 2 comments, no linked PRs.
 
+
+## 17. PR 21776 heads-up: why eudaryon's 28515 shader still fails, and two commits on top — DRAFT (waits for: full AGC sweep result; Stan's OK to push topic/shader-lane-table-observed-loads)
+Comment on https://github.com/boykopovar/AnyPS5/pull/21776 (author relativespace2K). Evidence: data/28515-waterfall-lane-tables/.
+
+## 18. 28515 reply to keksimusmaximus (asked Stan to analyze eudaryon's shader) — DRAFT (after 17)
+Comment on https://github.com/boykopovar/AnyPS5/issues/28515. Short: what fails, where, the branch to test on PPSA01859.

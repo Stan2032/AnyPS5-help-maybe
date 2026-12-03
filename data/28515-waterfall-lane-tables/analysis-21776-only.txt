@@ -1,0 +1,13 @@
+ANALYSIS WholeWave32 accepted nonuniform=1
+ANALYSIS PartialWave32 accepted nonuniform=1
+ANALYSIS StaleSkippedWave32 refused: ShaderRecompiler::Recompile: GetImageResource dword 0 is not a valid runtime value;
+ANALYSIS BallotCompareWave32 refused: ShaderRecompiler::Recompile: GetImageResource dword 0 is not a valid runtime value
+ANALYSIS GuardedWave32 accepted nonuniform=1
+ANALYSIS FirstLaneWave32 accepted nonuniform=1
+ANALYSIS Compare64Wave32 accepted nonuniform=1
+ANALYSIS MaskedTableWave32 accepted nonuniform=1
+ANALYSIS StaleWave32 refused: ShaderRecompiler::Recompile: GetImageResource dword 0 is not a valid runtime value; chain:
+ANALYSIS MaskedStaleWave32 refused: ShaderRecompiler::Recompile: GetImageResource dword 0 is not a valid runtime value; 
+ANALYSIS SevenDwordsWave32 refused: ShaderRecompiler::Recompile: GetImageResource dword 0 is not a valid runtime value; 
+ANALYSIS OutsideWave32 refused: ShaderRecompiler::Recompile: GetImageResource dword 0 is not a valid runtime value; chai
+ANALYSIS StoreWave32 refused: ShaderRecompiler::Recompile: GetImageResource dword 0 is not a valid runtime value; chain:

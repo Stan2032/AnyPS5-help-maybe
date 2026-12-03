@@ -1,0 +1,47 @@
+diff --git a/core/libs/prx/libSceAgcDriver/tests/execution/WaterfallImages.cpp b/core/libs/prx/libSceAgcDriver/tests/execution/WaterfallImages.cpp
+index 3170a4fb74b..91d0716423b 100644
+--- a/core/libs/prx/libSceAgcDriver/tests/execution/WaterfallImages.cpp
++++ b/core/libs/prx/libSceAgcDriver/tests/execution/WaterfallImages.cpp
+@@ -4,6 +4,7 @@
+ #include <spirv/unified1/spirv.hpp>
+ #include <algorithm>
+ #include <array>
++#include <cstdlib>
+ #include <cstdio>
+ #include <iostream>
+ #include <span>
+@@ -415,6 +416,34 @@ int main(int argc, char** argv) {
+         Require(argc == 1 || (argc == 2 && std::string_view(argv[1]) == "--masked-invalid-table-only"), "unknown waterfall test argument");
+         const auto device = OpenVulkanTestDevice();
+         if (!device) return VulkanTestSkipped;
++        if (std::getenv("WF_ANALYSIS_ONLY") != nullptr) {
++            const std::vector<std::pair<const char*, std::span<const std::uint32_t>>> programs{
++                {"WholeWave32", WholeWave32}, {"PartialWave32", PartialWave32}, {"StaleSkippedWave32", StaleSkippedWave32}, {"BallotCompareWave32", BallotCompareWave32},
++                {"GuardedWave32", GuardedWave32}, {"FirstLaneWave32", FirstLaneWave32}, {"Compare64Wave32", Compare64Wave32}, {"MaskedTableWave32", MaskedTableWave32},
++                {"StaleWave32", StaleWave32}, {"MaskedStaleWave32", MaskedStaleWave32}, {"SevenDwordsWave32", SevenDwordsWave32}, {"OutsideWave32", OutsideWave32}, {"StoreWave32", StoreWave32}};
++            for (std::uint32_t texture = 0u; texture < Textures; ++texture) {
++                for (std::uint32_t x = 0u; x < textures[texture].size(); ++x) textures[texture][x] = 0x1000u * (texture + 1u) + x;
++            }
++            auto& data = guest[0];
++            for (std::uint32_t key = 0u; key < Records; ++key) {
++                const auto texture = TextureOf(0u, key);
++                data.table[key] = texture == Textures ? std::array<std::uint32_t, 8>{} : Image(texture);
++            }
++            const auto userData = UserData(data, 32u);
++            const std::array regions{MemoryRegion{reinterpret_cast<std::uintptr_t>(&data), std::as_bytes(std::span(&data, 1u))}};
++            for (const auto& [name, code] : programs) {
++                auto request = Request(*device, code, 32u, 32u, userData, regions);
++                request.target.subgroupSize = 32u;
++                try {
++                    auto shader = Recompile(request);
++                    std::printf("ANALYSIS %s accepted nonuniform=%d\n", name, DecoratesNonUniform(shader.spirv.Words()) ? 1 : 0);
++                } catch (const std::exception& error) {
++                    std::string what = error.what();
++                    std::printf("ANALYSIS %s refused: %s\n", name, what.substr(0, 140).c_str());
++                }
++            }
++            return 0;
++        }
+         if (device->Target().subgroupSize < 32u) {
+             std::printf("skipped, the host subgroup has %u lanes and LLVM cannot compile the wave32 emulation\n", device->Target().subgroupSize);
+             return VulkanTestSkipped;
