@@ -23,3 +23,11 @@ Update 3 Dec, ~17:00 UTC:
   21776 alone: the 2 new refused, everything else the same.
 - ^agc_ on 25.2.8 with main d36a492 + 21776 + fix: 2360 tests in 418 s, 9 failures, all known (STATE.md list, depth_fewer_samples, 2 that need the relinker binary). shader_* 16/16.
 - Thread facts: keksimusmaximus's first shader was 0x21703e4e00 (PPSA01859). On 1 Dec, 21776 merged into main 836c2a6 still aborted, and oneandonlydean said "that PR does not cover this case".
+
+Final checks before the push (3 Dec, ~17:40 UTC; Stan said "OK to push ... if it's empirically truly ready"):
+- Tidy-up: LaneBitWord returns IrValue* (no const_cast) and is computed once. -Wall -Wextra -Wshadow shows 0 warnings in ResourceTracker.cpp (the 36 are in existing headers).
+- Each change alone (14 cases, analysis for a 32-lane target): StaleSkippedWave32 needs the prover, BallotCompareWave32 needs the lane-bit equalities. Everything else, PartialWave64 included, is unchanged. The 5 refusal cases stay refused in every variant.
+- Execution: with the subgroup gate lowered, agc_driver_waterfall_images passes on lavapipe at 8 lanes (LP_NATIVE_VECTOR_WIDTH=256) and at 16 (512), with the validation layer and 0 VUID. On 21776 alone it fails at StaleSkippedWave32. Wave32 runs dispatch min(32, subgroup) lanes, so lanes 7 and 15 are the skipped ones. PartialWave64 skips below 32 lanes.
+- Final code: 173 tests matching table/descriptor/waterfall/lane/shader-memory pass. The .req still passes analysis, and --prepare gives 1,834,616 words.
+- Pushed topic/shader-lane-table-observed-loads 907e602 (a56d3280d32 fix, 907e602e9c5 tests, both on d0ac694). Fork draft PR 8.
+- Threads re-read before handover: no news on 28515 or 21776 (head d0ac694), and 28235 is still open.

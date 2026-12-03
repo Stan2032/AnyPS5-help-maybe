@@ -89,7 +89,7 @@ Rewritten 2 Dec at Stan's request: one list for the cloud session (CLOUD) and th
 - PC: GTX 1050 ^agc_ only when main changes AGC, shader or Vulkan code.
 
 ## For the PC
-- **W6 (3 Dec): run the waterfall image test on the GTX 1050** for the 28515 follow-up. Branch `topic/shader-lane-table-observed-loads` (on the fork once Stan OKs the push): 21776's head d0ac694 plus two commits. Build `agc_driver_waterfall_images_tests` and run `ctest -R '^agc_driver_waterfall_images$' -V` with the AGENTS.md validation env (layer >= 1.4.335). Expect "waterfall image tests passed", including the two new cases (skipped lanes keep a T#; v_cmp mask compares), and no VUID. Also run it on 21776's head d0ac694 alone: the two new cases should fail there. Lavapipe here has 8-lane subgroups, so the test skips. Report to data/28515-waterfall-lane-tables/.
+- **W6 (3 Dec): run the waterfall image test on the GTX 1050** for the 28515 follow-up. Branch `topic/shader-lane-table-observed-loads` (on the fork, 907e602; fork draft PR 8): 21776's head d0ac694 plus two commits. Build `agc_driver_waterfall_images_tests` and run `ctest -R '^agc_driver_waterfall_images$' -V` with the AGENTS.md validation env (layer >= 1.4.335). Expect "waterfall image tests passed", including the two new cases (skipped lanes keep a T#; v_cmp mask compares), and no VUID. Also run it on 21776's head d0ac694 alone: the two new cases should fail there. Lavapipe here has 8-lane subgroups, so the test skips. Report to data/28515-waterfall-lane-tables/.
 - Fetch of three 13538 comments: cancelled 2 Dec; Stan supplied the page as a PDF.
 - W1 (GPU run of 21776) cancelled 2 Dec: already covered on GTX 1050 Ti, RTX 2060/4060/5070 Ti in the PR thread.
 - **PR 6 on the GTX 1050** (in progress since 1 Dec).

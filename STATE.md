@@ -23,6 +23,7 @@
 | 2 | topic/shader-flat-lds-wave-order | Closed, superseded by #28316 |
 | 6 | topic/shader-spirv-opt-inline | Opt-in inline mode for Mesa drivers; Stan's call, after #5 |
 | 7 | fix/agc-depth-convert-sticky-bit (ebc4d36d2a8) | The roundedShift fix the maintainer asked for on 28761: Stan opens it upstream once 28235 merges (maintainer: "please open it yourself once #28235 is merged"). Pushed 3 Dec after Stan posted the reply linking it. |
+| 8 | topic/shader-lane-table-observed-loads (907e602e9c5) | Two commits on upstream PR 21776's head d0ac694 for the 28515 shader (PPSA01859). Offered to 21776's author (COMMENTS 17), or a follow-up after 21776 merges. Pushed with Stan's OK, 3 Dec. |
 
 ## Other branches
 - `topic/shader-spirv-opt-inline` (640f5e12619): opt-in `APS5_SPIRV_OPT=inline`, fork draft PR 6 (pushed with Stan's OK, 2026-12-01). Upstream only on his call, after the queue.
