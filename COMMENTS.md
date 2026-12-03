@@ -180,7 +180,7 @@ Could you capture the request of the program that fails? One more run with `APS5
 AI-assisted: yes.
 ```
 
-## 10. PR 28469: the write side and RADV compile time — POSTED 2 Dec by Stan (~13:46 UTC; newest comment on the PR when checked)
+## 10. PR 28469: the write side and RADV compile time — POSTED 2 Dec by Stan (issuecomment-7347430848) (~13:46 UTC; newest comment on the PR when checked)
 https://github.com/boykopovar/AnyPS5/pull/28469
 
 Why it's needed: 28469's body measures table-image reads on an RTX 5090. JJenkx wrote "Not measured: RADV pipeline compile time", and AMD is "Not measured". Writes are the shape of 12089 (Mafia: 1.36M pre-optimizer words from 28 table-image writes); only CodeRabbit linked it. Our data covers both gaps and checks the one risk we know from 13538: RADV inlining the new DontInline functions into a copy_prop_vars blow-up. It doesn't happen at this size.
@@ -208,7 +208,7 @@ On `main` each table-image store adds about 117k words; with the shared mode-swi
 AI-assisted: yes.
 ```
 
-## 11. #13538: which variables are left after the reorder; PR 5 on the real program — POSTED 2 Dec by Stan (22:28 UTC)
+## 11. #13538: which variables are left after the reorder; PR 5 on the real program — POSTED 2 Dec by Stan (issuecomment-7360743247) (22:28 UTC)
 https://github.com/boykopovar/AnyPS5/issues/13538
 
 Why it's needed: Tamalero (@Stan2032) wrote "I haven't found out yet which variables those are". We traced it, and we have a tool that answers it on the real program in one run. dantdmdarealguy (@Stan2032) tested PR 5 on the real modules, and acknowledging that it doesn't help this title is the honest close.
@@ -241,7 +241,7 @@ Thanks! Could you attach `shader_217207ec00_failed.req` itself? GitHub takes it 
 AI-assisted: yes.
 ```
 
-## 13. PR 28476: RADV numbers for the per-build estimate — POSTED 3 Dec by Stan (00:43 UTC, the corrected version)
+## 13. PR 28476: RADV numbers for the per-build estimate — POSTED 3 Dec by Stan (issuecomment-7363520105) (00:43 UTC, the corrected version)
 https://github.com/boykopovar/AnyPS5/pull/28476
 
 Why it's needed: the description says "Intel's and RADV's compilers are not measured" and keeps the NVIDIA-calibrated estimate (128 MiB + 576 bytes per SPIR-V byte). Nobody in the thread has posted RADV numbers. Ours show RADV memory doesn't follow size in either direction, and the concrete risk is under-estimated builds admitted together on Linux.
