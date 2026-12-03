@@ -53,7 +53,7 @@ Rewritten 2 Dec at Stan's request: one list for the cloud session (CLOUD) and th
    - After 28235 merges: fork PRs 3 and 4 upstream, then 5 and 6 at his call; PC retests the rebased commits.
    - After 28316 merges: the WaveLdsScope debt follow-up.
 4. **Parked, low impact:**
-   - f16 NaN repair size (27015): one title, slow only, unclaimed.
+   - f16 NaN repair size (27015): closed 3 Dec, not worth it. The reporter corrected on 25 Nov that the NaN repair is only about 7% of the module (867,946 to 805,807 words without it), while about 75% of the IR is f16 ALU emulated in f32, because that GPU lacks VK_KHR_shader_fma (exact FMA emulation; 15343 covers the native path). NaN speculation (`APS5_NAN_SPECULATION`, opt-in) already skips packed-f16 repairs, and an f16 NanPayloadEliminator would remove even less: the f32 one removed 66 of 1,361 selects in its tests, since stores observe payloads.
    - Note-loop DontUnroll: 22944 removes the loop.
    - Mesa lavapipe uniform-load candidate (COMMENTS.md #3): facts only; Mesa forbids AI-written comments.
 5. **Not doable here:**

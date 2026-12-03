@@ -3,6 +3,7 @@
 Newest first. One entry per decision or result. Keep each short.
 
 ## 2026-12-03
+- **27015 (Super Meat Boy 3D) closed as not worth pursuing:** the NaN repair is about 7% of the module (the reporter's own correction); the bulk is exact f16-in-f32 FMA emulation on a GPU without VK_KHR_shader_fma. Checked overlap first: no f16 NaN payload work or FAST_F16 exists, and APS5_NAN_SPECULATION already covers packed f16.
 - **Upstream merges slowed:** 108, 71 and 61 a day (28-30 Nov), then 9 (1 Dec) and 6 (2 Dec). No announcement found. 28235: no review request; the review queue is automatic (TODO Watch).
 - **PR 6 description:** added the GTX 1050 inline-mode result (24/24, 0 VUID; only 1 of the 6 runs a shader on the GPU) and Tamalero's October result that the fully inlined real 0x1ac4 program is about 29M words and ran out of memory (25.2.8, before !46213).
 - **Post-inline runaway not reproduced synthetically** (bench README, mesa/gen4.py). With the reorder: up to 2,010 value-returning calls, 200 levels of nesting, an enclosing loop and 16 Private globals stored in every diamond stay linear (about 1 to 1.5 walk steps per lookup; 1.36 s and 219 MiB at most). Waiting for Tamalero's trace on the real program.
