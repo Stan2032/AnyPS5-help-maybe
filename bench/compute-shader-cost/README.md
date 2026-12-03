@@ -88,3 +88,16 @@ First used for [Stan2032/AnyPS5-help-maybe#5](https://github.com/Stan2032/AnyPS5
 | 16 | 1,537 | 47,312 | 14,814 | 42,328 | 55.3 s, 2,588 MiB |
 
 At 16 callees the leftovers are 1,536 `return_tmp` (created by `nir_inline_functions`, one per inlined call of a value-returning helper; 1 to 4 stores each) and one former `Private` global (385 stores). The walks stay at about 3 steps per lookup, so on these modules this pass is cheap; the real 0x1ac4 program's runaway in it is not reproduced here.
+
+### Shapes that do not reproduce the post-inline runaway (3 Dec)
+
+`mesa/gen4.py D K CALLEVERY LOOP [PRIV]` writes a nested-if shader in the style of the Mesa 16737 generators: D levels with K diamonds each, a `DontInline` uint(uint) helper with an early return called in every CALLEVERY-th diamond, an optional run-time loop around the nest, and PRIV `Private` variables stored in every diamond and read at the end. Results on Mesa main 2f052e90 + `RADV_SSA_BEFORE_INLINE=1` + `LVSSA_TRACE=1`, navi21 drm-shim, post-inline `nir_lower_vars_to_ssa`:
+
+| D, K, calls, loop, Private | blocks | lookups | walk steps | create, peak |
+|---|---|---|---|---|
+| 100, 10, 1,010, no, 0 | 6,361 | 3,030 | 3,030 | 113 ms, 40 MiB |
+| 100, 10, 1,010, yes, 0 | 6,366 | 3,030 | 3,030 | 135 ms, 40 MiB |
+| 100, 10, 1,010, yes, 16 | 6,366 | 38,598 | 58,022 | 442 ms, 85 MiB |
+| 200, 10, 2,010, yes, 16 | 12,666 | 76,798 | 115,422 | 1.36 s, 219 MiB |
+
+So many `return_tmp`s, deep nesting, an enclosing loop and `Private` globals written everywhere all stay linear and cheap. The real 0x1ac4 runaway (Tamalero, 13538) needs something these lack; `lvssa-trace-main.patch` on the real program would show it.
