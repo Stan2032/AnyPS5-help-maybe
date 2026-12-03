@@ -46,12 +46,12 @@ textarea{display:block;width:100%;border:0;margin:0;padding:18px 22px;font:13.5p
 <div class="queue">
 <section class="ticket" id="c28476">
  <div class="head"><div class="num">1</div><div>
-  <span class="stamp">Ready · drafted 3 Dec</span>
+  <span class="stamp">Ready · thread checked 00:34 UTC 3 Dec</span>
   <h2>AnyPS5 PR #28476: RADV numbers for its compile-memory estimate</h2>
   <p class="where">The PR limits background shader compiles by estimated memory, calibrated on NVIDIA, and says RADV is "not measured". Ours: on RADV the estimate is 11× too low for the #13538 shader shape and 29× too high for table-image shaders, so on Linux it could admit several builds that together use far more memory than estimated.</p>
  </div></div>
  <div class="actions"><button class="btn" data-copy="t28476" type="button">Copy text</button><a class="btn ghost" href="https://github.com/boykopovar/AnyPS5/pull/28476" target="_blank" rel="noopener">Open #28476</a><span class="copied" aria-live="polite"></span></div>
- <ol class="steps"><li>I'll re-check the thread just before you post; tell me when you're about to.</li><li>Copy, paste as a new comment, post.</li></ol>
+ <ol class="steps"><li>I checked the thread at 00:34 UTC on 3 Dec: 7 comments, none with RADV numbers. If you post much later, tell me and I'll re-check first.</li><li>Copy, paste as a new comment, post.</li></ol>
  <textarea id="t28476" aria-label="Comment text for PR #28476">The description lists RADV as not measured, so here are RADV numbers, compile only: Mesa main 2f052e90 as navi21 through Mesa&#x27;s amdgpu drm-shim, one build per process, peak RSS growth against this PR&#x27;s estimate of 128 MiB + 576 bytes per SPIR-V byte.
 
 | module | SPIR-V words | RADV peak growth | estimate |
