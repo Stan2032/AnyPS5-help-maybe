@@ -353,6 +353,6 @@ Comment on https://github.com/boykopovar/AnyPS5/pull/21776 (author relativespace
 ## 18. 28515 reply — POSTED 3 Dec by Stan (issuecomment-7387160360; links the discussion comment and the branch). Was READY after 17 (page ticket c28515c; Stan inserts the link to his 21776 comment). Thread re-read ~16:50 UTC 3 Dec.
 Comment on https://github.com/boykopovar/AnyPS5/issues/28515. Short: what fails, where, the branch to test on PPSA01859.
 
-## 19. Discussion 21176 reply under 17: the Watch Dogs e001c80100 replay, plus "this PR" = 21776 — READY (page ticket c21176r)
-## 20. PR 21776 one-line pointer to 17 for its reviewers — OPTIONAL (page ticket p21776)
+## 19. Discussion 21176 Watch Dogs follow-up — POSTED 3 Dec by Stan (top-level, discussioncomment-20115874)
+## 20. PR 21776 pointer — POSTED 3 Dec by Stan (issuecomment-7387599712)
 
