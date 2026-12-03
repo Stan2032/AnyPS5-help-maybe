@@ -317,7 +317,7 @@ Separately, `agc_driver_texture_sparse_levels` is skipped on 25.2.8 but fails on
 AI-assisted: yes.
 ```
 
-## 15. #28761 follow-up: d16_depth_copy is a lavapipe miscompile, not allowed flushing — POSTED 3 Dec by Stan. Reply from oneandonlydean (collaborator): send the small roundedShift PR, with a short comment at that line so nobody simplifies it back; the five f64 tests stay tracked in the issue (read via web-fetch summary, 3 Dec ~12:10 UTC)
+## 15. #28761 follow-up: d16_depth_copy is a lavapipe miscompile, not allowed flushing — POSTED 3 Dec by Stan. Reply from oneandonlydean (collaborator): send the small roundedShift PR, with a short comment at that line so nobody simplifies it back; the five f64 tests stay tracked in the issue (web-fetch, re-read 3 Dec 12:03 UTC; exact phrase: "A short comment at that line saying it works around the llvmpipe fold would help")
 Comment on https://github.com/boykopovar/AnyPS5/issues/28761
 
 Why it's needed: the issue says the spec allows all six failures. That's wrong for `agc_driver_d16_depth_copy`: lavapipe miscompiles AnyPS5's integer code there, and a one-line change avoids it. Evidence: data/lavapipe-daz-miscompile/.
@@ -340,3 +340,8 @@ Correction for `agc_driver_d16_depth_copy`: this one isn't the allowed flushing 
 
 AI-assisted: yes.
 ```
+
+## 16. AnyPS5 PR: the roundedShift fix the maintainer asked for on 28761 — WAITING for Stan's comment line and push OK
+Branch fix/agc-depth-convert-sticky-bit (local, on main d36a492374d): shader one-liner + debt fragment docs/dev/debt/changes/agc-depth-convert-sticky-bit.md. Stan writes the code comment (CONVENTIONS: debt comments only by a human). PR body is on the page (ticket p28761).
+Checked: d16 main fails on 26.2.6 and Mesa main, change passes on 25.2.8/26.2.6/Mesa main; validation 1.4.363.1 clean; check_conventions and debt_fold --check pass; a comment line passes the checker only with the fragment (tested with temporary commits); no open PR (all 2,274 heads) changes DepthConvert.comp. Thread re-read 12:03 UTC: 2 comments, no linked PRs.
+
