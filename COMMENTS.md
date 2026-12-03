@@ -325,7 +325,7 @@ Checked:
 - Standalone shader: 25.2.8 gives 0x8101, 26.2.6 gives 0x8100, and 26.2.6 with the attribute gives 0x8101.
 - The AnyPS5 test with the shader cache off: it fails on 26.2.6 and passes with the attribute. The five f64 tests still fail with the attribute.
 - Mesa main 3305d8e9d (3 Dec) is unchanged. The GitLab API search found no matching Mesa issue or MR.
-- Live thread re-read 3 Dec at about 11:40 UTC: no comments and no linked PRs.
+- Live thread re-read 3 Dec at about 11:24 UTC: no comments and no linked PRs.
 - Still to check before posting: the workaround in the full test on 25.2.8, 26.2.6 and main.
 
 ```markdown
