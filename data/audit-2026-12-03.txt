@@ -44,3 +44,5 @@ debt_fold --check: rc 0
 Mesa main ec0875f62 (68 commits past c44576a80): no change in gallivm/llvmpipe; lp_cs_tpool.c still sets DAZ; no denormal-fp-math in gallivm. Patch still applies (lp_bld_passmgr.c unchanged).
 
 Verdict: every claim stands on the new main. main alone still fails both captures and d16 (26.2.6, Mesa main). PR 7 still fixes d16 on all three. PR 8 still gets the 28515 capture through analysis and prepare (1,834,616 words), still not Watch Dogs, and every test case gives the same result.
+
+Mesa GitLab search (issues and MRs created after 25 Nov; denormal-fp-math, llvmpipe denorm, lavapipe DAZ, FTZ llvmpipe): no results. The control query (llvmpipe MRs since 1 Nov) returns results, so the search works. The #28761 claim "no Mesa issue or MR" still holds.
