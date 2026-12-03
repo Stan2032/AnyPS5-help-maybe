@@ -14,3 +14,12 @@ Patch on top of 21776 (on-top-of-21776-tracker.diff):
 Result: resource analysis passes; with --prepare the whole shader prepares (1,834,616 SPIR-V words). A full Recompile in replay stops in EvaluateRuntimeSources because a _failed.req holds only the memory read before the original failure (Dispatch.cpp dumps shaderMemory->Regions()). Only a run of the game can check the capture and materialize path.
 Tests (on-top-of-21776-tests.diff): StaleSkippedWave32 (PartialWave32 plus the user-data T# in v2..v9 of skipped lanes) and BallotCompareWave32 (PartialWave32 with v_cmp_e64 + s_and_b32 + s_and_saveexec). 21776's StaleWave32 and MaskedStaleWave32 must stay refused.
 Same shape is reported in 7345 (RE4), 2715 (Ghost of Yotei), 6191 (search hits; not replayed).
+
+Update 3 Dec, ~17:00 UTC:
+- GCN of both loops (llvm-mc gfx1030 on the code): s_ff1, v_readlane x8, v_cmp_eq_u32_sdwa into SGPRs, s_cselect, s_and_b32 chain, s_and_saveexec_b32, image_sample_l. The machine code is the same shape in both loops. The difference is in AnyPS5's IR: loop 1's observing condition folds to LogicalAnd/IEqual, while loop 2's stays as a lane bit of the mask.
+- Branch topic/shader-lane-table-observed-loads (local, in worktree /home/user/wt-28515) is 21776's head d0ac694 plus bf86b678752 (fix) and b1dc34761b5 (tests). Its ResourceTracker.cpp and WaterfallImages.cpp are identical to the tested ones. check_conventions passes. Not pushed (needs Stan's OK).
+- Analysis-only check (analysis-only-harness.diff; every WaterfallImages case recompiled for a 32-lane target on lavapipe, because lavapipe here has 8-lane subgroups and the test skips):
+  with the fix: 8 positive + 2 new accepted (NonUniform); StaleWave32, MaskedStaleWave32, SevenDwords, Outside, Store refused.
+  21776 alone: the 2 new refused, everything else the same.
+- ^agc_ on 25.2.8 with main d36a492 + 21776 + fix: 2360 tests in 418 s, 9 failures, all known (STATE.md list, depth_fewer_samples, 2 that need the relinker binary). shader_* 16/16.
+- Thread facts: keksimusmaximus's first shader was 0x21703e4e00 (PPSA01859). On 1 Dec, 21776 merged into main 836c2a6 still aborted, and oneandonlydean said "that PR does not cover this case".

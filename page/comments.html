@@ -41,11 +41,57 @@ textarea{display:block;width:100%;border:0;margin:0;padding:18px 22px;font:13.5p
 </style>
 <div class="band"><div class="wrap">
 <h1>Comments to post</h1>
-<p class="lead">Nothing to post now. When 28235 is merged, open the roundedShift PR (ticket 1); the maintainer asked you to open it yourself then.</p>
+<p class="lead">Two comments for the #28515 shader, which need your OK to push a branch first. The roundedShift PR (ticket 3) waits for 28235 to merge.</p>
 
 <div class="queue">
-<section class="ticket own" id="p28761">
+<section class="ticket" id="c21776">
  <div class="head"><div class="num">1</div><div>
+  <span class="stamp">Needs your OK to push first</span>
+  <h2>AnyPS5 PR #21776: why the 28515 shader still fails, with two commits on top</h2>
+  <p class="where">A comment for the author of the per-lane T# waterfall PR. It is in the review queue with approvals. keksimusmaximus asked you on #28515 to analyse eudaryon&#x27;s shader; this is the technical half.</p>
+ </div></div>
+ <ol class="steps"><li>Tell me &ldquo;OK to push topic/shader-lane-table-observed-loads&rdquo;. It is 21776&#x27;s head plus my two commits, and the link in the text needs it.</li><li>After I confirm the push, post this on PR #21776.</li></ol>
+ <div class="actions"><button class="btn" data-copy="t21776">Copy text</button><a class="btn ghost" href="Open PR" target="_blank" rel="noopener">@relativespace2K a data point from #28515: eudaryon's `shader_217207ec00_failed.req` (PPSA01859) still fails with this PR merged into main d36a492, with the same `GetImageResource dword 0 is not a valid runtime value`. The shader has two waterfall loops of the kind this PR targets: a per-lane T# loaded with `buffer_load_dwordx4 ... idxen`, then `s_ff1` + `v_readlane_b32`, `v_cmp_eq_u32` per dword, `s_and_b32`, `s_and_saveexec_b32` and `image_sample_l`. They stop at two checks:
+
+1. pc 0x14e4: `TryMakeLaneTableColumn` returns at `MayHoldDescriptor(others)`. The T# VGPRs of lanes that skipped the load hold loop-carried values, but those lanes never reach the sample: the image's observing condition implies the load predicate through the loop phi and the ballot of that predicate.
+2. pc 0x166c: in the IR the observing condition stays a lane bit of the combined `s_and_b32` mask, so `ImpliedEqualities` (LogicalAnd/IEqual only) finds no equality and `FoldWaterfallDescriptors` skips the image.
+
+Two commits on top of your head d0ac694 handle both: https://github.com/Stan2032/AnyPS5-help-maybe/tree/topic/shader-lane-table-observed-loads
+- The `MayHoldDescriptor` refusal is skipped only when a wave32 proof shows that the observing condition implies the load predicate. The proof goes through LogicalAnd, lane-bit tests, `BitwiseAnd32` masks, word 0 of `Ballot`, and loop phis by induction, with the predicate dominating the phi. Failures are memoized, and the search is capped at 16384 steps.
+- `ImpliedEqualities` follows lane-bit tests through ballot masks (wave32).
+- Two new `WaterfallImages` cases: skipped lanes keeping a T# in the VGPRs (`StaleSkippedWave32`), and `v_cmp` mask compares (`BallotCompareWave32`). `StaleWave32`, `MaskedStaleWave32`, `SevenDwordsWave32`, `OutsideWave32` and `StoreWave32` stay refused.
+
+With them, the request passes resource analysis and `--prepare` builds the whole shader. A full replay needs memory that the `_failed.req` doesn't hold.
+
+Tested: I recompiled every `WaterfallImages` case for a 32-lane target on lavapipe. Lavapipe here has 8-lane subgroups, so the test itself skips. Without the commits the two new cases are refused; with them they are accepted, and the other cases don't change. A full `^agc_` run on lavapipe 25.2.8 shows no new failures. Not run on a GPU or on the title yet.
+
+You're welcome to take them into this PR, or I can open them as a follow-up once it merges.
+
+AI-assisted: yes.</a><span class="copied"></span></div>
+ <textarea id="t21776" readonly>https://github.com/boykopovar/AnyPS5/pull/21776</textarea>
+ <p class="note">Verified: replays on main and with each PR, the 13 waterfall cases with and without the commits, and the full lavapipe suite. Not verified: a GPU run (W6 for the PC) and the title.</p>
+</section>
+<section class="ticket" id="c28515c">
+ <div class="head"><div class="num">2</div><div>
+  <span class="stamp">After 1</span>
+  <h2>AnyPS5 #28515: reply to keksimusmaximus about eudaryon&#x27;s shader</h2>
+  <p class="where">They asked you: &ldquo;Please use the shader which @eudaryon attached for analysis&rdquo;. I re-read the thread at 16:50 UTC on 3 Dec.</p>
+ </div></div>
+ <ol class="steps"><li>Post ticket 1 first, then copy that comment&#x27;s link (the timestamp next to your name).</li><li>Replace LINK-TO-YOUR-21776-COMMENT with it and post this on #28515.</li></ol>
+ <div class="actions"><button class="btn" data-copy="t28515c">Copy text</button><a class="btn ghost" href="Open issue" target="_blank" rel="noopener">Replayed @eudaryon's `shader_217207ec00_failed.req` with `agc_shader_replay`. main d36a492 stops with the same error, and so does main with #28773, #21745 or #21776 merged in.
+
+The shader runs two waterfall loops over a T# each lane loads with `buffer_load_dwordx4 ... idxen`. #21776 adds support for that, but refuses both loops at two checks. Details, and two commits on top of #21776, are here: LINK-TO-YOUR-21776-COMMENT
+With them, the request passes resource analysis and the whole shader prepares. A `_failed.req` only holds the memory read before the failure, so the rest needs a run of PPSA01859.
+
+To test it on the title, merge this branch into main (it is #21776 plus the two commits): https://github.com/Stan2032/AnyPS5-help-maybe/tree/topic/shader-lane-table-observed-loads
+That would also show whether 0x21703e4e00 from your first report gets through.
+
+AI-assisted: yes.</a><span class="copied"></span></div>
+ <textarea id="t28515c" readonly>https://github.com/boykopovar/AnyPS5/issues/28515</textarea>
+ <p class="note">It asks them to test the branch on PPSA01859. You have no copy of the title, so their run is the real check.</p>
+</section>
+<section class="ticket own" id="p28761">
+ <div class="head"><div class="num">3</div><div>
   <span class="stamp">Reply posted; PR after 28235 merges</span>
   <h2>AnyPS5: the small roundedShift PR the maintainer asked for on #28761</h2>
   <p class="where">I re-read the thread at 12:03 UTC: two comments (yours and the maintainer&#x27;s), no linked PRs. Branch fix/agc-depth-convert-sticky-bit is ready locally on current main and not pushed. It has the one-line shader change and a debt entry. Upstream accepts a code comment only together with a debt entry, and its rules say debt comments are written by a human, so the comment line is yours.</p>
