@@ -13,7 +13,7 @@
 - **Mesa 16737** (Tamalero's report, gitlab.freedesktop.org): hakzsam asked for a re-test of main on Dec 1. Stan will not post on GitLab. Read it with the saved token: `curl https://gitlab.freedesktop.org/api/v4/projects/mesa%2Fmesa/issues/16737/notes?sort=desc`. Previously: The newest comment is gccody's, Nov 30: on an RTX 3080, the 0x1ac4 compile had not returned after 8 min, so NVIDIA is slow on it too.
 - **#28200**: closed. The reporter confirmed that #28163 fixed it. Nothing left to do.
 
-## Fork PRs (Stan2032/AnyPS5-help-maybe), all drafts
+## Fork PRs (Stan2032/AnyPS5-help-maybe), all drafts. Fork main = upstream c1601e56d53 (synced 3 Dec ~23:00 UTC); all branches merge clean with it (data/audit-2026-12-03.txt)
 | # | Branch | Upstream plan |
 |---|---|---|
 | 1 | ccr-a0f6b9a2-wgezat | Is #28235 |

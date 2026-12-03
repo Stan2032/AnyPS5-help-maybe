@@ -46,3 +46,8 @@ Mesa main ec0875f62 (68 commits past c44576a80): no change in gallivm/llvmpipe; 
 Verdict: every claim stands on the new main. main alone still fails both captures and d16 (26.2.6, Mesa main). PR 7 still fixes d16 on all three. PR 8 still gets the 28515 capture through analysis and prepare (1,834,616 words), still not Watch Dogs, and every test case gives the same result.
 
 Mesa GitLab search (issues and MRs created after 25 Nov; denormal-fp-math, llvmpipe denorm, lavapipe DAZ, FTZ llvmpipe): no results. The control query (llvmpipe MRs since 1 Nov) returns results, so the search works. The #28761 claim "no Mesa issue or MR" still holds.
+
+Sync (3 Dec ~23:00 UTC): fork main fast-forwarded 18913472847 -> c1601e56d53 (it was 583 behind, 0 ahead). Notes branch in sync. fix/agc-depth-convert-sticky-bit and topic/shader-lane-table-observed-loads: local == remote.
+Fork PRs 3-6 on the new main: each branch merges clean with c1601e5. PRs 3+4+5 merged together onto c1601e5: the four test executables (agc_driver_graphics/register_key/recorder/bda_device) run 220 tests; 100% pass (12 device-limit skips: dmabuf/udmabuf and similar), validation layer loaded 151 times, 0 VUID.
+PR 6 (topic/shader-spirv-opt-inline): its tests need ANYPS5_ENABLE_SPIRV_TOOLS=ON; building in the main checkout's build-spvt (branch audit/main-pr6).
+Process note: two runs were discarded because ninja stopped on an unknown target and the old binaries ran (waterfall test on main, agc_spirv_optimizer_tests in a non-spvtools build). Rule: check the build rc before reading any test result; audit.sh now refuses a stale build.
