@@ -49,5 +49,5 @@ Mesa GitLab search (issues and MRs created after 25 Nov; denormal-fp-math, llvmp
 
 Sync (3 Dec ~23:00 UTC): fork main fast-forwarded 18913472847 -> c1601e56d53 (it was 583 behind, 0 ahead). Notes branch in sync. fix/agc-depth-convert-sticky-bit and topic/shader-lane-table-observed-loads: local == remote.
 Fork PRs 3-6 on the new main: each branch merges clean with c1601e5. PRs 3+4+5 merged together onto c1601e5: the four test executables (agc_driver_graphics/register_key/recorder/bda_device) run 220 tests; 100% pass (12 device-limit skips: dmabuf/udmabuf and similar), validation layer loaded 151 times, 0 VUID.
-PR 6 (topic/shader-spirv-opt-inline): its tests need ANYPS5_ENABLE_SPIRV_TOOLS=ON; building in the main checkout's build-spvt (branch audit/main-pr6).
+PR 6 (topic/shader-spirv-opt-inline) merged onto c1601e5, built in the main checkout's build-spvt (ANYPS5_ENABLE_SPIRV_TOOLS=ON): the 4 agc_spirv_optimizer tests (the inline mode one included) all pass, 0 VUID. Main checkout restored to its branch afterwards.
 Process note: two runs were discarded because ninja stopped on an unknown target and the old binaries ran (waterfall test on main, agc_spirv_optimizer_tests in a non-spvtools build). Rule: check the build rc before reading any test result; audit.sh now refuses a stale build.
