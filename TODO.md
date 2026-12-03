@@ -8,6 +8,7 @@ Rewritten 2 Dec at Stan's request: one list for the cloud session (CLOUD) and th
 - **Evidence before claims.** Use ctest counts, name the commits, and measure main against the change. Every claim says where it was measured: lavapipe, RADV through the shim, or GTX 1050.
 - **Re-rank** when an item finishes or the survey (SURVEY.md) changes. Stan has the final say on anything pushed or posted.
 
+- **No title runs here:** Stan has no game or firmware dumps. Prefer work that tests, synthetic shaders or files shared in issues can settle. For title checks, ask in the thread for the reporter's capture (APS5_DUMP_SHADERS and friends), as on 28515.
 ## Roles
 - **CLOUD** (session_0125gxvaRgLMwjs53eqvUzya, every 6 h): survey, code, lavapipe and RADV-shim measurements, fork branches, comments drafted for Stan, these notes.
 - **PC** (Stan's GTX 1050, Windows 11; the daily task "anyps5-pc-gpu-watch" plus the interactive session "AnyPS5 AGC testing on Windows", session_0125gxvd74UvPFHQeoXg7xKv): real-GPU runs, items marked PC. The scheduled run does not receive messages, so requests for it go here.
