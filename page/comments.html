@@ -41,50 +41,15 @@ textarea{display:block;width:100%;border:0;margin:0;padding:18px 22px;font:13.5p
 </style>
 <div class="band"><div class="wrap">
 <h1>Comments to post</h1>
-<p class="lead">One to post: a new issue about six AGC tests that fail on lavapipe from Mesa 26.1 on.</p>
+<p class="lead">Nothing to post. Your issue #28761 is up; new comments will appear here when a thread calls for one.</p>
 
 <div class="queue">
-<section class="ticket" id="clvp">
- <div class="head"><div class="num">1</div><div>
-  <span class="stamp">Ready · new issue · checked 3 Dec</span>
-  <h2>New AnyPS5 issue: six AGC tests fail on lavapipe from Mesa 26.1 on</h2>
-  <p class="where">A Mesa change (April 2026) makes lavapipe's compute shaders flush denormals, so six AGC tests fail for anyone on lavapipe from Mesa 26.1 or later, and for CI once its Linux runner updates. Root cause proven by switching that one Mesa line off. Not reported upstream yet.</p>
+<section class="ticket done" id="clvp">
+ <div class="head"><div class="num">✓</div><div>
+  <span class="stamp">Posted 3 Dec</span>
+  <h2>New AnyPS5 issue #28761: six AGC tests fail on lavapipe from Mesa 26.1 on</h2>
+  <p class="where">Up with the title and body intact. Watching for replies or a PR that takes it up.</p>
  </div></div>
- <div class="actions"><button class="btn" data-copy="tlvp" type="button">Copy text</button><a class="btn ghost" href="https://github.com/boykopovar/AnyPS5/issues/new" target="_blank" rel="noopener">New issue</a><span class="copied" aria-live="polite"></span></div>
- <ol class="steps"><li>Click New issue. The first line of the copied text is the title: paste it, without the leading <code>**Title:**</code>, into the Title box, and delete that line from the body.</li><li>Paste the rest as the body and submit. Tell me first if you post much later, and I'll re-check for duplicates.</li></ol>
- <textarea id="tlvp" aria-label="New issue text">**Title:** AGC: six tests fail on lavapipe from Mesa 26.1 on, which runs compute shaders with FTZ and DAZ (Mesa 76cdbcb9)
-
-### What happens
-
-On lavapipe built from Mesa 26.2.6 or from Mesa main (2f052e90), these tests fail on AnyPS5 `main` b396d834cb0. With Ubuntu 24.04&#x27;s lavapipe (Mesa 25.2.8) they pass:
-
-- `agc_driver_f64_arithmetic_nan`: `v_mul_f64 -v[4:5] |v[6:7]| of 0x7ff0000000000000 and 0x0000000000000001 is 0xfff8000000000000, expected 0xfff0000000000000`
-- `agc_driver_f64_div_scale_denormal_modes`: `v_div_scale_f64 without a known float mode of div_scale(value, value, num) with 0x0000000000000001 and 0x3ff0000000000000 is 0x0400000000000000, expected 0x04d0000000000000`
-- `agc_driver_f64_fma_denormal_modes`
-- `agc_driver_f64_trig_preop_denormal_modes`
-- `agc_driver_f16_f64_output_modifier_zero`: `v_add_f64 mul:2 FLOAT_MODE 0x000000f0: lane 3 word 0 is 0x00000000, expected 0x00000001`
-- `agc_driver_d16_depth_copy`: `the D16 to D24 encoding of code 129 does not match the quantized float`
-
-### Cause
-
-Mesa commit [76cdbcb9](https://gitlab.freedesktop.org/mesa/mesa/-/commit/76cdbcb9) (&quot;llvmpipe: disable denorms in compute shaders on x86/sse&quot;, April 2026). `lp_cs_tpool.c` now sets MXCSR FTZ (and DAZ, where the CPU has it) for every compute job that isn&#x27;t an OpenCL kernel. So Vulkan compute shaders read denormal inputs as zero and flush denormal results, f64 included. lavapipe reports neither `shaderDenormPreserveFloat64` nor `shaderDenormFlushToZeroFloat64` (25.2.8 and 26.2.6 alike), so the spec allows this.
-
-With that one condition disabled in a local lavapipe build, all six pass again.
-
-### Where it shows up
-
-- CI isn&#x27;t failing yet. The Linux job uses the runner&#x27;s own lavapipe, and Ubuntu 24.04&#x27;s 25.2.8 passes. The Windows job unpacks lavapipe 26.2.6 only for non-PR runs, and registers it for the video output tests only. Linux CI will hit this when its runner&#x27;s Mesa reaches 26.1.
-- Anyone testing on lavapipe from Mesa 26.1 or later sees these six fail on `main`. A tester in #22446 already runs llvmpipe from Mesa 26.2.7.
-
-### Possible direction
-
-The f64 add/mul, div_scale, fma and ldexp tests already skip some results with &quot;the device flushes f64 denormals without DenormPreserve support&quot;. On these builds some div_scale and fma rows still fail despite that, and the other four tests have no such skip. A skip that also covers devices reading denormal inputs as zero, or a startup probe of whether compute shaders flush, could handle these. I haven&#x27;t written one. The open f64 PRs I checked (#22034, #22446, #26101, #27859, #28479, #11483) touch other test files.
-
-**Environment:** Linux, Intel Xeon (AVX2, DAZ), LLVM 20.1.2, lavapipe built from `mesa-26.2.6` (8e87a503e) and from main 2f052e90, release builds. Tests run through ctest with `ANYPS5_REQUIRE_VULKAN=1` and `ANYPS5_NO_SHADER_CACHE=1`.
-
-Separately, `agc_driver_texture_sparse_levels` is skipped on 25.2.8 but fails on both newer builds. I haven&#x27;t looked into it, and it isn&#x27;t caused by the change above.
-
-AI-assisted: yes.</textarea>
 </section>
 <section class="ticket done" id="c28476">
  <div class="head"><div class="num">✓</div><div>

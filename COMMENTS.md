@@ -269,7 +269,7 @@ AI-assisted: yes.
 ```
 
 
-## 14. NEW ISSUE: six AGC tests fail on lavapipe from Mesa 26.1 on (compute shaders run with FTZ/DAZ) — READY (drafted 3 Dec)
+## 14. NEW ISSUE: six AGC tests fail on lavapipe from Mesa 26.1 on (compute shaders run with FTZ/DAZ) — POSTED 3 Dec 10:58 UTC by Stan as 28761
 New issue at https://github.com/boykopovar/AnyPS5/issues/new
 
 Why it's needed: contributors on lavapipe from Mesa 26.1 or later (current Arch, Fedora) see six AGC tests fail on main, and CI will too once its Linux runner's Mesa passes 26.1. The cause is a Mesa change nobody upstream has named.
