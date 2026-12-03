@@ -51,27 +51,13 @@ textarea{display:block;width:100%;border:0;margin:0;padding:18px 22px;font:13.5p
 </style>
 <div class="band"><div class="wrap">
 <h1>Comments to post</h1>
-<p class="lead">&ldquo;Do now&rdquo; is first. Blocked items and finished ones are folded away below it; tap a heading to open it. Last checked: 4 Dec, 00:10 UTC.</p>
+<p class="lead">&ldquo;Do now&rdquo; is first. Blocked items and finished ones are folded away below it; tap a heading to open it. Last checked: 4 Dec, 00:40 UTC.</p>
 
 <section class="now" id="now">
-<h2 class="gh">Do now (2)</h2>
+<h2 class="gh">Do now (1)</h2>
 <div class="queue">
-<section class="ticket" id="c28235q">
- <div class="head"><div class="num">A</div><div>
-  <span class="stamp">Do this now</span>
-  <h2>Your PR #28235: ask for its CI to be approved</h2>
-  <p class="who"><b>Who you&#x27;re asking:</b> any maintainer (nobody is @-mentioned). This is your own PR, so asking is normal.</p>
-  <p class="who"><b>Where it goes:</b> a new comment at the bottom of your PR #28235.</p>
- </div></div>
- <ol class="steps"><li>Press <b>Copy comment</b>.</li><li>Press <b>Open PR #28235</b>. It opens on GitHub.</li><li>Scroll to the very bottom, to the box that says <b>Add a comment</b>. Paste, then press the green <b>Comment</b> button.</li><li>Tell me it&#x27;s up.</li></ol>
- <div class="actions"><button class="btn" data-copy="t28235q">Copy comment</button><a class="btn ghost" href="https://github.com/boykopovar/AnyPS5/pull/28235" target="_blank" rel="noopener">Open PR #28235</a><span class="copied"></span></div>
- <textarea id="t28235q" readonly style="min-height:170px">The Build and Emscripten library portability runs on this PR show &quot;Action required&quot;, so they are waiting for a maintainer to approve them and have never run. As I read `tools/pr_ready.py`, `action_required` counts as a failing check, which would keep this PR out of the review queue. It still merges cleanly with main (5ff6ec4). Could a collaborator approve the runs, or include it in a manual Build run, when there&#x27;s time? Thanks.
-
-AI-assisted: yes.</textarea>
- <details class="more"><summary>Why this is worth asking (optional)</summary><p>#28235 has two approvals and ligmaSec&#x27;s clean Linux run, and still merges cleanly with main. It never got the &ldquo;review queue&rdquo; label, which goes to the 30 oldest PRs with nothing blocking them, while #28229 and #28242 from the same day did. Its Build and Emscripten runs show &ldquo;Action required&rdquo;, and upstream&#x27;s queue script (<code>tools/pr_ready.py</code>) lists <code>action_required</code> as a failing state. That fits, but I can&#x27;t run the script&#x27;s own <code>--explain</code> here, which is why the comment says &ldquo;as I read&rdquo;. Your other two PRs wait on this one merging.</p></details>
-</section>
 <section class="ticket" id="c7345q">
- <div class="head"><div class="num">B</div><div>
+ <div class="head"><div class="num">1</div><div>
   <span class="stamp">Do this now</span>
   <h2>Issue #7345 (Resident Evil 4): ask the reporter for the failed shader</h2>
   <p class="who"><b>Who you&#x27;re asking:</b> <a href="https://github.com/boykopovar/AnyPS5/issues/7345" target="_blank" rel="noopener">medazizmakni2010-ctrl</a>, who opened the issue. The comment @-mentions them, so they get notified.</p>
@@ -79,10 +65,10 @@ AI-assisted: yes.</textarea>
  </div></div>
  <ol class="steps"><li>Press <b>Copy comment</b>.</li><li>Press <b>Open issue #7345</b>. It opens on GitHub.</li><li>Scroll to the very bottom, to the box that says <b>Add a comment</b>. Paste, then press the green <b>Comment</b> button.</li><li>Tell me it&#x27;s up.</li></ol>
  <div class="actions"><button class="btn" data-copy="t7345q">Copy comment</button><a class="btn ghost" href="https://github.com/boykopovar/AnyPS5/issues/7345" target="_blank" rel="noopener">Open issue #7345</a><span class="copied"></span></div>
- <textarea id="t7345q" readonly style="min-height:170px">@medazizmakni2010-ctrl you mentioned the RecompileRequest for shader 0x2070b5a700 is in your log and that you can share it. If you still can, could you run once with `APS5_DUMP_SHADERS=failed` on a current build and attach the `shader_2070b5a700_failed.req` it writes (zipped)? Its chain is related to the one in #28515 (a lane read of a T# loaded from a buffer), where #21776 plus two follow-up commits got PPSA01859 to in-game frames. With the file I can replay this shader offline on main, on #21776 and on the follow-up branch, and report what still stops it.
+ <textarea id="t7345q" readonly style="min-height:170px">@medazizmakni2010-ctrl you mentioned the RecompileRequest for shader 0x2070b5a700 is in your log and that you can share it. If you still can, could you run once with `APS5_DUMP_SHADERS=2070b5a700` and attach the `shader_2070b5a700_failed.req` it writes in the working folder (zipped)? That setting works on v0.1.6 and on current main. Its chain is related to the one in #28515 (a lane read of a T# loaded from a buffer), where #21776 plus two follow-up commits got PPSA01859 to in-game frames. With the file I can replay this shader offline on main, on #21776 and on the follow-up branch, and report what still stops it.
 
 AI-assisted: yes.</textarea>
- <details class="more"><summary>Why this is worth asking (optional)</summary><p>Same error as #28515. In the opening post the reporter wrote that the shader&#x27;s request &ldquo;is in my log and I can share it if needed&rdquo;, and nobody ever asked. Nobody has tested #21776 on this game. The shape is related to #28515&#x27;s but not identical (ReadFirstLane instead of ReadLane), so whether the fix covers it is unknown; with the file I can find out offline. The reporter has been quiet since 18 Oct, so they may not answer, but it costs one comment. I checked that <code>APS5_DUMP_SHADERS=failed</code> writes <code>shader_2070b5a700_failed.req</code> for a pixel shader on current main.</p></details>
+ <details class="more"><summary>Why this is worth asking (optional)</summary><p>Same error as #28515. In the opening post the reporter wrote that the shader&#x27;s request &ldquo;is in my log and I can share it if needed&rdquo;, and nobody ever asked. Nobody has tested #21776 on this game. The shape is related to #28515&#x27;s but not identical (ReadFirstLane instead of ReadLane), so whether the fix covers it is unknown; with the file I can find out offline. The reporter has been quiet since 18 Oct, so they may not answer, but it costs one comment. I checked the dump switch in the code of both v0.1.6 (the latest release) and current main: naming the shader&#x27;s address writes only that shader, including the <code>_failed</code> file for a pixel shader. (<code>=failed</code> would not work on v0.1.6: there it dumps every shader.)</p></details>
 </section>
 </div>
 </section>
