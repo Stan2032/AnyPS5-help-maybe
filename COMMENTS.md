@@ -341,7 +341,7 @@ Correction for `agc_driver_d16_depth_copy`: this one isn't the allowed flushing 
 AI-assisted: yes.
 ```
 
-## 16. AnyPS5 PR: the roundedShift fix the maintainer asked for on 28761 — WAITING for Stan's comment line and push OK
+## 16. AnyPS5 PR: the roundedShift fix the maintainer asked for on 28761 — WAITING for Stan's push OK (comment line written at his request, commit ebc4d36d2a8; PR body says AI-assisted incl. the comment)
 Open-PR limit: Stan has 1 open (28235) and none merged, so a second PR would be auto-closed. Plan: push the branch, post a short reply on 28761 (on the page), open the PR when 28235 merges.
 Branch fix/agc-depth-convert-sticky-bit (local, on main d36a492374d): shader one-liner + debt fragment docs/dev/debt/changes/agc-depth-convert-sticky-bit.md. Stan writes the code comment (CONVENTIONS: debt comments only by a human). PR body is on the page (ticket p28761).
 Checked: d16 main fails on 26.2.6 and Mesa main, change passes on 25.2.8/26.2.6/Mesa main; validation 1.4.363.1 clean; check_conventions and debt_fold --check pass; a comment line passes the checker only with the fragment (tested with temporary commits); no open PR (all 2,274 heads) changes DepthConvert.comp. Thread re-read 12:03 UTC: 2 comments, no linked PRs.
