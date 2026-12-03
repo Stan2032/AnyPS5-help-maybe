@@ -363,5 +363,5 @@ Comment on https://github.com/boykopovar/AnyPS5/issues/28515. Short: what fails,
 - #13538 Tamalero (issuecomment-7370253450): with the reorder the real 0x1ac4 program passes both earlier blow-ups; RADV's general opt loop still needs >26 GB at 138 s (29,507 return_tmp variables).
 - #28476 oneandonlydean (issuecomment-7366580371): estimate holds only for NVIDIA; RADV 11x over.
 
-## 21. 28515 reply to eudaryon/oneandonlydean — READY (page ticket c28515d; text in data/28515-waterfall-lane-tables/reply-21.txt)
+## 21. 28515 reply to eudaryon/oneandonlydean — POSTED 3 Dec by Stan (issuecomment-7395120331)
 ## 22. PR for the two commits on top of 21776 — AFTER 28235 MERGES (page ticket p28515; body in data/28515-waterfall-lane-tables/pr-body.md; main's check_conventions --title --body passes; Unblocks PPSA01859 #9093)
