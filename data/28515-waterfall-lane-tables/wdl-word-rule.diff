@@ -1,0 +1,13 @@
+diff --git a/core/shader/recompiler/Optimization/src/ResourceTracker.cpp b/core/shader/recompiler/Optimization/src/ResourceTracker.cpp
+index 62989075b5e..b61b11d6c26 100644
+--- a/core/shader/recompiler/Optimization/src/ResourceTracker.cpp
++++ b/core/shader/recompiler/Optimization/src/ResourceTracker.cpp
+@@ -1692,6 +1692,8 @@ private:
+         condition = condition->Resolve();
+         if (++search.steps > 16384u) return false;
+         if (!word && (condition == consequence || EquivalentValue(m_program.Resources(), condition, consequence))) return true;
++        const IrValue* consequenceWord = word ? LaneBitWord(consequence) : nullptr;
++        if (consequenceWord != nullptr && (condition == consequenceWord || EquivalentValue(m_program.Resources(), condition, consequenceWord))) return true;
+         const LaneProof proof{condition, consequence, word};
+         if (std::ranges::find(search.assumed, proof) != search.assumed.end()) return true;
+         if (std::ranges::find(search.refuted, proof) != search.refuted.end()) return false;
