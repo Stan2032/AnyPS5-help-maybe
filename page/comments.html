@@ -51,12 +51,12 @@ textarea{display:block;width:100%;border:0;margin:0;padding:18px 22px;font:13.5p
   <p class="where">Your heads-up went to the Watch Dogs bring-up discussion, not PR #21776. relativespace2K was @-mentioned, so they are notified. This reply adds the Watch Dogs replay, which fits that thread, and says that &ldquo;this PR&rdquo; means #21776.</p>
  </div></div>
  <ol class="steps"><li>Open your comment in Discussion #21176 and use <strong>Reply</strong> under it.</li><li>Paste and post.</li></ol>
- <div class="actions"><button class="btn" data-copy="t21176r">Copy text</button><a class="btn ghost" href="Open your comment" target="_blank" rel="noopener">Follow-up on Watch Dogs itself, since this is its thread: I replayed Pinos4uro's `shader_e001c80100.prepare.req` from #21345. It still fails with the same `GetImageResource dword 0` error on main d36a492, with #21776 merged, and with the two commits above. Here the descriptor load's predicate is itself a lane bit of an EXEC mask. One more rule (a set bit in mask M implies the lane-bit test of M) folds 17 of its 18 waterfall image reads. The last one (pc 0x7a08) sits in an outer loop with `(first ? laneBit(M0) : laneBit(M1)) && !done`, and proving it needs to know which lanes were active at the ballots, which I didn't add. I left that rule off the branch because none of my tests needs it.
+ <div class="actions"><button class="btn" data-copy="t21176r">Copy text</button><a class="btn ghost" href="https://github.com/boykopovar/AnyPS5/discussions/21176#discussioncomment-20115590" target="_blank" rel="noopener">Open your comment</a><span class="copied"></span></div>
+ <textarea id="t21176r" readonly>Follow-up on Watch Dogs itself, since this is its thread: I replayed Pinos4uro's `shader_e001c80100.prepare.req` from #21345. It still fails with the same `GetImageResource dword 0` error on main d36a492, with #21776 merged, and with the two commits above. Here the descriptor load's predicate is itself a lane bit of an EXEC mask. One more rule (a set bit in mask M implies the lane-bit test of M) folds 17 of its 18 waterfall image reads. The last one (pc 0x7a08) sits in an outer loop with `(first ? laneBit(M0) : laneBit(M1)) && !done`, and proving it needs to know which lanes were active at the ballots, which I didn't add. I left that rule off the branch because none of my tests needs it.
 
 "This PR" in my comment above means #21776.
 
-AI-assisted: yes.</a><span class="copied"></span></div>
- <textarea id="t21176r" readonly>https://github.com/boykopovar/AnyPS5/discussions/21176#discussioncomment-20115590</textarea>
+AI-assisted: yes.</textarea>
  <p class="note">Verified from replays of the file you uploaded: main, main + 21776, + the commits, + the extra rule (17 of 18). Threads re-read just before this update: no replies yet.</p>
 </section>
 <section class="ticket own" id="p21776">
@@ -66,11 +66,11 @@ AI-assisted: yes.</a><span class="copied"></span></div>
   <p class="where">The PR is in the review queue, and its reviewers read the PR thread, not the discussion. Skip this if you would rather not post twice.</p>
  </div></div>
  <ol class="steps"><li>Post on PR #21776 after ticket 1.</li></ol>
- <div class="actions"><button class="btn" data-copy="tp21776">Copy text</button><a class="btn ghost" href="Open PR" target="_blank" rel="noopener">@relativespace2K two real captures that still fail with this PR merged into main, with the reasons and two commits on top: https://github.com/boykopovar/AnyPS5/discussions/21176#discussioncomment-20115590
+ <div class="actions"><button class="btn" data-copy="tp21776">Copy text</button><a class="btn ghost" href="https://github.com/boykopovar/AnyPS5/pull/21776" target="_blank" rel="noopener">Open PR</a><span class="copied"></span></div>
+ <textarea id="tp21776" readonly>@relativespace2K two real captures that still fail with this PR merged into main, with the reasons and two commits on top: https://github.com/boykopovar/AnyPS5/discussions/21176#discussioncomment-20115590
 (eudaryon's 0x217207ec00 from #28515, which passes resource analysis with the commits, and Watch Dogs' e001c80100, which does not yet.)
 
-AI-assisted: yes.</a><span class="copied"></span></div>
- <textarea id="tp21776" readonly>https://github.com/boykopovar/AnyPS5/pull/21776</textarea>
+AI-assisted: yes.</textarea>
  <p class="note">Short on purpose: it only points to the discussion comment.</p>
 </section>
 <section class="ticket done" id="c21776">
@@ -225,11 +225,15 @@ Every log shows `Insert instance layer &quot;VK_LAYER_KHRONOS_validation&quot;`,
 </div></div>
 <script>
 {
-const msg=(b,t)=>{const s=b.parentElement.querySelector('.copied');s.textContent=t;setTimeout(()=>{s.textContent=''},4000)};
+const msg=(b,t,keep)=>{const s=b.parentElement.querySelector('.copied');s.textContent=t;if(!keep)setTimeout(()=>{s.textContent=''},5000)};
+const viaApi=t=>new Promise(res=>{if(!navigator.clipboard||!navigator.clipboard.writeText){res(false);return}const timer=setTimeout(()=>res(false),1500);navigator.clipboard.writeText(t).then(()=>{clearTimeout(timer);res(true)},()=>{clearTimeout(timer);res(false)})});
+const selectAll=ta=>{ta.readOnly=false;ta.focus();ta.select();try{ta.setSelectionRange(0,ta.value.length)}catch(e){}};
+const viaSelection=ta=>{selectAll(ta);let ok=false;try{ok=document.execCommand('copy')}catch(e){ok=false}return ok};
 document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{
  const ta=document.getElementById(b.dataset.copy);
- try{await navigator.clipboard.writeText(ta.value);msg(b,'Copied. Now open the page and paste.')}
- catch(e){ta.focus();ta.select();try{document.execCommand('copy');msg(b,'Copied.')}catch(e2){msg(b,'Text selected: press Ctrl+C or Copy.')}}
+ if(await viaApi(ta.value)){msg(b,'Copied. Now open the page and paste.');return}
+ if(viaSelection(ta)){msg(b,'Copied. Now open the page and paste.');return}
+ selectAll(ta);msg(b,'This page cannot copy here. The text is selected: long-press it and choose Copy.',true);
 }));
 }
 </script>
