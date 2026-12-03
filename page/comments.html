@@ -63,7 +63,7 @@ textarea{display:block;width:100%;border:0;margin:0;padding:18px 22px;font:13.5p
 
 So on RADV, as you found on AMD&#x27;s own driver, memory doesn&#x27;t follow size, here in both directions: from 11x under to 29x over. The table-call rows are the #13538 shape, where Mesa&#x27;s `nir_opt_copy_prop_vars` grows with nesting times inlined temporaries. On a 16-thread Linux host, four of the 16-callee builds would be admitted together as about 1.1 GiB of estimates and reach about 12 GiB. Tamalero measured Ratchet &amp; Clank&#x27;s real 0x1ac4 program (2,516,220 words) past 20 GB on RADV, against an estimate of about 5.5 GiB.
 
-I don&#x27;t have a better per-build formula. On Mesa drivers it may be safer to lean on the live free-memory reading, or to admit one large build at a time.
+On your open question of a per-driver constant: in your units, RADV needed 2.2, 3.9 and 11.2 KiB per SPIR-V byte for the 4-, 8- and 16-callee programs (it rises with size), and 0.02 KiB for the table-image one. That is a 500x range whose top is above AMD&#x27;s 4.5 KiB, so no constant fits RADV. For RADV at least, admitting on measured memory looks like the better of your two options.
 
 AI-assisted: yes.</textarea>
 </section>
