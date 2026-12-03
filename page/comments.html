@@ -112,7 +112,7 @@ Part of #28761, as asked there; the five f64 tests stay tracked in the issue.
 
 ### Tested
 
-Linux (Ubuntu 24.04), lavapipe with LLVM 20.1.2: Ubuntu&#x27;s Mesa 25.2.8, Mesa 26.2.6, and Mesa main 2f052e90 (with two unrelated lavapipe MRs applied). `ctest --test-dir build -R &#x27;^agc_driver_d16_depth_copy$&#x27; -V` with `ANYPS5_REQUIRE_VULKAN=1`, `ANYPS5_NO_SHADER_CACHE=1`, `VK_INSTANCE_LAYERS=VK_LAYER_KHRONOS_validation` (layer 1.4.363.1) and `VK_LOADER_DEBUG=layer`, on main d36a492374d and on this change:
+Linux (Ubuntu 24.04), lavapipe with LLVM 20.1.2: Ubuntu&#x27;s Mesa 25.2.8, Mesa 26.2.6, and Mesa main 2f052e90 (with two unrelated lavapipe MRs applied). `ctest --test-dir build -R &#x27;^agc_driver_d16_depth_copy$&#x27; -V` with `ANYPS5_REQUIRE_VULKAN=1`, `ANYPS5_NO_SHADER_CACHE=1`, `VK_INSTANCE_LAYERS=VK_LAYER_KHRONOS_validation` (layer 1.4.363.1) and `VK_LOADER_DEBUG=layer`, on main d36a492374d (re-checked on c1601e56d53) and on this change:
 
 - main: passes on 25.2.8, fails on 26.2.6 and on Mesa main.
 - this change: passes on all three.

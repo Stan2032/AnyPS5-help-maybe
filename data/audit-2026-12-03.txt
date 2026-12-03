@@ -1,0 +1,46 @@
+Audit 3 Dec 2026, ~22:40 UTC. Upstream main c1601e56d53 (443 commits past d36a492, including #28483 and the 6191 table family in ResourceTracker). Script: setup/audit.sh. Captures: /home/user/captures (not in git).
+
+== audit main-c1601e5 at c1601e56d53 Merge pull request #22463 from domx4q/fix/nkwebkit-media-time-ranges-guest-pointers 2026-12-03T22:34:08Z
+shader_217207ec00_failed.req | analysis/recompile:   resource analysis failed: GetImageResource dword 0 is not a valid runtime value; chain: ReadLane(SelectU32(L | prepare:   resource analysis failed: GetImageResource dword 0 is not a valid runtime value; chain: ReadLane(SelectU32(L
+shader_e001c80100.prepare.req | analysis/recompile:   resource analysis failed: GetImageResource dword 0 is not a valid runtime value; chain: ReadLane(SelectU32(I | prepare:   resource analysis failed: GetImageResource dword 0 is not a valid runtime value; chain: ReadLane(SelectU32(I
+lvp_icd.json: agc_driver_d16_depth_copy=Passed  layer=1 VUID=0
+lvp2626_icd.json: agc_driver_d16_depth_copy=Failed  layer=1 VUID=0
+lvp_main_icd.json: agc_driver_d16_depth_copy=Failed  layer=1 VUID=0
+All conventions checks passed.
+
+== audit main-c1601e5+pr8 at d0a41cf63c6 Merge remote-tracking branch 'origin/topic/shader-lane-table-observed-loads' into audit/main-pr8 2026-12-03T22:37:26Z
+shader_217207ec00_failed.req | analysis/recompile:   recompile failed: ShaderRecompiler::Recompile: SrtWalker::EvaluateRuntimeSources failed to evaluate runtime  | prepare:   prepared: 1834616 SPIR-V words
+shader_e001c80100.prepare.req | analysis/recompile:   resource analysis failed: GetImageResource dword 0 is not a valid runtime value; chain: ReadLane(SelectU32(I | prepare:   resource analysis failed: GetImageResource dword 0 is not a valid runtime value; chain: ReadLane(SelectU32(I
+lvp_icd.json: agc_driver_d16_depth_copy=Passed agc_driver_waterfall_images=Skipped  layer=2 VUID=0
+lvp2626_icd.json: agc_driver_d16_depth_copy=Failed agc_driver_waterfall_images=Skipped  layer=2 VUID=0
+lvp_main_icd.json: agc_driver_d16_depth_copy=Failed agc_driver_waterfall_images=Skipped  layer=2 VUID=0
+All conventions checks passed.
+per-case analysis (main+pr8):
+ANALYSIS WholeWave32 accepted nonuniform=1
+ANALYSIS PartialWave32 accepted nonuniform=1
+ANALYSIS PartialWave64 accepted nonuniform=1
+ANALYSIS StaleSkippedWave32 accepted nonuniform=1
+ANALYSIS BallotCompareWave32 accepted nonuniform=1
+ANALYSIS GuardedWave32 accepted nonuniform=1
+ANALYSIS FirstLaneWave32 accepted nonuniform=1
+ANALYSIS Compare64Wave32 accepted nonuniform=1
+ANALYSIS MaskedTableWave32 accepted nonuniform=1
+ANALYSIS StaleWave32 refused
+ANALYSIS MaskedStaleWave32 refused
+ANALYSIS SevenDwordsWave32 refused
+ANALYSIS OutsideWave32 refused
+ANALYSIS StoreWave32 refused
+execution with the gate lowered: passes at 8 and 16 lanes
+
+== audit main-c1601e5+pr7 at 8b96e062b34 Merge remote-tracking branch 'origin/fix/agc-depth-convert-sticky-bit' into audit/main-pr7 2026-12-03T22:39:28Z
+shader_217207ec00_failed.req | analysis/recompile:   resource analysis failed: GetImageResource dword 0 is not a valid runtime value; chain: ReadLane(SelectU32(L | prepare:   resource analysis failed: GetImageResource dword 0 is not a valid runtime value; chain: ReadLane(SelectU32(L
+shader_e001c80100.prepare.req | analysis/recompile:   resource analysis failed: GetImageResource dword 0 is not a valid runtime value; chain: ReadLane(SelectU32(I | prepare:   resource analysis failed: GetImageResource dword 0 is not a valid runtime value; chain: ReadLane(SelectU32(I
+lvp_icd.json: agc_driver_d16_depth_copy=Passed  layer=1 VUID=0
+lvp2626_icd.json: agc_driver_d16_depth_copy=Passed  layer=1 VUID=0
+lvp_main_icd.json: agc_driver_d16_depth_copy=Passed  layer=1 VUID=0
+All conventions checks passed.
+debt_fold --check: rc 0
+
+Mesa main ec0875f62 (68 commits past c44576a80): no change in gallivm/llvmpipe; lp_cs_tpool.c still sets DAZ; no denormal-fp-math in gallivm. Patch still applies (lp_bld_passmgr.c unchanged).
+
+Verdict: every claim stands on the new main. main alone still fails both captures and d16 (26.2.6, Mesa main). PR 7 still fixes d16 on all three. PR 8 still gets the 28515 capture through analysis and prepare (1,834,616 words), still not Watch Dogs, and every test case gives the same result.
