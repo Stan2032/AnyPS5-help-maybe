@@ -41,9 +41,32 @@ textarea{display:block;width:100%;border:0;margin:0;padding:18px 22px;font:13.5p
 </style>
 <div class="band"><div class="wrap">
 <h1>Comments to post</h1>
-<p class="lead">Nothing to post. All of today's comments are up; new ones will appear here when a thread calls for one.</p>
+<p class="lead">One to post: RADV numbers for PR #28476's compile-memory estimate, which the PR lists as not measured.</p>
 
 <div class="queue">
+<section class="ticket" id="c28476">
+ <div class="head"><div class="num">1</div><div>
+  <span class="stamp">Ready · drafted 3 Dec</span>
+  <h2>AnyPS5 PR #28476: RADV numbers for its compile-memory estimate</h2>
+  <p class="where">The PR limits background shader compiles by estimated memory, calibrated on NVIDIA, and says RADV is "not measured". Ours: on RADV the estimate is 11× too low for the #13538 shader shape and 29× too high for table-image shaders, so on Linux it could admit several builds that together use far more memory than estimated.</p>
+ </div></div>
+ <div class="actions"><button class="btn" data-copy="t28476" type="button">Copy text</button><a class="btn ghost" href="https://github.com/boykopovar/AnyPS5/pull/28476" target="_blank" rel="noopener">Open #28476</a><span class="copied" aria-live="polite"></span></div>
+ <ol class="steps"><li>I'll re-check the thread just before you post; tell me when you're about to.</li><li>Copy, paste as a new comment, post.</li></ol>
+ <textarea id="t28476" aria-label="Comment text for PR #28476">The description lists RADV as not measured, so here are RADV numbers, compile only: Mesa main 2f052e90 as navi21 through Mesa&#x27;s amdgpu drm-shim, one build per process, peak RSS growth against this PR&#x27;s estimate of 128 MiB + 576 bytes per SPIR-V byte.
+
+| module | SPIR-V words | RADV peak growth | estimate |
+|---|---|---|---|
+| synthetic table-call program, 4 callees | 23,023 | 199 MiB | 179 MiB |
+| the same, 8 callees | 41,844 | 632 MiB | 220 MiB |
+| the same, 16 callees | 70,839 | 3,096 MiB | 284 MiB |
+| 28 table-image `image_store` sites | 3,282,437 | 255 MiB | 7,340 MiB |
+
+So on RADV, as you found on AMD&#x27;s own driver, memory doesn&#x27;t follow size, here in both directions: from 11x under to 29x over. The table-call rows are the #13538 shape, where Mesa&#x27;s `nir_opt_copy_prop_vars` grows with nesting times inlined temporaries. On a 16-thread Linux host, four of the 16-callee builds would be admitted together as about 1.1 GiB of estimates and reach about 12 GiB. Tamalero measured Ratchet &amp; Clank&#x27;s real 0x1ac4 program (2,516,220 words) past 20 GB on RADV, against an estimate of about 5.5 GiB.
+
+I don&#x27;t have a better per-build formula. On Mesa drivers it may be safer to lean on the live free-memory reading, or to admit one large build at a time.
+
+AI-assisted: yes.</textarea>
+</section>
 <section class="ticket done" id="c28515b">
  <div class="head"><div class="num">✓</div><div>
   <span class="stamp">Posted 2 Dec</span>

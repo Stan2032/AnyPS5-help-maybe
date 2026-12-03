@@ -240,3 +240,30 @@ Thanks! Could you attach `shader_217207ec00_failed.req` itself? GitHub takes it 
 
 AI-assisted: yes.
 ```
+
+## 13. PR 28476: RADV numbers for the per-build estimate — READY (drafted 3 Dec)
+https://github.com/boykopovar/AnyPS5/pull/28476
+
+Why it's needed: the description says "Intel's and RADV's compilers are not measured" and keeps the NVIDIA-calibrated estimate (128 MiB + 576 bytes per SPIR-V byte). Nobody in the thread has posted RADV numbers. Ours show RADV memory doesn't follow size in either direction, and the concrete risk is under-estimated builds admitted together on Linux.
+Checked:
+- Numbers from the 3 Dec run (Mesa main 2f052e90, navi21 drm-shim, pipeline_cost, peak RSS growth); estimates recomputed.
+- Tamalero's 0x1ac4 figures from 13538 (Stan's PDF).
+- Thread read 3 Dec via the page reader: no RADV, Mesa or Linux-driver numbers.
+- Re-read the thread just before posting.
+
+```markdown
+The description lists RADV as not measured, so here are RADV numbers, compile only: Mesa main 2f052e90 as navi21 through Mesa's amdgpu drm-shim, one build per process, peak RSS growth against this PR's estimate of 128 MiB + 576 bytes per SPIR-V byte.
+
+| module | SPIR-V words | RADV peak growth | estimate |
+|---|---|---|---|
+| synthetic table-call program, 4 callees | 23,023 | 199 MiB | 179 MiB |
+| the same, 8 callees | 41,844 | 632 MiB | 220 MiB |
+| the same, 16 callees | 70,839 | 3,096 MiB | 284 MiB |
+| 28 table-image `image_store` sites | 3,282,437 | 255 MiB | 7,340 MiB |
+
+So on RADV, as you found on AMD's own driver, memory doesn't follow size, here in both directions: from 11x under to 29x over. The table-call rows are the #13538 shape, where Mesa's `nir_opt_copy_prop_vars` grows with nesting times inlined temporaries. On a 16-thread Linux host, four of the 16-callee builds would be admitted together as about 1.1 GiB of estimates and reach about 12 GiB. Tamalero measured Ratchet & Clank's real 0x1ac4 program (2,516,220 words) past 20 GB on RADV, against an estimate of about 5.5 GiB.
+
+I don't have a better per-build formula. On Mesa drivers it may be safer to lean on the live free-memory reading, or to admit one large build at a time.
+
+AI-assisted: yes.
+```
