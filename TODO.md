@@ -61,6 +61,8 @@ Rewritten 2 Dec at Stan's request: one list for the cloud session (CLOUD) and th
    - About 31 issues need readings from Sony firmware modules, the largest single cluster. REVERSE_ENGINEERING.md: work only from firmware you own (your own console's dump). Stan has none (2 Dec), so this stays parked.
    - macOS (~8 issues): no Mac.
 
+4b. **Homebrew title runs on the PC (proposed 3 Dec; needs Stan's go-ahead and the packages).** Upstream's catalog (`tools/titles.json`, 73 entries) lists freely available homebrew, which `tools/title_run.py` relinks and runs with FPS and shader stats (docs/dev/TRACING.md). No dumps needed. Open issues on catalog titles: VLC PPSA85300 (3), XPSemu PPSA97358 (3), SuperTuxKart PPSA69421 (2), FSR4 Showcase PPSA99011 (6118, compile-time giving up), DOOM PPSA99666 (1). Afterglow PPSA47770 has a 2.5M-word pixel shader (our area). Smoke set: DriftCheck, DOOM, Jelly5, SymphonyStation5, PS5SX2, VLC. First step: find each package's official source (the project's own releases) and check its licence; then the PC session runs `title_run.py --games <dir>` on main.
+
 ## Watch (every CLOUD run)
 - 28235: no review request (decided 3 Dec). The `review queue` label is automatic: an hourly job labels the oldest 30 PRs that need no author work. 28235 has two approvals and no change requests but isn't labelled yet, probably because of its age, as merges dropped from about 100/day (28 Nov) to 6-9/day (1-2 Dec). Re-check when merges pick up; if it's still not labelled with older PRs cleared, Stan can run `python3 tools/pr_ready.py --explain 28235` (needs an authenticated gh; GraphQL).
 - 13538: replies to Stan's three comments.
