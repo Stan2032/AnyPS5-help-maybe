@@ -31,3 +31,8 @@ Final checks before the push (3 Dec, ~17:40 UTC; Stan said "OK to push ... if it
 - Final code: 173 tests matching table/descriptor/waterfall/lane/shader-memory pass. The .req still passes analysis, and --prepare gives 1,834,616 words.
 - Pushed topic/shader-lane-table-observed-loads 907e602 (a56d3280d32 fix, 907e602e9c5 tests, both on d0ac694). Fork draft PR 8.
 - Threads re-read before handover: no news on 28515 or 21776 (head d0ac694), and 28235 is still open.
+
+Related captures (3 Dec, read via web-fetch):
+- 7345, 2715 and 6191 have no .req attached (reporters withhold game code).
+- Watch Dogs: Legion e001c80100 (PPSA01487, wave32, 21872 code words, 2 regions): shader_e001c80100.prepare.zip, attached by Pinos4uro to PR 21345 (Nov 17), https://github.com/user-attachments/files/34959312/shader_e001c80100.prepare.zip. This session can't download it (the proxy refuses user-attachments; Stan can, from his phone). Its chain is ReadLane(SelectU32(INotEqual32(...), CompositeExtractU32x4(LoadBufferU32x4(GetBufferResource(...))), ...)), the same shape as 28515. 21776 head 98d48523d0 (Nov 18) failed on it, and 21776 now lists "Unblocks: PPSA01487". Replay it on main+21776 and main+21776+fix (--prepare: it is a .prepare.req).
+- RE4 7345 0x2070b5a700: stage 5 (pixel); the chain is ReadFirstLane(SelectU32(IEqual32(GetBuiltin..), Extract(LoadBufferU32x4(.., GetInterpolationParameter ..)), Phi(..))). Different shape (index from an interpolant, ReadFirstLane). No capture.
