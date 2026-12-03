@@ -30,6 +30,9 @@ Evidence (LLVM 20.1.2, Xeon with AVX-512)
   Tested on Mesa main c44576a80 (3 Dec), LLVM 20.1.2, release build:
     d16 (compute) and d16f (fragment): unpatched 1 wrong each; patched 0 wrong each.
     meson test (31 tests, the llvmpipe lp_test_* included): 31 ok on both.
+    AnyPS5 main d36a492374d, agc_driver_d16_depth_copy (no AnyPS5 workaround): unpatched Failed, patched Passed.
+    Full ^agc_ sweep (2,358 tests, -j4, AnyPS5 fix branch build): failing sets are the same apart from load flakes. Unpatched only: draw_allocations_draw_pipeline. Patched only: draw_recipe_buffers and draw_recipe_data, the flake 28235 addresses. All three pass 5/5 solo on both. Wall time 528 s unpatched, 517 s patched.
+    Common failures, also on 25.2.8: the five f64 tests (Mesa main only), STATE.md's known list, and two tests that need the relinker binary (not built).
   Not built: against LLVM 17 or 18 (same C API) or with LLVM below 17 (block compiled out).
 - Fragment shaders hit it too, and on older Mesa. d16f.c/.frag/.vert run the same code once per pixel, writing to an SSBO. Code 129 comes out 0x8100 on 25.2.8, 26.2.6 and main (all LLVM 20.1.2), so it is not only 26.1+ compute. Render threads have run with DAZ for years (lp_rast.c). Build: glslangValidator -V for both stages, embed both as d16f_spv.h, then the same gcc line.
 - LLVM versions (opt -O2 on bitcast <8 x float> -> and 0x7fffffff -> icmp ne 0):
