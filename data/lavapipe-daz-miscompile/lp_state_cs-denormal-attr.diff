@@ -1,0 +1,21 @@
+diff --git a/src/gallium/drivers/llvmpipe/lp_state_cs.c b/src/gallium/drivers/llvmpipe/lp_state_cs.c
+index 6577ba52f..11a045a98 100644
+--- a/src/gallium/drivers/llvmpipe/lp_state_cs.c
++++ b/src/gallium/drivers/llvmpipe/lp_state_cs.c
+@@ -1383,6 +1383,16 @@ generate_variant(struct llvmpipe_context *lp,
+ 
+    generate_compute(lp, shader, variant, &jit);
+ 
++   /* EXPERIMENT: compute jobs run with FTZ/DAZ (lp_cs_tpool.c); tell LLVM. */
++   if (variant->stage != MESA_SHADER_KERNEL) {
++      for (LLVMValueRef f = LLVMGetFirstFunction(variant->gallivm->module); f; f = LLVMGetNextFunction(f)) {
++         if (LLVMIsDeclaration(f))
++            continue;
++         LLVMAttributeRef attr = LLVMCreateStringAttribute(variant->gallivm->context, "denormal-fp-math", 16, "preserve-sign,preserve-sign", 27);
++         LLVMAddAttributeAtIndex(f, LLVMAttributeFunctionIndex, attr);
++      }
++   }
++
+ #if GALLIVM_USE_ORCJIT
+ /* module has been moved into ORCJIT after gallivm_compile_module */
+    variant->nr_instrs += lp_build_count_ir_module(variant->gallivm->module);
