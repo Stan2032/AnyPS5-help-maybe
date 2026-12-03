@@ -347,8 +347,12 @@ Branch fix/agc-depth-convert-sticky-bit (local, on main d36a492374d): shader one
 Checked: d16 main fails on 26.2.6 and Mesa main, change passes on 25.2.8/26.2.6/Mesa main; validation 1.4.363.1 clean; check_conventions and debt_fold --check pass; a comment line passes the checker only with the fragment (tested with temporary commits); no open PR (all 2,274 heads) changes DepthConvert.comp. Thread re-read 12:03 UTC: 2 comments, no linked PRs.
 
 
-## 17. PR 21776 heads-up: why eudaryon's 28515 shader still fails, and two commits on top — READY TO POST: branch pushed (fork draft PR 8, 907e602). Text on the page (ticket c21776), updated with execution results (waterfall test runs at 8/16 lanes; control fails). Sweep done: ^agc_ on 25.2.8 with main+21776+patch has only the known failures; shader_* 16/16.
+## 17. PR 21776 heads-up — POSTED 3 Dec by Stan, but in Discussion 21176 (Watch Dogs bring-up; discussioncomment-20115590), mentioning @relativespace2K. Was READY TO POST: branch pushed (fork draft PR 8, 907e602). Text on the page (ticket c21776), updated with execution results (waterfall test runs at 8/16 lanes; control fails). Sweep done: ^agc_ on 25.2.8 with main+21776+patch has only the known failures; shader_* 16/16.
 Comment on https://github.com/boykopovar/AnyPS5/pull/21776 (author relativespace2K). Evidence: data/28515-waterfall-lane-tables/.
 
-## 18. 28515 reply to keksimusmaximus (asked Stan to analyze eudaryon's shader) — READY after 17 (page ticket c28515c; Stan inserts the link to his 21776 comment). Thread re-read ~16:50 UTC 3 Dec.
+## 18. 28515 reply — POSTED 3 Dec by Stan (issuecomment-7387160360; links the discussion comment and the branch). Was READY after 17 (page ticket c28515c; Stan inserts the link to his 21776 comment). Thread re-read ~16:50 UTC 3 Dec.
 Comment on https://github.com/boykopovar/AnyPS5/issues/28515. Short: what fails, where, the branch to test on PPSA01859.
+
+## 19. Discussion 21176 reply under 17: the Watch Dogs e001c80100 replay, plus "this PR" = 21776 — READY (page ticket c21176r)
+## 20. PR 21776 one-line pointer to 17 for its reviewers — OPTIONAL (page ticket p21776)
+

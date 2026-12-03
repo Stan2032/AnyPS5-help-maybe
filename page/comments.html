@@ -41,74 +41,44 @@ textarea{display:block;width:100%;border:0;margin:0;padding:18px 22px;font:13.5p
 </style>
 <div class="band"><div class="wrap">
 <h1>Comments to post</h1>
-<p class="lead">Two comments to post for the #28515 shader: ticket 1 on PR #21776, then ticket 2 on #28515. The roundedShift PR (ticket 3) waits for 28235 to merge.</p>
+<p class="lead">One reply to post (ticket 1), one optional pointer (ticket 2). The roundedShift PR (ticket 3) waits for 28235 to merge.</p>
 
 <div class="queue">
-<section class="ticket" id="c21776">
+<section class="ticket" id="c21176r">
  <div class="head"><div class="num">1</div><div>
   <span class="stamp">Ready to post</span>
-  <h2>AnyPS5 PR #21776: why the 28515 shader still fails, with two commits on top</h2>
-  <p class="where">A comment for the author of the per-lane T# waterfall PR. It is in the review queue with approvals. keksimusmaximus asked you on #28515 to analyse eudaryon&#x27;s shader; this is the technical half.</p>
+  <h2>Discussion #21176 (Watch Dogs: Legion): reply under your comment with the Watch Dogs result</h2>
+  <p class="where">Your heads-up went to the Watch Dogs bring-up discussion, not PR #21776. relativespace2K was @-mentioned, so they are notified. This reply adds the Watch Dogs replay, which fits that thread, and says that &ldquo;this PR&rdquo; means #21776.</p>
  </div></div>
- <ol class="steps"><li>The branch is pushed (fork draft PR 8), so the link works.</li><li>Post this on PR #21776.</li></ol>
- <div class="actions"><button class="btn" data-copy="t21776">Copy text</button><a class="btn ghost" href="Open PR" target="_blank" rel="noopener">@relativespace2K a data point from #28515: eudaryon's `shader_217207ec00_failed.req` (PPSA01859) still fails with this PR merged into main d36a492, with the same `GetImageResource dword 0 is not a valid runtime value`. The shader has two waterfall loops of the kind this PR targets: a per-lane T# loaded with `buffer_load_dwordx4 ... idxen`, then `s_ff1` + `v_readlane_b32`, `v_cmp_eq_u32` per dword, `s_and_b32`, `s_and_saveexec_b32` and `image_sample_l`. They stop at two checks:
+ <ol class="steps"><li>Open your comment in Discussion #21176 and use <strong>Reply</strong> under it.</li><li>Paste and post.</li></ol>
+ <div class="actions"><button class="btn" data-copy="t21176r">Copy text</button><a class="btn ghost" href="Open your comment" target="_blank" rel="noopener">Follow-up on Watch Dogs itself, since this is its thread: I replayed Pinos4uro's `shader_e001c80100.prepare.req` from #21345. It still fails with the same `GetImageResource dword 0` error on main d36a492, with #21776 merged, and with the two commits above. Here the descriptor load's predicate is itself a lane bit of an EXEC mask. One more rule (a set bit in mask M implies the lane-bit test of M) folds 17 of its 18 waterfall image reads. The last one (pc 0x7a08) sits in an outer loop with `(first ? laneBit(M0) : laneBit(M1)) && !done`, and proving it needs to know which lanes were active at the ballots, which I didn't add. I left that rule off the branch because none of my tests needs it.
 
-1. pc 0x14e4: `TryMakeLaneTableColumn` returns at `MayHoldDescriptor(others)`. The T# VGPRs of lanes that skipped the load hold loop-carried values, but those lanes never reach the sample: the image's observing condition implies the load predicate through the loop phi and the ballot of that predicate.
-2. pc 0x166c: in the IR the observing condition stays a lane bit of the combined `s_and_b32` mask, so `ImpliedEqualities` (LogicalAnd/IEqual only) finds no equality and `FoldWaterfallDescriptors` skips the image.
-
-Two commits on top of your head d0ac694 handle both: https://github.com/Stan2032/AnyPS5-help-maybe/tree/topic/shader-lane-table-observed-loads
-- The `MayHoldDescriptor` refusal is skipped only when a wave32 proof shows that the observing condition implies the load predicate. The proof goes through LogicalAnd, lane-bit tests, `BitwiseAnd32` masks, word 0 of `Ballot`, and loop phis by induction, with the predicate dominating the phi. Failures are memoized, and the search is capped at 16384 steps.
-- `ImpliedEqualities` follows lane-bit tests through ballot masks (wave32).
-- Two new `WaterfallImages` cases: skipped lanes keeping a T# in the VGPRs (`StaleSkippedWave32`), and `v_cmp` mask compares (`BallotCompareWave32`). `StaleWave32`, `MaskedStaleWave32`, `SevenDwordsWave32`, `OutsideWave32` and `StoreWave32` stay refused.
-
-With them, the request passes resource analysis and `--prepare` builds the whole shader. A full replay needs memory that the `_failed.req` doesn't hold.
-
-Tested: I recompiled every `WaterfallImages` case for a 32-lane target on lavapipe. Lavapipe here has 8-lane subgroups, so the test itself skips. Without the commits the two new cases are refused; with them they are accepted, and the other cases don't change. A full `^agc_` run on lavapipe 25.2.8 shows no new failures. Not run on a GPU or on the title yet.
-
-You're welcome to take them into this PR, or I can open them as a follow-up once it merges.
+"This PR" in my comment above means #21776.
 
 AI-assisted: yes.</a><span class="copied"></span></div>
- <textarea id="t21776" readonly>@relativespace2K a data point from #28515: eudaryon&#x27;s `shader_217207ec00_failed.req` (PPSA01859) still fails with this PR merged into main d36a492, with the same `GetImageResource dword 0 is not a valid runtime value`. The shader has two waterfall loops of the kind this PR targets: a per-lane T# loaded with `buffer_load_dwordx4 ... idxen`, then `s_ff1` + `v_readlane_b32`, `v_cmp_eq_u32` per dword, `s_and_b32`, `s_and_saveexec_b32` and `image_sample_l`. They stop at two checks:
-
-1. pc 0x14e4: `TryMakeLaneTableColumn` returns at `MayHoldDescriptor(others)`. The T# VGPRs of lanes that skipped the load hold loop-carried values, but those lanes never reach the sample: the image&#x27;s observing condition implies the load predicate through the loop phi and the ballot of that predicate.
-2. pc 0x166c: in the IR the observing condition stays a lane bit of the combined `s_and_b32` mask, so `ImpliedEqualities` (LogicalAnd/IEqual only) finds no equality and `FoldWaterfallDescriptors` skips the image.
-
-Two commits on top of your head d0ac694 handle both: https://github.com/Stan2032/AnyPS5-help-maybe/tree/topic/shader-lane-table-observed-loads
-- The `MayHoldDescriptor` refusal is skipped only when a wave32 proof shows that the observing condition implies the load predicate. The proof goes through LogicalAnd, lane-bit tests, `BitwiseAnd32` masks, word 0 of `Ballot`, and loop phis by induction, with the predicate dominating the phi. Failures are memoized, and the search is capped at 16384 steps. Wave64 keeps the refusal.
-- `ImpliedEqualities` follows lane-bit tests through ballot masks (wave32 only).
-- Two new `WaterfallImages` cases: skipped lanes keeping a T# in the VGPRs (`StaleSkippedWave32`), and `v_cmp` mask compares (`BallotCompareWave32`).
-
-With them, the request passes resource analysis and `--prepare` builds the whole shader. A full replay needs memory that the `_failed.req` doesn&#x27;t hold.
-
-Tested on lavapipe (LLVM 20.1.2):
-- Every `WaterfallImages` case compiled for a 32-lane target. Without the commits, the two new cases are refused. Each needs only its own commit. `StaleWave32`, `MaskedStaleWave32`, `SevenDwordsWave32`, `OutsideWave32` and `StoreWave32` stay refused in every variant, and the other cases (`PartialWave64` included) don&#x27;t change.
-- With the 32-lane gate lowered, `agc_driver_waterfall_images` runs and passes here at 8 and 16 lanes, with the validation layer and no `VUID-`. Without the commits it stops at `StaleSkippedWave32`. So the gate may be stricter than needed on current LLVM.
-- `^agc_` on 25.2.8 with this PR and the commits merged into main: only failures that main already has. The 173 tests matching table/descriptor/waterfall/lane/shader-memory pass.
-- Not run on a GPU or on the title yet.
-
-You&#x27;re welcome to take them into this PR, or I can open them as a follow-up once it merges.
-
-AI-assisted: yes.</textarea>
- <p class="note">Verified: replays on main and with each PR; every case with and without each commit; the test executed at 8 and 16 lanes (and failing without the commits); the full lavapipe suite. Not verified: a GPU run (W6 for the PC) and the title.</p>
+ <textarea id="t21176r" readonly>https://github.com/boykopovar/AnyPS5/discussions/21176#discussioncomment-20115590</textarea>
+ <p class="note">Verified from replays of the file you uploaded: main, main + 21776, + the commits, + the extra rule (17 of 18). Threads re-read just before this update: no replies yet.</p>
 </section>
-<section class="ticket" id="c28515c">
+<section class="ticket own" id="p21776">
  <div class="head"><div class="num">2</div><div>
-  <span class="stamp">After 1</span>
-  <h2>AnyPS5 #28515: reply to keksimusmaximus about eudaryon&#x27;s shader</h2>
-  <p class="where">They asked you: &ldquo;Please use the shader which @eudaryon attached for analysis&rdquo;. I re-read the thread at 17:06 UTC on 3 Dec: no new comments.</p>
+  <span class="stamp">Optional</span>
+  <h2>PR #21776: one-line pointer for its reviewers</h2>
+  <p class="where">The PR is in the review queue, and its reviewers read the PR thread, not the discussion. Skip this if you would rather not post twice.</p>
  </div></div>
- <ol class="steps"><li>Post ticket 1 first, then copy that comment&#x27;s link (the timestamp next to your name).</li><li>Replace LINK-TO-YOUR-21776-COMMENT with it and post this on #28515.</li></ol>
- <div class="actions"><button class="btn" data-copy="t28515c">Copy text</button><a class="btn ghost" href="Open issue" target="_blank" rel="noopener">Replayed @eudaryon's `shader_217207ec00_failed.req` with `agc_shader_replay`. main d36a492 stops with the same error, and so does main with #28773, #21745 or #21776 merged in.
-
-The shader runs two waterfall loops over a T# each lane loads with `buffer_load_dwordx4 ... idxen`. #21776 adds support for that, but refuses both loops at two checks. Details, and two commits on top of #21776, are here: LINK-TO-YOUR-21776-COMMENT
-With them, the request passes resource analysis and the whole shader prepares. A `_failed.req` only holds the memory read before the failure, so the rest needs a run of PPSA01859.
-
-To test it on the title, merge this branch into main (it is #21776 plus the two commits): https://github.com/Stan2032/AnyPS5-help-maybe/tree/topic/shader-lane-table-observed-loads
-That would also show whether 0x21703e4e00 from your first report gets through.
+ <ol class="steps"><li>Post on PR #21776 after ticket 1.</li></ol>
+ <div class="actions"><button class="btn" data-copy="tp21776">Copy text</button><a class="btn ghost" href="Open PR" target="_blank" rel="noopener">@relativespace2K two real captures that still fail with this PR merged into main, with the reasons and two commits on top: https://github.com/boykopovar/AnyPS5/discussions/21176#discussioncomment-20115590
+(eudaryon's 0x217207ec00 from #28515, which passes resource analysis with the commits, and Watch Dogs' e001c80100, which does not yet.)
 
 AI-assisted: yes.</a><span class="copied"></span></div>
- <textarea id="t28515c" readonly>https://github.com/boykopovar/AnyPS5/issues/28515</textarea>
- <p class="note">It asks them to test the branch on PPSA01859. You have no copy of the title, so their run is the real check.</p>
+ <textarea id="tp21776" readonly>https://github.com/boykopovar/AnyPS5/pull/21776</textarea>
+ <p class="note">Short on purpose: it only points to the discussion comment.</p>
+</section>
+<section class="ticket done" id="c21776">
+ <div class="head"><div class="num">✓</div><div>
+  <span class="stamp">Posted 3 Dec</span>
+  <h2>Heads-up for 21776&#x27;s author (posted in Discussion #21176) and the reply on #28515</h2>
+  <p class="where">Both are up. The #28515 reply links your discussion comment and the branch; no replies yet.</p>
+ </div></div>
 </section>
 <section class="ticket own" id="p28761">
  <div class="head"><div class="num">3</div><div>
