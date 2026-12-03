@@ -1,0 +1,16 @@
+RADV compile memory against PR 28476's per-build estimate (cloud container, 3 Dec)
+
+Driver: RADV, Mesa main 2f052e90 (includes !46213), AMDGPU_GPU_ID=navi21 through Mesa's amdgpu drm-shim, compile only
+Tool: bench pipeline_cost (layout reflected from the module), MESA_SHADER_CACHE_DISABLE=true, one build per process
+Growth = rss_peak_mib - rss_before_mib. Estimate = 128 MiB + 576 bytes per SPIR-V byte (PR 28476 head 4a5f27c96db)
+
+| module                                   | words     | growth MiB | estimate MiB | estimate/growth | KiB per SPIR-V byte |
+| table-call main_4_8_1 (bench_work)       | 23,023    | 199        | 179          | 0.90            | 2.21  |
+| table-call main_8_8_1                    | 41,844    | 632        | 220          | 0.35            | 3.87  |
+| table-call main_16_8_1                   | 70,839    | 3,096      | 284          | 0.09            | 11.19 |
+| table-image 28 stores, main (tbench)     | 3,282,437 | 255        | 7,340        | 28.7            | 0.02  |
+| table-image 28 stores, PR 28469 (tbench) | 83,623    | 210        | 312          | 1.48            | 0.63  |
+
+From the PR's description, for comparison: AMD's Windows driver 1.1-4.5 KiB per SPIR-V byte; NVIDIA at most 0.53.
+Real program (Tamalero, 13538): R&C 0x1ac4, 2,516,220 words, past 20 GB on RADV (Mesa main a667be68f1); estimate 5,657 MiB.
+Single runs; peak RSS repeats within about 1% on this machine (time doesn't).
