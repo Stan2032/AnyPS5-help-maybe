@@ -246,24 +246,24 @@ https://github.com/boykopovar/AnyPS5/pull/28476
 
 Why it's needed: the description says "Intel's and RADV's compilers are not measured" and keeps the NVIDIA-calibrated estimate (128 MiB + 576 bytes per SPIR-V byte). Nobody in the thread has posted RADV numbers. Ours show RADV memory doesn't follow size in either direction, and the concrete risk is under-estimated builds admitted together on Linux.
 Checked:
-- Numbers from the 3 Dec run (Mesa main 2f052e90, navi21 drm-shim, pipeline_cost, peak RSS growth); estimates recomputed.
+- Numbers re-measured on clean Mesa main 2f052e90 (tracing patches removed, library checked) on 3 Dec at 00:37 UTC, two runs each, identical to the first run within 1 MiB. Stan asked "are you 100% sure"; that review fixed five things: the build wasn't clean main, the copy_prop mechanism was overstated (it's about 1.3 GB of the 3.1 GB), Tamalero's 20 GB was with the reorder (main stopped at 14.9 GB), "would" became "could", 500x became "more than 500x", and RSS vs commit is stated.
 - Tamalero's 0x1ac4 figures from 13538 (Stan's PDF).
 - Thread read 3 Dec via the page reader: no RADV, Mesa or Linux-driver numbers.
 - Re-read the thread just before posting.
 
 ```markdown
-The description lists RADV as not measured, so here are RADV numbers, compile only: Mesa main 2f052e90 as navi21 through Mesa's amdgpu drm-shim, one build per process, peak RSS growth against this PR's estimate of 128 MiB + 576 bytes per SPIR-V byte.
+The description lists RADV as not measured, so here are RADV numbers, compile only: Mesa main 2f052e90 as navi21 through Mesa's amdgpu drm-shim, one build per process, against this PR's estimate of 128 MiB + 576 bytes per SPIR-V byte. "Growth" is peak RSS growth (Linux resident memory, not Windows commit); two runs of each module agreed to 0.1 MiB.
 
 | module | SPIR-V words | RADV peak growth | estimate |
 |---|---|---|---|
-| synthetic table-call program, 4 callees | 23,023 | 199 MiB | 179 MiB |
-| the same, 8 callees | 41,844 | 632 MiB | 220 MiB |
+| synthetic table-call program, 4 callees | 23,023 | 200 MiB | 179 MiB |
+| the same, 8 callees | 41,844 | 633 MiB | 220 MiB |
 | the same, 16 callees | 70,839 | 3,096 MiB | 284 MiB |
-| 28 table-image `image_store` sites | 3,282,437 | 255 MiB | 7,340 MiB |
+| 28 table-image `image_store` sites | 3,282,437 | 256 MiB | 7,340 MiB |
 
-So on RADV, as you found on AMD's own driver, memory doesn't follow size, here in both directions: from 11x under to 29x over. The table-call rows are the #13538 shape, where Mesa's `nir_opt_copy_prop_vars` grows with nesting times inlined temporaries. On a 16-thread Linux host, four of the 16-callee builds would be admitted together as about 1.1 GiB of estimates and reach about 12 GiB. Tamalero measured Ratchet & Clank's real 0x1ac4 program (2,516,220 words) past 20 GB on RADV, against an estimate of about 5.5 GiB.
+So on RADV, as you found on AMD's own driver, memory doesn't follow size, here in both directions: from 11x under to 29x over. The table-call rows are the #13538 shape (deeply nested code with many inlined helper calls). On a 16-thread Linux host the limiter could start four of the 16-callee builds at once, as about 1.1 GiB of estimates, and at the single-build figure they would reach about 12 GiB between them. Tamalero's runs of Ratchet & Clank's real 0x1ac4 program (2,516,220 words) on RADV never finished: they were stopped at 14.9 GB on Mesa main and at 20.5 GB with a reordering patch, against an estimate of about 5.5 GiB.
 
-On your open question of a per-driver constant: in your units, RADV needed 2.2, 3.9 and 11.2 KiB per SPIR-V byte for the 4-, 8- and 16-callee programs (it rises with size), and 0.02 KiB for the table-image one. That is a 500x range whose top is above AMD's 4.5 KiB, so no constant fits RADV. For RADV at least, admitting on measured memory looks like the better of your two options.
+On your open question of a per-driver constant: in your units, RADV needed 2.2, 3.9 and 11.2 KiB per SPIR-V byte for the 4-, 8- and 16-callee programs (it rises with size), and 0.02 KiB for the table-image one. That is a range of more than 500x, and its top is above AMD's 4.5 KiB. A constant large enough for the 16-callee row would put a 1 M-word module at about 43 GiB, so no constant fits RADV. For RADV at least, admitting on measured memory looks like the better of your two options.
 
 AI-assisted: yes.
 ```

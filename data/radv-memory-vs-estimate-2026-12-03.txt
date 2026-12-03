@@ -14,3 +14,7 @@ Growth = rss_peak_mib - rss_before_mib. Estimate = 128 MiB + 576 bytes per SPIR-
 From the PR's description, for comparison: AMD's Windows driver 1.1-4.5 KiB per SPIR-V byte; NVIDIA at most 0.53.
 Real program (Tamalero, 13538): R&C 0x1ac4, 2,516,220 words, past 20 GB on RADV (Mesa main a667be68f1); estimate 5,657 MiB.
 Single runs. Peak RSS repeats within a few percent on this machine (up to 3% seen); time varies more.
+
+Re-measured 3 Dec 00:37 UTC on CLEAN Mesa main 2f052e90 (local tracing patches removed; strings check found none), two runs each:
+  main_4_8_1 199.8/199.8, main_8_8_1 632.6/632.6, main_16_8_1 3096.2/3096.1, table-image main_28 255.9/255.9, pr_28 210.8/210.8 MiB growth.
+  Same as the first run (on the build with inactive trace patches) within 1 MiB. Raw: scratchpad radv_clean_remeasure.txt.
