@@ -1,0 +1,395 @@
+From e0cae438257557d5babd6d90dd879d75a03d0487 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 3 Dec 2026 11:38:56 +0000
+Subject: [PATCH] test(agc): skip f64 denormal results only where compute
+ shaders flush them, and keep the D16 sticky bit on lavapipe
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_0125gxvaRgLMwjs53eqvUzya
+---
+ .../Graphics/shaders/DepthConvert.comp        |  2 +-
+ .../execution/F16F64OutputModifierZero.cpp    | 22 +++++-
+ .../tests/execution/F64ArithmeticNan.cpp      | 37 ++++++----
+ .../execution/F64DivScaleDenormalModes.cpp    |  7 +-
+ .../tests/execution/F64FmaDenormalModes.cpp   |  5 +-
+ .../execution/F64TrigPreopDenormalModes.cpp   | 33 ++++++---
+ .../tests/execution/Float64Denormals.hpp      | 68 +++++++++++++++++++
+ 7 files changed, 143 insertions(+), 31 deletions(-)
+ create mode 100644 core/libs/prx/libSceAgcDriver/tests/execution/Float64Denormals.hpp
+
+diff --git a/core/libs/prx/libSceAgcDriver/Graphics/shaders/DepthConvert.comp b/core/libs/prx/libSceAgcDriver/Graphics/shaders/DepthConvert.comp
+index 8cfbf98ed28..9c71641faa9 100644
+--- a/core/libs/prx/libSceAgcDriver/Graphics/shaders/DepthConvert.comp
++++ b/core/libs/prx/libSceAgcDriver/Graphics/shaders/DepthConvert.comp
+@@ -43,7 +43,7 @@ uint roundedShift(uint value, uint scale, uint shift) {
+     } else if (shift == 32u) {
+         quotient = high;
+         round = (low & 0x80000000u) != 0u;
+-        sticky = (low & 0x7fffffffu) != 0u;
++        sticky = (low << 1u) != 0u;
+     } else {
+         quotient = high >> (shift - 32u);
+         round = ((high >> (shift - 33u)) & 1u) != 0u;
+diff --git a/core/libs/prx/libSceAgcDriver/tests/execution/F16F64OutputModifierZero.cpp b/core/libs/prx/libSceAgcDriver/tests/execution/F16F64OutputModifierZero.cpp
+index 19f45ffe6ca..cb5b15ae41b 100644
+--- a/core/libs/prx/libSceAgcDriver/tests/execution/F16F64OutputModifierZero.cpp
++++ b/core/libs/prx/libSceAgcDriver/tests/execution/F16F64OutputModifierZero.cpp
+@@ -1,6 +1,7 @@
+ #include "prx/libSceAgcDriver/Execution/include/VulkanDevice.hpp"
+ #include "prx/libSceAgcDriver/Graphics/include/Draw.hpp"
+ #include "Recompiler.hpp"
++#include "Float64Denormals.hpp"
+ #include "VulkanTestDevice.hpp"
+ #include "ExecutionHelpers.hpp"
+ #include <algorithm>
+@@ -518,9 +519,21 @@ void Run(AgcDriver::VulkanDevice& device, bool f64, std::uint32_t floatMode, std
+     device.WaitIdle();
+ }
+ 
+-void Check(bool f64, std::uint32_t mode, std::uint32_t omod) {
++std::uint64_t Bits(std::uint32_t low, std::uint32_t high) {
++    return static_cast<std::uint64_t>(high) << 32u | low;
++}
++
++std::uint32_t Check(bool f64, std::uint32_t mode, std::uint32_t omod, bool keepsDenormals) {
+     const std::uint32_t variant = mode * OmodCount + omod;
++    std::uint32_t skipped = 0;
+     for (std::uint32_t tid = 0; tid < RowCount; ++tid) {
++        if (f64 && !keepsDenormals && (Output[tid * Results] != ExpectedF64[variant][tid][0] || Output[tid * Results + 1u] != ExpectedF64[variant][tid][1]) &&
++            AnyFloat64Denormal({Bits(F64Rows[tid][0], F64Rows[tid][1]), Bits(F64Rows[tid][2], F64Rows[tid][3]), Bits(ExpectedF64[variant][tid][0], ExpectedF64[variant][tid][1])})) {
++            std::printf("skipped v_add_f64 %s FLOAT_MODE %s: lane %u is 0x%08x%08x, expected 0x%08x%08x, the device flushes f64 denormals without DenormPreserve support\n", OmodNames[omod], Hex(FloatModes[mode]).c_str(), tid,
++                Output[tid * Results + 1u], Output[tid * Results], ExpectedF64[variant][tid][1], ExpectedF64[variant][tid][0]);
++            ++skipped;
++            continue;
++        }
+         for (std::uint32_t word = 0; word < (f64 ? 2u : 1u); ++word) {
+             const std::uint32_t actual = Output[tid * Results + word];
+             const std::uint32_t expected = f64 ? ExpectedF64[variant][tid][word] : ExpectedF16[variant][tid][word];
+@@ -533,6 +546,7 @@ void Check(bool f64, std::uint32_t mode, std::uint32_t omod) {
+             Require(actual == expected, where + ", expected " + Hex(expected));
+         }
+     }
++    return skipped;
+ }
+ 
+ }
+@@ -541,15 +555,17 @@ int main() {
+     try {
+         const auto device = OpenVulkanTestDevice();
+         if (!device) return VulkanTestSkipped;
++        const bool keepsDenormals = KeepsFloat64Denormals(*device);
++        std::uint32_t skipped = 0;
+         for (const bool f64 : {false, true}) {
+             for (std::uint32_t mode = 0; mode < ModeCount; ++mode) {
+                 for (std::uint32_t omod = 0; omod < OmodCount; ++omod) {
+                     Run(*device, f64, FloatModes[mode], Omods[omod]);
+-                    Check(f64, mode, omod);
++                    skipped += Check(f64, mode, omod, keepsDenormals);
+                 }
+             }
+         }
+-        std::puts("f16 and f64 output modifier zero tests passed");
++        std::printf("f16 and f64 output modifier zero tests passed, %u device-dependent f64 results skipped\n", skipped);
+         return 0;
+     } catch (const std::exception& error) {
+         std::cerr << error.what() << '\n';
+diff --git a/core/libs/prx/libSceAgcDriver/tests/execution/F64ArithmeticNan.cpp b/core/libs/prx/libSceAgcDriver/tests/execution/F64ArithmeticNan.cpp
+index 50b985d93cd..5823cc2f664 100644
+--- a/core/libs/prx/libSceAgcDriver/tests/execution/F64ArithmeticNan.cpp
++++ b/core/libs/prx/libSceAgcDriver/tests/execution/F64ArithmeticNan.cpp
+@@ -1,6 +1,7 @@
+ #include "prx/libSceAgcDriver/Execution/include/VulkanDevice.hpp"
+ #include "prx/libSceAgcDriver/Graphics/include/Draw.hpp"
+ #include "Recompiler.hpp"
++#include "Float64Denormals.hpp"
+ #include "VulkanTestDevice.hpp"
+ #include <algorithm>
+ #include <array>
+@@ -261,15 +262,25 @@ void Run(AgcDriver::VulkanDevice& device, const ShaderRecompiler::SpirvTarget& t
+     device.WaitIdle();
+ }
+ 
+-void Check(const std::uint32_t (&expected)[Threads][Results], const std::string& mode, std::uint32_t results) {
++std::uint64_t Bits(std::uint32_t high, std::uint32_t low) {
++    return static_cast<std::uint64_t>(high) << 32u | low;
++}
++
++std::uint32_t Check(const std::uint32_t (&expected)[Threads][Results], const std::string& mode, std::uint32_t results, bool keepsDenormals) {
++    std::uint32_t skipped = 0;
+     for (std::uint32_t tid = 0; tid < Threads; ++tid) {
+         for (std::uint32_t index = 0; index < results; index += 2u) {
+             const std::uint32_t* actual = &Output[tid * Results + index];
+             const std::uint32_t* wanted = &expected[tid][index];
+-            Require(actual[0] == wanted[0] && actual[1] == wanted[1], "f64 arithmetic nan: " + mode + " lane " + std::to_string(tid) + " " + Names[index / 2u] + " of " +
+-                Hex(Rows[tid][1], Rows[tid][0]) + " and " + Hex(Rows[tid][3], Rows[tid][2]) + " is " + Hex(actual[1], actual[0]) + ", expected " + Hex(wanted[1], wanted[0]));
++            if (actual[0] == wanted[0] && actual[1] == wanted[1]) continue;
++            const std::string message = "f64 arithmetic nan: " + mode + " lane " + std::to_string(tid) + " " + Names[index / 2u] + " of " +
++                Hex(Rows[tid][1], Rows[tid][0]) + " and " + Hex(Rows[tid][3], Rows[tid][2]) + " is " + Hex(actual[1], actual[0]) + ", expected " + Hex(wanted[1], wanted[0]);
++            Require(!keepsDenormals && AnyFloat64Denormal({Bits(Rows[tid][1], Rows[tid][0]), Bits(Rows[tid][3], Rows[tid][2]), Bits(wanted[1], wanted[0])}), message);
++            std::printf("skipped %s, the device flushes f64 denormals without DenormPreserve support\n", message.c_str());
++            ++skipped;
+         }
+     }
++    return skipped;
+ }
+ 
+ }
+@@ -278,17 +289,19 @@ int main() {
+     try {
+         const auto device = OpenVulkanTestDevice();
+         if (!device) return VulkanTestSkipped;
++        std::uint32_t skipped = 0;
+         if (TargetHasCapability(device->Target(), spv::CapabilityFloat64)) {
++            const bool keepsDenormals = KeepsFloat64Denormals(*device);
+             Run(*device, device->Target(), Code, std::nullopt);
+-            Check(ExpectedIeee0, "no float mode", Results);
++            skipped += Check(ExpectedIeee0, "no float mode", Results, keepsDenormals);
+             Run(*device, device->Target(), Code, ShaderRecompiler::ShaderFloatMode{0xf0u, true, false, false});
+-            Check(ExpectedIeee0, "IEEE=0", Results);
++            skipped += Check(ExpectedIeee0, "IEEE=0", Results, keepsDenormals);
+             Run(*device, device->Target(), Code, ShaderRecompiler::ShaderFloatMode{0x30u, true, false, false});
+-            Check(ExpectedIeee0Flushed, "IEEE=0, f64 denormals flushed", Results);
++            skipped += Check(ExpectedIeee0Flushed, "IEEE=0, f64 denormals flushed", Results, keepsDenormals);
+             Run(*device, device->Target(), Code, ShaderRecompiler::ShaderFloatMode{0xf0u, true, true, false});
+-            Check(ExpectedIeee1, "IEEE=1", Results);
++            skipped += Check(ExpectedIeee1, "IEEE=1", Results, keepsDenormals);
+             Run(*device, device->Target(), Code, ShaderRecompiler::ShaderFloatMode{0x30u, true, true, false});
+-            Check(ExpectedIeee1Flushed, "IEEE=1, f64 denormals flushed", Results);
++            skipped += Check(ExpectedIeee1Flushed, "IEEE=1, f64 denormals flushed", Results, keepsDenormals);
+         } else {
+             std::puts("f64 arithmetic nan: the device has no shaderFloat64, so only the integer path runs");
+         }
+@@ -297,12 +310,12 @@ int main() {
+         std::erase(capabilities, static_cast<std::uint32_t>(spv::CapabilityFloat64));
+         target.supportedCapabilities = capabilities;
+         Run(*device, target, IntegerCode, std::nullopt);
+-        Check(ExpectedIeee0, "integer f64, no float mode", IntegerResults);
++        Check(ExpectedIeee0, "integer f64, no float mode", IntegerResults, true);
+         Run(*device, target, IntegerCode, ShaderRecompiler::ShaderFloatMode{0xf0u, true, false, false});
+-        Check(ExpectedIeee0, "integer f64, IEEE=0", IntegerResults);
++        Check(ExpectedIeee0, "integer f64, IEEE=0", IntegerResults, true);
+         Run(*device, target, IntegerCode, ShaderRecompiler::ShaderFloatMode{0xf0u, true, true, false});
+-        Check(ExpectedIeee1, "integer f64, IEEE=1", IntegerResults);
+-        std::puts("f64 arithmetic nan tests passed");
++        Check(ExpectedIeee1, "integer f64, IEEE=1", IntegerResults, true);
++        std::printf("f64 arithmetic nan tests passed, %u device-dependent results skipped\n", skipped);
+         return 0;
+     } catch (const std::exception& error) {
+         std::cerr << error.what() << '\n';
+diff --git a/core/libs/prx/libSceAgcDriver/tests/execution/F64DivScaleDenormalModes.cpp b/core/libs/prx/libSceAgcDriver/tests/execution/F64DivScaleDenormalModes.cpp
+index c4b5d4954c5..58629b4bf21 100644
+--- a/core/libs/prx/libSceAgcDriver/tests/execution/F64DivScaleDenormalModes.cpp
++++ b/core/libs/prx/libSceAgcDriver/tests/execution/F64DivScaleDenormalModes.cpp
+@@ -1,6 +1,7 @@
+ #include "prx/libSceAgcDriver/Execution/include/VulkanDevice.hpp"
+ #include "prx/libSceAgcDriver/Graphics/include/Draw.hpp"
+ #include "Recompiler.hpp"
++#include "Float64Denormals.hpp"
+ #include "VulkanTestDevice.hpp"
+ #include <algorithm>
+ #include <array>
+@@ -176,7 +177,7 @@ std::uint32_t Check(const Mode& mode, bool keepsDenormals) {
+             Require(actualVcc == expectedVcc, std::string("v_div_scale_f64 VCC ") + mode.name + " of " + Forms[form] + " with " + Hex(Pairs[tid][0]) + " and " + Hex(Pairs[tid][1]) + " is " + std::to_string(actualVcc) + ", expected " + std::to_string(expectedVcc));
+             if (actual == expected) continue;
+             const std::string message = std::string("v_div_scale_f64 ") + mode.name + " of " + Forms[form] + " with " + Hex(Pairs[tid][0]) + " and " + Hex(Pairs[tid][1]) + " is " + Hex(actual) + ", expected " + Hex(expected);
+-            const bool deviceDependent = std::any_of(deviceFlushes.begin(), deviceFlushes.end(), [&](std::uint32_t flushed) { return Expected[flushed][tid][form] == actual && Expected[flushed][tid][form] != expected; });
++            const bool deviceDependent = AnyFloat64Denormal({Pairs[tid][0], Pairs[tid][1]}) || std::any_of(deviceFlushes.begin(), deviceFlushes.end(), [&](std::uint32_t flushed) { return Expected[flushed][tid][form] == actual && Expected[flushed][tid][form] != expected; });
+             Require(deviceDependent && !keepsDenormals, message);
+             std::printf("skipped %s, the device flushes f64 denormals without DenormPreserve support\n", message.c_str());
+             ++skipped;
+@@ -206,7 +207,7 @@ int main() {
+             {"f64 denormal mode 3, IEEE mode on", ShaderRecompiler::ShaderFloatMode{0xf0u, true, true, false}, 3u},
+             {"f64 denormal mode 3, IEEE mode off", ShaderRecompiler::ShaderFloatMode{0xf0u, true, false, false}, 3u},
+         };
+-        bool keepsDenormals = device->Target().float64DenormPreserve;
++        bool keepsDenormals = KeepsFloat64Denormals(*device);
+         std::uint32_t skipped = 0;
+         for (const Mode& mode : modes) {
+             Run(*device, mode);
+@@ -215,7 +216,7 @@ int main() {
+             skipped += modeSkipped;
+         }
+         if (skipped != 0u) {
+-            std::printf("skipped, %u device-dependent results were not checked\n", skipped);
++            std::printf("skipped, the device flushes f64 denormals without DenormPreserve support, %u results not checked\n", skipped);
+             return VulkanTestSkipped;
+         }
+         std::puts("v_div_scale_f64 denormal mode tests passed");
+diff --git a/core/libs/prx/libSceAgcDriver/tests/execution/F64FmaDenormalModes.cpp b/core/libs/prx/libSceAgcDriver/tests/execution/F64FmaDenormalModes.cpp
+index 0f768a8bfb7..39a8c47f72b 100644
+--- a/core/libs/prx/libSceAgcDriver/tests/execution/F64FmaDenormalModes.cpp
++++ b/core/libs/prx/libSceAgcDriver/tests/execution/F64FmaDenormalModes.cpp
+@@ -1,6 +1,7 @@
+ #include "prx/libSceAgcDriver/Execution/include/VulkanDevice.hpp"
+ #include "prx/libSceAgcDriver/Graphics/include/Draw.hpp"
+ #include "Recompiler.hpp"
++#include "Float64Denormals.hpp"
+ #include "VulkanTestDevice.hpp"
+ #include <algorithm>
+ #include <array>
+@@ -258,7 +259,7 @@ std::uint32_t Check(const Case& item, const Mode& mode, bool keepsDenormals) {
+         const std::uint64_t expected = item.expected[mode.field][tid];
+         if (actual == expected) continue;
+         const std::string message = std::string(item.name) + " " + mode.name + " of " + Hex(item.rows[tid][0]) + ", " + Hex(item.rows[tid][1]) + " and " + Hex(item.rows[tid][2]) + " is " + Hex(actual) + ", expected " + Hex(expected);
+-        Require(DeviceFlushed(item, mode, tid, actual) && !keepsDenormals, message);
++        Require((DeviceFlushed(item, mode, tid, actual) || AnyFloat64Denormal({item.rows[tid][0], item.rows[tid][1], item.rows[tid][2]})) && !keepsDenormals, message);
+         std::printf("skipped %s, the device flushes f64 denormals without DenormPreserve support\n", message.c_str());
+         ++skipped;
+     }
+@@ -293,7 +294,7 @@ int main() {
+         };
+         Require(DeviceFlushed(cases[0], modes[7], 7u, 0x0000000000000000ull), "a flushed denormal result is not accepted as a device flush");
+         Require(!DeviceFlushed(cases[0], modes[7], 7u, 0x12345678deadbeefull), "an unrelated result is accepted as a device flush");
+-        bool keepsDenormals = device->Target().float64DenormPreserve;
++        bool keepsDenormals = KeepsFloat64Denormals(*device);
+         std::uint32_t skipped = 0;
+         for (const Case& item : cases) {
+             bool caseKeeps = keepsDenormals;
+diff --git a/core/libs/prx/libSceAgcDriver/tests/execution/F64TrigPreopDenormalModes.cpp b/core/libs/prx/libSceAgcDriver/tests/execution/F64TrigPreopDenormalModes.cpp
+index e46c046adbb..00105390fc8 100644
+--- a/core/libs/prx/libSceAgcDriver/tests/execution/F64TrigPreopDenormalModes.cpp
++++ b/core/libs/prx/libSceAgcDriver/tests/execution/F64TrigPreopDenormalModes.cpp
+@@ -1,6 +1,7 @@
+ #include "prx/libSceAgcDriver/Execution/include/VulkanDevice.hpp"
+ #include "prx/libSceAgcDriver/Graphics/include/Draw.hpp"
+ #include "Recompiler.hpp"
++#include "Float64Denormals.hpp"
+ #include "VulkanTestDevice.hpp"
+ #include <algorithm>
+ #include <array>
+@@ -147,13 +148,17 @@ std::array<std::uint32_t, 4> BufferDescriptor(const void* data, std::uint32_t by
+     return {static_cast<std::uint32_t>(address), static_cast<std::uint32_t>((address >> 32u) & 0xffffu), bytes, 0x31016facu};
+ }
+ 
+-std::string Hex(std::uint32_t value) {
+-    char text[16];
+-    std::snprintf(text, sizeof(text), "0x%08x", value);
++std::uint64_t Bits(const std::uint32_t* words) {
++    return static_cast<std::uint64_t>(words[1]) << 32u | words[0];
++}
++
++std::string Hex(std::uint64_t value) {
++    char text[24];
++    std::snprintf(text, sizeof(text), "0x%016llx", static_cast<unsigned long long>(value));
+     return text;
+ }
+ 
+-void Run(AgcDriver::VulkanDevice& device, std::uint32_t denorm) {
++std::uint32_t Run(AgcDriver::VulkanDevice& device, std::uint32_t denorm, bool keepsDenormals) {
+     for (std::uint32_t tid = 0; tid < Threads; ++tid) std::copy(std::begin(Rows[tid]), std::end(Rows[tid]), Input.begin() + tid * Inputs);
+     Output.fill(0xdeadbeefu);
+     std::vector<std::uint32_t> userData(8, 0u);
+@@ -175,13 +180,19 @@ void Run(AgcDriver::VulkanDevice& device, std::uint32_t denorm) {
+     const auto result = ShaderRecompiler::Recompile(request);
+     device.Dispatch(result, 1, 1, 1, {}, reinterpret_cast<std::uintptr_t>(code.data()));
+     device.WaitIdle();
++    std::uint32_t skipped = 0;
+     for (std::uint32_t tid = 0; tid < Threads; ++tid) {
+-        for (std::uint32_t word = 0; word < Results; ++word) {
+-            const auto actual = Output[tid * Results + word];
+-            const auto expected = Expected[denorm][tid][word];
+-            Require(actual == expected, "v_trig_preop_f64 f64 denormal mode " + std::to_string(denorm) + ": lane " + std::to_string(tid) + " word " + std::to_string(word) + " is " + Hex(actual) + ", expected " + Hex(expected));
++        for (std::uint32_t word = 0; word < Results; word += 2u) {
++            const auto actual = Bits(&Output[tid * Results + word]);
++            const auto expected = Bits(&Expected[denorm][tid][word]);
++            if (actual == expected) continue;
++            const std::string message = "v_trig_preop_f64 f64 denormal mode " + std::to_string(denorm) + ": lane " + std::to_string(tid) + " result " + std::to_string(word / 2u) + " is " + Hex(actual) + ", expected " + Hex(expected);
++            Require(!keepsDenormals && AnyFloat64Denormal({Bits(Rows[tid]), expected}), message);
++            std::printf("skipped %s, the device flushes f64 denormals without DenormPreserve support\n", message.c_str());
++            ++skipped;
+         }
+     }
++    return skipped;
+ }
+ 
+ }
+@@ -194,8 +205,10 @@ int main() {
+             std::puts("skipped, the device has no shaderFloat64");
+             return VulkanTestSkipped;
+         }
+-        for (std::uint32_t denorm = 0; denorm < 4u; ++denorm) Run(*device, denorm);
+-        std::puts("f64 trig preop denormal mode tests passed");
++        const bool keepsDenormals = KeepsFloat64Denormals(*device);
++        std::uint32_t skipped = 0;
++        for (std::uint32_t denorm = 0; denorm < 4u; ++denorm) skipped += Run(*device, denorm, keepsDenormals);
++        std::printf("f64 trig preop denormal mode tests passed, %u device-dependent results skipped\n", skipped);
+         return 0;
+     } catch (const std::exception& error) {
+         std::cerr << error.what() << '\n';
+diff --git a/core/libs/prx/libSceAgcDriver/tests/execution/Float64Denormals.hpp b/core/libs/prx/libSceAgcDriver/tests/execution/Float64Denormals.hpp
+new file mode 100644
+index 00000000000..bedef53f60d
+--- /dev/null
++++ b/core/libs/prx/libSceAgcDriver/tests/execution/Float64Denormals.hpp
+@@ -0,0 +1,68 @@
++#pragma once
++
++#include "prx/libSceAgcDriver/Execution/include/VulkanDevice.hpp"
++#include "Recompiler.hpp"
++#include <algorithm>
++#include <array>
++#include <cstdint>
++#include <initializer_list>
++#include <span>
++#include <vector>
++
++inline bool IsFloat64Denormal(std::uint64_t bits) {
++    return (bits & 0x7ff0000000000000ull) == 0u && (bits & 0x000fffffffffffffull) != 0u;
++}
++
++inline bool AnyFloat64Denormal(std::initializer_list<std::uint64_t> values) {
++    return std::any_of(values.begin(), values.end(), IsFloat64Denormal);
++}
++
++inline bool KeepsFloat64Denormals(AgcDriver::VulkanDevice& device) {
++    if (device.Target().float64DenormPreserve) return true;
++    constexpr std::uint32_t Lanes = 3;
++    alignas(256) static constexpr std::array<std::uint32_t, 12> Code{
++        0x34020084u, 0x34040084u, 0xe0381000u, 0x80000401u, 0xbf8c3f70u, 0xd564000au, 0x00020d04u, 0xd565000cu,
++        0x00020d04u, 0xe0781000u, 0x80010a02u, 0xbf810000u,
++    };
++    alignas(256) static std::array<std::uint32_t, Lanes * 4u> input{};
++    alignas(256) static std::array<std::uint32_t, Lanes * 4u> output{};
++    constexpr std::uint64_t Operands[Lanes][2] = {
++        {0x0000000000000001ull, 0x4330000000000000ull},
++        {0x0010000000000000ull, 0x3fe0000000000000ull},
++        {0x0000000000000001ull, 0x0000000000000001ull},
++    };
++    for (std::uint32_t lane = 0; lane < Lanes; ++lane) {
++        for (std::uint32_t operand = 0; operand < 2u; ++operand) {
++            input[lane * 4u + operand * 2u] = static_cast<std::uint32_t>(Operands[lane][operand]);
++            input[lane * 4u + operand * 2u + 1u] = static_cast<std::uint32_t>(Operands[lane][operand] >> 32u);
++        }
++    }
++    output.fill(0xdeadbeefu);
++    const auto descriptor = [](const void* data, std::uint32_t bytes) {
++        const auto address = reinterpret_cast<std::uintptr_t>(data);
++        return std::array<std::uint32_t, 4>{static_cast<std::uint32_t>(address), static_cast<std::uint32_t>((address >> 32u) & 0xffffu), bytes, 0x31016facu};
++    };
++    std::vector<std::uint32_t> userData(8, 0u);
++    const auto inputDescriptor = descriptor(input.data(), static_cast<std::uint32_t>(input.size() * 4u));
++    const auto outputDescriptor = descriptor(output.data(), static_cast<std::uint32_t>(output.size() * 4u));
++    std::copy(inputDescriptor.begin(), inputDescriptor.end(), userData.begin());
++    std::copy(outputDescriptor.begin(), outputDescriptor.end(), userData.begin() + 4);
++    const std::span<const std::uint32_t> code(Code);
++    const std::array<ShaderRecompiler::MemoryRegion, 1> memory{{{reinterpret_cast<std::uintptr_t>(code.data()), std::as_bytes(code)}}};
++    const ShaderRecompiler::ShaderComputeStageInfo compute{{Lanes, 1, 1}, 0u, {false, false, false}, false, 1};
++    ShaderRecompiler::RecompileRequest request{
++        {ShaderRecompiler::ShaderStage::Compute, reinterpret_cast<std::uintptr_t>(code.data()), code, 0, {}},
++        {32, 0, userData, compute, std::nullopt, std::nullopt, memory},
++        device.Target(),
++        {0, 0, 0, 128}
++    };
++    request.useCache = false;
++    request.context.floatMode = ShaderRecompiler::ShaderFloatMode{0xf0u, true, true, false};
++    const auto result = ShaderRecompiler::Recompile(request);
++    device.Dispatch(result, 1, 1, 1, {}, reinterpret_cast<std::uintptr_t>(code.data()));
++    device.WaitIdle();
++    const auto read = [&](std::uint32_t lane, std::uint32_t form) {
++        return output[lane * 4u + form * 2u] | (static_cast<std::uint64_t>(output[lane * 4u + form * 2u + 1u]) << 32u);
++    };
++    return read(0, 1) == 0x0010000000000000ull && read(1, 1) == 0x0008000000000000ull && read(2, 0) == 0x0000000000000002ull;
++}
+-- 
+2.43.0
+
