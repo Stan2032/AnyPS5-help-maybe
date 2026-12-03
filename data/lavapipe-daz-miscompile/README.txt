@@ -26,6 +26,11 @@ Evidence (LLVM 20.1.2, Xeon with AVX-512)
     sticky = low != 0u && low != 0x80000000u           -> still wrong (LLVM folds it to the same pattern)
 - Mesa main 3305d8e9d (3 Dec 2026) still sets DAZ in lp_cs_tpool.c, and src/gallium has no denormal-fp-math attribute.
   The GitLab API search (denorm/denormal/FTZ with llvmpipe or lavapipe, issues and MRs) found no report of this.
+- Candidate Mesa fix: lp_bld_passmgr-denormal-dynamic.diff, code only with no comments; per Mesa policy, Stan writes any text and adds Assisted-by: LLM. lp_passmgr_run is shared by MCJIT and ORC. Before the passes run, it now marks every defined function "denormal-fp-math"="dynamic,dynamic", for LLVM 17 and later. "dynamic" is right wherever MXCSR may differ (compute KERNEL runs without DAZ, and lp_build_fpstate_set_denorms_zero changes it inside JIT code).
+  Tested on Mesa main c44576a80 (3 Dec), LLVM 20.1.2, release build:
+    d16 (compute) and d16f (fragment): unpatched 1 wrong each; patched 0 wrong each.
+    meson test (31 tests, the llvmpipe lp_test_* included): 31 ok on both.
+  Not built: against LLVM 17 or 18 (same C API) or with LLVM below 17 (block compiled out).
 - Fragment shaders hit it too, and on older Mesa. d16f.c/.frag/.vert run the same code once per pixel, writing to an SSBO. Code 129 comes out 0x8100 on 25.2.8, 26.2.6 and main (all LLVM 20.1.2), so it is not only 26.1+ compute. Render threads have run with DAZ for years (lp_rast.c). Build: glslangValidator -V for both stages, embed both as d16f_spv.h, then the same gcc line.
 - LLVM versions (opt -O2 on bitcast <8 x float> -> and 0x7fffffff -> icmp ne 0):
     15, 16, 17, 18: no fold, with or without the attribute.

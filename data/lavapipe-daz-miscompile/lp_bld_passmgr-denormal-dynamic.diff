@@ -1,0 +1,20 @@
+diff --git a/src/gallium/auxiliary/gallivm/lp_bld_passmgr.c b/src/gallium/auxiliary/gallivm/lp_bld_passmgr.c
+index 32248c44c..37d9853aa 100644
+--- a/src/gallium/auxiliary/gallivm/lp_bld_passmgr.c
++++ b/src/gallium/auxiliary/gallivm/lp_bld_passmgr.c
+@@ -137,6 +137,15 @@ lp_passmgr_run(struct lp_passmgr *mgr,
+    if (gallivm_debug & GALLIVM_DEBUG_PERF)
+       time_begin = os_time_get();
+ 
++#if LLVM_VERSION_MAJOR >= 17
++   for (LLVMValueRef func = LLVMGetFirstFunction(module); func;
++        func = LLVMGetNextFunction(func)) {
++      if (!LLVMIsDeclaration(func))
++         LLVMAddTargetDependentFunctionAttr(func, "denormal-fp-math",
++                                            "dynamic,dynamic");
++   }
++#endif
++
+ #if USE_NEW_PASS == 1
+    char passes[1024];
+    passes[0] = 0;

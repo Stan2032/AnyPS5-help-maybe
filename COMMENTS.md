@@ -317,7 +317,7 @@ Separately, `agc_driver_texture_sparse_levels` is skipped on 25.2.8 but fails on
 AI-assisted: yes.
 ```
 
-## 15. #28761 follow-up: d16_depth_copy is a lavapipe miscompile, not allowed flushing — READY (3 Dec)
+## 15. #28761 follow-up: d16_depth_copy is a lavapipe miscompile, not allowed flushing — POSTED 3 Dec by Stan. Reply from oneandonlydean (collaborator): send the small roundedShift PR, with a short comment at that line so nobody simplifies it back; the five f64 tests stay tracked in the issue (read via web-fetch summary, 3 Dec ~12:10 UTC)
 Comment on https://github.com/boykopovar/AnyPS5/issues/28761
 
 Why it's needed: the issue says the spec allows all six failures. That's wrong for `agc_driver_d16_depth_copy`: lavapipe miscompiles AnyPS5's integer code there, and a one-line change avoids it. Evidence: data/lavapipe-daz-miscompile/.
