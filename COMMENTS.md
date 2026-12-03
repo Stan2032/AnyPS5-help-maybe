@@ -365,3 +365,7 @@ Comment on https://github.com/boykopovar/AnyPS5/issues/28515. Short: what fails,
 
 ## 21. 28515 reply to eudaryon/oneandonlydean — POSTED 3 Dec by Stan (issuecomment-7395120331)
 ## 22. PR for the two commits on top of 21776 — AFTER 28235 MERGES (page ticket p28515; body in data/28515-waterfall-lane-tables/pr-body.md; main's check_conventions --title --body passes; Unblocks PPSA01859 #9093)
+
+## 23. 28235 CI approval ask — READY (page ticket c28235q, "Do now" A). Basis: Build/Emscripten "Action required"; pr_ready.py FAILED includes action_required; 2 approvals; merges clean with main 5ff6ec4; 28229/28242 same day are queued. Not confirmed with pr_ready --explain.
+## 24. 7345 RE4 capture ask to the reporter — READY (page ticket c7345q, "Do now" B). Reporter offered the blob in the opening post; nobody asked; nobody tested 21776 on RE4. Checked APS5_DUMP_SHADERS=failed dumps draw-stage failures as shader_<addr>_failed.req on main.
+## Considered and not drafted (4 Dec): 7459 Ghostrunner — frankea's chain is a pointer-keyed column (#8939 covers it on main per their replay), not our lane-table shape; asking them to test our branch would be low value. 21776 — re-run requested tests once it is actually rebased.
