@@ -41,18 +41,18 @@ textarea{display:block;width:100%;border:0;margin:0;padding:18px 22px;font:13.5p
 </style>
 <div class="band"><div class="wrap">
 <h1>Comments to post</h1>
-<p class="lead">One short reply to post on #28761 once the branch is pushed, and one PR to open after 28235 is merged. First, give me an OK to push the branch.</p>
+<p class="lead">Nothing to post now. When 28235 is merged, open the roundedShift PR (ticket 1); the maintainer asked you to open it yourself then.</p>
 
 <div class="queue">
 <section class="ticket own" id="p28761">
  <div class="head"><div class="num">1</div><div>
-  <span class="stamp">Your OK, a reply, then a PR after 28235</span>
+  <span class="stamp">Reply posted; PR after 28235 merges</span>
   <h2>AnyPS5: the small roundedShift PR the maintainer asked for on #28761</h2>
   <p class="where">I re-read the thread at 12:03 UTC: two comments (yours and the maintainer&#x27;s), no linked PRs. Branch fix/agc-depth-convert-sticky-bit is ready locally on current main and not pushed. It has the one-line shader change and a debt entry. Upstream accepts a code comment only together with a debt entry, and its rules say debt comments are written by a human, so the comment line is yours.</p>
  </div></div>
  <ol class="steps">
   <li>The comment is in (you asked me to write it): <code>// Works around an llvmpipe fold: (low &amp; 0x7fffffffu) != 0u becomes a float compare with zero, which DAZ gets wrong for denormal bit patterns.</code> Upstream&#x27;s CONVENTIONS say debt comments are written by a human, so the PR body&#x27;s AI-assisted line says this comment is AI-drafted.</li>
-  <li>Send me an OK to push. I push the branch to your fork.</li>
+  <li>Done: you posted the reply, and the branch is pushed (fork draft PR 7). oneandonlydean answered: &ldquo;please open it yourself once #28235 is merged&rdquo;.</li>
   <li><strong>Don't open the PR yet.</strong> Your first PR, 28235, is still open and none of yours is merged, and upstream closes a second open PR automatically until one is merged. Once the branch is pushed, post the short reply below on #28761 instead.</li>
   <li>When 28235 is merged, open a PR from that branch to boykopovar/AnyPS5 <code>main</code>. Title: <code>fix(agc): keep the D16 sticky bit when lavapipe reads denormal-looking words as zero</code>. Paste the PR body below.</li>
  </ol>
