@@ -103,3 +103,5 @@ Newest first. One entry per decision or result. Keep each short.
 - **Fork #2 closed:** #28316 duplicates it.
 - **Fork #3 and #4** made as drafts, queued behind #28235.
 - **#28200:** answered.
+- **#28515 solved on PPSA01859:** eudaryon got in-game frames on the lane-table branch; oneandonlydean asked for a PR (blocked by the one-open-PR limit until 28235 merges). Page tickets 1 (reply) and 2 (PR body) added.
+- **Page slip:** version 41 shipped the two new tickets with the link and the text swapped (positional arguments). Version 42 builds them with named fields, asserts the text box is not a URL, and copytest passes on all four boxes.

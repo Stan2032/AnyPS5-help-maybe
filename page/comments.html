@@ -43,7 +43,7 @@ textarea{display:block;width:100%;border:0;margin:0;padding:18px 22px;font:13.5p
 </style>
 <div class="band"><div class="wrap">
 <h1>Comments to post</h1>
-<p class="lead">Nothing to post now. When 28235 is merged, open the roundedShift PR (ticket 1).</p>
+<p class="lead">#28515: eudaryon got PPSA01859 to in-game frames on your branch. One reply to post now (ticket 1). Two PRs to open once 28235 merges (tickets 2 and 3).</p>
 
 <section class="posted" id="posted">
  <h2>Posted</h2>
@@ -72,7 +72,7 @@ textarea{display:block;width:100%;border:0;margin:0;padding:18px 22px;font:13.5p
  <div class="head"><div class="num">✓</div><div>
   <span class="stamp">Posted 3 Dec</span>
   <h2>Watch Dogs follow-up in Discussion #21176, and the pointer on PR #21776</h2>
-  <p class="where">Both are up (discussioncomment-20115874, issuecomment-7387599712). No replies yet.</p>
+  <p class="where">Both are up (discussioncomment-20115874, issuecomment-7387599712).</p>
   <p class="clinks"><a href="https://github.com/boykopovar/AnyPS5/discussions/21176#discussioncomment-20115874" target="_blank" rel="noopener">Watch Dogs follow-up</a> · <a href="https://github.com/boykopovar/AnyPS5/pull/21776#issuecomment-7387599712" target="_blank" rel="noopener">PR #21776 pointer</a></p>
  </div></div>
 </section>
@@ -80,12 +80,70 @@ textarea{display:block;width:100%;border:0;margin:0;padding:18px 22px;font:13.5p
  <div class="head"><div class="num">✓</div><div>
   <span class="stamp">Posted 3 Dec</span>
   <h2>Heads-up for 21776&#x27;s author (posted in Discussion #21176) and the reply on #28515</h2>
-  <p class="where">Both are up. The #28515 reply links your discussion comment and the branch; no replies yet.</p>
+  <p class="where">Both are up. eudaryon tested the branch from your #28515 reply and got in-game frames; see ticket 1.</p>
   <p class="clinks"><a href="https://github.com/boykopovar/AnyPS5/discussions/21176#discussioncomment-20115590" target="_blank" rel="noopener">Heads-up in #21176</a> · <a href="https://github.com/boykopovar/AnyPS5/issues/28515#issuecomment-7387160360" target="_blank" rel="noopener">#28515 reply</a></p>
  </div></div>
 </section>
-<section class="ticket own" id="p28761">
+<section class="ticket" id="c28515d">
  <div class="head"><div class="num">1</div><div>
+  <span class="stamp">Ready to post</span>
+  <h2>AnyPS5 #28515: reply to eudaryon and oneandonlydean</h2>
+  <p class="where">eudaryon merged your branch into main 192c4e4: no conflicts, and the game gets past the error and presents in-game frames for the first time. oneandonlydean then asked you to open a PR with the two commits on top of #21776. Your first PR, 28235, is still open, so a second one would be closed automatically; this reply says when you&#x27;ll open it.</p>
+  <p class="clinks"><a href="https://github.com/boykopovar/AnyPS5/issues/28515#issuecomment-7393089970" target="_blank" rel="noopener">eudaryon’s result</a> · <a href="https://github.com/boykopovar/AnyPS5/issues/28515#issuecomment-7393674050" target="_blank" rel="noopener">oneandonlydean’s request</a></p>
+ </div></div>
+ <ol class="steps"><li>Post this on #28515.</li><li>Tell me when it&#x27;s up and I&#x27;ll add the link here.</li></ol>
+ <div class="actions"><button class="btn" data-copy="t28515d">Copy reply</button><a class="btn ghost" href="https://github.com/boykopovar/AnyPS5/issues/28515" target="_blank" rel="noopener">Open issue</a><span class="copied"></span></div>
+ <textarea id="t28515d" readonly style="min-height:150px">Thanks @eudaryon, in-game frames is a great result. @oneandonlydean will do: my first PR #28235 is still open, so I&#x27;m at the one-open-PR limit and a new one would be closed automatically. I&#x27;ll open this one, saying it depends on #21776, as soon as #28235 is merged, together with the roundedShift PR from #28761.
+
+AI-assisted: yes.</textarea>
+ <p class="note">Checked just now: the thread has 11 comments, the newest is oneandonlydean&#x27;s request, and 28235 is still open.</p>
+</section>
+<section class="ticket own" id="p28515">
+ <div class="head"><div class="num">2</div><div>
+  <span class="stamp">After 28235 merges</span>
+  <h2>AnyPS5 PR: the two commits on top of #21776 (fixes #28515)</h2>
+  <p class="where">Head: your branch topic/shader-lane-table-observed-loads. It holds #21776&#x27;s commits plus the two, so GitHub will list #21776&#x27;s commits too; the body says it depends on #21776. 21776 has since moved (new head d5b1ba7, needs a rebase onto main). Your branch merges cleanly with both, and I&#x27;ll re-check it against that day&#x27;s main and 21776 before you open it.</p>
+  <p class="clinks"><a href="https://github.com/Stan2032/AnyPS5-help-maybe/tree/topic/shader-lane-table-observed-loads" target="_blank" rel="noopener">Your branch</a> · <a href="https://github.com/boykopovar/AnyPS5/pull/21776" target="_blank" rel="noopener">PR #21776</a></p>
+ </div></div>
+ <ol class="steps"><li>When 28235 is merged, tell me; I re-run the checks and update this body.</li><li>Open a PR from that branch to boykopovar/AnyPS5 <code>main</code>. Title: <code>fix(shader): plan lane-table waterfalls whose skipped lanes never reach the image</code>. Paste the body.</li></ol>
+ <div class="actions"><button class="btn" data-copy="tp28515">Copy PR body (later)</button><a class="btn ghost" href="https://github.com/Stan2032/AnyPS5-help-maybe/tree/topic/shader-lane-table-observed-loads" target="_blank" rel="noopener">Open branch</a><span class="copied"></span></div>
+ <textarea id="tp28515" readonly>### What
+
+Two commits on top of #21776 for waterfall loops it still refuses, which stop PPSA01859 in #28515:
+
+- `fix(shader)`: #21776 refuses a per-lane T# table column whenever the skipped lanes&#x27; descriptor VGPRs might hold a descriptor. This accepts it when a wave32 proof shows that only lanes which did the load reach the image (through LogicalAnd, lane-bit tests, `BitwiseAnd32` masks, word 0 of `Ballot`, and loop phis by induction). Waterfalls that compare the T# dwords with `v_cmp` masks and `s_and_saveexec` now yield their equalities. Wave64 keeps the refusal.
+- `test(shader)`: `StaleSkippedWave32` and `BallotCompareWave32` in `WaterfallImages.cpp`, each needing one of the two changes.
+
+Details: https://github.com/boykopovar/AnyPS5/discussions/21176#discussioncomment-20115590
+
+### Tested
+
+- eudaryon merged the branch into main 192c4e4: PPSA01859 gets past the #28515 error and presents in-game frames (https://github.com/boykopovar/AnyPS5/issues/28515#issuecomment-7393089970).
+- `agc_shader_replay` of eudaryon&#x27;s `shader_217207ec00_failed.req`: main and main with #21776 fail with `GetImageResource dword 0`; with the commits it passes resource analysis and `--prepare` builds the shader (1,834,616 SPIR-V words). Re-checked on main c1601e56d53.
+- Every `WaterfallImages` case compiled for a 32-lane target on lavapipe: the two new cases are refused without the commits and accepted with them; `StaleWave32`, `MaskedStaleWave32`, `SevenDwordsWave32`, `OutsideWave32` and `StoreWave32` stay refused; the others (including `PartialWave64`) don&#x27;t change.
+- With its 32-lane gate lowered, `agc_driver_waterfall_images` runs and passes at 8 and 16 lanes on lavapipe (LLVM 20.1.2), validation layer 1.4.363.1, no `VUID-`; without the commits it fails at `StaleSkippedWave32`.
+- `^agc_` on lavapipe 25.2.8: only failures main already has. `check_conventions.py` passes.
+- Not fixed: Watch Dogs: Legion&#x27;s `e001c80100` (#21176) still stops at a nested waterfall.
+
+### Checklist
+&lt;!-- Rules behind each item: https://github.com/boykopovar/AnyPS5/blob/main/CONTRIBUTING.md --&gt;
+- [x] Based on current `main`; no other open PR implements the same functions
+- [x] One topic per PR; follow-ups go in a new PR
+- [x] No comments in code except [technical debt](https://github.com/boykopovar/AnyPS5/blob/main/docs/dev/CONVENTIONS.md) and the licence notice of code adapted from upstream (see AGENTS.md)
+- [x] Unimplemented paths throw (`NotImplemented_nid_no_patch`); silent stubs are listed under Silent stubs in their library&#x27;s [technical debt](https://github.com/boykopovar/AnyPS5/tree/main/docs/dev/debt) file
+- [x] No notes, investigation `.md` files or images added to the repository (attach them to this PR)
+- [x] New third-party code is a submodule built from source
+- [x] Generic behaviour, not specific to one title
+- [x] Depends on: #21776
+- [x] Fixes: Fixes #28515
+- [x] Unblocks: PPSA01859 #9093
+- [x] GPUs tested: lavapipe (llvmpipe, LLVM 20.1.2, Mesa 25.2.8) on Linux here; eudaryon&#x27;s PPSA01859 run (GPU not stated)
+- [x] AI-assisted: yes
+</textarea>
+ <p class="note">Upstream&#x27;s own template check (main&#x27;s <code>check_conventions.py --title --body</code>) passes on this title and body. Unblocks names the bring-up discussion #9093, as the template asks. Every Tested line comes from runs recorded in data/28515-waterfall-lane-tables and data/audit-2026-12-03.txt.</p>
+</section>
+<section class="ticket own" id="p28761">
+ <div class="head"><div class="num">3</div><div>
   <span class="stamp">Reply posted; PR after 28235 merges</span>
   <h2>AnyPS5: the small roundedShift PR the maintainer asked for on #28761</h2>
   <p class="where">I re-read the thread at 12:03 UTC: two comments (yours and the maintainer&#x27;s), no linked PRs. Branch fix/agc-depth-convert-sticky-bit is ready locally on current main and not pushed. It has the one-line shader change and a debt entry. Upstream accepts a code comment only together with a debt entry, and its rules say debt comments are written by a human, so the comment line is yours.</p>
