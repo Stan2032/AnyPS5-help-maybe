@@ -26,4 +26,8 @@ Evidence (LLVM 20.1.2, Xeon with AVX-512)
     sticky = low != 0u && low != 0x80000000u           -> still wrong (LLVM folds it to the same pattern)
 - Mesa main 3305d8e9d (3 Dec 2026) still sets DAZ in lp_cs_tpool.c, and src/gallium has no denormal-fp-math attribute.
   The GitLab API search (denorm/denormal/FTZ with llvmpipe or lavapipe, issues and MRs) found no report of this.
-- Not checked: whether fragment shaders hit it. llvmpipe's render threads have run with DAZ for years, and MR 40787 says it was "for consistency with other shader stages".
+- Fragment shaders hit it too, and on older Mesa. d16f.c/.frag/.vert run the same code once per pixel, writing to an SSBO. Code 129 comes out 0x8100 on 25.2.8, 26.2.6 and main (all LLVM 20.1.2), so it is not only 26.1+ compute. Render threads have run with DAZ for years (lp_rast.c). Build: glslangValidator -V for both stages, embed both as d16f_spv.h, then the same gcc line.
+- LLVM versions (opt -O2 on bitcast <8 x float> -> and 0x7fffffff -> icmp ne 0):
+    15, 16, 17, 18: no fold, with or without the attribute.
+    19, 20: folds to fcmp une without the attribute, and to llvm.is.fpclass with preserve-sign or dynamic.
+  So with Mesa's render-thread DAZ, the bug needs LLVM 19 or later. LLVM 17 is the first version that understands "dynamic": constant folding treats it differently from an unknown value. LLVM 15 and 16 treat "dynamic" like any unknown string, as flushing. Only LLVM 20's verifier rejects unknown values.
