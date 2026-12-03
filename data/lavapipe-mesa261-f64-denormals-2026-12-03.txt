@@ -1,0 +1,19 @@
+AGC tests on newer lavapipe (cloud container, 3 Dec): Mesa 76cdbcb9 runs compute shaders with FTZ/DAZ
+
+AnyPS5: main b396d834cb0 build (ctest, ANYPS5_REQUIRE_VULKAN=1 ANYPS5_NO_SHADER_CACHE=1). CPU: Intel Xeon (AVX2, DAZ). LLVM 20.1.2 for every lavapipe.
+lavapipe builds (release, -Dgallium-drivers=llvmpipe -Dvulkan-drivers=swrast -Dllvm=enabled):
+  system: Mesa 25.2.8-0ubuntu0.24.04.5
+  26.2.6: git tag mesa-26.2.6 (8e87a503e); tarball's gallivm identical
+  main:   2f052e90 + MRs !45313 and !45970 (the six failures also occur without the MRs)
+
+Full ^agc_ sweep (2,340 tests): 25.2.8 has 7 failures (STATE known list); main+MRs has 14, the 7 known plus:
+  agc_driver_d16_depth_copy, agc_driver_f16_f64_output_modifier_zero, agc_driver_f64_arithmetic_nan,
+  agc_driver_f64_div_scale_denormal_modes, agc_driver_f64_fma_denormal_modes, agc_driver_f64_trig_preop_denormal_modes,
+  agc_driver_texture_sparse_levels (skipped on 25.2.8). The sweep took 469 s vs 182 s.
+The 7 new ones fail deterministically on 26.2.6 and on main (with and without the MRs).
+Cause: src/gallium/drivers/llvmpipe/lp_cs_tpool.c since Mesa 76cdbcb9 (2026-04-09, "llvmpipe: disable denorms in compute shaders on x86/sse")
+  sets FTZ (and DAZ where available) for every non-KERNEL compute job.
+  Proof: with that condition disabled (`if (0 && ...)`) in the main build, 6 of 7 pass; texture_sparse_levels still fails (separate cause).
+Advertised: both 25.2.8 and 26.2.6/main report shaderDenormPreserveFloat64=false and FlushToZeroFloat64=false, so flushing is allowed.
+Sparse: 25.2.8 also reports sparseResidencyImage2D=true, so the sparse test's skip on 25.2.8 has another reason (not investigated).
+CI (upstream build.yml): Linux uses the runner's mesa-vulkan-drivers; Windows unpacks lavapipe 26.2.6 only for non-PR runs, for video_out only. Not failing today.
