@@ -80,6 +80,7 @@ Rewritten 2 Dec at Stan's request: one list for the cloud session (CLOUD) and th
 ## Watch (every CLOUD run)
 - 28235: no review request (decided 3 Dec). The `review queue` label is automatic: an hourly job labels the oldest 30 PRs that need no author work. 28235 has two approvals and no change requests but isn't labelled yet, probably because of its age, as merges dropped from about 100/day (28 Nov) to 6-9/day (1-2 Dec). Re-check when merges pick up; if it's still not labelled with older PRs cleared, Stan can run `python3 tools/pr_ready.py --explain 28235` (needs an authenticated gh; GraphQL).
 - 13538: replies to Stan's three comments.
+- 28476: Stan posted RADV memory numbers on 3 Dec 00:43 UTC; watch for the author's answer on per-driver estimates.
 - 28515: Stan asked for the failing .req on 2 Dec (thread at 4 comments, 12:22 UTC). When a file appears, start W4.
 - Mesa: 16737, and MRs on copy_prop_vars / lower_vars_to_ssa.
 - Fork branches 3-6 merge clean with main; fork main fast-forward sync.

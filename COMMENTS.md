@@ -241,7 +241,7 @@ Thanks! Could you attach `shader_217207ec00_failed.req` itself? GitHub takes it 
 AI-assisted: yes.
 ```
 
-## 13. PR 28476: RADV numbers for the per-build estimate — READY (drafted 3 Dec)
+## 13. PR 28476: RADV numbers for the per-build estimate — POSTED 3 Dec by Stan (00:43 UTC, the corrected version)
 https://github.com/boykopovar/AnyPS5/pull/28476
 
 Why it's needed: the description says "Intel's and RADV's compilers are not measured" and keeps the NVIDIA-calibrated estimate (128 MiB + 576 bytes per SPIR-V byte). Nobody in the thread has posted RADV numbers. Ours show RADV memory doesn't follow size in either direction, and the concrete risk is under-estimated builds admitted together on Linux.
