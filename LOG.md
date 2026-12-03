@@ -3,6 +3,8 @@
 Newest first. One entry per decision or result. Keep each short.
 
 ## 2026-12-03
+- **28461 (GT7 garage deadlock: GpuMutex then allocations vs allocations then GpuMutex) is already fixed:** 28465 (oneandonlydean) merged 2 Dec 21:05; the issue waits for the reporter's retest. Nothing for us.
+- **Why merges slowed:** Linux CI tests didn't run on main from 27 Nov to 2 Dec (28555, fixed by 28615), and since 1 Dec almost every merge comes from one collaborator (oneandonlydean). It's maintainer bandwidth, not a code fix.
 - **27015 (Super Meat Boy 3D) closed as not worth pursuing:** the NaN repair is about 7% of the module (the reporter's own correction); the bulk is exact f16-in-f32 FMA emulation on a GPU without VK_KHR_shader_fma. Checked overlap first: no f16 NaN payload work or FAST_F16 exists, and APS5_NAN_SPECULATION already covers packed f16.
 - **Upstream merges slowed:** 108, 71 and 61 a day (28-30 Nov), then 9 (1 Dec) and 6 (2 Dec). No announcement found. 28235: no review request; the review queue is automatic (TODO Watch).
 - **PR 6 description:** added the GTX 1050 inline-mode result (24/24, 0 VUID; only 1 of the 6 runs a shader on the GPU) and Tamalero's October result that the fully inlined real 0x1ac4 program is about 29M words and ran out of memory (25.2.8, before !46213).

@@ -16,6 +16,10 @@ Stan's measure: which single fix resolves the most issues at once, among fixes w
 
 Waterfall status: first landed as f234476b2, reverted in 353094a25 (14 Oct) because agc_driver_waterfall_images failed SPIR-V validation (VUID-StandaloneSpirv-DerivativeGroupQuadsKHR-10151). Two open PRs with the same title, neither merged after weeks: 6488 (Oct) and 21776 (Nov). Next: fetch both (refs/pull/N/head), find why each is stuck (conflicts, the VUID, review), test them against the issue chains (7345 ReadFirstLane over an interpolated-offset load; 28515 ReadLane/FindILsb loop). Help land one; no third competing PR unless both are dead.
 
+## Updates 3 Dec
+- GPU waits and deadlocks (row 4): 28461 (GT7) was fixed by 28465 on 2 Dec. The rest are title-specific and need the title.
+- 27015 (row 7) closed: the NaN repair is about 7% of that module.
+
 ## Ranked by impact (2 Dec)
 Impact = titles affected x severity (stops > wrong output > slow) x GPUs affected. Clusters group issues with one root cause; counts are from issue texts, so they are lower bounds. "Claimed" = open upstream PRs on the mechanism.
 
