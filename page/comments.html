@@ -41,9 +41,28 @@ textarea{display:block;width:100%;border:0;margin:0;padding:18px 22px;font:13.5p
 </style>
 <div class="band"><div class="wrap">
 <h1>Comments to post</h1>
-<p class="lead">Nothing to post. Your issue #28761 is up; new comments will appear here when a thread calls for one.</p>
+<p class="lead">One comment to post: a correction on your issue #28761.</p>
 
 <div class="queue">
+<section class="ticket" id="c28761b">
+ <div class="head"><div class="num">1</div><div>
+  <span class="stamp">Ready to post</span>
+  <h2>AnyPS5 #28761: correction for d16_depth_copy (a lavapipe miscompile, not allowed flushing)</h2>
+  <p class="where">A comment on your own issue. I re-read the thread at 11:34 UTC on 3 Dec: no comments and no linked PRs yet.</p>
+ </div></div>
+ <ol class="steps"><li>Copy the text.</li><li>Open the issue and paste it as a new comment.</li></ol>
+ <div class="actions"><button class="btn" data-copy="t28761b">Copy text</button><a class="btn ghost" href="https://github.com/boykopovar/AnyPS5/issues/28761" target="_blank" rel="noopener">Open issue</a><span class="copied"></span></div>
+ <textarea id="t28761b" readonly>Correction for `agc_driver_d16_depth_copy`: this one isn&#x27;t the allowed flushing described above. From 26.1 on, lavapipe miscompiles the integer rounding in `DepthConvert.comp`.
+
+- In `roundedShift`, gallivm stores the 32-bit `low` word inside a divergent branch with a float blend (`llvm.x86.avx.blendv.ps.256`), so it reaches LLVM as a bitcast from float. llvmpipe sets no `denormal-fp-math` attribute, so LLVM assumes IEEE denormals and folds `(low &amp; 0x7fffffffu) != 0u` into a float compare with zero. Since 76cdbcb9 the compute threads run with DAZ, so a `low` whose bits look like a denormal compares equal to zero. For code 129, `low` is 0x807eff7f: the sticky bit is lost and the D24 value comes out 0x8100 instead of 0x8101.
+- A standalone compute shader with `roundedShift` and `d16ToD24` copied from `DepthConvert.comp` gives 0x8100 for code 129 on lavapipe 26.2.6 and 0x8101 on 25.2.8.
+- I added `&quot;denormal-fp-math&quot;=&quot;preserve-sign,preserve-sign&quot;` to the compute functions in llvmpipe&#x27;s `lp_state_cs.c`, with DAZ still on. The standalone shader then gives 0x8101 and `agc_driver_d16_depth_copy` passes. The five f64 tests still fail with that change, so the explanation above holds for them.
+- Mesa main (3305d8e9d, 3 Dec) is unchanged, and I found no Mesa issue or MR about it.
+- On AnyPS5&#x27;s side, `sticky = (low &lt;&lt; 1u) != 0u;` avoids the fold. On main 64386d72c5d the test then passes on lavapipe 25.2.8, 26.2.6 and Mesa main, and fails on 26.2.6 without it. Rewriting the test as `low != 0u &amp;&amp; low != 0x80000000u` doesn&#x27;t help: LLVM folds that to the same compare. It&#x27;s a workaround for a Mesa bug, but I can send it as a small PR if you&#x27;d rather not wait for Mesa.
+
+AI-assisted: yes.</textarea>
+ <p class="note">The last sentence offers a small PR with the one-line workaround. Remove it if you don't want to commit to that now.</p>
+</section>
 <section class="ticket done" id="clvp">
  <div class="head"><div class="num">✓</div><div>
   <span class="stamp">Posted 3 Dec</span>

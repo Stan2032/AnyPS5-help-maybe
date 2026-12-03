@@ -317,25 +317,26 @@ Separately, `agc_driver_texture_sparse_levels` is skipped on 25.2.8 but fails on
 AI-assisted: yes.
 ```
 
-## 15. #28761 follow-up: d16_depth_copy is a lavapipe miscompile, not allowed flushing — DRAFT (hold until the workaround passes the full test on all three lavapipes)
+## 15. #28761 follow-up: d16_depth_copy is a lavapipe miscompile, not allowed flushing — READY (3 Dec)
 Comment on https://github.com/boykopovar/AnyPS5/issues/28761
 
-Why it's needed: the issue says the spec allows all six failures. That's wrong for `agc_driver_d16_depth_copy`: lavapipe miscompiles AnyPS5's integer code there. Evidence: data/lavapipe-daz-miscompile/.
+Why it's needed: the issue says the spec allows all six failures. That's wrong for `agc_driver_d16_depth_copy`: lavapipe miscompiles AnyPS5's integer code there, and a one-line change avoids it. Evidence: data/lavapipe-daz-miscompile/.
 Checked:
-- Standalone shader: 25.2.8 gives 0x8101, 26.2.6 gives 0x8100, and 26.2.6 with the attribute gives 0x8101.
+- Standalone shader: 25.2.8 gives 0x8101, 26.2.6 gives 0x8100, and 26.2.6 with the attribute gives 0x8101. low = 0x807eff7f (computed).
+- IR/asm: the value is stored with llvm.x86.avx.blendv.ps.256 and compared with vcmpneqps (fcmp une). opt-20 does the fold under IEEE and keeps is.fpclass under preserve-sign or dynamic.
 - The AnyPS5 test with the shader cache off: it fails on 26.2.6 and passes with the attribute. The five f64 tests still fail with the attribute.
+- Workaround on upstream main 64386d72c5d: d16 passes on 25.2.8, 26.2.6 and main (2f052e90 plus the unrelated !45313 and !45970). With the line reverted it fails on 26.2.6.
 - Mesa main 3305d8e9d (3 Dec) is unchanged. The GitLab API search found no matching Mesa issue or MR.
-- Live thread re-read 3 Dec at about 11:24 UTC: no comments and no linked PRs.
-- Still to check before posting: the workaround in the full test on 25.2.8, 26.2.6 and main.
+- Live thread re-read 3 Dec 11:34 UTC: no comments, no labels, no linked PRs.
 
 ```markdown
 Correction for `agc_driver_d16_depth_copy`: this one isn't the allowed flushing described above. From 26.1 on, lavapipe miscompiles the integer rounding in `DepthConvert.comp`.
 
-- gallivm stores values inside divergent branches with a float blend (`llvm.x86.avx.blendv.ps.256`), so the 32-bit `low` word in `roundedShift` reaches LLVM as a bitcast from float. llvmpipe sets no `denormal-fp-math` attribute, so LLVM assumes IEEE denormals and folds `(low & 0x7fffffffu) != 0u` into `fcmp une low, 0.0`. Since 76cdbcb9 the compute threads run with DAZ, so a `low` whose bits look like a denormal compares equal to zero. For code 129, `low` is 0x807eff7f: the sticky bit is lost and the D24 value comes out 0x8100 instead of 0x8101.
+- In `roundedShift`, gallivm stores the 32-bit `low` word inside a divergent branch with a float blend (`llvm.x86.avx.blendv.ps.256`), so it reaches LLVM as a bitcast from float. llvmpipe sets no `denormal-fp-math` attribute, so LLVM assumes IEEE denormals and folds `(low & 0x7fffffffu) != 0u` into a float compare with zero. Since 76cdbcb9 the compute threads run with DAZ, so a `low` whose bits look like a denormal compares equal to zero. For code 129, `low` is 0x807eff7f: the sticky bit is lost and the D24 value comes out 0x8100 instead of 0x8101.
 - A standalone compute shader with `roundedShift` and `d16ToD24` copied from `DepthConvert.comp` gives 0x8100 for code 129 on lavapipe 26.2.6 and 0x8101 on 25.2.8.
 - I added `"denormal-fp-math"="preserve-sign,preserve-sign"` to the compute functions in llvmpipe's `lp_state_cs.c`, with DAZ still on. The standalone shader then gives 0x8101 and `agc_driver_d16_depth_copy` passes. The five f64 tests still fail with that change, so the explanation above holds for them.
 - Mesa main (3305d8e9d, 3 Dec) is unchanged, and I found no Mesa issue or MR about it.
-- On AnyPS5's side, `sticky = (low << 1u) != 0u;` avoids the fold with LLVM 20, and the test passes on 26.2.6 and Mesa main. It works around a Mesa bug, though, so the real fix belongs in llvmpipe.
+- On AnyPS5's side, `sticky = (low << 1u) != 0u;` avoids the fold. On main 64386d72c5d the test then passes on lavapipe 25.2.8, 26.2.6 and Mesa main, and fails on 26.2.6 without it. Rewriting the test as `low != 0u && low != 0x80000000u` doesn't help: LLVM folds that to the same compare. It's a workaround for a Mesa bug, but I can send it as a small PR if you'd rather not wait for Mesa.
 
 AI-assisted: yes.
 ```
