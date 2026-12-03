@@ -51,7 +51,7 @@ textarea{display:block;width:100%;border:0;margin:0;padding:18px 22px;font:13.5p
   <p class="where">A Mesa change (April 2026) makes lavapipe's compute shaders flush denormals, so six AGC tests fail for anyone on lavapipe from Mesa 26.1 or later, and for CI once its Linux runner updates. Root cause proven by switching that one Mesa line off. Not reported upstream yet.</p>
  </div></div>
  <div class="actions"><button class="btn" data-copy="tlvp" type="button">Copy text</button><a class="btn ghost" href="https://github.com/boykopovar/AnyPS5/issues/new" target="_blank" rel="noopener">New issue</a><span class="copied" aria-live="polite"></span></div>
- <ol class="steps"><li>Click New issue. The first line of the copied text is the title: paste it into the Title box and delete it from the body.</li><li>Paste the rest as the body and submit. Tell me first if you post much later, and I'll re-check for duplicates.</li></ol>
+ <ol class="steps"><li>Click New issue. The first line of the copied text is the title: paste it, without the leading <code>**Title:**</code>, into the Title box, and delete that line from the body.</li><li>Paste the rest as the body and submit. Tell me first if you post much later, and I'll re-check for duplicates.</li></ol>
  <textarea id="tlvp" aria-label="New issue text">**Title:** AGC: six tests fail on lavapipe from Mesa 26.1 on, which runs compute shaders with FTZ and DAZ (Mesa 76cdbcb9)
 
 ### What happens
