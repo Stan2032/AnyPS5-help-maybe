@@ -3,6 +3,7 @@
 Newest first. One entry per decision or result. Keep each short.
 
 ## 2026-12-04
+- **~23:40 UTC watch:** #28967: MarcZX10 approved (pullrequestreview-6197199526; read 5 files, no tests, nothing on our lds_bounds point); JJenkx Windows pass 3/3 on the five tests (issuecomment-7426471563). oneandonlydean has not answered our comment. No replies on 28861/21776/28761/21176. Heads unchanged. If 28967 merges with the skip, #28316 would need to drop it to keep the test running on lavapipe.
 - **Posted by Stan (~23:20 UTC):** #28861 Mesa bisect comment (issuecomment-7426436620), last on thread; PR open.
 - **Mesa bisect result (~23:00 UTC):** the 28861 lavapipe crash stops at Mesa 63b89856c9e (MR !42620, "gallivm: don't deref a NULL buffer descriptor with an empty exec mask"). Fix code in 26.2.6 and main, absent in 26.0.8 and the 26.1 branch head (26.1.8). Ticket c28861c (COMMENTS #32). Evidence data/ci-2608/evidence.txt.
 - **22:10 UTC watch:** main c1580d03dae; all 10 of our branches/PRs merge clean with it; main touched recompiler only for 8_SINT storage (#23096) and proof verify (#24346). ycbuzi: whole ctest on Windows Server 2022/2025 for #28866 head merged into main (no GPU tests). No replies yet to our 28861/21776/28967/28761 comments. Mesa bisect 26.1-branchpoint (crash) .. 26.2-branchpoint (no crash) running for the 28861 crash.
