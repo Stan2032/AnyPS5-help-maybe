@@ -3,6 +3,7 @@
 Newest first. One entry per decision or result. Keep each short.
 
 ## 2026-12-04
+- **Swap (Stan agreed, 4 Dec):** Stan closed 28235 at 10:09:58 UTC (with a comment; 3 comments now). 0 open PRs. The 28515 PR goes up from the pushed branch 907e602e9c5 (tested; merges clean with main 63b98e5 and 21776 a18f8b8); the merge with 21776 a18f8b8 (local prep/28515-on-21776-a18f8b8, 170db3b9d2e) is pushed to it only after the checks pass. Reopen 28235 after the 28515 PR merges.
 - **21776 on 4 Dec:** relativespace2K merged main (head a18f8b8, no new code, FormatVersion 100), "needs rebase" removed, ran ligmaSec's cache + memory tests (8/8, RX 6800 XT, issuecomment-7398975888); MarcZX10 approved a18f8b8; B-Howell: passes, control fails. Our own run of those tests on the merged head also passes (lavapipe), so no comment is needed. 21776 still lists "Unblocks: PPSA01487"; WDL's e001c80100 only prepares with our nested-join commits.
 - **Posted-comment audit (4 Dec):** all links resolve; claims hold (28761 re-run today; no Mesa change to lp_bld_passmgr.c / lp_cs_tpool.c since 2 Dec, control query fine; PR 5 still carries the 0x1ac4 note promised in comment 11). Superseded status lines only: 17 (title not run -> eudaryon ran it), 19 (WDL fails -> nested-join branch).
 - **Upstream main 63b98e5** (573 commits past 5ff6ec4): fork main fast-forwarded; all fork branches merge clean; main touched files of fork PR 3 (tests/Graphics.cpp), PR 4 (ShaderResources.cpp), PR 6 (docs) -> re-run 3/4 tests. 34 PRs opened 4 Dec: none overlap our files.
