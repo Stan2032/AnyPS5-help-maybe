@@ -1,0 +1,42 @@
+PR #28861 (JJenkx, perf(shader): keep the BDA lookup exit loop rolled), head 50f742df823 — lavapipe check, 4 Dec 2026
+
+Tree: proto-denorm audit/pr28861 = upstream main 63b98e5bf85 + PR head 50f742d (merge 8c1ebcbea6b), full ninja rebuild (5,979 steps) first.
+Drivers (vulkaninfo driverInfo, all LLVM 20.1.2, 256-bit llvmpipe):
+  - Mesa 25.2.8-0ubuntu0.24.04.5 (system mesa-vulkan-drivers)
+  - Mesa 26.2.6 (git-8e87a503eb)
+  - Mesa 27.0.0-devel (git-2f052e90bf, with open MRs !45313 and !45970 applied)
+
+ctest -R 'bda|unaligned|flat|global' -j4 (68 tests):
+  25.2.8 x3: 5 failed each: flat_aperture_lds_bounds (known on main, #28316) + agc_driver_flat_apertures_2,_3,_4,_5 SEGFAULT
+  26.2.6 x1: only flat_aperture_lds_bounds
+  main-devel x1: only flat_aperture_lds_bounds
+A/B on 25.2.8, same tree:
+  - SpirvBdaLookup.cpp outer OpLoopMerge back to LoopControlMaskNone (test commit kept), rebuild: ctest -R '^agc_driver_flat_apertures_' 14/14 pass, x2
+  - restore the PR's LoopControlDontUnrollMask, rebuild: parts 2-5 SEGFAULT again
+Fault (tests/agc_driver_flat_apertures_tests --part 2/14, rc 139):
+  [libc] fatal SIGSEGV (code 1) at address 0x0000000000000008; rip in unnamed (JIT) code; frames libvulkan_lvp.so+0x3ae6b8, +0x39050f, +0x17eb0c, libc thread start.
+  Same frames and address as our 30 Nov V1 run in the bench harness (c_2_8_2) on 25.2.8.
+Cause not pinned. Not Mesa !45970 alone: 26.2.6 lacks that MR and passes.
+
+CI: CONTRIBUTING.md says Linux runs the Vulkan tests on lavapipe and CI runs GPU tests only on lavapipe. build.yml runs the self-hosted Linux job on pushes to main and on dispatched batch builds; on pull_request it is skipped (28861's run 47306295840: `linux` 0 s, overall Success). The runner's Mesa version is not visible to us (the job prints dpkg-query -W mesa-vulkan-drivers).
+
+Correction to our own notes: after the first comparison sweep (task bfl106b4r, which did show these 4 segfaults), the build dir held main's binaries, so the 8 "28861" runs that passed right after were really main. Only the runs listed above, after a verified full rebuild (the test binary contains the PR's new test string), count.
+
+Re-checked on upstream main 2c43b61acf0 + 50f742d (merge f36edcd1de8, full rebuild, test binary has the PR's test): parts 2-5 SEGFAULT x2 on 25.2.8; with only the DontUnroll line reverted, 14/14 pass.
+
+68-test A/B on 2c43b61, 25.2.8: PR = lds_bounds (known) + flat_apertures_2..5 SEGFAULT; line reverted = lds_bounds + agc_driver_bda_device (the PR's own rolled-loop test, expected).
+
+=== Comment text (for Stan to post on #28861) ===
+@JJenkx I ran this on Linux lavapipe, which CONTRIBUTING.md says CI runs the Vulkan tests on. The `linux` job didn't run on this PR (it runs on pushes to main and on batch builds), so CI hasn't seen it there yet.
+
+On lavapipe from Mesa 25.2.8 (Ubuntu 24.04's `mesa-vulkan-drivers`, LLVM 20.1.2), with this PR merged into main 2c43b61acf0, `agc_driver_flat_apertures_2`, `_3`, `_4` and `_5` crash with a segfault on every run. Of the 68 tests matching `bda|unaligned|flat|global`, the rest pass, apart from `agc_driver_flat_aperture_lds_bounds`, which fails on main too (#28316).
+
+- With only the `LoopControlDontUnrollMask` line reverted (your test commit kept), all 14 `agc_driver_flat_apertures` parts pass. Putting the line back brings the four crashes back.
+- On lavapipe from Mesa 26.2.6, all 14 pass with the change.
+- The crash is a read at address 0x8 from lavapipe's JIT-compiled shader code. So it looks like a lavapipe 25.2.8 bug that the rolled loop exposes, not a wrong result on GPUs, but I haven't found which Mesa change fixed it.
+
+To reproduce: `VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/lvp_icd.json ctest --test-dir build -R '^agc_driver_flat_apertures_'`
+
+I can't see which Mesa the self-hosted Linux runner has. If it's 25.2.8, these four tests will fail on main once this merges.
+
+AI-assisted: yes.

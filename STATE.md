@@ -1,13 +1,13 @@
-# State (checked 2026-12-04 ~17:30 UTC)
+# State (checked 2026-12-04 ~18:45 UTC)
 
 Treat every line as a dated snapshot; re-check live before acting. Results and history: LOG.md, data/audit-2026-12-04.txt.
 
-## Upstream (boykopovar/AnyPS5), main 63b98e5bf85
+## Upstream (boykopovar/AnyPS5), main 2c43b61acf0 (our audits ran on 63b98e5bf85)
 - **Merging:** oneandonlydean did all 118 merges since 1 Dec. Open-PR limit (CONTRIBUTING): 1 open PR with none merged, 20 with at least one; an over-limit PR is closed automatically, reopen it once another is merged or closed.
 - **#28866** (Stan's 28515 PR, opened 4 Dec, head 170db3b9d2e = 21776 a18f8b8 + two commits): open; labels fix error, unblocks title (+ area labels). MarcZX10: nothing required, no findings. JJenkx: Windows/RX 6700 XT 50/50 tests pass 3/3. CodeRabbit: one Minor finding in 21776's lane-keyed path (heap size passed to AGC), no merge blocker. Waits on 21776.
 - **#28235**: closed 4 Dec by Stan for the slot; reopen after #28866 merges, then open the roundedShift PR (page Waiting ticket).
 - **Pending replies:** Pinos4uro (21176, try WDL on nested-join branch), Tamalero (13538, run nir-pass-rss on 0x1ac4), medazizmakni2010-ctrl (7345, shader file).
-- **#28861** (JJenkx, BDA lookup exit loop DontUnroll; 2 approvals incl. MarcZX10): our 1 Dec V1 note says this crashed lavapipe; re-testing on 63b98e5.
+- **#28861** (JJenkx, BDA lookup exit loop DontUnroll, head 50f742d; approved by MarcZX10 and Plyxen): on lavapipe Mesa 25.2.8 it makes agc_driver_flat_apertures_2..5 segfault (A/B on main 63b98e5 and 2c43b61); 26.2.6 passes. Its PR run skipped the Linux job. Page ticket c28861 (COMMENTS #27) for Stan.
 - **#28913** (brajankw umbrella, ~113 planned PRs for open-world workloads): watch "admit concurrent long pipeline builds within a byte budget" and "resolve sampler indices through waterfall control flow".
 - **#28515** (PPSA01859): eudaryon got in-game frames on fork branch topic/shader-lane-table-observed-loads (7393089970). oneandonlydean asked for a PR on top of #21776 (7393674050), then said to open it before the roundedShift PR (7395674476). Stan replied (7395120331). 13 comments.
 - **#21776** (relativespace2K, waterfall lane tables): head d5b1ba7 (cache format 100), `needs rebase` (conflicts only in ShaderDiskCache.hpp FormatVersion). ligmaSec asked for shader-memory and cache tests on the merged head; we ran them on a hand-merged head (pass, same as main) and wait for the real rebase.
