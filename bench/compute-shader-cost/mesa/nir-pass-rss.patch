@@ -1,0 +1,78 @@
+diff --git a/src/compiler/nir/nir.h b/src/compiler/nir/nir.h
+index 3e76665c3..3857bb564 100644
+--- a/src/compiler/nir/nir.h
++++ b/src/compiler/nir/nir.h
+@@ -28,6 +28,8 @@
+ #ifndef NIR_H
+ #define NIR_H
+ 
++#include <sys/resource.h>
++#include <time.h>
+ #include <stdint.h>
+ #include "compiler/glsl_types.h"
+ #include "compiler/list.h"
+@@ -5453,12 +5455,53 @@ should_print_nir(UNUSED nir_shader *shader)
+ }
+ #endif /* NDEBUG */
+ 
++static inline bool
++_nir_pass_rss_on(void)
++{
++   static int on = -1;
++   if (on < 0)
++      on = getenv("NIR_PASS_RSS") != NULL;
++   return on;
++}
++
++static inline long
++_nir_pass_rss_kb(void)
++{
++   long pages = 0, resident = 0;
++   FILE *f = fopen("/proc/self/statm", "r");
++   if (f) {
++      if (fscanf(f, "%ld %ld", &pages, &resident) != 2)
++         resident = 0;
++      fclose(f);
++   }
++   return resident * 4;
++}
++
++static inline long
++_nir_pass_hwm_kb(void)
++{
++   struct rusage usage;
++   getrusage(RUSAGE_SELF, &usage);
++   return usage.ru_maxrss;
++}
++
++static inline double
++_nir_pass_now(void)
++{
++   struct timespec t;
++   clock_gettime(CLOCK_MONOTONIC, &t);
++   return t.tv_sec + t.tv_nsec * 1e-9;
++}
++
+ #define _PASS(pass, nir, do_pass)                                       \
+    do {                                                                 \
+       if (should_skip_nir(#pass)) {                                     \
+          printf("skipping %s\n", #pass);                                \
+          break;                                                         \
+       }                                                                 \
++      const bool _rss_on = _nir_pass_rss_on();                          \
++      const long _rss0 = _rss_on ? _nir_pass_rss_kb() : 0;              \
++      const double _t0 = _rss_on ? _nir_pass_now() : 0;                 \
+       if (NIR_DEBUG(INVALIDATE_METADATA))                               \
+          nir_metadata_invalidate(nir);                                  \
+       else if (NIR_DEBUG(EXTENDED_VALIDATION))                          \
+@@ -5471,6 +5514,10 @@ should_print_nir(UNUSED nir_shader *shader)
+       if (NIR_DEBUG(SERIALIZE)) {                                       \
+          nir_shader_serialize_deserialize(nir);                         \
+       }                                                                 \
++      if (_rss_on)                                                      \
++         fprintf(stderr, "NIRRSS %s %s:%d %ld %ld %ld %.4f\n", #pass,   \
++                 __FILE__, __LINE__, _rss0, _nir_pass_rss_kb(),         \
++                 _nir_pass_hwm_kb(), _nir_pass_now() - _t0);            \
+    } while (0)
+ 
+ #define NIR_STRINGIZE_INNER(x) #x
