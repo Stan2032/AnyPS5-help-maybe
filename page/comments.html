@@ -51,82 +51,12 @@ textarea{display:block;width:100%;border:0;margin:0;padding:18px 22px;font:13.5p
 </style>
 <div class="band"><div class="wrap">
 <h1>Comments to post</h1>
-<p class="lead">Two comments to post now: PR #28861 crashes four tests on the lavapipe CI uses (ticket 1), and CodeRabbit&#x27;s note on #21776 checked, with a fix (ticket 2). Still waiting on PR #28866 reviews, Pinos4uro and Tamalero. Last checked: 4 Dec, 20:00 UTC.</p>
+<p class="lead">Nothing to do now. Waiting on replies from JJenkx (#28861), relativespace2K (#21776), Pinos4uro and Tamalero, and on PR #28866 reviews. Last checked: 4 Dec, 19:30 UTC.</p>
 
 <section class="now" id="now">
-<h2 class="gh">Do now (2)</h2>
+<h2 class="gh">Do now (0)</h2>
 <div class="queue">
-<section class="ticket" id="c28861">
- <div class="head"><div class="num">1</div><div>
-  <span class="stamp">Do this now (useful before it merges)</span>
-  <h2>PR #28861 (JJenkx): its one-line change crashes 4 tests on lavapipe 25.2.8</h2>
-  <p class="who"><b>Who you&#x27;re answering:</b> JJenkx, the PR author (the one who tested your #28866 on Windows). @-mentioned. The PR has two approvals and could be merged soon; its Linux test job didn&#x27;t run on the PR, so nobody has run it on lavapipe yet.</p>
-  <p class="who"><b>Where it goes:</b> a new comment at the bottom of pull request #28861 (the <b>Conversation</b> tab).</p>
- </div></div>
- <ol class="steps"><li>Press <b>Copy comment</b>.</li><li>Press <b>Open PR #28861</b>.</li><li>Scroll to the very bottom of the Conversation tab, paste in <b>Add a comment</b>, press the green <b>Comment</b> button.</li><li>Tell me it&#x27;s up.</li></ol>
- <div class="actions"><button class="btn" data-copy="t28861">Copy comment</button><a class="btn ghost" href="https://github.com/boykopovar/AnyPS5/pull/28861" target="_blank" rel="noopener">Open PR #28861</a><span class="copied"></span></div>
- <textarea id="t28861" readonly style="min-height:220px">@JJenkx I ran this on Linux lavapipe, which CONTRIBUTING.md says CI runs the Vulkan tests on. The `linux` job didn&#x27;t run on this PR (it runs on pushes to main and on batch builds), so CI hasn&#x27;t seen it there yet.
-
-On lavapipe from Mesa 25.2.8 (Ubuntu 24.04&#x27;s `mesa-vulkan-drivers`, LLVM 20.1.2), with this PR merged into main 2c43b61acf0, `agc_driver_flat_apertures_2`, `_3`, `_4` and `_5` crash with a segfault on every run. Of the 68 tests matching `bda|unaligned|flat|global`, the rest pass, apart from `agc_driver_flat_aperture_lds_bounds`, which fails on main too (#28316).
-
-- With only the `LoopControlDontUnrollMask` line reverted (your test commit kept), all 14 `agc_driver_flat_apertures` parts pass. Putting the line back brings the four crashes back.
-- On lavapipe from Mesa 26.2.6, all 14 pass with the change.
-- The crash is a read at address 0x8 from lavapipe&#x27;s JIT-compiled shader code. So it looks like a lavapipe 25.2.8 bug that the rolled loop exposes, not a wrong result on GPUs, but I haven&#x27;t found which Mesa change fixed it.
-
-To reproduce: `VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/lvp_icd.json ctest --test-dir build -R &#x27;^agc_driver_flat_apertures_&#x27;`
-
-I can&#x27;t see which Mesa the self-hosted Linux runner has. If it&#x27;s 25.2.8, these four tests will fail on main once this merges.
-
-AI-assisted: yes.
-</textarea>
- <p class="note">Checked 4 Dec ~18:45 UTC: full rebuilds on main 63b98e5 and on the newest main 2c43b61, crashes 3/3 and 2/2 on Mesa 25.2.8, gone with only that line reverted, back when restored; passes on Mesa 26.2.6. Thread re-read: 2 comments, 2 approvals, nobody has tested Linux. Evidence: data/pr28861-lavapipe-2026-12-04.txt.</p>
-</section>
-<section class="ticket" id="c21776span">
- <div class="head"><div class="num">2</div><div>
-  <span class="stamp">Do this now (optional, helpful)</span>
-  <h2>PR #21776 (relativespace2K): CodeRabbit&#x27;s note checked, with a small tested fix</h2>
-  <p class="who"><b>Who you&#x27;re answering:</b> relativespace2K, the author of #21776 (your #28866 depends on it). @-mentioned. CodeRabbit&#x27;s one finding on your #28866 is really about their code, so this hands it to them, checked and with a fix they can take or leave.</p>
-  <p class="who"><b>Where it goes:</b> a new comment at the bottom of pull request #21776 (the <b>Conversation</b> tab). <b>Not</b> on #28866.</p>
- </div></div>
- <ol class="steps"><li>Press <b>Copy comment</b>.</li><li>Press <b>Open PR #21776</b>.</li><li>Scroll to the very bottom of the Conversation tab, paste in <b>Add a comment</b>, press the green <b>Comment</b> button.</li><li>Tell me it&#x27;s up.</li></ol>
- <div class="actions"><button class="btn" data-copy="t21776span">Copy comment</button><a class="btn ghost" href="https://github.com/boykopovar/AnyPS5/pull/21776" target="_blank" rel="noopener">Open PR #21776</a><span class="copied"></span></div>
- <textarea id="t21776span" readonly style="min-height:220px">@relativespace2K CodeRabbit&#x27;s one finding in its review of #28866 (pullrequestreview-6187624929) is about this PR&#x27;s lane-keyed table path, not about #28866&#x27;s two commits, so here it is in case it&#x27;s useful. I checked it, and it holds as a cost, not a correctness bug:
-
-- `LaneRecords` reads at most `MaxKeys` (65,536) records, but leaves the table header&#x27;s size at the heap V#&#x27;s `GetSize()` (stride × NumRecords).
-- `ShaderResources::subscribeIndex` uses that size as the table&#x27;s span. It subscribes every write block in it, or copies it (up to 64 MiB) to compare, and leaves the fast path when anything in it changes. So a write to an unrelated descriptor in a large heap counts as a change to the table, and a heap over 64 MiB is skipped by that check. `finishImageTables` also poisons the table (`HeapWritten`) when the dispatch writes anywhere in that span.
-- The lane-keyed branch of `LookupTableWord` doesn&#x27;t use the size fields.
-
-A possible fix: bound the size to the end of the furthest record a key can select. Records that were unmapped at capture are included, so they stay watched. The base is unchanged.
-
-```diff
-         std::uint64_t high = 0;
-+        std::uint64_t reach = 0;
-         for (std::uint32_t record = 0; record &lt; records.keys; record++) {
- ...
-                 continue;
-             }
-+            reach = std::max(reach, tailByte + sizeof(std::uint32_t));
-             const auto address = records.base + byte;
- ...
-             records.readRanges.emplace_back(low, high - low);
-         }
-+        if (reach != 0u) records.size = std::min(records.size, reach);
-```
-
-As one commit on your head a18f8b8, with a check added to `verifyLaneImageTable`: https://github.com/Stan2032/AnyPS5-help-maybe/commit/ef185a790d5aaff64ae8734bd15100bed325d8d8
-
-Tested on lavapipe (Mesa 25.2.8, LLVM 20.1.2):
-- The new check (70,000-record heap, 65,536 keys) expects 2,097,152 bytes. Without the fix the header holds 2,240,000 and `agc_shader_bindless` fails; with it, it passes.
-- `ctest -R &#x27;^agc_shader_|table|waterfall|disk_cache&#x27;`: 204 of 204 pass.
-- `agc_driver_waterfall_images` with its 32-lane gate lowered, at 8 and 16 lanes, validation layer 1.4.363.1: passes with and without the fix, no `VUID-`.
-- `check_conventions.py` passes.
-
-I haven&#x27;t measured a title, so I can&#x27;t say how often this costs anything in practice. Your call whether it goes in this PR, a follow-up, or nowhere.
-
-AI-assisted: yes.
-</textarea>
- <p class="note">Checked 4 Dec ~20:00 UTC: fix on #21776&#x27;s head a18f8b8, new check fails without it and passes with it, 204/204 related tests pass, waterfall test passes at 8/16 lanes with 0 VUID. Thread re-read: nobody has raised it there. The link goes to the commit on your fork (draft fork PR 10). Evidence: data/21776-span-bound/.</p>
-</section>
+<p class="empty">Nothing to post or do right now.</p>
 </div>
 </section>
 <details class="group" id="waiting">
@@ -179,7 +109,7 @@ Every log shows `Insert instance layer &quot;VK_LAYER_KHRONOS_validation&quot;`,
 </div>
 </details>
 <details class="group" id="history">
-<summary>Done and history (20 finished items)</summary>
+<summary>Done and history (22 finished items)</summary>
 <section class="posted" id="posted">
  <h2>Posted</h2>
  <p class="where">Newest first. Each link opens the comment itself; I add new ones as you post them.</p>
@@ -208,6 +138,22 @@ Every log shows `Insert instance layer &quot;VK_LAYER_KHRONOS_validation&quot;`,
  </ul>
 </section>
 <div class="queue">
+<section class="ticket done" id="c28861">
+ <div class="head"><div class="num">✓</div><div>
+  <span class="stamp">Posted 4 Dec</span>
+  <h2>#28861: its one-line change crashes 4 tests on lavapipe 25.2.8</h2>
+  <p class="where">Up, the newest comment. If JJenkx replies or changes the PR, I&#x27;ll re-test it.</p>
+  <p class="clinks"><a href="https://github.com/boykopovar/AnyPS5/pull/28861#issuecomment-7424307733" target="_blank" rel="noopener">Your comment</a></p>
+ </div></div>
+</section>
+<section class="ticket done" id="c21776span">
+ <div class="head"><div class="num">✓</div><div>
+  <span class="stamp">Posted 4 Dec</span>
+  <h2>#21776: CodeRabbit&#x27;s note checked, with a tested fix</h2>
+  <p class="where">Up, the newest comment. If relativespace2K takes the fix, I&#x27;ll re-check #28866 on their new head.</p>
+  <p class="clinks"><a href="https://github.com/boykopovar/AnyPS5/pull/21776#issuecomment-7424313447" target="_blank" rel="noopener">Your comment</a></p>
+ </div></div>
+</section>
 <section class="ticket done" id="c13538f">
  <div class="head"><div class="num">✓</div><div>
   <span class="stamp">Posted 4 Dec</span>
