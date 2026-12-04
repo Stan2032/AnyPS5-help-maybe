@@ -10,10 +10,11 @@ Details: https://github.com/boykopovar/AnyPS5/discussions/21176#discussioncommen
 ### Tested
 
 - eudaryon merged the branch into main 192c4e4: PPSA01859 gets past the #28515 error and presents in-game frames (https://github.com/boykopovar/AnyPS5/issues/28515#issuecomment-7393089970).
-- `agc_shader_replay` of eudaryon's `shader_217207ec00_failed.req`: main and main with #21776 fail with `GetImageResource dword 0`; with the commits it passes resource analysis and `--prepare` builds the shader (1,834,616 SPIR-V words). Re-checked on main c1601e56d53.
+- `agc_shader_replay` of eudaryon's `shader_217207ec00_failed.req`: main and main with #21776 fail with `GetImageResource dword 0`; with the commits it passes resource analysis and `--prepare` builds the shader (1,834,616 SPIR-V words). Re-checked on main 5ff6ec43658.
 - Every `WaterfallImages` case compiled for a 32-lane target on lavapipe: the two new cases are refused without the commits and accepted with them; `StaleWave32`, `MaskedStaleWave32`, `SevenDwordsWave32`, `OutsideWave32` and `StoreWave32` stay refused; the others (including `PartialWave64`) don't change.
 - With its 32-lane gate lowered, `agc_driver_waterfall_images` runs and passes at 8 and 16 lanes on lavapipe (LLVM 20.1.2), validation layer 1.4.363.1, no `VUID-`; without the commits it fails at `StaleSkippedWave32`.
 - `^agc_` on lavapipe 25.2.8: only failures main already has. `check_conventions.py` passes.
+- Other open PRs on this path, replayed the same way on main 5ff6ec43658: #28773 and #28242, alone or with #21776, still fail with `GetImageResource dword 0`; #6488 and #10193 conflict with main.
 - Not fixed: Watch Dogs: Legion's `e001c80100` (#21176) still stops at a nested waterfall.
 
 ### Checklist

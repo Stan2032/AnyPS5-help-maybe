@@ -1,0 +1,47 @@
+Audit 4 Dec 2026 ~00:00-00:20 UTC. Upstream main 5ff6ec43658 (25 commits past c1601e56d53; none touch core/shader or libSceAgcDriver).
+
+Competing PRs, agc_shader_replay --prepare on both captures (proto-denorm, branch audit/rival-*; FormatVersion conflicts with 21776 resolved to 100):
+=== main 5ff6ec43658 Merge pull request #28725 from JJenkx/fix/libweb 00:00:37
+build rc=0
+stale steps: 0
+  shader_217207ec00_failed.req:   resource analysis failed: GetImageResource dword 0 is not a valid runtime value; chain: ReadLane(SelectU32(LogicalAnd(LogicalAnd(LogicalAnd(INotEqua
+  shader_e001c80100.prepare.req:   resource analysis failed: GetImageResource dword 0 is not a valid runtime value; chain: ReadLane(SelectU32(INotEqual32(BitwiseAnd32(ShiftRightLogica
+=== 28773 cb56a8ccef9 Merge remote-tracking branch 'upstream/pr28773'  00:01:00
+build rc=0
+stale steps: 0
+  shader_217207ec00_failed.req:   resource analysis failed: GetImageResource dword 0 is not a valid runtime value; chain: ReadLane(SelectU32(LogicalAnd(LogicalAnd(LogicalAnd(INotEqua
+  shader_e001c80100.prepare.req:   resource analysis failed: GetImageResource dword 0 is not a valid runtime value; chain: ReadLane(SelectU32(INotEqual32(BitwiseAnd32(ShiftRightLogica
+=== 28242 da986b349d5 Merge remote-tracking branch 'upstream/pr28242'  00:01:23
+build rc=0
+stale steps: 0
+  shader_217207ec00_failed.req:   resource analysis failed: GetImageResource dword 0 is not a valid runtime value; chain: ReadLane(SelectU32(LogicalAnd(LogicalAnd(LogicalAnd(INotEqua
+  shader_e001c80100.prepare.req:   resource analysis failed: GetImageResource dword 0 is not a valid runtime value; chain: ReadLane(SelectU32(INotEqual32(BitwiseAnd32(ShiftRightLogica
+  (resolved FormatVersion conflict to 100)
+=== 21776+28773 04e5d1d18cc Merge remote-tracking branch 'upstream/pr28773'  00:01:54
+build rc=0
+stale steps: 0
+  shader_217207ec00_failed.req:   resource analysis failed: GetImageResource dword 0 is not a valid runtime value; chain: ReadLane(SelectU32(LogicalAnd(LogicalAnd(LogicalAnd(INotEqua
+  shader_e001c80100.prepare.req:   resource analysis failed: GetImageResource dword 0 is not a valid runtime value; chain: ReadLane(SelectU32(INotEqual32(BitwiseAnd32(ShiftRightLogica
+  (resolved FormatVersion conflict to 100)
+=== 21776+28242 36d9f489572 Merge remote-tracking branch 'upstream/pr28242'  00:02:26
+build rc=0
+stale steps: 0
+  shader_217207ec00_failed.req:   resource analysis failed: GetImageResource dword 0 is not a valid runtime value; chain: ReadLane(SelectU32(LogicalAnd(LogicalAnd(LogicalAnd(INotEqua
+  shader_e001c80100.prepare.req:   resource analysis failed: GetImageResource dword 0 is not a valid runtime value; chain: ReadLane(SelectU32(INotEqual32(BitwiseAnd32(ShiftRightLogica
+  (resolved FormatVersion conflict to 100)
+=== 21776+pr8 024401ffbe2 Merge remote-tracking branch 'origin/topic/shade 00:02:57
+build rc=0
+stale steps: 0
+  shader_217207ec00_failed.req:   prepared: 1834616 SPIR-V words
+  shader_e001c80100.prepare.req:   resource analysis failed: GetImageResource dword 0 is not a valid runtime value; chain: ReadLane(SelectU32(INotEqual32(BitwiseAnd32(ShiftRightLogica
+=== done 00:03:14
+
+Stale/conflicting, not tested: 6488 (head a48c5a7c732, 19 Oct) and 10193 (head d2ec292f746, 2 Nov) conflict with main in ResourceTracker/Materializer and others.
+
+Open PRs created since 3 Dec (100): none touches DepthConvert.comp. 28808 (omnibus perf) and 28780 (cube offsets) touch the waterfall area files; neither conflicts with our two commits (28808 conflicts with 21776 itself, in agc_shader_memory_tests.cmake).
+
+Fork branches 3-8: no #N in commit messages; all merge clean with 5ff6ec43658 and still change main (non-empty diffs). Fork PR 3-5 bodies had bare #N (3, 8, 16): upstream-ready originals saved in data/fork-pr-bodies/, fork copies rewritten without #.
+PR 5 conflicts textually with 22944 (old head ac8141c76cc and current d6eaec1b9e2) in SpirvBdaRead.cpp; the together-with numbers were a hand merge. Added to PR 5 text. 22944's changes since ac8141c: a page-bound fix and one moved call (no size effect expected).
+PR 8 branch is based on 21776 d0ac694 and lacks 21776's d5b1ba7 (FormatVersion 100): merge 21776's current head in before the upstream PR.
+
+21776 merged-head tests (from 3 Dec 23:20, main c4c9b3d): agc_shader_disk_cache x3 + agc_shader_memory x2 pass on main, main+21776, main+21776+PR8; these create no Vulkan instance.
