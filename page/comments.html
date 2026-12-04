@@ -51,12 +51,31 @@ textarea{display:block;width:100%;border:0;margin:0;padding:18px 22px;font:13.5p
 </style>
 <div class="band"><div class="wrap">
 <h1>Comments to post</h1>
-<p class="lead">Nothing to do now. PR #28866 is up; next comes the roundedShift PR after it merges. Last checked: 4 Dec, 12:40 UTC.</p>
+<p class="lead">One thing to do now: ticket 1, a comment in the Watch Dogs discussion. Last checked: 4 Dec, 13:30 UTC.</p>
 
 <section class="now" id="now">
-<h2 class="gh">Do now (0)</h2>
+<h2 class="gh">Do now (1)</h2>
 <div class="queue">
-<p class="empty">Nothing to post or do right now. I&#x27;ll put new items here when they&#x27;re ready.</p>
+<section class="ticket" id="c21176wdl">
+ <div class="head"><div class="num">1</div><div>
+  <span class="stamp">Do this now</span>
+  <h2>Discussion #21176 (Watch Dogs): the shader now gets through; ask Pinos4uro to try the game</h2>
+  <p class="who"><b>Who you&#x27;re asking:</b> Pinos4uro, who owns Watch Dogs: Legion and shared the shader file, and relativespace2K, whose #21776 lists Watch Dogs as unblocked. Both are @-mentioned, so both get notified.</p>
+  <p class="who"><b>Where it goes:</b> a new top-level comment at the bottom of Discussion #21176 (the box at the very bottom, not a reply inside someone&#x27;s comment).</p>
+ </div></div>
+ <ol class="steps"><li>Press <b>Copy comment</b>.</li><li>Press <b>Open Discussion #21176</b>.</li><li>Scroll to the very bottom, to the comment box. Paste, then press the green <b>Comment</b> button.</li><li>Tell me it&#x27;s up.</li></ol>
+ <div class="actions"><button class="btn" data-copy="t21176wdl">Copy comment</button><a class="btn ghost" href="https://github.com/boykopovar/AnyPS5/discussions/21176" target="_blank" rel="noopener">Open Discussion #21176</a><span class="copied"></span></div>
+ <textarea id="t21176wdl" readonly style="min-height:200px">@Pinos4uro @relativespace2K a follow-up on Watch Dogs&#x27; e001c80100 from my comment above: two more commits on top of my branch get the whole shader through. The first adds the rule I described there (it folds 17 of the 18 waterfall image reads) and proves the last one, at pc 0x7a08; the second adds tests. On main 63b98e5 with #21776 (a18f8b8) merged, `agc_shader_replay --prepare` of Pinos4uro&#x27;s capture now prepares the shader (3,874,847 SPIR-V words); without the two commits it still fails with `GetImageResource dword 0`.
+
+That last waterfall runs in the else lanes of an if/else whose then branch has its own waterfalls, so the lanes that loaded the T# are described by masks joined from both paths. The commit proves that only those lanes reach the sample. The tests are a synthetic version of that shape, plus a twin where a stale T# does reach the sample, which stays refused.
+
+Branch (it contains #21776, my two earlier commits and the two new ones): https://github.com/Stan2032/AnyPS5-help-maybe/tree/topic/shader-lane-table-nested-join
+
+@Pinos4uro if you can, could you try Watch Dogs: Legion on it and say whether it gets past this shader, and where it stops next? Here it has only run on lavapipe, not on a GPU or the title.
+
+AI-assisted: yes.</textarea>
+ <details class="more"><summary>Why this is worth posting (optional)</summary><p>It answers your own earlier comment there (which said the shader still failed), and it asks the one person who can test the game. Everything in it was re-checked today on main 63b98e5 with #21776&#x27;s newest head: the replay numbers, the failure without the commits, the tests (waterfall test at 8 and 16 lanes with validation, the full AGC suite with no new failures). The branch is pushed and also open as fork draft PR 9. It doesn&#x27;t open a new upstream PR, so the one-PR limit doesn&#x27;t matter.</p></details>
+</section>
 </div>
 </section>
 <details class="group" id="waiting">

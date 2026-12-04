@@ -1,0 +1,9 @@
+@Pinos4uro @relativespace2K a follow-up on Watch Dogs' e001c80100 from my comment above: two more commits on top of my branch get the whole shader through. The first adds the rule I described there (it folds 17 of the 18 waterfall image reads) and proves the last one, at pc 0x7a08; the second adds tests. On main 63b98e5 with #21776 (a18f8b8) merged, `agc_shader_replay --prepare` of Pinos4uro's capture now prepares the shader (3,874,847 SPIR-V words); without the two commits it still fails with `GetImageResource dword 0`.
+
+That last waterfall runs in the else lanes of an if/else whose then branch has its own waterfalls, so the lanes that loaded the T# are described by masks joined from both paths. The commit proves that only those lanes reach the sample. The tests are a synthetic version of that shape, plus a twin where a stale T# does reach the sample, which stays refused.
+
+Branch (it contains #21776, my two earlier commits and the two new ones): https://github.com/Stan2032/AnyPS5-help-maybe/tree/topic/shader-lane-table-nested-join
+
+@Pinos4uro if you can, could you try Watch Dogs: Legion on it and say whether it gets past this shader, and where it stops next? Here it has only run on lavapipe, not on a GPU or the title.
+
+AI-assisted: yes.
