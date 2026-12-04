@@ -2,6 +2,13 @@
 
 Newest first. One entry per decision or result. Keep each short.
 
+## 2026-12-04
+- **Threads re-read 4 Dec ~00:30 UTC (task: replies to Stan).** 28515: oneandonlydean (issuecomment-7395674476): "by the limit you describe, those two would have to go one after the other. I would open this one first: it gets a title in game, while the lavapipe failure from #28761 is not failing CI yet." So: the 28515 PR first, then roundedShift. Note: after 28235 merges the limit is 20, so both can open the same day. 28476: oneandonlydean asked the author for a memory rule on NVIDIA only and the 8192 KiB byte rule elsewhere (disagrees with Stan's "no constant fits RADV" recommendation, not with his numbers); nothing to Stan. 28469, 22944, 13538 (last: Tamalero 7370253450, a report, no question), 21176, 21776, 28761, 28235: nothing addressed to Stan, nothing disputing his numbers. 22944's page tail (~4.5k chars) was not readable.
+- **28761 claims re-run on main 5ff6ec43658:** all six tests pass on 25.2.8 and fail on 26.2.6 and Mesa main; with PR 7, d16 passes on all three and the five f64 still fail on 26.x. Layer loaded, 0 VUID.
+- **Measured heads:** 28469 and 28476 have no commits since Stan's numbers; 22944 gained 6c246d9, 2e167bf, d6eaec1 (tests and page-alias fixes; shader diff is a bound fix and one moved call), so the RADV comment's conclusion still applies.
+- **Fork main** fast-forwarded c1601e56d53 -> 5ff6ec43658 by plain git push (the API ref PATCH is refused by the proxy).
+- **Scheduled wake-ups:** the last remaining self-check (23:50 UTC) also failed ACCESS_DENIED; disabled. Session wake-ups do not work.
+
 ## 2026-12-03
 - **28235 is in the normal backlog, not stuck (corrected 4 Dec 00:40 UTC).** Earlier I read its absence from the review queue as a blocker. Wrong: all 30 queued PRs carry `unblocks title` (ranked first; 57 more such PRs wait outside the queue), and most merges skip the queue anyway (76 of the last 100 merged PRs had no `unblocks title`). Of 133 PRs opened 29 Nov, 20 are merged and 102 still open. All 118 merges since 1 Dec were by oneandonlydean. Its Build/Emscripten runs do say "Action required" (true but not shown to matter). The CI-approval ask (COMMENTS #23) is withdrawn.
 - **Open-PR limit, exact rule (CONTRIBUTING):** 1 open PR with none merged, 20 with at least one; an over-limit PR is closed automatically, reopen it once another is merged *or closed*.

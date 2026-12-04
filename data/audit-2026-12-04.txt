@@ -45,3 +45,16 @@ PR 5 conflicts textually with 22944 (old head ac8141c76cc and current d6eaec1b9e
 PR 8 branch is based on 21776 d0ac694 and lacks 21776's d5b1ba7 (FormatVersion 100): merge 21776's current head in before the upstream PR.
 
 21776 merged-head tests (from 3 Dec 23:20, main c4c9b3d): agc_shader_disk_cache x3 + agc_shader_memory x2 pass on main, main+21776, main+21776+PR8; these create no Vulkan instance.
+=== 5ff6ec43658 5ff6ec43658 Merge pull request #28725 from JJenkx/fix/libwebrtc-video- 00:06:01
+build rc=0
+stale steps: 0
+lvp_icd.json: d16_depth_copy=Passed f16_f64_output_modifier_zero=Passed f64_arithmetic_nan=Passed f64_div_scale_denormal_modes=Passed f64_fma_denormal_modes=Passed f64_trig_preop_denormal_modes=Passed  layer=6 VUID=0
+lvp2626_icd.json: d16_depth_copy=Failed f16_f64_output_modifier_zero=Failed f64_arithmetic_nan=Failed f64_div_scale_denormal_modes=Failed f64_fma_denormal_modes=Failed f64_trig_preop_denormal_modes=Failed  layer=6 VUID=0
+lvp_main_icd.json: d16_depth_copy=Failed f16_f64_output_modifier_zero=Failed f64_arithmetic_nan=Failed f64_div_scale_denormal_modes=Failed f64_fma_denormal_modes=Failed f64_trig_preop_denormal_modes=Failed  layer=6 VUID=0
+=== audit/rival-pr7 2c6eae30a15 Merge remote-tracking branch 'origin/fix/agc-depth-convert 00:08:25
+build rc=0
+stale steps: 0
+lvp_icd.json: d16_depth_copy=Passed f16_f64_output_modifier_zero=Passed f64_arithmetic_nan=Passed f64_div_scale_denormal_modes=Passed f64_fma_denormal_modes=Passed f64_trig_preop_denormal_modes=Passed  layer=6 VUID=0
+lvp2626_icd.json: d16_depth_copy=Passed f16_f64_output_modifier_zero=Failed f64_arithmetic_nan=Failed f64_div_scale_denormal_modes=Failed f64_fma_denormal_modes=Failed f64_trig_preop_denormal_modes=Failed  layer=6 VUID=0
+lvp_main_icd.json: d16_depth_copy=Passed f16_f64_output_modifier_zero=Failed f64_arithmetic_nan=Failed f64_div_scale_denormal_modes=Failed f64_fma_denormal_modes=Failed f64_trig_preop_denormal_modes=Failed  layer=6 VUID=0
+=== done 00:09:01
