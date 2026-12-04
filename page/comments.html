@@ -51,25 +51,12 @@ textarea{display:block;width:100%;border:0;margin:0;padding:18px 22px;font:13.5p
 </style>
 <div class="band"><div class="wrap">
 <h1>Comments to post</h1>
-<p class="lead">&ldquo;Do now&rdquo; is first. Blocked items and finished ones are folded away below it; tap a heading to open it. Last checked: 4 Dec, 11:30 UTC.</p>
+<p class="lead">&ldquo;Do now&rdquo; is first. Blocked items and finished ones are folded away below it; tap a heading to open it. Last checked: 4 Dec, 12:05 UTC.</p>
 
 <section class="now" id="now">
-<h2 class="gh">Do now (1)</h2>
+<h2 class="gh">Do now (0)</h2>
 <div class="queue">
-<section class="ticket" id="c7345q">
- <div class="head"><div class="num">1</div><div>
-  <span class="stamp">Do this now</span>
-  <h2>Issue #7345 (Resident Evil 4): ask the reporter for the failed shader</h2>
-  <p class="who"><b>Who you&#x27;re asking:</b> <a href="https://github.com/boykopovar/AnyPS5/issues/7345" target="_blank" rel="noopener">medazizmakni2010-ctrl</a>, who opened the issue. The comment @-mentions them, so they get notified.</p>
-  <p class="who"><b>Where it goes:</b> a new comment at the bottom of issue #7345.</p>
- </div></div>
- <ol class="steps"><li>Press <b>Copy comment</b>.</li><li>Press <b>Open issue #7345</b>. It opens on GitHub.</li><li>Scroll to the very bottom, to the box that says <b>Add a comment</b>. Paste, then press the green <b>Comment</b> button.</li><li>Tell me it&#x27;s up.</li></ol>
- <div class="actions"><button class="btn" data-copy="t7345q">Copy comment</button><a class="btn ghost" href="https://github.com/boykopovar/AnyPS5/issues/7345" target="_blank" rel="noopener">Open issue #7345</a><span class="copied"></span></div>
- <textarea id="t7345q" readonly style="min-height:170px">@medazizmakni2010-ctrl you mentioned the RecompileRequest for shader 0x2070b5a700 is in your log and that you can share it. If you still can, could you run once with `APS5_DUMP_SHADERS=2070b5a700` and attach the `shader_2070b5a700_failed.req` it writes in the working folder (zipped)? That setting works on v0.1.6 and on current main. Its chain is related to the one in #28515 (a lane read of a T# loaded from a buffer), where #21776 plus two follow-up commits got PPSA01859 to in-game frames. With the file I can replay this shader offline on main, on #21776 and on the follow-up branch, and report what still stops it.
-
-AI-assisted: yes.</textarea>
- <details class="more"><summary>Why this is worth asking (optional)</summary><p>Same error as #28515. In the opening post the reporter wrote that the shader&#x27;s request &ldquo;is in my log and I can share it if needed&rdquo;, and nobody ever asked. Nobody has tested #21776 on this game. The shape is related to #28515&#x27;s but not identical (ReadFirstLane instead of ReadLane), so whether the fix covers it is unknown; with the file I can find out offline. The reporter has been quiet since 18 Oct, so they may not answer, but it costs one comment. I checked the dump switch in the code of both v0.1.6 (the latest release) and current main: naming the shader&#x27;s address writes only that shader, including the <code>_failed</code> file for a pixel shader. (<code>=failed</code> would not work on v0.1.6: there it dumps every shader.)</p></details>
-</section>
+<p class="empty">Nothing to post or do right now. I&#x27;ll put new items here when they&#x27;re ready.</p>
 </div>
 </section>
 <details class="group" id="waiting">
@@ -169,11 +156,12 @@ Every log shows `Insert instance layer &quot;VK_LAYER_KHRONOS_validation&quot;`,
 </div>
 </details>
 <details class="group" id="history">
-<summary>Done and history (15 finished items)</summary>
+<summary>Done and history (16 finished items)</summary>
 <section class="posted" id="posted">
  <h2>Posted</h2>
  <p class="where">Newest first. Each link opens the comment itself; I add new ones as you post them.</p>
  <ul class="plist">
+  <li><span class="d">4 Dec</span> <a href="https://github.com/boykopovar/AnyPS5/issues/7345#issuecomment-7408188078" target="_blank" rel="noopener">#7345 asking the RE4 reporter for shader 0x2070b5a700</a></li>
   <li><span class="d">3 Dec</span> <a href="https://github.com/boykopovar/AnyPS5/issues/28515#issuecomment-7395120331" target="_blank" rel="noopener">#28515 reply: PR after 28235 merges</a></li>
   <li><span class="d">3 Dec</span> <a href="https://github.com/boykopovar/AnyPS5/pull/21776#issuecomment-7387599712" target="_blank" rel="noopener">#21776 pointer to the discussion comment</a></li>
   <li><span class="d">3 Dec</span> <a href="https://github.com/boykopovar/AnyPS5/discussions/21176#discussioncomment-20115874" target="_blank" rel="noopener">#21176 Watch Dogs replay follow-up</a></li>
@@ -194,6 +182,14 @@ Every log shows `Insert instance layer &quot;VK_LAYER_KHRONOS_validation&quot;`,
  </ul>
 </section>
 <div class="queue">
+<section class="ticket done" id="c7345q">
+ <div class="head"><div class="num">✓</div><div>
+  <span class="stamp">Posted 4 Dec</span>
+  <h2>#7345 (Resident Evil 4): asked the reporter for the failed shader</h2>
+  <p class="where">Up, the 20th comment. The reporter has been quiet since 18 Oct, so a reply may not come. If the file arrives, I replay it offline on main, #21776 and your branches.</p>
+  <p class="clinks"><a href="https://github.com/boykopovar/AnyPS5/issues/7345#issuecomment-7408188078" target="_blank" rel="noopener">Your request</a></p>
+ </div></div>
+</section>
 <section class="ticket done" id="c28515d">
  <div class="head"><div class="num">✓</div><div>
   <span class="stamp">Posted 3 Dec</span>

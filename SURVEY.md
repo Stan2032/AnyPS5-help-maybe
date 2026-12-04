@@ -22,6 +22,7 @@ Waterfall status: first landed as f234476b2, reverted in 353094a25 (14 Oct) beca
 | 28515 | PPSA01859 | lane-table waterfall; in-game with 21776 + our 2 commits | yes (eudaryon) |
 | 7345 | RE4 PPSA07412 | ReadFirstLane over a buffer-loaded T#; untested on 21776 | offered 18 Oct, never asked (page ticket) |
 | 21176 (discussion) | Watch Dogs: Legion PPSA01487 | nested waterfall at pc 0x7a08 still fails with our commits | yes (Pinos4uro) |
+| 7345 (comment 2, MuteRex, 21 Oct) | RE2 PPSA04288 | same refusal in a compute shader using ReadLane; untested on 21776 | none |
 | 2715 | Ghost of Yotei | T# index read from another buffer; last report 18 Oct | withheld |
 | 6191 | R&C, Spider-Man, GT7 (Guardians fixed by 8991) | pointer -> pointer -> T# chains; many PRs tried | withheld |
 | 7459 | Ghostrunner (SF6 passes) | pointer-keyed column; 8939 gets past it | not posted |
