@@ -124,6 +124,44 @@ alignas(256) constexpr std::array<std::uint32_t, 129> NestedJoinStaleWave32{
     0xbf810000u,
 };
 
+alignas(256) constexpr std::array<std::uint32_t, 120> JoinWave32{
+    0x36020083u, 0x2c1c0082u, 0x7e1e0280u, 0x7e140280u, 0x7e040208u, 0x7e060209u, 0x7e08020au, 0x7e0a020bu,
+    0x7e0c020cu, 0x7e0e020du, 0x7e10020eu, 0x7e12020fu, 0x36200087u, 0xbe9c037eu, 0xbe8f037eu, 0xbe97130fu,
+    0xbf063c3cu, 0xd7600010u, 0x00002f02u, 0xd7600011u, 0x00002f03u, 0xd4c2001au, 0x00020410u, 0xd4c2001bu,
+    0x00020611u, 0x8518807eu, 0x876a1a18u, 0x876b1b6au, 0xbeea3c6bu, 0xbf880001u, 0x7e160280u, 0x8a0f6b0fu,
+    0xbefe036au, 0xbf85ffedu, 0x7d842087u, 0xbe8f3c6au, 0xbf880014u, 0xbe8e037eu, 0xbe97130eu, 0xbf063c3cu,
+    0xd7600010u, 0x00002f02u, 0xd7600011u, 0x00002f03u, 0xd4c2001au, 0x00020410u, 0xd4c2001bu, 0x00020611u,
+    0x8518807eu, 0x876a1a18u, 0x876b1b6au, 0xbeea3c6bu, 0xbf880001u, 0x7e160280u, 0x8a0e6b0eu, 0xbefe036au,
+    0xbf85ffedu, 0x8a7e7e0fu, 0xbf880038u, 0xe0382000u, 0x80000201u, 0xe0382010u, 0x80000601u, 0xbf8c3f70u,
+    0xbe94037eu, 0xbe961314u, 0xbf063c3cu, 0xd7600008u, 0x00002d02u, 0xd7600009u, 0x00002d03u, 0xd760000au,
+    0x00002d04u, 0xd760000bu, 0x00002d05u, 0xd760000cu, 0x00002d06u, 0xd760000du, 0x00002d07u, 0xd760000eu,
+    0x00002d08u, 0xd760000fu, 0x00002d09u, 0xd4c2001eu, 0x00020408u, 0xd4c2001fu, 0x00020609u, 0xd4c20020u,
+    0x0002080au, 0xd4c20021u, 0x00020a0bu, 0xd4c20022u, 0x00020c0cu, 0xd4c20023u, 0x00020e0du, 0xd4c20024u,
+    0x0002100eu, 0xd4c20025u, 0x0002120fu, 0x8518807eu, 0x876a1e18u, 0x876a1f6au, 0x876a206au, 0x876a216au,
+    0x876a226au, 0x876a236au, 0x876a246au, 0x876b256au, 0xbeea3c6bu, 0xbf880002u, 0xf0000f08u, 0x00020a0eu,
+    0x8a146b14u, 0xbefe036au, 0xbf85ffceu, 0xbf8c3f70u, 0xbefe031cu, 0xe0702000u, 0x80010a00u, 0xbf810000u,
+};
+
+alignas(256) constexpr std::array<std::uint32_t, 131> NarrowLoadJoinWave32{
+    0x36020083u, 0x2c1c0082u, 0x7e1e0280u, 0x7e140280u, 0x7e040208u, 0x7e060209u, 0x7e08020au, 0x7e0a020bu,
+    0x7e0c020cu, 0x7e0e020du, 0x7e10020eu, 0x7e12020fu, 0x36200087u, 0xbe9c037eu, 0xbe8f037eu, 0xbe97130fu,
+    0xbf063c3cu, 0xd7600010u, 0x00002f02u, 0xd7600011u, 0x00002f03u, 0xd4c2001au, 0x00020410u, 0xd4c2001bu,
+    0x00020611u, 0x8518807eu, 0x876a1a18u, 0x876b1b6au, 0xbeea3c6bu, 0xbf880001u, 0x7e160280u, 0x8a0f6b0fu,
+    0xbefe036au, 0xbf85ffedu, 0x7d842087u, 0xbe8f3c6au, 0xbf88001cu, 0xbe8e037eu, 0xbe97130eu, 0xbf063c3cu,
+    0xd7600010u, 0x00002f02u, 0xd7600011u, 0x00002f03u, 0xd4c2001au, 0x00020410u, 0xd4c2001bu, 0x00020611u,
+    0x8518807eu, 0x876a1a18u, 0x876b1b6au, 0xbeea3c6bu, 0xbf880001u, 0x7e160280u, 0x8a0e6b0eu, 0xbefe036au,
+    0xbf85ffedu, 0x7d8a1c80u, 0xbe8e3c6au, 0xbf880001u, 0x7e160280u, 0x8a7e7e0eu, 0xbf880001u, 0x7e160280u,
+    0xbefe030eu, 0x8a7e7e0fu, 0xbf88003bu, 0xbe9f037eu, 0x7daa0280u, 0xe0382000u, 0x80000201u, 0xe0382010u,
+    0x80000601u, 0xbf8c3f70u, 0xbefe031fu, 0xbe94037eu, 0xbe961314u, 0xbf063c3cu, 0xd7600008u, 0x00002d02u,
+    0xd7600009u, 0x00002d03u, 0xd760000au, 0x00002d04u, 0xd760000bu, 0x00002d05u, 0xd760000cu, 0x00002d06u,
+    0xd760000du, 0x00002d07u, 0xd760000eu, 0x00002d08u, 0xd760000fu, 0x00002d09u, 0xd4c2001eu, 0x00020408u,
+    0xd4c2001fu, 0x00020609u, 0xd4c20020u, 0x0002080au, 0xd4c20021u, 0x00020a0bu, 0xd4c20022u, 0x00020c0cu,
+    0xd4c20023u, 0x00020e0du, 0xd4c20024u, 0x0002100eu, 0xd4c20025u, 0x0002120fu, 0x8518807eu, 0x876a1e18u,
+    0x876a1f6au, 0x876a206au, 0x876a216au, 0x876a226au, 0x876a236au, 0x876a246au, 0x876b256au, 0xbeea3c6bu,
+    0xbf880002u, 0xf0000f08u, 0x00020a0eu, 0x8a146b14u, 0xbefe036au, 0xbf85ffceu, 0xbf8c3f70u, 0xbefe031cu,
+    0xe0702000u, 0x80010a00u, 0xbf810000u,
+};
+
 alignas(256) constexpr std::array<std::uint32_t, 50> PartialWave64{
     0x36020083u, 0x2c1c0082u, 0x7e1e0280u, 0x7e140280u, 0x36200087u, 0xbe9c047eu, 0x7daa2087u, 0xe0382000u,
     0x80000201u, 0xe0382010u, 0x80000601u, 0xbf8c3f70u, 0xbe94047eu, 0xbe961414u, 0xd7600008u, 0x00002d02u,
@@ -476,6 +514,7 @@ int main(int argc, char** argv) {
         Run(*device, StaleSkippedWave32, 32u, true, "wave32 waterfall under a partial EXEC whose skipped lanes keep a T# in the descriptor VGPRs");
         Run(*device, BallotCompareWave32, 32u, true, "wave32 waterfall comparing the T# with v_cmp masks and s_and_saveexec");
         Run(*device, NestedJoinWave32, 32u, true, "wave32 waterfall after an if/else whose then branch holds waterfalls and keeps the loading lanes in a mask phi");
+        Run(*device, JoinWave32, 32u, true, "wave32 waterfall after an if/else whose then branch holds a waterfall");
         if (device->Target().subgroupSize >= 32u) Run(*device, PartialWave64, 64u, true, "wave64 waterfall under a partial EXEC");
         Run(*device, FirstLaneWave32, 32u, false, "wave32 waterfall picking lanes with v_readfirstlane");
         Run(*device, Compare64Wave32, 32u, false, "wave32 waterfall comparing the T# with v_cmpx_eq_u64");
@@ -492,6 +531,7 @@ int main(int argc, char** argv) {
         RequireRefused(*device, OutsideWave32, "an image load after the waterfall restores EXEC");
         RequireRefused(*device, StoreWave32, "an image store in a waterfall");
         RequireRefused(*device, NestedJoinStaleWave32, "a waterfall after the same if/else that also runs the then lanes, whose T# VGPRs were not loaded");
+        RequireRefused(*device, NarrowLoadJoinWave32, "a waterfall after the same if/else whose T# load runs under a narrower EXEC than the waterfall");
         auto swizzled = Buffer(guest[0].table.data(), 32u, Records);
         swizzled[1] |= 1u << 31u;
         RequireFault(*device, WholeWave32, swizzled, "table V# indexed per lane is swizzled", "a waterfall over a swizzled table V# with records");
