@@ -3,6 +3,7 @@
 Newest first. One entry per decision or result. Keep each short.
 
 ## 2026-12-04
+- **22:10 UTC watch:** main c1580d03dae; all 10 of our branches/PRs merge clean with it; main touched recompiler only for 8_SINT storage (#23096) and proof verify (#24346). ycbuzi: whole ctest on Windows Server 2022/2025 for #28866 head merged into main (no GPU tests). No replies yet to our 28861/21776/28967/28761 comments. Mesa bisect 26.1-branchpoint (crash) .. 26.2-branchpoint (no crash) running for the 28861 crash.
 - **Posted by Stan (~21:50 UTC):** #28967 (issuecomment-7424893587), #28861 follow-up (7424884361), #28761 reply (7424876182). All last on their threads; 28967 head 50968ea, open.
 - **CI runner is Mesa 26.0.8 / LLVM 21.1.8 (Plyxen on #28761, run 47347419084) (~21:30 UTC):** built lavapipe 26.0.8 (LLVM 20.1.2). 28861 segfaults flat_apertures_2..5 there too (A/B). The Linux job failures = lavapipe failures main already had, identical on 25.2.8 and 26.0.8; the six #28761 tests pass on 26.0.8 and are not in the run. oneandonlydean opened #28967 (skip/tolerate 5 tests); its flat_aperture_lds_bounds skip (subgroup<32) hides a real ordering bug: #28316 head 4051d66 makes the full test pass on llvmpipe 8 lanes (25.2.8 and 26.0.8, 2/2). Three tickets: c28967, c28861b, c28761p. Evidence data/ci-2608/.
 - **Posted by Stan (~19:30 UTC):** #28861 lavapipe crash report (issuecomment-7424307733) and #21776 heap-span fix (issuecomment-7424313447). Both last on their threads; 28861 still open. Page: Do now (0).
