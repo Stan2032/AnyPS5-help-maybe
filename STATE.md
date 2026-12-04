@@ -1,11 +1,14 @@
-# State (checked 2026-12-04 ~00:45 UTC)
+# State (checked 2026-12-04 ~17:30 UTC)
 
 Treat every line as a dated snapshot; re-check live before acting. Results and history: LOG.md, data/audit-2026-12-04.txt.
 
-## Upstream (boykopovar/AnyPS5), main 5ff6ec43658
+## Upstream (boykopovar/AnyPS5), main 63b98e5bf85
 - **Merging:** oneandonlydean did all 118 merges since 1 Dec. Open-PR limit (CONTRIBUTING): 1 open PR with none merged, 20 with at least one; an over-limit PR is closed automatically, reopen it once another is merged or closed.
-- **#28866** (Stan's PR for 28515, opened 4 Dec from topic/shader-lane-table-observed-loads 907e602e9c5): open. Depends on #21776.
-- **#28235** (Stan's first PR, CLOSED 4 Dec to free the one-PR slot; reopen after #28866 merges, test fix, head dc4894d199): open, two approvals (MarcZX10, arcwiser), ligmaSec clean Linux run, merges clean with main. Not stuck, just in the backlog: of 133 PRs opened 29 Nov, 20 merged, 102 open. Build/Emscripten runs say "Action required" (not shown to matter). Everything below waits on it.
+- **#28866** (Stan's 28515 PR, opened 4 Dec, head 170db3b9d2e = 21776 a18f8b8 + two commits): open; labels fix error, unblocks title (+ area labels). MarcZX10: nothing required, no findings. JJenkx: Windows/RX 6700 XT 50/50 tests pass 3/3. CodeRabbit: one Minor finding in 21776's lane-keyed path (heap size passed to AGC), no merge blocker. Waits on 21776.
+- **#28235**: closed 4 Dec by Stan for the slot; reopen after #28866 merges, then open the roundedShift PR (page Waiting ticket).
+- **Pending replies:** Pinos4uro (21176, try WDL on nested-join branch), Tamalero (13538, run nir-pass-rss on 0x1ac4), medazizmakni2010-ctrl (7345, shader file).
+- **#28861** (JJenkx, BDA lookup exit loop DontUnroll; 2 approvals incl. MarcZX10): our 1 Dec V1 note says this crashed lavapipe; re-testing on 63b98e5.
+- **#28913** (brajankw umbrella, ~113 planned PRs for open-world workloads): watch "admit concurrent long pipeline builds within a byte budget" and "resolve sampler indices through waterfall control flow".
 - **#28515** (PPSA01859): eudaryon got in-game frames on fork branch topic/shader-lane-table-observed-loads (7393089970). oneandonlydean asked for a PR on top of #21776 (7393674050), then said to open it before the roundedShift PR (7395674476). Stan replied (7395120331). 13 comments.
 - **#21776** (relativespace2K, waterfall lane tables): head d5b1ba7 (cache format 100), `needs rebase` (conflicts only in ShaderDiskCache.hpp FormatVersion). ligmaSec asked for shader-memory and cache tests on the merged head; we ran them on a hand-merged head (pass, same as main) and wait for the real rebase.
 - **Competing PRs for the 28515 shader** (replayed on 5ff6ec4): #28773, #28242, alone or with #21776, still fail; #6488 and #10193 are stale and conflict. Only #21776 + our two commits prepare it.
@@ -16,7 +19,7 @@ Treat every line as a dated snapshot; re-check live before acting. Results and h
 - **#22944**: head d6eaec1; changes since our measured ac8141c are small. Conflicts textually with fork PR 5 (SpirvBdaRead.cpp).
 - **#28316** (flat LDS ordering): open; supersedes fork #2. WaveLdsScope debt follow-up after it merges.
 
-## Fork (Stan2032/AnyPS5-help-maybe). Fork main = upstream 5ff6ec43658 (synced 4 Dec). All branches merge clean with it.
+## Fork (Stan2032/AnyPS5-help-maybe). Fork main = upstream 63b98e5bf85 (synced 4 Dec). All branches merge clean with it.
 | # | Branch | Upstream plan |
 |---|---|---|
 | 1 | ccr-a0f6b9a2-wgezat | Is #28235 |
@@ -26,7 +29,8 @@ Treat every line as a dated snapshot; re-check live before acting. Results and h
 | 5 | topic/shader-bda-store-one-lookup | Stan's call; overlaps #22944 (say which goes first) |
 | 6 | topic/shader-spirv-opt-inline | Stan's call, after #5 |
 | 7 | fix/agc-depth-convert-sticky-bit (ebc4d36d2a8) | roundedShift PR; page Waiting ticket 2; after the 28515 PR |
-| 8 | topic/shader-lane-table-observed-loads (907e602e9c5) | 28515 PR; page Waiting ticket 1; first once #28235 merges. Merge 21776's current head in first (branch lacks d5b1ba7) |
+| 9 | topic/shader-lane-table-nested-join (490cbb10bd6) | Watch Dogs e001c80100 (nested join), based on #28866's branch; follow-up PR after #28866, or folded in if maintainers prefer |
+| 8 | topic/shader-lane-table-observed-loads (170db3b9d2e) | = upstream PR #28866 (head 170db3b9d2e) |
 
 Fork PR bodies 3-5 had bare upstream #N, and those did show on upstream pages (#28235 lists fork #2 and #3). Rewritten without # on 4 Dec; upstream-ready originals in data/fork-pr-bodies/. Existing cross-reference events stay.
 
