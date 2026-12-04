@@ -42,6 +42,8 @@ Rewritten 2 Dec at Stan's request: one list for the cloud session (CLOUD) and th
 - Is 7345 (RE4) covered by 21776? Its body says 7345 is "the shape" it covers, but nobody has run RE4 on the branch.
 - Do the 6191 and 2715 shapes share the mechanism?
 
+**Before Stan opens the 28515 PR (page "Waiting" ticket 1):** merge 21776's current head into topic/shader-lane-table-observed-loads (it lacks d5b1ba7, FormatVersion 100), re-run setup/audit.sh and the rivals replay (scratchpad rivals.sh) on that day's main, refresh the "Re-checked on" line, re-run main's check_conventions --title --body. Before PR 5 goes upstream: say which of PR 5 / 22944 goes first (they conflict in SpirvBdaRead.cpp).
+
 ## Next (ranked; re-check each against SURVEY.md before starting)
 1. **CLOUD: giant compute shaders that stop titles.**
    - Issues: Mafia 12089, Coral Island, FSR4 6118, Jedi 25019/24525, R&C 13538 (~8).
