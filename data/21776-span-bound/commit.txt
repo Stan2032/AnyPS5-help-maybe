@@ -1,0 +1,6 @@
+ef185a790d5aaff64ae8734bd15100bed325d8d8
+fix(shader): bound a lane table's tracked span to the records its keys select
+
+ core/libs/prx/libSceAgcDriver/tests/ShaderMemory.cpp             | 2 ++
+ core/shader/recompiler/Optimization/src/ResourceMaterializer.cpp | 3 +++
+ 2 files changed, 5 insertions(+)
