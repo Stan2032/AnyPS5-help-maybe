@@ -7317,6 +7317,8 @@ void verifyLaneImageTable() {
     const auto& map = TableMap(*compiled.result);
     const auto codes = TableCodes(map, 0u);
     require(map[Abi::TableHeader(0) + Abi::TableRecordCount] == records.size() && fault(compiled) == Abi::PoisonReason::Count, "lane image table: the map does not hold the V#'s record count");
+    const auto span = static_cast<std::uint64_t>(map[Abi::TableHeader(0) + Abi::TableSizeLow]) | (static_cast<std::uint64_t>(map[Abi::TableHeader(0) + Abi::TableSizeHigh]) << 32u);
+    require(span == std::uint64_t{Abi::MaxKeys} * sizeof(records[0]), "lane image table: the tracked span is not the records the keys can select");
     require(codes.size() == Abi::MaxKeys && codes[0] != Abi::NullCode && (codes[0] & Abi::PoisonFlag) == 0u && codes[2] == Abi::NullCode, "lane image table: the map codes are wrong");
     require(ScanTableSpirv(compiled.result->spirv.Words()).nonUniform, "lane image table: the slot is not decorated NonUniform");
 

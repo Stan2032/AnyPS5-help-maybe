@@ -1147,6 +1147,7 @@ private:
         std::uint32_t total = 0;
         std::uint64_t low = std::numeric_limits<std::uint64_t>::max();
         std::uint64_t high = 0;
+        std::uint64_t reach = 0;
         for (std::uint32_t record = 0; record < records.keys; record++) {
             const auto byte = static_cast<std::uint64_t>(record) * stride + column.offset + column.addend;
             const auto tailByte = byte + (column.dwordCount - 1u) * sizeof(std::uint32_t);
@@ -1154,6 +1155,7 @@ private:
                 records.states[record] = RecordState::Carried;
                 continue;
             }
+            reach = std::max(reach, tailByte + sizeof(std::uint32_t));
             const auto address = records.base + byte;
             const auto tail = records.base + tailByte;
             bool accessible = WholePageAccessible(address) && WholePageAccessible(tail);
@@ -1184,6 +1186,7 @@ private:
             tables.ranges.emplace_back(low, high - low);
             records.readRanges.emplace_back(low, high - low);
         }
+        if (reach != 0u) records.size = std::min(records.size, reach);
         std::vector<std::uint32_t> read(total);
         std::uint32_t at = 0;
         for (const auto& [address, count] : runs) {
