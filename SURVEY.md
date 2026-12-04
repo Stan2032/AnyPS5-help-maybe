@@ -16,6 +16,20 @@ Stan's measure: which single fix resolves the most issues at once, among fixes w
 
 Waterfall status: first landed as f234476b2, reverted in 353094a25 (14 Oct) because agc_driver_waterfall_images failed SPIR-V validation (VUID-StandaloneSpirv-DerivativeGroupQuadsKHR-10151). Two open PRs with the same title, neither merged after weeks: 6488 (Oct) and 21776 (Nov). Next: fetch both (refs/pull/N/head), find why each is stuck (conflicts, the VUID, review), test them against the issue chains (7345 ReadFirstLane over an interpolated-offset load; 28515 ReadLane/FindILsb loop). Help land one; no third competing PR unless both are dead.
 
+## Update 4 Dec: the "not a valid runtime value" family, issue by issue (288 open issues; 15 mention it)
+| Issue | Title | Shape / status | Capture |
+|---|---|---|---|
+| 28515 | PPSA01859 | lane-table waterfall; in-game with 21776 + our 2 commits | yes (eudaryon) |
+| 7345 | RE4 PPSA07412 | ReadFirstLane over a buffer-loaded T#; untested on 21776 | offered 18 Oct, never asked (page ticket) |
+| 21176 (discussion) | Watch Dogs: Legion PPSA01487 | nested waterfall at pc 0x7a08 still fails with our commits | yes (Pinos4uro) |
+| 2715 | Ghost of Yotei | T# index read from another buffer; last report 18 Oct | withheld |
+| 6191 | R&C, Spider-Man, GT7 (Guardians fixed by 8991) | pointer -> pointer -> T# chains; many PRs tried | withheld |
+| 7459 | Ghostrunner (SF6 passes) | pointer-keyed column; 8939 gets past it | not posted |
+| 21586 | GoW Ragnarok | fixed by 23778 (in main); now a slow dispatch | n/a |
+| 27758, 27914 | GTA VI PPSA38500 | sampler side; image refusals 0 | not shared |
+Mentions only: 3751, 5166, 5951, 6006, 7203, 13538, 27759.
+Conclusion: of this family, only Watch Dogs has a capture and is still stopped by a shape next to ours.
+
 ## Updates 3 Dec
 - GPU waits and deadlocks (row 4): 28461 (GT7) was fixed by 28465 on 2 Dec. The rest are title-specific and need the title.
 - 27015 (row 7) closed: the NaN repair is about 7% of that module.
