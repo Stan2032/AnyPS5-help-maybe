@@ -1,0 +1,22 @@
+Watch Dogs: Legion e001c80100, the last waterfall (sample at pc 0x7a08), re-analysed 4 Dec on main 5ff6ec4 + 21776 (FormatVersion 100) + PR 8 + word rule.
+Tools: scratchpad irtree.py (definition trees from APS5_DUMP_IR=all, "after srt" section) and cfgdom.py (dominators from --cfg).
+
+Shape (IR block ids are CFG ids + 1):
+- Inner waterfall loop: header $378 (CFG 377, loopHeader), body $379, sample $380 (ImageSampleRaw %31372, predicate %31366), latch $381.
+  Active-lanes phi %31285 = Phi[%31206 (W) from $377, laneBit(%31355) from $381]; mask phi %31284 = Phi[%31211, %31355]; %31355 = %31284 & Ballot(true).
+  Observed %31366 = %31285 && laneBit(%31352), %31352 = mask & ballots of the dword compares.
+- T# dwords: SelectU32(W, CompositeExtract(LoadBufferU32x4(.., pred W)), stale Phi). So: observed => W is the obligation.
+- W = %31206 = SelectU1(first, laneBit(M0=%28802), laneBit(M1=%28839)) && !done.
+  Block $376 (CFG 375) is NOT a loop header: it joins two paths (CFG 343 and 374). first = Phi[true,false], done = %31197 = Phi[%28841, %29670], doneMask = %31196 = Phi[%28840, %29710].
+  %31211 = M1 & ~(doneMask & Ballot(true)).
+- Every branch in the CFG is wave-uniform (always / execz / scc1); per-lane activity is in explicit masks and predicates.
+
+Why it fails today: LanesImply only splits LogicalAnd consequences. The consequence has a SelectU1 part and a LogicalNot(done) part; nothing proves either.
+
+Proof (what the rules need):
+1. SelectU1(c, a, b) as consequence: holds if both a and b hold. laneBit(%31211) => laneBit(M1) (and-elim) and => laneBit(M0) (M1 = M0 & ...).
+2. LogicalNot(done) as consequence: laneBit(X & ~Y) => not laneBit(Y); Y = doneMask & Ballot(true). Needs done => laneBit(doneMask & Ballot(true)).
+3. "cond => laneBit(word)" (cover): BitwiseAnd needs both; word 0 of Ballot(true) holds for any running lane; word 0 of Ballot(c) holds if c holds (c in the ballot's block); Phi pairs in the same block are checked edge by edge.
+   Edge from 343: done = laneBit(%28802) && %28834, doneMask = %28802 & Ballot(%28834) (same block $344). Edge from 374: done = laneBit(%29660), doneMask = %29660 & Ballot(true).
+Assumption used: a running lane's bit is in word 0 of Ballot(true) (and of Ballot(c) when c holds there). Upstream already relies on this: SpirvAluEmitterMath.cpp EntryLaneWalk::holdsOwnBit (Ballot(true) word 0, through And/Or/Select/Phi), not gated by stage.
+The earlier note ("not provable from the IR alone") treated $376 as an outer loop; it is a uniform join, which is what makes the edge pairing sound.
