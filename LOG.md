@@ -3,6 +3,7 @@
 Newest first. One entry per decision or result. Keep each short.
 
 ## 2026-12-04
+- **#28866 reviews (4 Dec ~13:50 UTC):** MarcZX10 reviewed (pullrequestreview-6187385689): no blocking or non-blocking findings; ShaderMemory.cpp (21776's) not inspected in full; no tests run. CodeRabbit still processing (17 files, mostly 21776's). Labels: fix error, unblocks title. Fork CI (Socket) green on 170db3b and 74cd08a.
 - **AGC sweep on main 63b98e5 + 21776 a18f8b8 + PR 8 + nested-join:** 2,403 tests, 14 failed, all on main too (7 known + 5 address_draw_space_reuse* that fail on plain main 63b98e5 with "cannot create a whole-unit shadow", fixed by open PR 28863) or build gaps (relinker, libGuestMemoryFixture.prx, registration_prepare_budget exe), which pass once built. No regression.
 - **#28866 branch updated:** topic/shader-lane-table-observed-loads 907e602e9c5 -> 170db3b9d2e (merge of 21776 a18f8b8, fast-forward). Checked first on main 63b98e5: 28515 capture prepares (1,834,616), WDL still fails (expected), cache/memory tests pass, waterfall test passes at 8/16 lanes with validation, 0 VUID; check_conventions on branch and on title+body pass. PR head confirmed 170db3b9d2e.
 - **Nested-join pushed:** topic/shader-lane-table-nested-join (769d54fc6e7, 74cd08ad5d3 on 170db3b9d2e); merged with main its tree equals the swept tree. Fork draft PR 9 (base = the 28866 branch, 2 commits), subscribed. Page ticket: Discussion 21176 follow-up for Pinos4uro (data/28515-waterfall-lane-tables/wdl-followup-21176.txt).
