@@ -364,7 +364,7 @@ Comment on https://github.com/boykopovar/AnyPS5/issues/28515. Short: what fails,
 - #28476 oneandonlydean (issuecomment-7366580371): estimate holds only for NVIDIA; RADV 11x over.
 
 ## 21. 28515 reply to eudaryon/oneandonlydean — POSTED 3 Dec by Stan (issuecomment-7395120331)
-## 22. PR for the two commits on top of 21776 — AFTER 28235 MERGES (page ticket p28515; body in data/28515-waterfall-lane-tables/pr-body.md; main's check_conventions --title --body passes; Unblocks PPSA01859 #9093)
+## 22. PR for the two commits on top of 21776 — OPENED 4 Dec by Stan as #28866 (head 907e602e9c5, body identical to page text; 28235 closed first for the limit). Was: AFTER 28235 MERGES (page ticket p28515; body in data/28515-waterfall-lane-tables/pr-body.md; main's check_conventions --title --body passes; Unblocks PPSA01859 #9093)
 
 ## 23. 28235 CI approval ask — WITHDRAWN 4 Dec before posting (premise wrong, see LOG). Basis: Build/Emscripten "Action required"; pr_ready.py FAILED includes action_required; 2 approvals; merges clean with main 5ff6ec4; 28229/28242 same day are queued. Not confirmed with pr_ready --explain.
 ## 24. 7345 RE4 capture ask to the reporter — POSTED 4 Dec by Stan (issuecomment-7408188078). Reporter offered the blob in the opening post; nobody asked; nobody tested 21776 on RE4. Text changed to APS5_DUMP_SHADERS=2070b5a700, which works on v0.1.6 and main (=failed dumps everything on v0.1.6).
