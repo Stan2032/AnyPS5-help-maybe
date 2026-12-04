@@ -379,4 +379,4 @@ Comment on https://github.com/boykopovar/AnyPS5/issues/28515. Short: what fails,
 ## 29. #28967 flat_aperture_lds_bounds skip hides a real bug (#28316 fixes it) — POSTED 4 Dec by Stan (issuecomment-7424893587). Was READY 4 Dec ~21:30 UTC (ticket c28967; data/ci-2608/c28967.md)
 ## 30. #28861 follow-up: crash also on Mesa 26.0.8 (CI's) — POSTED 4 Dec by Stan (issuecomment-7424884361). Was READY (ticket c28861b; data/ci-2608/c28861b.md)
 ## 31. #28761 reply to Plyxen: the 13 are not this issue's cause — POSTED 4 Dec by Stan (issuecomment-7424876182). Was READY (ticket c28761p; data/ci-2608/c28761.md)
-## 32. #28861 Mesa bisect result to JJenkx (fix 63b89856, in 26.2.6, not 26.0.8/26.1.8) — READY 4 Dec ~23:00 UTC (ticket c28861c; data/ci-2608/c28861c.md)
+## 32. #28861 Mesa bisect result to JJenkx (fix 63b89856, in 26.2.6, not 26.0.8/26.1.8) — POSTED 4 Dec by Stan (issuecomment-7426436620). Was READY 4 Dec ~23:00 UTC (ticket c28861c; data/ci-2608/c28861c.md)

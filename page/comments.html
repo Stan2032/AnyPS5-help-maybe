@@ -51,28 +51,12 @@ textarea{display:block;width:100%;border:0;margin:0;padding:18px 22px;font:13.5p
 </style>
 <div class="band"><div class="wrap">
 <h1>Comments to post</h1>
-<p class="lead">One comment to post: why #28861 crashes lavapipe (a Mesa bug, fixed in 26.2) and what CI would need. Still waiting on replies to your other comments. Last checked: 4 Dec, 23:00 UTC.</p>
+<p class="lead">Nothing to do now. Waiting on oneandonlydean (#28967), JJenkx (#28861), relativespace2K (#21776), Plyxen, Pinos4uro and Tamalero, and on PR #28866. Last checked: 4 Dec, 23:20 UTC.</p>
 
 <section class="now" id="now">
-<h2 class="gh">Do now (1)</h2>
+<h2 class="gh">Do now (0)</h2>
 <div class="queue">
-<section class="ticket" id="c28861c">
- <div class="head"><div class="num">1</div><div>
-  <span class="stamp">Do now (useful)</span>
-  <h2>PR #28861: the Mesa fix behind the crash, and what the runner would need</h2>
-  <p class="who"><b>Who you&#x27;re answering:</b> JJenkx again (your third comment there, but this one says why it crashes and what would fix it). @-mentioned. Nobody has replied to your earlier two yet.</p>
-  <p class="who"><b>Where it goes:</b> a new comment at the bottom of pull request #28861 (the <b>Conversation</b> tab).</p>
- </div></div>
- <ol class="steps"><li>Press <b>Copy comment</b>.</li><li>Press <b>Open PR #28861</b>.</li><li>Scroll to the very bottom of the Conversation tab, paste in <b>Add a comment</b>, press the green <b>Comment</b> button.</li><li>Tell me it&#x27;s up.</li></ol>
- <div class="actions"><button class="btn" data-copy="tc28861c">Copy comment</button><a class="btn ghost" href="https://github.com/boykopovar/AnyPS5/pull/28861" target="_blank" rel="noopener">Open PR #28861</a><span class="copied"></span></div>
- <textarea id="tc28861c" readonly style="min-height:200px">@JJenkx I bisected the lavapipe side. Between Mesa&#x27;s 26.1 branch point (crashes) and main at 7aeab89 (passes), the crash stops at commit 63b89856, &quot;gallivm: don&#x27;t deref a NULL buffer descriptor with an empty exec mask&quot; (https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/42620). Its message says that with no active invocation, lavapipe used lane 0&#x27;s buffer descriptor, which can be null. That fits the fault here, a read at address 0x8. So it&#x27;s a lavapipe bug that the rolled loop exposes, not a problem in the shader.
-
-That fix is in Mesa 26.2.6, but not in the latest 26.0 or 26.1 releases (26.0.8 and 26.1.8). The runner has 26.0.8, so for main&#x27;s Linux job to pass with this change, the runner would need Mesa 26.2 or later, or the loop would have to stay unrolled on llvmpipe.
-
-AI-assisted: yes.
-</textarea>
- <p class="note">Checked 4 Dec ~23:00 UTC: git bisect over Mesa (11 builds), each tested with the crashing parts; fix code checked in 26.2.6, 26.0.8, 26.1 branch head. Evidence: data/ci-2608/evidence.txt.</p>
-</section>
+<p class="empty">Nothing to post or do right now.</p>
 </div>
 </section>
 <details class="group" id="waiting">
@@ -125,7 +109,7 @@ Every log shows `Insert instance layer &quot;VK_LAYER_KHRONOS_validation&quot;`,
 </div>
 </details>
 <details class="group" id="history">
-<summary>Done and history (25 finished items)</summary>
+<summary>Done and history (26 finished items)</summary>
 <section class="posted" id="posted">
  <h2>Posted</h2>
  <p class="where">Newest first. Each link opens the comment itself; I add new ones as you post them.</p>
@@ -154,6 +138,14 @@ Every log shows `Insert instance layer &quot;VK_LAYER_KHRONOS_validation&quot;`,
  </ul>
 </section>
 <div class="queue">
+<section class="ticket done" id="c28861c">
+ <div class="head"><div class="num">✓</div><div>
+  <span class="stamp">Posted 4 Dec</span>
+  <h2>#28861: the Mesa fix behind the crash, and what the runner would need</h2>
+  <p class="where">Up, the newest comment. Waiting on JJenkx or the maintainer.</p>
+  <p class="clinks"><a href="https://github.com/boykopovar/AnyPS5/pull/28861#issuecomment-7426436620" target="_blank" rel="noopener">Your comment</a></p>
+ </div></div>
+</section>
 <section class="ticket done" id="c28967">
  <div class="head"><div class="num">✓</div><div>
   <span class="stamp">Posted 4 Dec</span>

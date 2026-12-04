@@ -3,6 +3,7 @@
 Newest first. One entry per decision or result. Keep each short.
 
 ## 2026-12-04
+- **Posted by Stan (~23:20 UTC):** #28861 Mesa bisect comment (issuecomment-7426436620), last on thread; PR open.
 - **Mesa bisect result (~23:00 UTC):** the 28861 lavapipe crash stops at Mesa 63b89856c9e (MR !42620, "gallivm: don't deref a NULL buffer descriptor with an empty exec mask"). Fix code in 26.2.6 and main, absent in 26.0.8 and the 26.1 branch head (26.1.8). Ticket c28861c (COMMENTS #32). Evidence data/ci-2608/evidence.txt.
 - **22:10 UTC watch:** main c1580d03dae; all 10 of our branches/PRs merge clean with it; main touched recompiler only for 8_SINT storage (#23096) and proof verify (#24346). ycbuzi: whole ctest on Windows Server 2022/2025 for #28866 head merged into main (no GPU tests). No replies yet to our 28861/21776/28967/28761 comments. Mesa bisect 26.1-branchpoint (crash) .. 26.2-branchpoint (no crash) running for the 28861 crash.
 - **Posted by Stan (~21:50 UTC):** #28967 (issuecomment-7424893587), #28861 follow-up (7424884361), #28761 reply (7424876182). All last on their threads; 28967 head 50968ea, open.
