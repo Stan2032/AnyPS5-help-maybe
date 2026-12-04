@@ -51,12 +51,35 @@ textarea{display:block;width:100%;border:0;margin:0;padding:18px 22px;font:13.5p
 </style>
 <div class="band"><div class="wrap">
 <h1>Comments to post</h1>
-<p class="lead">Nothing to do now. Waiting on reviews of PR #28866 and a reply from Pinos4uro. Last checked: 4 Dec, 14:15 UTC.</p>
+<p class="lead">One optional thing now: ticket 1, a #13538 comment for Tamalero. Last checked: 4 Dec, 14:40 UTC.</p>
 
 <section class="now" id="now">
-<h2 class="gh">Do now (0)</h2>
+<h2 class="gh">Do now (1)</h2>
 <div class="queue">
-<p class="empty">Nothing to post or do right now.</p>
+<section class="ticket" id="c13538f">
+ <div class="head"><div class="num">1</div><div>
+  <span class="stamp">Do this now (optional, useful)</span>
+  <h2>#13538 (Ratchet &amp; Clank): where the remaining memory goes, and a patch for Tamalero to check it</h2>
+  <p class="who"><b>Who you&#x27;re answering:</b> Tamalero, whose last comment (3 Dec) said the run reached RADV&#x27;s general optimization loop past 20 GB and he couldn&#x27;t tell whether it would converge. @-mentioned.</p>
+  <p class="who"><b>Where it goes:</b> a new comment at the bottom of issue #13538.</p>
+ </div></div>
+ <ol class="steps"><li>Press <b>Copy comment</b>.</li><li>Press <b>Open issue #13538</b>.</li><li>Scroll to the very bottom, paste in <b>Add a comment</b>, press the green <b>Comment</b> button.</li><li>Tell me it&#x27;s up.</li></ol>
+ <div class="actions"><button class="btn" data-copy="t13538f">Copy comment</button><a class="btn ghost" href="https://github.com/boykopovar/AnyPS5/issues/13538" target="_blank" rel="noopener">Open issue #13538</a><span class="copied"></span></div>
+ <textarea id="t13538f" readonly style="min-height:220px">@Tamalero thanks, that settles the `return_tmp` question. On &quot;I can&#x27;t say whether that loop would converge with more memory or keep growing&quot;: one thing worth knowing first is whether the 20+ GB is in NIR at all, or later in ACO. On the synthetic table-call modules it is ACO. Mesa main 2f052e90 with the reorder, RADV through the drm-shim as navi21, two modules with 16 callees:
+
+| module | pipeline creation | pipeline peak RSS | peak RSS at the last NIR pass | slowest NIR pass |
+|---|---|---|---|---|
+| 70,839 words | 80.7 s | 2,586 MiB | 504 MiB | `nir_opt_loop_unroll` in the general loop, 43.5 s over 10 runs |
+| 58,982 words | 42.0 s | 1,600 MiB | 333 MiB | `nir_opt_loop_unroll`, 19.0 s |
+
+So there the general optimization loop costs time, mostly in loop unrolling, but little memory; about 80% of the peak comes after NIR.
+
+If you can run 0x1ac4 once more, this patch logs RSS, peak RSS and time after every NIR pass when `NIR_PASS_RSS=1` is set (it applies to current main, alongside the reorder): https://github.com/Stan2032/AnyPS5-help-maybe/blob/bench/compute-shader-cost/bench/compute-shader-cost/mesa/nir-pass-rss.patch
+`python3 nirrss_summary.py stderr.log` (same folder) then prints the peak at the last NIR pass, the slowest passes and the passes that raised the peak. If NIR ends far below 26 GB, the next target is ACO, or the module size feeding it, rather than a NIR pass.
+
+AI-assisted: yes.</textarea>
+ <details class="more"><summary>Why this is worth posting (optional)</summary><p>On our synthetic shaders, RADV&#x27;s NIR optimizer (where Tamalero placed the growth) stays under about 0.5 GB; most memory is spent afterwards in ACO, RADV&#x27;s backend. If the real program behaves the same, effort should go to ACO or to making AnyPS5&#x27;s modules smaller, not to a NIR pass. The patch lets him check on the real program in one run. Numbers are single runs today; the patch and script are on your bench branch and were tested here. Nothing new on the thread since his comment.</p></details>
+</section>
 </div>
 </section>
 <details class="group" id="waiting">

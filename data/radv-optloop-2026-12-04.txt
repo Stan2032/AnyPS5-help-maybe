@@ -1,0 +1,20 @@
+Synthetic table-call modules, Mesa main 2f052e90 + radv-ssa-before-inline + nir-pass-rss.patch, RADV navi21 via drm-shim, MESA_SHADER_CACHE_DISABLE, one run each:
+ main_16_8_1 (70,839 words): create 80,746 ms, peak 2,586.2 MiB; NIR 402 passes 65.6 s, peak at last NIR pass 504 MiB; nir_opt_loop_unroll (radv_shader.c:228) 43.5 s x10; nir_inline_functions raised peak 23->141 MiB.
+ main_16_8_2 (58,982 words): create 41,981 ms, peak 1,599.8 MiB; NIR 32.8 s, peak at last NIR pass 333 MiB; nir_opt_loop_unroll 19.0 s.
+Conclusion: general opt loop = time (loop unroll), not memory; ~80% of peak after NIR (ACO, not instrumented).
+
+Draft comment for 13538 (page ticket c13538f):
+@Tamalero thanks, that settles the `return_tmp` question. On "I can't say whether that loop would converge with more memory or keep growing": one thing worth knowing first is whether the 20+ GB is in NIR at all, or later in ACO. On the synthetic table-call modules it is ACO. Mesa main 2f052e90 with the reorder, RADV through the drm-shim as navi21, two modules with 16 callees:
+
+| module | pipeline creation | pipeline peak RSS | peak RSS at the last NIR pass | slowest NIR pass |
+|---|---|---|---|---|
+| 70,839 words | 80.7 s | 2,586 MiB | 504 MiB | `nir_opt_loop_unroll` in the general loop, 43.5 s over 10 runs |
+| 58,982 words | 42.0 s | 1,600 MiB | 333 MiB | `nir_opt_loop_unroll`, 19.0 s |
+
+So there the general optimization loop costs time, mostly in loop unrolling, but little memory; about 80% of the peak comes after NIR.
+
+If you can run 0x1ac4 once more, this patch logs RSS, peak RSS and time after every NIR pass when `NIR_PASS_RSS=1` is set (it applies to current main, alongside the reorder): https://github.com/Stan2032/AnyPS5-help-maybe/blob/bench/compute-shader-cost/bench/compute-shader-cost/mesa/nir-pass-rss.patch
+`python3 nirrss_summary.py stderr.log` (same folder) then prints the peak at the last NIR pass, the slowest passes and the passes that raised the peak. If NIR ends far below 26 GB, the next target is ACO, or the module size feeding it, rather than a NIR pass.
+
+AI-assisted: yes.
+Patch check: applies to Mesa main 72be1e79 (4 Dec 14:35 UTC) nir.h.
