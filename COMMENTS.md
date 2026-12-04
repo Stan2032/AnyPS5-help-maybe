@@ -372,4 +372,4 @@ Comment on https://github.com/boykopovar/AnyPS5/issues/28515. Short: what fails,
 
 ## Replies received 4 Dec
 - #28515 oneandonlydean (issuecomment-7395674476): open the in-game PR first, then roundedShift ("one after the other"). No reply needed.
-## 25. Discussion 21176 WDL follow-up (nested-join) to Pinos4uro + relativespace2K — READY (page ticket c21176wdl; text data/28515-waterfall-lane-tables/wdl-followup-21176.txt)
+## 25. Discussion 21176 WDL follow-up — POSTED 4 Dec by Stan (discussioncomment-20134793). Was READY (page ticket c21176wdl; text data/28515-waterfall-lane-tables/wdl-followup-21176.txt)
