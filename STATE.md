@@ -38,6 +38,8 @@ Fork PR bodies 3-5 had bare upstream #N, and those did show on upstream pages (#
 - `bench/compute-shader-cost`: measurement tools.
 - `notes/claude-context`: this branch.
 
+- **CI Linux runner (4 Dec):** anyps5-3-linux-6, llvmpipe Mesa 26.0.8 / LLVM 21.1.8; main's Linux job red since run 47347419084. #28967 (oneandonlydean) skips 5 tests incl. flat_aperture_lds_bounds (we argue #28316 instead).
+
 ## Known failing on upstream main (not ours), last full list 2026-12-01 at 483b81fb5a4
 - Claimed by open PRs (checked 29 Nov): image_d16_load (#28115), image_filter_mode_three (#27671), gcn_multisample_color_fill (#27800), upload_cache_read_only_flush (#28086), write_back_guest_newer (#28124), flat_aperture_lds_bounds (#28316), draw_recipe_data (flaky; #28235).
 - Lavapipe device limit: depth_fewer_samples. Rare flake: dumped_constant_capture. GTX 1050 flake: depth_plane_sampling_per_use (1 of 8 sweeps).

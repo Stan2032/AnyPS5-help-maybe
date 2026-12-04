@@ -1,0 +1,8 @@
+4 Dec ~21:30 UTC. Plyxen on #28761: run 47347419084 (push, main 2c878a2), runner anyps5-3-linux-6, llvmpipe LLVM 21.1.8 / Mesa 26.0.8. Annotations: 10 failed tests (3 address_draw_space_reuse variants + depth_fewer_samples, flat_aperture_lds_bounds, gcn_multisample_color_fill, image_d16_load, image_filter_mode_three, upload_cache_read_only_flush, write_back_guest_newer); none of 28761's six.
+Built lavapipe Mesa 26.0.8 (git-60e95b7878) with LLVM 20.1.2 ($S/mesa_main/build-lvp2608, ICD $S/lvp2608_icd.json). LLVM 21 not available here.
+Tree: main 2c43b61 + 28861 50f742d (f36edcd1de8), full rebuild.
+- 28861 on 26.0.8: flat_apertures_2..5 SEGFAULT 2/2; DontUnroll reverted: 14/14 pass.
+- Plyxen list + six, reverted tree (= main + 28861 test commit), 24 tests: 25.2.8 and 26.0.8 identical: 12 fail (address_draw_space_reuse x5, depth_fewer_samples, flat_aperture_lds_bounds, gcn_multisample_color_fill, image_d16_load, image_filter_mode_three, upload_cache_read_only_flush, write_back_guest_newer); six f64/d16 and msaa_resolve_publication_order pass.
+- #28967 (oneandonlydean, opened 19:35 UTC): skips flat_aperture_lds_bounds when subgroupSize < 32 (whole test).
+- #28316 head 4051d66 applied: flat_aperture_lds_bounds runs all cases, "flat aperture LDS bound tests passed", 2/2 on 25.2.8 and 2/2 on 26.0.8. Without: "AGC graphics: 41 flat LDS aperture bound mismatches" (e.g. wave64 split lane 20 ... flat_load_dwordx2.y is 0x00000000, expected 0x65f51015).
+- Owning PRs open (search API): 28115, 27671, 27800, 28086, 28124, 28316, 28863.

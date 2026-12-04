@@ -51,12 +51,66 @@ textarea{display:block;width:100%;border:0;margin:0;padding:18px 22px;font:13.5p
 </style>
 <div class="band"><div class="wrap">
 <h1>Comments to post</h1>
-<p class="lead">Nothing to do now. Waiting on replies from JJenkx (#28861), relativespace2K (#21776), Pinos4uro and Tamalero, and on PR #28866 reviews. Last checked: 4 Dec, 19:30 UTC.</p>
+<p class="lead">Three comments, from Plyxen&#x27;s CI report. Ticket 1 first: the maintainer&#x27;s #28967 would hide a real bug. Last checked: 4 Dec, 21:30 UTC.</p>
 
 <section class="now" id="now">
-<h2 class="gh">Do now (0)</h2>
+<h2 class="gh">Do now (3)</h2>
 <div class="queue">
-<p class="empty">Nothing to post or do right now.</p>
+<section class="ticket" id="c28967">
+ <div class="head"><div class="num">1</div><div>
+  <span class="stamp">Do this first (time-sensitive)</span>
+  <h2>PR #28967 (oneandonlydean): one of its five skips would hide a real bug that #28316 fixes</h2>
+  <p class="who"><b>Who you&#x27;re answering:</b> oneandonlydean, the maintainer. After Plyxen&#x27;s report he opened #28967 to make CI&#x27;s Linux job pass, by skipping or tolerating five tests on llvmpipe. One of those, <code>flat_aperture_lds_bounds</code>, isn&#x27;t a device limit: open PR #28316 makes it pass on llvmpipe. @-mentioned. Post soon, before he merges it.</p>
+  <p class="who"><b>Where it goes:</b> a new comment at the bottom of pull request #28967 (the <b>Conversation</b> tab).</p>
+ </div></div>
+ <ol class="steps"><li>Press <b>Copy comment</b>.</li><li>Press <b>Open PR #28967</b>.</li><li>Scroll to the very bottom of the Conversation tab, paste in <b>Add a comment</b>, press the green <b>Comment</b> button.</li><li>Tell me it&#x27;s up.</li></ol>
+ <div class="actions"><button class="btn" data-copy="tc28967">Copy comment</button><a class="btn ghost" href="https://github.com/boykopovar/AnyPS5/pull/28967" target="_blank" rel="noopener">Open PR #28967</a><span class="copied"></span></div>
+ <textarea id="tc28967" readonly style="min-height:220px">@oneandonlydean on `flat_aperture_lds_bounds`: on lavapipe that failure isn&#x27;t a device limit. At subgroup size 8 the test runs all three cases (wave32, wave64, wave64 split), and what fails is 41 wrong values from an ordering bug, for example `wave64 split lane 20 load at 0x00000ff8, store at 0x0000093c: flat_load_dwordx2.y is 0x00000000, expected 0x65f51015`.
+
+#28316 (peacocksir, approved by MarcZX10) fixes it. With its head 4051d66 applied to main 2c43b61, the test runs in full and passes on llvmpipe at subgroup size 8, on Mesa 25.2.8 and on 26.0.8 (both with LLVM 20.1.2), 2 of 2 runs each. Without it, it fails the same way on both. peacocksir also reported 3 of 3 on lavapipe, and JJenkx 3 of 3 on Windows.
+
+So this skip would stop CI from running a test that catches a real bug on the runner&#x27;s device, and that bug has an open fix. Could #28316 go in instead, and this skip be dropped?
+
+The other four tests here also have open PRs: #28115 (`image_d16_load`), #27671 (`image_filter_mode_three`) and #27800 (`gcn_multisample_color_fill`). Of the eight you left, #28863 covers the `address_draw_space_reuse` cases, #28086 covers `upload_cache_read_only_flush` and #28124 covers `write_back_guest_newer`.
+
+AI-assisted: yes.
+</textarea>
+ <p class="note">Checked 4 Dec ~21:30 UTC: #28316 head 4051d66 on main 2c43b61, lavapipe Mesa 25.2.8 and 26.0.8, test runs in full and passes 2/2 each; without it, 41 mismatches. The other PR numbers checked open by search. Evidence: data/ci-2608/evidence.txt.</p>
+</section>
+<section class="ticket" id="c28861b">
+ <div class="head"><div class="num">2</div><div>
+  <span class="stamp">Do now</span>
+  <h2>PR #28861 follow-up: the crash also happens on CI&#x27;s Mesa 26.0.8</h2>
+  <p class="who"><b>Who you&#x27;re answering:</b> JJenkx again, following up your earlier comment. Plyxen&#x27;s report shows the Linux runner is on Mesa 26.0.8, and the crash reproduces there too. @-mentioned.</p>
+  <p class="who"><b>Where it goes:</b> a new comment at the bottom of pull request #28861 (the <b>Conversation</b> tab), under your earlier one.</p>
+ </div></div>
+ <ol class="steps"><li>Press <b>Copy comment</b>.</li><li>Press <b>Open PR #28861</b>.</li><li>Scroll to the very bottom of the Conversation tab, paste in <b>Add a comment</b>, press the green <b>Comment</b> button.</li><li>Tell me it&#x27;s up.</li></ol>
+ <div class="actions"><button class="btn" data-copy="tc28861b">Copy comment</button><a class="btn ghost" href="https://github.com/boykopovar/AnyPS5/pull/28861" target="_blank" rel="noopener">Open PR #28861</a><span class="copied"></span></div>
+ <textarea id="tc28861b" readonly style="min-height:220px">@JJenkx an update: main&#x27;s Linux runner is on Mesa 26.0.8 (LLVM 21.1.8), per run 47347419084 in #28761. I built lavapipe 26.0.8 with LLVM 20.1.2, the LLVM I have here. With this PR merged into main 2c43b61, the same four `agc_driver_flat_apertures` parts segfault on it, 2 of 2 runs. With only the `LoopControlDontUnrollMask` line reverted, all 14 pass. So main&#x27;s Linux job will probably hit this once the PR merges.
+
+AI-assisted: yes.
+</textarea>
+ <p class="note">Checked 4 Dec ~21:30 UTC: lavapipe built from Mesa 26.0.8 (LLVM 20.1.2), 4 segfaults 2/2 with the PR, 14/14 pass with only the line reverted.</p>
+</section>
+<section class="ticket" id="c28761p">
+ <div class="head"><div class="num">3</div><div>
+  <span class="stamp">Do now (optional)</span>
+  <h2>Your issue #28761: reply to Plyxen (those 13 failures are a different cause)</h2>
+  <p class="who"><b>Who you&#x27;re answering:</b> Plyxen, who said &ldquo;CI isn&#x27;t failing yet&rdquo; no longer holds. The failures he lists aren&#x27;t this issue&#x27;s cause, and this issue&#x27;s six tests still pass on the runner&#x27;s Mesa. @-mentioned.</p>
+  <p class="who"><b>Where it goes:</b> a new comment at the bottom of your issue #28761.</p>
+ </div></div>
+ <ol class="steps"><li>Press <b>Copy comment</b>.</li><li>Press <b>Open issue #28761</b>.</li><li>Scroll to the very bottom of the Conversation tab, paste in <b>Add a comment</b>, press the green <b>Comment</b> button.</li><li>Tell me it&#x27;s up.</li></ol>
+ <div class="actions"><button class="btn" data-copy="tc28761p">Copy comment</button><a class="btn ghost" href="https://github.com/boykopovar/AnyPS5/issues/28761" target="_blank" rel="noopener">Open issue #28761</a><span class="copied"></span></div>
+ <textarea id="tc28761p" readonly style="min-height:220px">@Plyxen thanks for the run. Those 13 aren&#x27;t this issue&#x27;s cause, though:
+
+- On lavapipe, 12 of them fail the same way on Mesa 25.2.8 and on 26.0.8 (both built with LLVM 20.1.2 here), so they don&#x27;t depend on the Mesa version. They&#x27;re lavapipe failures main already had. Open PRs cover most of them, and #28967 covers five.
+- `msaa_resolve_publication_order` passes here on both of those Mesas, so on the runner it may come from LLVM 21 or be intermittent.
+- This issue&#x27;s six tests aren&#x27;t in run 47347419084&#x27;s failures, and they pass here on 26.0.8. That fits the flushing starting in Mesa 26.1. So CI still isn&#x27;t failing because of this issue; it will once the runner moves to 26.1 or later.
+
+AI-assisted: yes.
+</textarea>
+ <p class="note">Checked 4 Dec ~21:30 UTC: the same 24-test run on Mesa 25.2.8 and 26.0.8 gives identical results (12 fail; the six f64/d16 and msaa pass). CI run 47347419084&#x27;s annotations list none of the six.</p>
+</section>
 </div>
 </section>
 <details class="group" id="waiting">
