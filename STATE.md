@@ -19,7 +19,7 @@ Treat every line as a dated snapshot; re-check live before acting. Results and h
 - **#22944**: head d6eaec1; changes since our measured ac8141c are small. Conflicts textually with fork PR 5 (SpirvBdaRead.cpp).
 - **#28316** (flat LDS ordering): open; supersedes fork #2. WaveLdsScope debt follow-up after it merges.
 
-## Fork (Stan2032/AnyPS5-help-maybe). Fork main = upstream 63b98e5bf85 (synced 4 Dec). All branches merge clean with it.
+## Fork (Stan2032/AnyPS5-help-maybe). Fork main = upstream 1f5c14c17ca (synced 5 Dec). All branches merge clean with it.
 | # | Branch | Upstream plan |
 |---|---|---|
 | 1 | ccr-a0f6b9a2-wgezat | Is #28235 |
