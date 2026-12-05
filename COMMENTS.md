@@ -381,4 +381,4 @@ Comment on https://github.com/boykopovar/AnyPS5/issues/28515. Short: what fails,
 ## 31. #28761 reply to Plyxen: the 13 are not this issue's cause — POSTED 4 Dec by Stan (issuecomment-7424876182). Was READY (ticket c28761p; data/ci-2608/c28761.md)
 ## 32. #28861 Mesa bisect result to JJenkx (fix 63b89856, in 26.2.6, not 26.0.8/26.1.8) — POSTED 4 Dec by Stan (issuecomment-7426436620). Was READY 4 Dec ~23:00 UTC (ticket c28861c; data/ci-2608/c28861c.md)
 ## 33. #28316: after #28967 the test is skipped on lavapipe; drop the 4 lines — POSTED 5 Dec by Stan (issuecomment-7437349890). Was READY 5 Dec ~08:30 UTC (ticket c28316; data/ci-2608/c28316.md)
-## 34. #28866 CI approval request to oneandonlydean — READY 5 Dec ~21:30 UTC (ticket c28866ci; data/ci-2608/c28866ci.md). Basis: run 47316015442 awaiting approval; CONTRIBUTING queue rule; queue has 17 unblocks PRs.
+## 34. #28866 CI approval request to oneandonlydean — POSTED 5 Dec by Stan (issuecomment-7445470115). Was READY 5 Dec ~21:30 UTC (ticket c28866ci; data/ci-2608/c28866ci.md). Basis: run 47316015442 awaiting approval; CONTRIBUTING queue rule; queue has 17 unblocks PRs.
