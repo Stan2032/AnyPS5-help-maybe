@@ -51,12 +51,36 @@ textarea{display:block;width:100%;border:0;margin:0;padding:18px 22px;font:13.5p
 </style>
 <div class="band"><div class="wrap">
 <h1>Comments to post</h1>
-<p class="lead">Nothing to post this minute. I&#x27;m checking a reply for matiasblancor on #28866 (how to test your two commits on their own). Last checked: 5 Dec, 22:00 UTC.</p>
+<p class="lead">One comment: a check for matiasblancor that proves your #28866 fix. Last checked: 5 Dec, 23:00 UTC.</p>
 
 <section class="now" id="now">
-<h2 class="gh">Do now (0)</h2>
+<h2 class="gh">Do now (1)</h2>
 <div class="queue">
-<p class="empty">Nothing to post or do right now.</p>
+<section class="ticket" id="c28866red">
+ <div class="head"><div class="num">1</div><div>
+  <span class="stamp">Do now (helpful)</span>
+  <h2>Your PR #28866: reply to matiasblancor with a check that proves your fix</h2>
+  <p class="who"><b>Who you&#x27;re answering:</b> matiasblancor, who tested your PR on an RTX 3050 (<a href="https://github.com/boykopovar/AnyPS5/pull/28866#issuecomment-7445565895">comment</a>). His &ldquo;without the fix&rdquo; check didn&#x27;t build, so it couldn&#x27;t show your commits matter. This gives him a one-line check that does. @-mentioned.</p>
+  <p class="who"><b>Where it goes:</b> a new comment at the bottom of your PR #28866 (the <b>Conversation</b> tab).</p>
+ </div></div>
+ <ol class="steps"><li>Press <b>Copy comment</b>.</li><li>Press <b>Open PR #28866</b>.</li><li>Scroll to the very bottom, paste in <b>Add a comment</b>, press the green <b>Comment</b> button.</li><li>Tell me it&#x27;s up.</li></ol>
+ <div class="actions"><button class="btn" data-copy="tc28866red">Copy comment</button><a class="btn ghost" href="https://github.com/boykopovar/AnyPS5/pull/28866" target="_blank" rel="noopener">Open PR #28866</a><span class="copied"></span></div>
+ <textarea id="tc28866red" readonly style="min-height:220px">@matiasblancor thanks for the run. For a red arm that builds: this PR&#x27;s own changes are only `ResourceTracker.cpp` and two test cases in `WaterfallImages.cpp`; the rest is #21776. So revert just that one file to #21776&#x27;s head:
+
+```
+git checkout a18f8b8e439 -- core/shader/recompiler/Optimization/src/ResourceTracker.cpp
+```
+
+I ran the same three tests that way on lavapipe (main 1b5c0fb with this PR, 8 lanes, the waterfall test&#x27;s 32-lane gate lowered locally):
+- With the PR: 3 of 3 pass.
+- With only that file reverted: `agc_driver_waterfall_images` fails with `GetImageResource dword 0 is not a valid runtime value`, the error from #28515. The other two still pass, since they cover #21776.
+
+On your RTX 3050 the waterfall test should run without touching the gate.
+
+AI-assisted: yes.
+</textarea>
+ <p class="note">Checked 5 Dec ~23:00 UTC on main 1b5c0fb + #28866, both ways. Evidence: data/ci-2608/evidence.txt.</p>
+</section>
 </div>
 </section>
 <details class="group" id="waiting">
