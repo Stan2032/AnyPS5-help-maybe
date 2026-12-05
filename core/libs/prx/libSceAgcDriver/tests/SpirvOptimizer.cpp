@@ -979,6 +979,83 @@ OpFunctionEnd
 )";
 }
 
+void testInlineModeInlinesDontInlineHelpers(bool optimizationEnabled) {
+    const char* mode = std::getenv("APS5_SPIRV_OPT");
+    const bool inlineHelpers = mode != nullptr && std::string(mode) == "inline";
+    const std::string source = R"(OpCapability Shader
+OpMemoryModel Logical GLSL450
+OpEntryPoint GLCompute %main "main"
+OpExecutionMode %main LocalSize 1 1 1
+OpDecorate %array ArrayStride 4
+OpMemberDecorate %buffer 0 Offset 0
+OpDecorate %buffer Block
+OpDecorate %data DescriptorSet 0
+OpDecorate %data Binding 0
+%void = OpTypeVoid
+%uint = OpTypeInt 32 0
+%boolean = OpTypeBool
+%array = OpTypeRuntimeArray %uint
+%buffer = OpTypeStruct %array
+%bufferPointer = OpTypePointer StorageBuffer %buffer
+%valuePointer = OpTypePointer StorageBuffer %uint
+%function = OpTypeFunction %void
+%helperType = OpTypeFunction %uint %uint
+%data = OpVariable %bufferPointer StorageBuffer
+%zero = OpConstant %uint 0
+%one = OpConstant %uint 1
+%eight = OpConstant %uint 8
+%helper = OpFunction %uint DontInline %helperType
+%value = OpFunctionParameter %uint
+%helperEntry = OpLabel
+OpBranch %header
+%header = OpLabel
+%counter = OpPhi %uint %zero %helperEntry %next %continue
+%searching = OpULessThan %boolean %counter %eight
+OpLoopMerge %merge %continue None
+OpBranchConditional %searching %body %merge
+%body = OpLabel
+%slot = OpAccessChain %valuePointer %data %zero %counter
+%entry = OpLoad %uint %slot
+%found = OpIEqual %boolean %entry %value
+OpSelectionMerge %join None
+OpBranchConditional %found %early %join
+%early = OpLabel
+OpReturnValue %counter
+%join = OpLabel
+OpBranch %continue
+%continue = OpLabel
+%next = OpIAdd %uint %counter %one
+OpBranch %header
+%merge = OpLabel
+OpReturnValue %eight
+OpFunctionEnd
+%main = OpFunction %void None %function
+%mainEntry = OpLabel
+%input = OpAccessChain %valuePointer %data %zero %zero
+%seed = OpLoad %uint %input
+%first = OpFunctionCall %uint %helper %seed
+%second = OpFunctionCall %uint %helper %first
+OpStore %input %second
+OpReturn
+OpFunctionEnd
+)";
+    try {
+        const auto words = assemble(source);
+        const auto optimized = ShaderRecompiler::ValidateAndOptimizeSpirv(words, Vulkan13, Spirv13);
+        std::size_t calls = 0;
+        for (std::size_t at = 5; at < optimized.size() && (optimized[at] >> spv::WordCountShift) != 0u; at += optimized[at] >> spv::WordCountShift) {
+            if ((optimized[at] & spv::OpCodeMask) == spv::OpFunctionCall) ++calls;
+        }
+        if (inlineHelpers) {
+            check(calls == 0, "APS5_SPIRV_OPT=inline left " + std::to_string(calls) + " calls to a DontInline helper with an early return in a loop");
+        } else if (optimizationEnabled) {
+            check(calls == 2, "the optimizer inlined a DontInline helper outside APS5_SPIRV_OPT=inline: " + std::to_string(calls) + " calls left of 2");
+        }
+    } catch (const std::exception& error) {
+        check(false, std::string("DontInline helper inlining: ") + error.what());
+    }
+}
+
 void testSpecializedPrivateCompositeTableLoad() {
     for (const bool functionTable : {false, true}) {
         for (const bool inBounds : {false, true}) {
@@ -1036,7 +1113,7 @@ void testSpecializedPrivateCompositeTableLoad() {
 
 int main() {
     const char* mode = std::getenv("APS5_SPIRV_OPT");
-    const bool optimizationEnabled = mode == nullptr || std::string(mode) != "none";
+    const bool optimizationEnabled = mode == nullptr || (std::string(mode) != "none" && std::string(mode) != "inline");
     testNarrowConversions(optimizationEnabled);
     testLargeFunctionArray();
     testSpecializedSelectionExitSpirv16();
@@ -1052,6 +1129,7 @@ int main() {
     testSharedBooleanConstantsKeepTheirValues();
     testSpecializedPrivateCompositeTableLoad();
     testBallotsMergedIntoOneBlockShareOneBallot(optimizationEnabled);
+    testInlineModeInlinesDontInlineHelpers(optimizationEnabled);
     if (failures != 0) {
         std::fprintf(stderr, "%d optimizer check(s) failed\n", failures);
         return 1;
