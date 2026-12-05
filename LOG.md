@@ -3,6 +3,7 @@
 Newest first. One entry per decision or result. Keep each short.
 
 ## 2026-12-05
+- **Re-verified on main 1f5c14c (+ nested-join branch = 21776 a18f8b8 + #28866 + PR 9, merge 044fcccac5d, full build):** 28515 capture prepares (1,846,050 words), WDL e001c80100 prepares (3,883,743); ctest ^agc_shader_|table|waterfall|disk_cache 208/208 pass; waterfall images at 8 and 16 lanes with validation pass, 0 VUID.
 - **Posted by Stan:** #28316 note (issuecomment-7437349890); last on thread; head 4051d66.
 - **Overnight:** #28967 merged (35c5175) with the lds_bounds skip; no reply to us; peacocksir (issuecomment-7428858318) quoted our point and offered to drop hunks. Verified main 9f19d63 + #28316: test skipped on lavapipe; 4 lines removed -> passes 2/2 on 25.2.8 and 26.0.8. Ticket c28316 (COMMENTS #33). Fork main fast-forwarded 63b98e5 -> 1f5c14c. All our branches merge clean with 1f5c14c. No replies on 28861/21776/28761/21176.
 
