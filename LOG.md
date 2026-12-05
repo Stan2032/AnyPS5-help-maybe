@@ -2,6 +2,9 @@
 
 Newest first. One entry per decision or result. Keep each short.
 
+## 2026-12-05
+- **Overnight:** #28967 merged (35c5175) with the lds_bounds skip; no reply to us; peacocksir (issuecomment-7428858318) quoted our point and offered to drop hunks. Verified main 9f19d63 + #28316: test skipped on lavapipe; 4 lines removed -> passes 2/2 on 25.2.8 and 26.0.8. Ticket c28316 (COMMENTS #33). Fork main fast-forwarded 63b98e5 -> 1f5c14c. All our branches merge clean with 1f5c14c. No replies on 28861/21776/28761/21176.
+
 ## 2026-12-04
 - **~23:40 UTC watch:** #28967: MarcZX10 approved (pullrequestreview-6197199526; read 5 files, no tests, nothing on our lds_bounds point); JJenkx Windows pass 3/3 on the five tests (issuecomment-7426471563). oneandonlydean has not answered our comment. No replies on 28861/21776/28761/21176. Heads unchanged. If 28967 merges with the skip, #28316 would need to drop it to keep the test running on lavapipe.
 - **Posted by Stan (~23:20 UTC):** #28861 Mesa bisect comment (issuecomment-7426436620), last on thread; PR open.

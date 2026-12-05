@@ -51,12 +51,32 @@ textarea{display:block;width:100%;border:0;margin:0;padding:18px 22px;font:13.5p
 </style>
 <div class="band"><div class="wrap">
 <h1>Comments to post</h1>
-<p class="lead">Nothing to do now. Waiting on oneandonlydean (#28967), JJenkx (#28861), relativespace2K (#21776), Plyxen, Pinos4uro and Tamalero, and on PR #28866. Last checked: 4 Dec, 23:20 UTC.</p>
+<p class="lead">One comment to post: #28967 merged with the skip, so tell peacocksir how #28316 can keep its test running in CI. Your fork&#x27;s main is synced to upstream. Last checked: 5 Dec, 08:30 UTC.</p>
 
 <section class="now" id="now">
-<h2 class="gh">Do now (0)</h2>
+<h2 class="gh">Do now (1)</h2>
 <div class="queue">
-<p class="empty">Nothing to post or do right now.</p>
+<section class="ticket" id="c28316">
+ <div class="head"><div class="num">1</div><div>
+  <span class="stamp">Do now (useful)</span>
+  <h2>PR #28316 (peacocksir): after #28967, CI never runs his test; four lines fix that</h2>
+  <p class="who"><b>Who you&#x27;re answering:</b> peacocksir, author of #28316 (the real fix for <code>flat_aperture_lds_bounds</code>). On #28967 he quoted your point and offered to drop the skip, but the maintainer merged #28967 with it overnight. @-mentioned.</p>
+  <p class="who"><b>Where it goes:</b> a new comment at the bottom of pull request #28316 (the <b>Conversation</b> tab). <b>Not</b> on #28967 (it&#x27;s merged).</p>
+ </div></div>
+ <ol class="steps"><li>Press <b>Copy comment</b>.</li><li>Press <b>Open PR #28316</b>.</li><li>Scroll to the very bottom of the Conversation tab, paste in <b>Add a comment</b>, press the green <b>Comment</b> button.</li><li>Tell me it&#x27;s up.</li></ol>
+ <div class="actions"><button class="btn" data-copy="tc28316">Copy comment</button><a class="btn ghost" href="https://github.com/boykopovar/AnyPS5/pull/28316" target="_blank" rel="noopener">Open PR #28316</a><span class="copied"></span></div>
+ <textarea id="tc28316" readonly style="min-height:200px">@peacocksir now that #28967 is in, `FlatApertureLdsBounds.cpp` skips the whole test when the subgroup has fewer than 32 lanes. So lavapipe CI never runs it, including the atomic case you added here.
+
+I checked on main 9f19d63 with this PR merged, on llvmpipe (Mesa 25.2.8 and 26.0.8, LLVM 20.1.2, subgroup size 8):
+- As it stands, the test reports `skipped, subgroup size 8 cannot hold a wave32`.
+- With those four lines removed, it runs all three cases and passes on both Mesas, 2 of 2 runs each.
+
+`check_skips.py` matches skips by their message, so there&#x27;s no list to update. On #28967 you offered to drop that hunk; dropping it here would let CI check this fix.
+
+AI-assisted: yes.
+</textarea>
+ <p class="note">Checked 5 Dec ~08:30 UTC: main 9f19d63 + #28316, full build; skipped as it stands, passes 2/2 on both Mesas with the 4 lines removed. Evidence: data/ci-2608/evidence.txt.</p>
+</section>
 </div>
 </section>
 <details class="group" id="waiting">
