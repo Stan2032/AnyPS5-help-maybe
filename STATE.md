@@ -28,6 +28,12 @@ How items are chosen: impact = open issues one fix resolves (a title that stops 
 5. **Giant compute shaders (~8 issues: 12089, 6118, 25019/24525, 13538...):** watch 28469 for a Mafia replay; fork PRs 5 and 6 wait on Stan's call vs 22944.
 6. **Parked:** CPU submission cost (crowded); f16 NaN repair (not worth it); note-loop DontUnroll (22944 removes the loop).
 
+## Ideas (unverified; test before anything is posted)
+- **Explicit-LOD gather on any table image (CodeRabbit, 6 Dec):** main's LOD-honouring gather path (SpirvImageEmitter ~L2127, #12790) requires `table == NoTable`, so a table-backed image_gather4_l may take plain OpImageGather and lose the LOD. Write a test on main (pointer or selected table + gather4_l at LOD 1, check texels come from mip 1). If it fails, it is a main bug independent of #21776: issue or small PR.
+- **Partial-quad implicit samples under lane tables (CodeRabbit 6 Dec, #21776 code):** our proof accepts waterfalls whose skipped lanes never reach the image; in a fragment shader a quad could then sample with only some lanes. Check whether TryMakeLaneTableColumn is reachable for fragment-stage implicit-derivative samples with our change (implicitDerivatives flag), and whether 21776 already refuses that case. If reachable, add a WaterfallImages fragment case. Matters for #28866's soundness claim; the two captures we fix are compute.
+- **Other titles with the waterfall shape:** RE4 (#7345) still waits on the reporter's shader; GTA VI (#27758) image deferrals are a different (guarded-offset) shape. Re-scan new issues weekly for ReadLane(SelectU32(...LoadBufferU32x4...)) chains.
+- **CI runner Mesa:** when the runner moves to 26.1+, #28761's f64 tests need #29202 (with the check_skips wording fix) and d16 needs the roundedShift PR; #28861 needs Mesa 26.2+ or the loop unrolled on llvmpipe.
+
 ## PC session
 The Windows GTX 1050 session (session_0125gxvd74UvPFHQeoXg7xKv) has no environment since 3 Dec (deleted), so no PC items. Real-GPU checks now come from other testers' reports on the PRs.
 
