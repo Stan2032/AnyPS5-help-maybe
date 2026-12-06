@@ -19,6 +19,18 @@ Treat every line as a dated snapshot; re-check live before acting. Results and h
 - **#28476**: oneandonlydean asked the author for an NVIDIA-only memory rule. **#22944**: head d6eaec1 (unchanged since 1 Dec).
 - **#13538**: Stan posted NIR vs ACO memory + nir-pass-rss patch (7416017778); waiting on Tamalero.
 
+## Next (replaces TODO.md since 5 Dec; re-rank when an item finishes)
+How items are chosen: impact = open issues one fix resolves (a title that stops > wrong output > slow; all GPUs > one vendor); check what others are doing first; evidence before claims (name commits, main vs change, say where measured); Stan has the final say on anything posted upstream.
+1. **#28866 to merge:** when #21776 bumps FormatVersion to 101 (Plyxen's review), merge its head into topic/shader-lane-table-observed-loads, re-verify (captures, waterfall 8/16 lanes, 208 related tests), push, then draft "updated; please approve CI" if the run still waits.
+2. **After #28866 merges:** reopen #28235; open the roundedShift PR (page Waiting ticket; re-check open PRs on DepthConvert.comp and the d16 tests that day); then fork PR 9 (Watch Dogs nested join) as a follow-up, unless Pinos4uro reports first.
+3. **Reactive:** replies from peacocksir (#28316 skip lines), JJenkx (#28861), relativespace2K (#21776 span fix, fork PR 10), Plyxen (#28761), Pinos4uro (WDL), Tamalero (#13538), oneandonlydean (#28866 CI).
+4. **#28761's five f64 tests:** CI's runner (Mesa 26.0.8) passes them today; they fail from 26.1. Prepare a fork branch that skips or tolerates only the flushed denormal results, in #28967's style (the 3 Dec prototype in pr/agc-denorm-flush-probe.md), ready for when the runner moves to 26.1+. Opens only after the open-PR limit allows.
+5. **Giant compute shaders (~8 issues: 12089, 6118, 25019/24525, 13538...):** watch 28469 for a Mafia replay; fork PRs 5 and 6 wait on Stan's call vs 22944.
+6. **Parked:** CPU submission cost (crowded); f16 NaN repair (not worth it); note-loop DontUnroll (22944 removes the loop).
+
+## PC session
+The Windows GTX 1050 session (session_0125gxvd74UvPFHQeoXg7xKv) has no environment since 3 Dec (deleted), so no PC items. Real-GPU checks now come from other testers' reports on the PRs.
+
 ## Fork (Stan2032/AnyPS5-help-maybe). Fork main = upstream 1f5c14c17ca (synced 5 Dec). All branches merge clean with it.
 | # | Branch | Upstream plan |
 |---|---|---|
