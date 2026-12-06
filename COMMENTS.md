@@ -384,3 +384,4 @@ Comment on https://github.com/boykopovar/AnyPS5/issues/28515. Short: what fails,
 ## 34. #28866 CI approval request to oneandonlydean — POSTED 5 Dec by Stan (issuecomment-7445470115). Was READY 5 Dec ~21:30 UTC (ticket c28866ci; data/ci-2608/c28866ci.md). Basis: run 47316015442 awaiting approval; CONTRIBUTING queue rule; queue has 17 unblocks PRs.
 ## 35. #28866 reply to matiasblancor: discriminating red arm — POSTED 5 Dec by Stan (issuecomment-7447989310). Was READY 5 Dec ~23:00 UTC (ticket c28866red; data/ci-2608/c28866red.md)
 ## 36. #29202 lavapipe results + check_skips catch + div_scale data — POSTED 6 Dec by Stan (issuecomment-7454113325). Was READY 6 Dec ~00:45 UTC (ticket c29202; data/ci-2608/c29202.md)
+## 37. #28866 update note (21776 9c88547, re-checked, CI waits, Conventions repo-wide) — READY 6 Dec ~09:00 UTC (ticket c28866upd; data/ci-2608/c28866upd.md)
