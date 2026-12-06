@@ -51,33 +51,32 @@ textarea{display:block;width:100%;border:0;margin:0;padding:18px 22px;font:13.5p
 </style>
 <div class="band"><div class="wrap">
 <h1>Comments to post</h1>
-<p class="lead">One comment: your #28866 is updated to #21776&#x27;s new head (I pushed it after testing); this tells reviewers. Last checked: 6 Dec, 09:00 UTC.</p>
+<p class="lead">One comment: tell reviewers that CodeRabbit&#x27;s new &ldquo;Major&rdquo; findings on your #28866 are in #21776&#x27;s code. Last checked: 6 Dec, 10:00 UTC.</p>
 
 <section class="now" id="now">
 <h2 class="gh">Do now (1)</h2>
 <div class="queue">
-<section class="ticket" id="c28866upd">
+<section class="ticket" id="c28866cr">
  <div class="head"><div class="num">1</div><div>
-  <span class="stamp">Do now</span>
-  <h2>Your PR #28866: say it&#x27;s updated to #21776&#x27;s new head (cache format 101)</h2>
-  <p class="who"><b>Who you&#x27;re answering:</b> the reviewers and maintainer of your own PR. I pushed the update to your branch this morning (tested first); this tells them what changed, that it&#x27;s re-checked, and that the new CI run also waits for approval. No @-mention.</p>
+  <span class="stamp">Do now (useful)</span>
+  <h2>Your PR #28866: CodeRabbit&#x27;s four &ldquo;Major&rdquo; findings are in #21776&#x27;s code, not yours</h2>
+  <p class="who"><b>Who you&#x27;re answering:</b> CodeRabbit&#x27;s new review of your PR (it reviewed the #21776 merge). This tells reviewers and the maintainer, with <code>git blame</code> evidence, that the findings belong to #21776, so they don&#x27;t read them as problems in your two commits. No @-mention.</p>
   <p class="who"><b>Where it goes:</b> a new comment at the bottom of your PR #28866 (the <b>Conversation</b> tab).</p>
  </div></div>
  <ol class="steps"><li>Press <b>Copy comment</b>.</li><li>Press <b>Open PR #28866</b>.</li><li>Scroll to the very bottom, paste in <b>Add a comment</b>, press the green <b>Comment</b> button.</li><li>Tell me it&#x27;s up.</li></ol>
- <div class="actions"><button class="btn" data-copy="tc28866upd">Copy comment</button><a class="btn ghost" href="https://github.com/boykopovar/AnyPS5/pull/28866" target="_blank" rel="noopener">Open PR #28866</a><span class="copied"></span></div>
- <textarea id="tc28866upd" readonly style="min-height:240px">Updated this branch to #21776&#x27;s new head 9c88547, which bumps the disk cache format to 101 after Plyxen&#x27;s review. This PR still adds only `ResourceTracker.cpp` and the two `WaterfallImages.cpp` cases on top of it.
+ <div class="actions"><button class="btn" data-copy="tc28866cr">Copy comment</button><a class="btn ghost" href="https://github.com/boykopovar/AnyPS5/pull/28866" target="_blank" rel="noopener">Open PR #28866</a><span class="copied"></span></div>
+ <textarea id="tc28866cr" readonly style="min-height:240px">On CodeRabbit&#x27;s review of 9dbc3bd (pullrequestreview-6209557932): it covers the merge of #21776&#x27;s new head, and all four Major findings point at #21776&#x27;s code, not at this PR&#x27;s two commits. This PR changes only the lane proof in `ResourceTracker.cpp` and two `WaterfallImages.cpp` cases. `git blame` at 9dbc3bd:
+- `ResourceTracker.cpp` L1807 (`column.laneKey = true`) and `ResourceMaterializer.cpp` L1189-1196 (the `LaneRecords` read loop): 1a948a7, #21776&#x27;s first commit.
+- `ResourceTracker.cpp` L1977 (lane-table acceptance for `GetImageResource`): c086561, also #21776.
+- `SpirvImageEmitter.cpp` L2618 (the lane-keyed `LookupTableWord` branch): 1a948a7.
 
-Re-checked at 9dbc3bd on lavapipe (Mesa 25.2.8):
-- PPSA01859&#x27;s `shader_217207ec00_failed.req` still prepares with `agc_shader_replay --prepare` (1,846,120 SPIR-V words).
-- `ctest -R &#x27;^agc_shader_|table|waterfall|disk_cache&#x27;`: 209 of 209 pass.
-- `agc_driver_waterfall_images`, with its 32-lane gate lowered locally, passes at 8 and 16 lanes with the validation layer and no `VUID-`.
-- `check_conventions.py` passes.
+The explicit-LOD gather finding also isn&#x27;t specific to lane tables. Main&#x27;s LOD-honouring gather path (`SpirvImageEmitter.cpp` ~L2127, from #12790) already requires `table == NoTable`, so any table-backed image takes the plain `OpImageGather` today. The two Minor findings are the heap-span point raised on #21776.
 
-The new Build run (https://github.com/boykopovar/AnyPS5/actions/runs/47628317149) is waiting for maintainer approval like the last one. The Conventions run on this push shows &quot;Startup failure&quot;, but that isn&#x27;t this PR: every Conventions run on 6 Dec so far shows it, on PRs from many authors, with GitHub&#x27;s note that it restricts `pull_request_target` on public repositories by default.
+I&#x27;ll leave the #21776 ones to relativespace2K.
 
 AI-assisted: yes.
 </textarea>
- <p class="note">Checked 6 Dec ~09:00 UTC at 9dbc3bd; Conventions startup failure confirmed on other PRs (29278, 29263, 29249) and the workflow&#x27;s run list. Evidence: LOG.md 6 Dec.</p>
+ <p class="note">Checked 6 Dec ~10:00 UTC: git blame on upstream PR head 9dbc3bd; 1a948a7 and c086561 are #21776 commits not in main; d4c0fab (#12790) is in main.</p>
 </section>
 </div>
 </section>
@@ -131,7 +130,7 @@ Every log shows `Insert instance layer &quot;VK_LAYER_KHRONOS_validation&quot;`,
 </div>
 </details>
 <details class="group" id="history">
-<summary>Done and history (30 finished items)</summary>
+<summary>Done and history (31 finished items)</summary>
 <section class="posted" id="posted">
  <h2>Posted</h2>
  <p class="where">Newest first. Each link opens the comment itself; I add new ones as you post them.</p>
@@ -160,6 +159,14 @@ Every log shows `Insert instance layer &quot;VK_LAYER_KHRONOS_validation&quot;`,
  </ul>
 </section>
 <div class="queue">
+<section class="ticket done" id="c28866upd">
+ <div class="head"><div class="num">✓</div><div>
+  <span class="stamp">Posted 6 Dec</span>
+  <h2>#28866: updated to #21776&#x27;s new head (cache format 101)</h2>
+  <p class="where">Up. After it: blawesom RADV RX 9070 XT 44/44, MarcZX10 approved the new head.</p>
+  <p class="clinks"><a href="https://github.com/boykopovar/AnyPS5/pull/28866#issuecomment-7455028655" target="_blank" rel="noopener">Your comment</a></p>
+ </div></div>
+</section>
 <section class="ticket done" id="c29202">
  <div class="head"><div class="num">✓</div><div>
   <span class="stamp">Posted 6 Dec</span>
