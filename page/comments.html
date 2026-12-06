@@ -51,32 +51,27 @@ textarea{display:block;width:100%;border:0;margin:0;padding:18px 22px;font:13.5p
 </style>
 <div class="band"><div class="wrap">
 <h1>Comments to post</h1>
-<p class="lead">One comment: tell reviewers that CodeRabbit&#x27;s new &ldquo;Major&rdquo; findings on your #28866 are in #21776&#x27;s code. Last checked: 6 Dec, 10:00 UTC.</p>
+<p class="lead">One comment: the partial-quad answer you promised on #28866. Also: maxcurzi applied your check_skips fix to #29202 (verified here on four lavapipes). Last checked: 6 Dec, 11:30 UTC.</p>
 
 <section class="now" id="now">
 <h2 class="gh">Do now (1)</h2>
 <div class="queue">
-<section class="ticket" id="c28866cr">
+<section class="ticket" id="c28866pq">
  <div class="head"><div class="num">1</div><div>
-  <span class="stamp">Do now (useful)</span>
-  <h2>Your PR #28866: CodeRabbit&#x27;s four &ldquo;Major&rdquo; findings are in #21776&#x27;s code, not yours</h2>
-  <p class="who"><b>Who you&#x27;re answering:</b> CodeRabbit&#x27;s new review of your PR (it reviewed the #21776 merge). This tells reviewers and the maintainer, with <code>git blame</code> evidence, that the findings belong to #21776, so they don&#x27;t read them as problems in your two commits. No @-mention.</p>
+  <span class="stamp">Do now</span>
+  <h2>Your PR #28866: the answer you promised on the partial-quad finding</h2>
+  <p class="who"><b>Who you&#x27;re answering:</b> your own comment&#x27;s promise (&ldquo;I&#x27;ll check &hellip; and report back&rdquo;) and CodeRabbit&#x27;s partial-quad finding. Checked: it can&#x27;t affect the shaders your PR fixes. No @-mention.</p>
   <p class="who"><b>Where it goes:</b> a new comment at the bottom of your PR #28866 (the <b>Conversation</b> tab).</p>
  </div></div>
  <ol class="steps"><li>Press <b>Copy comment</b>.</li><li>Press <b>Open PR #28866</b>.</li><li>Scroll to the very bottom, paste in <b>Add a comment</b>, press the green <b>Comment</b> button.</li><li>Tell me it&#x27;s up.</li></ol>
- <div class="actions"><button class="btn" data-copy="tc28866cr">Copy comment</button><a class="btn ghost" href="https://github.com/boykopovar/AnyPS5/pull/28866" target="_blank" rel="noopener">Open PR #28866</a><span class="copied"></span></div>
- <textarea id="tc28866cr" readonly style="min-height:240px">On CodeRabbit&#x27;s review of 9dbc3bd (pullrequestreview-6209557932): it covers the merge of #21776&#x27;s new head, and all four Major findings point at #21776&#x27;s code, not at this PR&#x27;s two commits. This PR changes only the lane proof in `ResourceTracker.cpp` and two `WaterfallImages.cpp` cases. `git blame` at 9dbc3bd:
-- `ResourceTracker.cpp` L1807 (`column.laneKey = true`) and `ResourceMaterializer.cpp` L1189-1196 (the `LaneRecords` read loop): 1a948a7, #21776&#x27;s first commit.
-- `ResourceTracker.cpp` L1977 (lane-table acceptance for `GetImageResource`): c086561, also #21776.
-- `SpirvImageEmitter.cpp` L2618 (the lane-keyed `LookupTableWord` branch): 1a948a7.
+ <div class="actions"><button class="btn" data-copy="tc28866pq">Copy comment</button><a class="btn ghost" href="https://github.com/boykopovar/AnyPS5/pull/28866" target="_blank" rel="noopener">Open PR #28866</a><span class="copied"></span></div>
+ <textarea id="tc28866pq" readonly style="min-height:200px">Follow-up on the partial-quad finding: this PR&#x27;s new cases can&#x27;t reach it in the shaders it fixes. `ImageSampleExplicitLod` (`Resources.hpp`) treats every sample outside the pixel stage as explicit-LOD, so `ImplicitDerivatives` is false in compute, and #28515&#x27;s shader (like Watch Dogs: Legion&#x27;s) is compute. In pixel shaders, #21776 already gives skipped lanes `NullCode` in cases it accepts on its own (its &quot;waterfall under a partial EXEC&quot; and &quot;partially skipped descriptor loads&quot; tests). This PR&#x27;s new proof cases lead to that same path, so whether partial quads are safe there is a question for #21776&#x27;s design.
 
-The explicit-LOD gather finding also isn&#x27;t specific to lane tables. Main&#x27;s LOD-honouring gather path (`SpirvImageEmitter.cpp` ~L2127, from #12790) already requires `table == NoTable`, so any table-backed image takes the plain `OpImageGather` today. The debt file already lists it (&quot;Explicit-LOD gathers ... Tables ... gather base level&quot;). I compiled a lane-table `image_gather4_l` to check: 8 `OpImageGather`, none with an LOD, and no fetch path. The two Minor findings are the heap-span point raised on #21776.
-
-On the partial-quad finding, I checked whether this PR&#x27;s new cases can reach it. They can&#x27;t in the shaders it fixes. `ImageSampleExplicitLod` (`Resources.hpp`) treats every sample outside the pixel stage as explicit-LOD, so `ImplicitDerivatives` is false in compute, and #28515&#x27;s shader (and Watch Dogs: Legion&#x27;s) are compute. In pixel shaders, #21776 already gives skipped lanes `NullCode` in cases it accepts on its own (its &quot;waterfall under a partial EXEC&quot; and &quot;partially skipped descriptor loads&quot; tests). This PR adds proof cases that lead to the same path, so whether partial quads are safe there is a question for #21776&#x27;s design. I&#x27;ll leave the #21776 ones to relativespace2K.
+On the gather finding: the debt file already lists it (&quot;Explicit-LOD gathers ... Tables ... gather base level&quot;). I compiled a lane-table `image_gather4_l` to check: it emits 8 `OpImageGather`, none with an LOD, and no fetch path.
 
 AI-assisted: yes.
 </textarea>
- <p class="note">Checked 6 Dec ~10:00 UTC: git blame on upstream PR head 9dbc3bd; 1a948a7 and c086561 are #21776 commits not in main; d4c0fab (#12790) is in main.</p>
+ <p class="note">Checked 6 Dec: ImageSampleExplicitLod body in Resources.hpp; #21776&#x27;s own partial-lane tests; scratch compile of a lane-table image_gather4_l (8 OpImageGather, no Lod); debt entry in docs/dev/debt batch-28.</p>
 </section>
 </div>
 </section>
@@ -130,7 +125,7 @@ Every log shows `Insert instance layer &quot;VK_LAYER_KHRONOS_validation&quot;`,
 </div>
 </details>
 <details class="group" id="history">
-<summary>Done and history (31 finished items)</summary>
+<summary>Done and history (32 finished items)</summary>
 <section class="posted" id="posted">
  <h2>Posted</h2>
  <p class="where">Newest first. Each link opens the comment itself; I add new ones as you post them.</p>
@@ -159,6 +154,14 @@ Every log shows `Insert instance layer &quot;VK_LAYER_KHRONOS_validation&quot;`,
  </ul>
 </section>
 <div class="queue">
+<section class="ticket done" id="c28866cr">
+ <div class="head"><div class="num">✓</div><div>
+  <span class="stamp">Posted 6 Dec</span>
+  <h2>#28866: CodeRabbit&#x27;s four Major findings are #21776&#x27;s code</h2>
+  <p class="where">Up. The promised partial-quad answer is the follow-up ticket.</p>
+  <p class="clinks"><a href="https://github.com/boykopovar/AnyPS5/pull/28866#issuecomment-7456334281" target="_blank" rel="noopener">Your comment</a></p>
+ </div></div>
+</section>
 <section class="ticket done" id="c28866upd">
  <div class="head"><div class="num">✓</div><div>
   <span class="stamp">Posted 6 Dec</span>
