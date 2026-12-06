@@ -51,12 +51,33 @@ textarea{display:block;width:100%;border:0;margin:0;padding:18px 22px;font:13.5p
 </style>
 <div class="band"><div class="wrap">
 <h1>Comments to post</h1>
-<p class="lead">Nothing to post right now. Your #28866 and #21776 both wait on the maintainer (CI approval, then merge). Last checked: 6 Dec.</p>
+<p class="lead">One optional comment below. Your #28866 and #21776 both wait on the maintainer (CI approval, then merge); you already asked for the CI approval on 5 Dec. Last checked: 6 Dec, 19:45 UTC.</p>
 
 <section class="now" id="now">
-<h2 class="gh">Do now (0)</h2>
+<h2 class="gh">Do now (1)</h2>
 <div class="queue">
-<p class="empty">Nothing to post or do right now.</p>
+<section class="ticket" id="c28469sw">
+ <div class="head"><div class="num">1</div><div>
+  <span class="stamp">Do now (optional)</span>
+  <h2>#28469: where the dst_sel compares in milescoviello&#x27;s Crimson Desert module come from</h2>
+  <p class="who"><b>Who you&#x27;re answering:</b> milescoviello, who said he hadn&#x27;t looked into which code path makes the 37,000 compares against 1 and 4&ndash;7. Checked here: in the logged (materialized) module they should be mostly image-table swizzle reads, the path this PR changes; the other kind is folded before the driver. Useful but small; skip it if you prefer.</p>
+  <p class="who"><b>Where it goes:</b> a new comment at the bottom of PR #28469 (17bryen&#x27;s, the <b>Conversation</b> tab).</p>
+ </div></div>
+ <ol class="steps"><li>Press <b>Copy comment</b>.</li><li>Press <b>Open PR #28469</b>.</li><li>Scroll to the very bottom, paste in <b>Add a comment</b>, press the green <b>Comment</b> button.</li><li>Tell me it&#x27;s up.</li></ol>
+ <div class="actions"><button class="btn" data-copy="tc28469sw">Copy comment</button><a class="btn ghost" href="https://github.com/boykopovar/AnyPS5/pull/28469" target="_blank" rel="noopener">Open PR #28469</a><span class="copied"></span></div>
+ <textarea id="tc28469sw" readonly style="min-height:320px">@milescoviello on which emission path gives the compares against 1 and 4–7: I traced it in the one large compute shader I have a capture of (#28515&#x27;s, PPSA01859), on main 18c21ba with #28866 so that it compiles.
+
+- `APS5_LOG_PIPELINE_BUILD_START` logs the module that goes to `vkCreateShaderModule`, after materialization has turned the specialization constants into constants and `SpecializeSpirv` has folded them.
+- For an image that isn&#x27;t in a table, `RuntimeImageSwizzle` returns the dst_sel as a specialization constant in compute shaders (the runtime read is only used for fragment shaders built as pipeline libraries, `registration` in `Recompiler.cpp`). Each image read then picks a channel with `RuntimeSwizzledComponent`: 5 compares and 5 selects per component.
+- The prepared module has 20,997 compares against 1/4–7, and 20,292 of them are on those specialization constants. With every specialization constant frozen at its default and `SpecializeSpirv` run (the capture can&#x27;t fully materialize, its memory is incomplete), 690 remain.
+- 672 of those 690 come from image-table reads, where the selector comes from the table entry at runtime: 84 decodes in the formatted read path (6 compares each) and 56 in the depth path (3 each).
+
+So in a logged module the 1/4–7 compares should be mostly table-image swizzles, the path this PR changes. I couldn&#x27;t build this PR together with #28866 here (it conflicts with main in `SpirvImageEmitter.cpp`), so I haven&#x27;t measured how many of them it removes.
+
+AI-assisted: yes.
+</textarea>
+ <p class="note">Checked 6 Dec on main 18c21ba + #28866: RuntimeImageSwizzle/RuntimeSwizzledComponent in SpirvImageEmitter.cpp; registration = Fragment only (Recompiler.cpp:877); the build-start log takes shader.spirv, the module passed to vkCreateShaderModule (VulkanDevice.cpp ~L6879); per-site counters and freeze + SpecializeSpirv via a local replay hook (not pushed). Details: data/28469-swizzle/findings.txt.</p>
+</section>
 </div>
 </section>
 <details class="group" id="waiting">

@@ -1,0 +1,13 @@
+#28469 swizzle-compare question (milescoviello 7462432906: 37k of 44k OpIEqual vs 1/4-7 in Crimson Desert's largest module) - checked 6 Dec 2026
+Tree: upstream main 18c21ba + #28866 (9dbc3bd), lavapipe-free (replay only). Capture: 28515 shader_217207ec00_failed.req (compute, wave32, registrationModules=false).
+
+Emission: RuntimeImageSwizzle (SpirvImageEmitter.cpp ~L52) returns SpecializationConstant(ImageBase+5r+1+c) for non-table images unless registrationModules; registrationModules is only set for Fragment (Recompiler.cpp:877), so compute never takes the runtime path for direct images. Table images read dst_sel from state.tableAccess.dword3 at runtime. Per site: RuntimeSwizzledComponent = 5 IEqual + 5 Select; depth path (L448) 3 IEqual; store path (L1289) 1 IEqual per (component, source) with 4x redundant decode; gather/fetch paths L2297/2376/2599.
+
+Prepared module (what --prepare emits): 1,846,120 words, IEqual 39,757 (20,997 vs 1/4-7; 20,292 of those against OpSpecConstant), Select 60,304. Site counts (calls): direct sel 7,408 over 44 distinct (resource,component); table sel 140 (84 @read path, 56 @depth path).
+Materialized-equivalent (all spec constants frozen at defaults + AnyPS5 SpecializeSpirv, local replay hook): 515,720 words, IEqual 1,898 (690 vs 1/4-7), Select 8,931. 690 ~= table sites: 84*6 + 56*3 = 672.
+APS5_LOG_PIPELINE_BUILD_START logs RecompileResult.spirv (Pipeline.cpp ~L79) = post-materialization module. So the 1/4-7 compares in milescoviello's counts are table-image swizzle decodes (the path #28469 changes), not the spec-constant direct-image ones (folded by SpecializeSpirv before the driver).
+
+RADV (Mesa main 27.0.0-devel 2f052e90, navi21 drm-shim, pipeline_cost, 5 interleaved runs, medians) on the PREPARED module - NOT what drivers get, kept for the record:
+ prepared 8.08 s 341.6 MiB; +simplify/ADCE 8.25 s 331.3; compares as OpSpecConstantOp (unified) 7.87 s 331.8; swizzle spec consts frozen 7.08 s 319.0; all frozen 5.89 s 298.5.
+Dead ends: hoisting direct-image selector decode to function entry (no effect for compute: spec constants); OpSpecConstantOp compares (within noise).
+Local diffs (not pushed): scratchpad swz/hoist_prototype.diff, swz/replay_freeze_hook.diff.
