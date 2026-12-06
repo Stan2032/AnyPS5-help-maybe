@@ -56,7 +56,7 @@ AI-assisted: yes.
 
 ---
 
-## 3. Mesa: lavapipe does an unmasked scalar load for a uniform global address — candidate
+## 3. Mesa: lavapipe does an unmasked scalar load for a uniform global address — RESOLVED upstream in Mesa: 63b89856c9e "gallivm: don't deref a NULL buffer descriptor with an empty exec mask" (MR !42620, June 2026), in 26.2.x, not in 26.0.8/26.1.8 (found by our 6 Dec bisect for #28861). Was: candidate
 Target: https://gitlab.freedesktop.org/mesa/mesa/-/issues (Stan would file it; Claude cannot).
 
 - **Needs** a minimal SPIR-V repro, small enough to attach, and a check against current Mesa `main`. Our evidence so far is from 25.2.8.
