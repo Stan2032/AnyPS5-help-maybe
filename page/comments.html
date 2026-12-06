@@ -51,12 +51,37 @@ textarea{display:block;width:100%;border:0;margin:0;padding:18px 22px;font:13.5p
 </style>
 <div class="band"><div class="wrap">
 <h1>Comments to post</h1>
-<p class="lead">Nothing to post right now. Main merged #20519, so #21776 needs a rebase (and a cache format bump to 102); once relativespace2K does that, I update your #28866 to match. Last checked: 6 Dec, 23:30 UTC.</p>
+<p class="lead">One new issue to file: main&#x27;s new bindless test crashes on lavapipe. #21776 needs a rebase after #20519; I&#x27;ve test-merged it locally. Last checked: 7 Dec, 00:30 UTC.</p>
 
 <section class="now" id="now">
-<h2 class="gh">Do now (0)</h2>
+<h2 class="gh">Do now (1)</h2>
 <div class="queue">
-<p class="empty">Nothing to post or do right now.</p>
+<section class="ticket" id="ibindless">
+ <div class="head"><div class="num">1</div><div>
+  <span class="stamp">Do now</span>
+  <h2>New issue: main&#x27;s new bindless test crashes on lavapipe</h2>
+  <p class="who"><b>Why:</b> #20519 (merged 6 Dec) added <code>agc_driver_image_table_bindless</code>; on main it segfaults on every lavapipe version I have, including CI&#x27;s 26.0.8. Nobody has reported it. No @-mention (the author, slopezjur, gets linked through #20519).</p>
+  <p class="who"><b>Where it goes:</b> a new issue on boykopovar/AnyPS5. Title (copy it too): <b>AGC test: agc_driver_image_table_bindless segfaults on lavapipe in RunPointerTests&#x27; unbounded-key run</b></p>
+ </div></div>
+ <ol class="steps"><li>Press <b>Copy text</b>.</li><li>Press <b>New issue</b>, choose a blank issue if asked.</li><li>Paste the title above into Title and the text into the body, press <b>Create</b>.</li><li>Tell me it&#x27;s up.</li></ol>
+ <div class="actions"><button class="btn" data-copy="tibindless">Copy text</button><a class="btn ghost" href="https://github.com/boykopovar/AnyPS5/issues/new" target="_blank" rel="noopener">New issue</a><span class="copied"></span></div>
+ <textarea id="tibindless" readonly style="min-height:300px">`agc_driver_image_table_bindless`, added with #20519, crashes with a segfault on lavapipe on main ff62088:
+
+- Mesa 25.2.8, 26.0.8 (the CI runner&#x27;s version) and 26.2.6, LLVM 20.1.2, subgroup size 8: segfault on every run (5 of 5).
+- The other 8 `bindless` tests pass, and so does `agc_driver_image_table` (the same program without `APS5_BINDLESS_IMAGES=1`).
+
+Where: gdb puts the fault inside lavapipe&#x27;s JIT code (no host frames). It happens in `RunPointerTests`, at its fourth `RunPointer` call, the `unbounded` run (`UnboundedPointerCode`, `ImageTable.cpp` line 1783); every `Run*Tests` call before it in the default sequence completes. Setting `Keys[1]` to 0 instead of `0x08000000` locally still crashes at the same call, so it isn&#x27;t the key whose offset wraps. The validation layer (1.4.363.1) prints nothing before the crash. I haven&#x27;t looked at the lowering code, and haven&#x27;t run it on a GPU.
+
+Repro:
+
+```
+ANYPS5_REQUIRE_VULKAN=1 VK_ICD_FILENAMES=&lt;path to lvp_icd.json&gt; ctest --test-dir build -R &#x27;^agc_driver_image_table_bindless$&#x27; --output-on-failure
+```
+
+AI-assisted: yes.
+</textarea>
+ <p class="note">Checked 7 Dec ~00:30 UTC on main ff62088: segfault 2/2 on 25.2.8, 1/1 on 26.0.8, 1/1 on 26.2.6 (plus 1 on the merged #21776 tree); 8 other bindless tests and agc_driver_image_table pass; gdb: fault in JIT, after 4th RunPointer in RunPointerTests; Keys[1]=0 still crashes there; VVL 1.4.363.1 silent; no existing issue or PR found.</p>
+</section>
 </div>
 </section>
 <details class="group" id="waiting">
