@@ -3,6 +3,7 @@
 Newest first. One entry per decision or result. Keep each short.
 
 ## 2026-12-06
+- **Clutter removed (Stan's OK):** 21 dead self-resume reminders of this session (all disabled, ACCESS_DENIED); notes TODO.md stub and two old page screenshots; local Mesa bisect/patch-A/B/debug builds (patches kept in data/lavapipe-daz-miscompile); stale local audit branches and a scratch worktree. Not removable from here: fork branch topic/shader-flat-lds-wave-order (closed fork PR 2) — the session proxy refuses branch deletes (git and REST 403); Stan can delete it on GitHub. Other projects' scheduled tasks left alone.
 - **Posted by Stan:** #28866 red-arm reply (issuecomment-7447989310). **#29202** (maxcurzi, 5 Dec): skips #28761's five f64 tests' denormal rows when a probe measures flushing (same design as our prototype); credits Stan for d16; MarcZX10 no blocking findings (note: div_scale skips any mismatch on denormal rows); matiasblancor Windows/NVIDIA pass. Not run on lavapipe by anyone but the author. STATE Next item 4 now = help #29202 land with lavapipe evidence.
 
 ## 2026-12-05
