@@ -2,6 +2,9 @@
 
 Newest first. One entry per decision or result. Keep each short.
 
+## 2026-12-06
+- **Posted by Stan:** #28866 red-arm reply (issuecomment-7447989310). **#29202** (maxcurzi, 5 Dec): skips #28761's five f64 tests' denormal rows when a probe measures flushing (same design as our prototype); credits Stan for d16; MarcZX10 no blocking findings (note: div_scale skips any mismatch on denormal rows); matiasblancor Windows/NVIDIA pass. Not run on lavapipe by anyone but the author. STATE Next item 4 now = help #29202 land with lavapipe evidence.
+
 ## 2026-12-05
 - **Rules updated (Stan: "Do all of what you wish"):** dropped self-resume scheduling (wake-ups fail ACCESS_DENIED since 1 Dec) and the Mesa-build OK; focus = one main item plus quick reactive ones; TODO.md folded into STATE.md "Next"; PC session dropped (its environment was deleted 3 Dec); README push rule and CI-lavapipe memory line corrected. Memory notes updated to match.
 - **Posted by Stan:** #28866 CI approval request (issuecomment-7445470115). Then matiasblancor (7445565895): Windows 11, RTX 3050, 170db3b on main 45ee8cc: 3/3 pass with and without layer, 0 VUID; his red arm (all of core/shader/recompiler reverted) did not build (ShaderMemory.cpp needs 21776's laneKey), so "red is not discriminating". Preparing a reply with a discriminating red arm (revert only ResourceTracker.cpp to a18f8b8).
