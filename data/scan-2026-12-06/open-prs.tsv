@@ -1,0 +1,1623 @@
+862	lvmino97	2026-10-06	2026-12-06T18:00	fix(agc): restrict sampled storage texture view usage
+1384	TibixDev	2026-10-08	2026-12-06T20:12	feat(ngs2): add experimental I3DL2 reverb
+1395	TibixDev	2026-10-08	2026-12-06T20:12	feat(agc): add experimental depth clear and copy recognition
+1601	awake-devel	2026-10-08	2026-12-06T20:13	fix(avplayer): keep handed-out video frames until later frames are handed out
+1835	yabanana	2026-10-08	2026-12-06T20:16	feat(aot): discuss native ARM64 compiler architecture and integration
+1896	fisherjoey	2026-10-08	2026-12-06T20:16	perf(agc): queue all records of a CPU-path indirect draw behind APS5_PIPELINE_INDIRECT
+4448	Mouad-Scriptz-0	2026-10-12	2026-12-06T17:59	perf(libSceAgcDriver): keep storage surfaces tracked around unwatching host imports
+4472	solbjorg1245	2026-10-12	2026-12-06T17:59	perf(agc): stop pooling released device buffers over the memory budget
+4847	Isrrael101	2026-10-12	2026-12-06T18:00	fix(agc): skip devices without required BDA features
+5372	TideOPL	2026-10-13	2026-12-06T18:00	perf(agc-driver): join a buffer bound from inside a range across the ranges it crosses
+5420	enzoamate	2026-10-13	2026-12-05T15:27	fix(relinker): preserve leading spaces in desktop entry names
+5581	KROU4	2026-10-14	2026-12-05T21:09	perf(agc): use a packed device-local LUT for half-float scanout
+5609	TheAggie	2026-10-14	2026-12-06T18:00	perf(agc): reuse cached draw stages when only buffer base addresses moved
+5836	MichalSy	2026-10-14	2026-12-06T06:00	fix(libSceNet): stop Sackboy loading retries on peer sockets
+5925	adriadam10	2026-10-14	2026-12-06T18:00	perf(agc): build the pipelines of a submission ahead on a compile pool
+6149	Nubi-Prey	2026-10-14	2026-12-06T18:00	fix(libkernel): provide default arguments block for DT_INIT on Linux
+6186	ee6aba54	2026-10-15	2026-12-06T18:00	fix(agc): keep CPU stores made after a deferred DCC key store was recorded
+6188	mitul72	2026-10-15	2026-12-06T16:00	perf(agc): compile uncached draws ahead of queue 0
+6192	TheAggie	2026-10-15	2026-12-06T18:00	perf(agc): fast revalidation over untracked memory proves a surface by its stamp until the next ordering point
+6197	mcsilva-dev	2026-10-15	2026-12-06T18:00	perf(agc): import storage surfaces that cross the import window through a joined import
+6209	TheAggie	2026-10-15	2026-12-06T18:00	perf(agc): a DCC key proof over untracked memory holds until the next ordering point
+6280	fdfawef324	2026-10-15	2026-12-06T18:00	fix(agc): keep texture images inside their extent's mip chain
+6340	MarcZX10	2026-10-15	2026-12-06T16:00	perf(agc): reuse eligible image table entries independently
+6412	fdfawef324	2026-10-15	2026-12-06T18:00	fix(recompiler): defer the TYPE check of a guarded read-only static V#
+6488	fdfawef324	2026-10-15	2026-12-06T16:00	feat(recompiler): run waterfall loops over per-lane T#s through image tables
+6521	Get-fix	2026-10-15	2026-11-23T17:05	feat(libScePigletv2VSH): implement the EGL and GLES 2 calls of the piglet sample
+6553	fdfawef324	2026-10-15	2026-12-06T16:00	fix(agc): place device memory in a host heap only when that heap has room
+6743	JJenkx	2026-10-16	2026-12-06T16:00	perf(agc): defer pipeline artifacts with first-use preparation
+6808	KingDarkHN	2026-10-16	2026-12-06T18:00	feat(agc): reuse a native multisample colour target and honour guest HTILE clears
+6924	moong15	2026-10-16	2026-12-06T18:00	perf(recompiler): keep runtime-specialized shader modules in the shader disk cache
+6977	Get-fix	2026-10-17	2026-12-06T01:03	feat: run PS4 games on the AGC driver — Limbo (CUSA01664) in game (integration branch)
+7002	Amoenus	2026-10-17	2026-12-06T18:00	feat(agc): publish native color for read-only shader buffers
+7085	Amoenus	2026-10-17	2026-12-06T18:00	feat(agc): back extra guest mip levels with storage images
+7121	GitamarT045T3R	2026-10-17	2026-12-06T16:00	feat(libkernel): report open, read and close notes on watched files
+7173	MarcZX10	2026-10-17	2026-12-06T07:38	fix(relinker): lower ADCX and ADOX for Rosetta
+7256	gjonn	2026-10-17	2026-12-06T18:00	feat(agc): render layered draws into a depth view of several slices
+7275	ivica00	2026-10-17	2026-12-06T18:00	feat(agc): add opt-in render-state overrides
+7392	MarcZX10	2026-10-18	2026-12-06T16:00	fix(shader): mask writes after barrier-safe BDA faults
+7531	MarcZX10	2026-10-18	2026-12-06T07:38	test(relinker): check ADX guest state preservation
+7642	EagleBearerYS	2026-10-18	2026-12-06T18:00	feat(agc): look up table images at run time through a device image table on the GPU heap (APS5_GPU_PATH)
+7643	EagleBearerYS	2026-10-18	2026-12-06T18:00	fix(agc): wait for the display buffer's GPU writers before the presentation lock
+7668	ArielWolle	2026-10-18	2026-12-06T18:00	fix(agc): offset the CMASK of a plain color target slice by its slice
+7682	BiladeiroSupremo	2026-10-18	2026-12-06T10:44	fix(agc): remember shader variants that failed to prepare at use
+7684	fdfawef324	2026-10-18	2026-12-06T16:00	fix(shader): bound image-table snapshots by table-key ranges
+7689	MarcZX10	2026-10-18	2026-12-06T18:00	fix(shader): defer guarded fragment V# type faults
+7715	renzipego-cpu	2026-10-19	2026-12-06T10:44	fix(libc): provide ASOBI_ROOT environment variable for title path resolution
+8246	MarcZX10	2026-10-20	2026-12-06T18:00	fix(agc): preserve CPU writes after resident linear target draws
+8605	ebarr24	2026-10-20	2026-12-06T07:38	fix(libkernel): clear fstat read bits on a socket after the peer closes
+8965	ionut27001	2026-10-21	2026-12-06T10:44	fix(libc): use the Annex K size limit and codes of the PS5 libc, as measured on a PS5
+9087	orezraey	2026-10-21	2026-12-06T10:44	fix(libc): follow snprintf_s and sscanf_s constraints as measured on a PS5
+9289	Celegans12	2026-10-21	2026-12-06T18:00	feat(agc): batch a dispatch run's staged copy-ins ahead of it
+9302	DavidSamir	2026-10-21	2026-12-06T18:00	feat(libkernel_sys): implement kmq_notify registration
+9318	MarcZX10	2026-10-21	2026-12-06T16:00	fix(agc): bound sampled array views to guest allocations
+9345	Techx3	2026-10-21	2026-12-06T18:00	feat(libSceUserService): take the user name from ANYPS5_USER_NAME
+9356	billythemenace2	2026-10-21	2026-12-06T18:00	feat(agc): run mesh-path draws through a compute pass on devices without mesh shaders
+9387	Alexius0815	2026-10-21	2026-12-06T18:00	feat(agc): emulate mesh-fallback barycentrics through tessellation
+9508	Raghav314	2026-10-21	2026-12-06T18:00	feat(agc): GPU descriptor heap on VK_EXT_descriptor_heap (APS5_GPU_HEAP)
+9563	EagleBearerYS	2026-10-22	2026-12-06T10:44	fix(agc): prepare the push-less pixel variant only without fixed push slots
+9566	DavidSamir	2026-10-22	2026-12-06T18:00	feat(libkernel): answer tcgetpgrp and tcsetpgrp on a pipe with its SIGIO owner
+9584	DavidSamir	2026-10-22	2026-12-06T10:44	test(libc): run cpu_topology on Windows
+9592	christophermonterocortes-cr	2026-10-22	2026-12-06T18:00	fix(agc): synchronize ResourceCache index on list node eviction
+9633	EagleBearerYS	2026-10-22	2026-12-06T16:01	fix(shader): follow a conditional pointer chase through a V# behind a pointer-keyed record pointer
+9712	panicDa3m0n	2026-10-22	2026-12-06T18:00	perf(agc): keep draw snapshots in resizable BAR memory
+9748	Celegans12	2026-10-22	2026-12-06T18:00	feat(agc): blend into 10_11_11 unorm color targets in the pixel shader
+9749	EagleBearerYS	2026-10-22	2026-12-06T18:00	fix(shader): read a chased pointer's high word at its own offset
+9790	EagleBearerYS	2026-10-22	2026-12-06T16:01	fix(shader): plan several T#s read through one pointer-loaded V#, keeping the V# real for their other uses
+9834	DoubleAAGuy	2026-10-22	2026-12-04T07:36	feat(libSceHttp): add synchronous HTTP request transport
+9852	EdouardSence	2026-10-22	2026-12-06T18:01	perf(agc): draws that only update a buffer atomically continue one render pass
+9855	kyon-eth	2026-10-22	2026-12-03T13:25	feat(libSceJemspace): implement arena allocation and statistics
+9895	savvaniss	2026-10-22	2026-12-06T18:01	fix(agc): keep PS4 depth planes coherent with buffer reads of their memory
+9897	savvaniss	2026-10-22	2026-12-06T18:01	perf(agc): bound vertex-indexed guest buffers by the draw's vertex range
+9915	ebarr24	2026-10-22	2026-12-06T18:01	fix(agc): follow RDNA 2's range checks for strided vertex fetches with OOB_SELECT 2 and 3
+9938	BorchBe99	2026-10-22	2026-12-06T18:01	fix(libkernel): honor caller-provided pthread stacks
+9969	EagleBearerYS	2026-10-23	2026-12-06T16:01	fix(shader): index a pointer-loaded V#'s T# array by a word read from the same buffer
+10007	MarcZX10	2026-10-23	2026-12-06T20:11	fix(libc): follow msun for log1pf
+10113	JJenkx	2026-10-23	2026-12-06T20:11	fix(libc): preserve expf rounding and exception behavior
+10193	Celegans12	2026-10-23	2026-12-06T20:11	feat(agc): serve lane-keyed, pointer and runtime image-table columns
+10218	emirplus	2026-10-23	2026-12-03T15:53	fix(tools): reconfigure streams with backslashreplace in progress_history
+10226	JJenkx	2026-10-23	2026-12-06T20:11	fix(libc): compute erff and erfcf with fdlibm's algorithm, as titles' libc.prx does
+10351	Ondra97	2026-10-23	2026-12-06T20:11	feat(agc): export stencil operation values through an attachment
+10359	valenciana-nc	2026-10-23	2026-12-06T20:11	feat(agc): source indirect instance user data from BaseInstance
+10409	ntamas94	2026-10-23	2026-12-06T20:11	fix(libc): write a 36-byte struct tm as the console does
+10469	Ondra97	2026-10-24	2026-12-06T20:11	fix(agc): reclaim published native depth owners safely
+10492	Ondra97	2026-10-24	2026-12-06T20:11	fix(agc): publish native depth before cached buffer recording
+10497	Ondra97	2026-10-24	2026-12-06T20:11	fix(agc): refuse writable buffer feedback with native depth
+10558	ZSWolt	2026-10-24	2026-12-06T20:11	fix(libkernel): return ESRCH for deleted semaphore handles
+10657	joucknuck-br	2026-10-24	2026-12-06T20:11	feat(libkernel_sys): implement sceKernelMlockall
+10743	orezraey	2026-10-24	2026-12-06T20:11	fix(agc): keep per-layer storage views of a 2D array in one image
+10861	Felipebmaitan	2026-10-25	2026-12-06T20:11	fix(relinker): analyze referenced code beyond SCE scan boundaries
+10867	Felipebmaitan	2026-10-25	2026-12-06T20:11	fix(shader): preserve compute implicit LOD and quad inputs
+10897	HSNADM	2026-10-25	2026-12-06T20:11	feat(freetype): implement font table validation
+11134	p3n1cillin	2026-10-25	2026-12-06T20:11	fix(http): trust the system CA list for HTTPS requests
+11146	ahmadmuj	2026-10-25	2026-12-06T20:11	feat(libSceLibreSsl): implement EC_KEY_get0_private_key and EC_KEY_set_private_key
+11176	ahmadmuj	2026-10-25	2026-12-06T20:11	feat(libSceLibreSsl): implement SSL_CTX_set_alpn_protos and SSL_CTX_set1_groups_list
+11215	26JATIN	2026-10-25	2026-12-06T20:11	feat(libkernel): implement __Ux86_64_setcontext
+11435	Sam-mon7	2026-10-26	2026-12-06T20:11	feat(agc): replay full titles with repeated passes and the title's pipeline cache
+11442	Sam-mon7	2026-10-26	2026-12-06T20:11	fix(agc): drain queued writes before reading shader callees and call tables
+11444	Sam-mon7	2026-10-26	2026-12-06T20:11	fix(agc): refuse the fast revalidation of a sampled texture whose memory became a depth target
+11452	johandavidcm	2026-10-26	2026-12-06T20:11	feat(agc): count why a recorded draw builds no recipe
+11483	tibzejoker	2026-10-26	2026-12-06T20:11	fix(shader): declare f16 and f64 DenormPreserve together when their modes are shared
+11551	imellag	2026-10-26	2026-12-06T20:11	feat(agc): test the depth bounds in the pixel program when the device lacks the depthBounds feature
+11587	imellag	2026-10-26	2026-12-06T20:11	perf(agc): destroy deferred MoltenVK objects when the queue is already idle
+11628	Felipebmaitan	2026-10-26	2026-12-06T20:11	feat(relinker): execute supported scalar guest GS accesses on Windows
+11630	edubox	2026-10-26	2026-12-06T20:11	feat(http2): complete asynchronous send and read
+11661	Felipebmaitan	2026-10-27	2026-12-06T20:11	feat(relinker): support short scalar guest GS instructions
+11689	Felipebmaitan	2026-10-27	2026-12-06T20:11	feat(relinker): support SSE guest GS memory accesses
+11698	Felipebmaitan	2026-10-27	2026-12-06T20:11	feat(relinker): support VEX guest GS memory accesses
+11825	oneandonlydean	2026-10-27	2026-12-06T20:12	feat(agc): fast clear the CMASK of array and layered color targets
+11914	Bram910	2026-10-27	2026-12-06T20:12	fix(agc): serialize builds of identical graphics pipelines
+12056	Aspct3434	2026-10-27	2026-12-06T20:12	fix(libSceHttp): fill a short sceHttpUriEscape buffer as a PS5 does
+12130	2Swagger	2026-10-27	2026-12-06T20:12	feat(libkernel_sys): implement pthread_suspend_np
+12157	ulissesemuman	2026-10-27	2026-12-06T20:12	fix(libc): wait only for imports over the freed span
+12184	laloerraz	2026-10-28	2026-12-06T20:12	feat(libc): implement __std_calloc_crt allocation wrapper
+12324	Meh7an	2026-10-28	2026-12-06T20:12	perf(shader): run wave64 compute at one lane where no lane can tell
+12418	babyhuey	2026-10-28	2026-12-06T20:12	fix(libkernel): return EFAULT for an unwritable clock_gettime or clock_getres result
+12544	XairRrR	2026-10-28	2026-12-06T20:12	perf(libkernel): pin guest threads to the efficiency cores on request
+12568	chitters2004	2026-10-28	2026-12-06T20:12	fix(agc): leave GPU-stored words out of frame capture deltas
+12575	QRMOE	2026-10-28	2026-12-06T20:12	perf(agc): reuse a texture the sampled cache refuses while frames keep using it
+12678	Mherberts	2026-10-29	2026-12-06T20:12	feat(relinker): add opt-in PEXT and PDEP lowering for Rosetta
+12682	Felipebmaitan	2026-10-29	2026-12-06T20:12	feat(libkernel): cancel blocked POSIX reads with owned operations
+12688	Felipebmaitan	2026-10-29	2026-12-06T20:12	fix(libkernel): preserve blocking sockets over nonblocking native transport
+12700	Felipebmaitan	2026-10-29	2026-12-06T20:12	feat(libkernel): cancel blocked POSIX writes with partial progress
+12717	xdCloudy	2026-10-29	2026-12-06T20:12	feat(libc): add SSE2 paths for trivial search and min helpers
+12746	senjinthedragon	2026-10-29	2026-12-06T20:12	feat(agc): drop the top mip levels of large BC textures with APS5_TEXTURE_DOWNSCALE
+12792	EagleBearerYS	2026-10-29	2026-12-06T20:12	fix(agc): compare pending storage results over a surface whose page walk fails
+12827	JJenkx	2026-10-29	2026-12-06T20:12	perf(agc): store a resident heap mirror's write-back from its readback buffer
+12828	QRMOE	2026-10-29	2026-12-06T20:12	perf(shader): size the result memo from host memory
+12849	Bram910	2026-10-29	2026-12-06T20:12	fix(libc): optionally reclaim and lazily commit small heap spans
+12863	MarcZX10	2026-10-29	2026-12-06T20:12	feat(libSceVideoOut): opt-in host pause with a key or on focus loss
+12900	slopgobblercobbler	2026-10-29	2026-12-06T20:12	fix(libSceUserService): validate initialization and bounds in sceUserServiceGetUserName and sceUserServiceGetInitialUser
+12904	slopgobblercobbler	2026-10-29	2026-12-06T20:12	fix(agc): validate guest sampler parameter bounds and unnormalized coordinate constraints
+12910	slopgobblercobbler	2026-10-29	2026-12-06T20:12	fix(relinker): enforce DWARF CFI bounds, register rules and landing pad checks
+12944	ZSWolt	2026-10-29	2026-12-06T20:12	fix(shader): serve ds_ordered_count in wave launch order
+12965	Felipebmaitan	2026-10-29	2026-12-06T20:12	feat(libkernel): support deferred cancellation in POSIX accept
+12994	Triple-P	2026-10-29	2026-12-06T20:12	fix(cmake): isolate bundled subprojects from inherited link libraries
+13120	kyon-eth	2026-10-30	2026-12-04T05:23	feat(libSceNpCommon): declare 707 callable exports
+13147	Prophet069	2026-10-30	2026-12-06T20:12	feat(agc): expand a CMASK fast clear that matches the DCC clear of its target
+13148	Prophet069	2026-10-30	2026-12-06T20:12	feat(agc): report live device memory allocations when the device is lost
+13172	kyon-eth	2026-10-30	2026-12-06T20:12	feat(mscorlib.dll): declare 373 callable exports
+13174	kyon-eth	2026-10-30	2026-12-03T22:54	feat(gaikai-player): declare 98 callable exports
+13251	EagleBearerYS	2026-10-30	2026-12-06T20:12	perf(agc): take an aliased storage image's units on the device without a host import
+13265	PrivacyOnion	2026-10-30	2026-12-06T02:16	feat(libSceAddressSanitizer): implement shadow poisoning, access checks and error reports
+13266	JaceTheBlu	2026-10-30	2026-12-06T20:12	feat(libSceLibreSsl): implement d2i_X509 and X509_free
+13331	PrivacyOnion	2026-10-30	2026-12-06T20:12	feat(libSceAddressSanitizer): add allocator, UBSan and runtime services
+13546	JaceTheBlu	2026-10-30	2026-12-06T20:12	feat(libSceLibreSsl): implement i2d_X509_PUBKEY
+13547	JaceTheBlu	2026-10-30	2026-12-06T20:12	feat(libSceLibreSsl): implement X509_INFO_free
+13606	kyon-eth	2026-10-30	2026-12-03T13:36	feat(libSceNpUniversalDataSystem): declare older exports
+13614	kyon-eth	2026-10-30	2026-12-03T13:22	feat(libicu): declare older callable exports
+13627	kyon-eth	2026-10-30	2026-12-03T13:22	feat(libSceEmbeddedTts): declare older callable exports
+13809	Celegans12	2026-10-31	2026-12-06T20:12	feat(agc): reuse unchanged untracked storage snapshots
+13863	Celegans12	2026-10-31	2026-12-06T20:12	feat(agc): add an opt-in compute queue lane
+13877	JaceTheBlu	2026-10-31	2026-12-06T20:12	feat(libSceLibreSsl): implement X509_get_ext_d2i
+13920	Celegans12	2026-10-31	2026-12-06T20:12	fix(agc): target storage flush waits by writer lane
+13928	Celegans12	2026-10-31	2026-12-06T20:12	feat(agc): resolve table samplers through device image keys
+13929	Celegans12	2026-10-31	2026-12-06T20:12	feat(agc): resolve runtime sampler addresses through device image keys
+14032	ntamas94	2026-10-31	2026-12-06T20:12	perf(agc): bound instance-indexed guest buffers by the draw's instance range
+14103	slopgobblercobbler	2026-10-31	2026-12-06T20:12	fix(libkernel): validate memory pointers and argument bounds in posix semaphore
+14106	slopgobblercobbler	2026-10-31	2026-12-03T22:49	fix(libSceVideoOut): validate open parameters and resolution status outputs
+14108	slopgobblercobbler	2026-10-31	2026-12-06T20:13	fix(libkernel): validate null pointers in pthread rwlock functions
+14124	slopgobblercobbler	2026-10-31	2026-12-04T09:57	fix(libScePad): validate negative user IDs and closed special handles in scePadOpen
+14144	PrivacyOnion	2026-10-31	2026-12-06T20:13	feat(libSceIcu): implement 481 data-free ICU 68 exports
+14196	rooklz	2026-10-31	2026-12-05T05:46	feat(pad): implement scePadGetUsbDetectionState validation
+14217	frankea	2026-11-01	2026-12-06T20:13	fix(shader): synchronize GLC and DLC buffer accesses on MoltenVK with device atomics and the guest's release and acquire
+14218	frankea	2026-11-01	2026-12-06T20:13	fix(shader): apply returning LDS atomics in lane order on MoltenVK
+14241	faizzyhon	2026-11-01	2026-12-06T20:13	fix(relinker): classify call sites behind REP and operand-size prefixes
+14260	kiansaeidnia	2026-11-01	2026-12-06T20:13	perf(shader): cache BDA ranges in span reads
+14262	oneandonlydean	2026-11-01	2026-12-06T20:13	perf(agc): fast revalidation over untracked memory proves a surface by its stamp until the next ordering point
+14340	PrivacyOnion	2026-11-01	2026-12-06T20:13	feat(libSceIcu): implement 458 more data-free ICU 68 exports
+14443	PrivacyOnion	2026-11-01	2026-12-06T20:13	feat(libSceIcu): implement the string trie builders, data swappers and the ICU service cache
+14473	msbutt1	2026-11-01	2026-12-06T20:13	perf(agc): keep the readable mappings a Linux maps scan passes
+14474	slopgobblercobbler	2026-11-01	2026-12-05T05:46	test(agc): cover PM4 type-3 packet header bounds and invalid opcode decoding
+14505	slopgobblercobbler	2026-11-01	2026-12-03T11:58	fix(relinker): reject zero DT_RELR address when relocation table size is non-zero
+14582	slopgobblercobbler	2026-11-01	2026-12-03T11:58	test(relinker): cover non-8-aligned target addresses in RELR unpacking
+14625	slopgobblercobbler	2026-11-01	2026-12-06T20:13	test(libkernel): cover invalid flags in sendmsg
+14829	xdCloudy	2026-11-01	2026-12-06T20:13	refactor(libSceUserService): retain fail-fast settings call shapes
+14834	miguelcoxcaballero	2026-11-01	2026-12-06T20:13	feat(libSceLibcInternal): run the deleting destructors of future_error, overflow_error and underflow_error
+14853	liskeee	2026-11-01	2026-12-06T20:13	fix(shader): skip a bit-field low word in a pointer-keyed table's Phi
+14871	edubox	2026-11-01	2026-12-06T20:13	feat(shader): flatten oversized 1D image arrays to 2D
+14906	arcwiser	2026-11-02	2026-12-06T20:13	fix(ci): pin workflow actions to immutable revisions
+14915	Midorina	2026-11-02	2026-12-05T16:57	feat(libc): convert scaled hexadecimal text in _Stodx, _Stofx and _Stoldx
+14944	arcwiser	2026-11-02	2026-12-06T20:13	fix(agc): preserve proven base formatted buffer read extents
+14964	shahulmubeen-a	2026-11-02	2026-12-06T20:13	feat(agc): implement unnormalized S# clamp modes 4 and 5 (half border)
+15040	Ragbie	2026-11-02	2026-12-06T20:13	fix(libkernel): skip the host-only pages around a guest thread stack in mprotect on Linux
+15058	lgqdaxia	2026-11-02	2026-12-06T20:13	fix(agc): refresh depth planes over compared shared memory
+15136	thuanquang	2026-11-02	2026-12-06T20:13	feat(agc): read frame capture deltas with the title's work in flight
+15163	lost9409	2026-11-02	2026-12-06T20:13	feat(libSceLibreSsl3): implement cipher context flags
+15205	mashingaan	2026-11-02	2026-12-03T22:45	fix(agc): declare environ for macOS host reports
+15242	Serph91P	2026-11-02	2026-12-06T20:13	fix(relinker): ignore PT_NULL fields in strict analysis
+15278	alvaroelpob	2026-11-02	2026-12-06T20:13	feat(libSceLibreSsl): implement SSL_get0_param
+15280	alvaroelpob	2026-11-02	2026-12-06T20:13	feat(libSceLibreSsl): implement SSL_get_servername
+15295	Prophet069	2026-11-02	2026-12-06T20:13	fix(agc): keep heap mirror slabs within device memory
+15296	Prophet069	2026-11-02	2026-12-06T20:13	fix(agc): keep resident heap mirrors without host copies
+15297	Prophet069	2026-11-02	2026-12-06T20:13	fix(agc): mirror the whole contiguous run of releasable allocations a joined heap belongs to
+15314	MarcZX10	2026-11-02	2026-12-05T23:46	fix(libSceNpTrophy2): return the icon error code instead of throwing
+15343	tablefrogpillow	2026-11-03	2026-12-06T20:13	fix(shader): emit OpFmaKHR for f32 fma when VK_KHR_shader_fma is available
+15456	Nesyth	2026-11-03	2026-12-06T20:13	perf(agc): run the draw finisher by default
+15488	Kikoarl	2026-11-03	2026-12-06T20:13	feat(shader): support Null destination in scalar loads
+15499	QRMOE	2026-11-03	2026-12-06T20:13	fix(agc): defer a registered shader whose code does not decode instead of aborting
+15529	Nesyth	2026-11-03	2026-12-06T20:13	perf(agc): prove an untracked snapshot once per collect epoch instead of walking its template
+15548	Gonic0	2026-11-03	2026-12-06T20:13	perf(agc): share one render pass between mesh-path draws run as compute
+15555	hugodearaujo	2026-11-03	2026-12-06T20:13	fix(shader): accept a nested S# whose V# gives the key of a sibling V#'s T# array
+15570	milescoviello	2026-11-03	2026-12-06T20:13	perf(agc): put the shader data, image table maps and BDA tables in resizable BAR memory
+15642	slopgobblercobbler	2026-11-03	2026-12-06T20:13	test(relinker): audit eh_frame_hdr bounds and author fuzzer harnesses
+15650	slopgobblercobbler	2026-11-03	2026-12-06T20:13	test(libSceSaveData): audit container slot limits and path traversal defenses
+15708	MarcZX10	2026-11-04	2026-12-03T12:06	docs(libSceJsc): record the 32-bit wrap of the JSString maximum UTF-8 size
+15838	Elma7e	2026-11-04	2026-12-06T20:13	feat(libSceBeisobmf): add subsystem CMakeLists.txt and consolidate box tests from Tests.cmake
+15845	mehmetbayoglu	2026-11-04	2026-12-06T20:13	perf(agc): compare captured memory before recording only behind a wait memory has not satisfied
+15936	johnohhh1	2026-11-05	2026-12-06T20:13	fix(shader,agc): preserve formatted stores at buffer tails
+15950	nikhilpanchal1	2026-11-05	2026-12-06T20:13	ci: add immutable daily snapshots of successful main builds
+15973	oneandonlydean	2026-11-05	2026-12-06T20:13	feat(run-report): recover the report of a run that ended without writing one
+16018	edubox	2026-11-05	2026-12-06T20:13	feat(libSceNpCppWebApi): allocate String, Vector and IntrusivePtr objects from the LibContext
+16052	edubox	2026-11-05	2026-12-06T20:13	feat(libSceNpCppWebApi): implement the shared transaction bookkeeping
+16200	MarcZX10	2026-11-05	2026-12-06T20:13	fix(agc): check the guest address of ordered memory waits
+16214	Danigamer05	2026-11-05	2026-12-06T20:13	feat(libc): implement the std::__sce_v2 ctype, numpunct and codecvt virtuals for char
+16217	MarcZX10	2026-11-05	2026-12-06T20:14	docs(environment): document ANYPS5_NID_DB
+16231	JJenkx	2026-11-05	2026-12-06T20:14	test(http2): cover completed zero-timeout send and read waits
+16260	ycbuzi	2026-11-06	2026-12-06T20:14	feat(agc): sample unsigned scaled textures through UNORM views
+16321	akkadbakkad89	2026-11-06	2026-12-06T20:14	feat(shader): implement MIMG BY2/BY4 stores for the measured 2D subset
+16353	MarcZX10	2026-11-06	2026-12-03T13:16	fix(libSceCesCs): bound the ISO-2022-JP JIS X 0208 table index
+16354	ntamas94	2026-11-06	2026-12-06T20:14	feat(libSceFontGs): port the Gnm backend init and the sequence end
+16371	Nesyth	2026-11-06	2026-12-06T20:14	feat(relinker): relocate red-zone leaves the in-place framing refuses whole into framed stubs
+16372	Nesyth	2026-11-06	2026-12-06T20:14	feat(libc): arm compared and resident guest memory under APS5_ARM_COMPARED and APS5_ARM_RESIDENT
+16391	SteelCrab	2026-11-06	2026-12-06T20:14	feat(recompiler): add WGSL with native cache compatibility
+16415	akkadbakkad89	2026-11-06	2026-12-06T20:14	fix(shader): align raw vector buffer dword accesses to the V# base
+16427	akkadbakkad89	2026-11-06	2026-12-06T20:14	feat(libSceAgcDriver): sample guest X24_8_32_FLOAT images through D32_SFLOAT_S8_UINT
+16472	mrfelek	2026-11-06	2026-12-06T20:14	fix(shader): follow a pointer loaded straight through a pointer-keyed record pointer
+16516	Danigamer05	2026-11-06	2026-12-06T20:14	feat(libc): implement the std::__sce_v2 num_put virtuals for char
+16529	MarcZX10	2026-11-07	2026-12-06T20:14	feat(libSceLibreSsl): implement BIO_printf
+16538	RodrigoHR	2026-11-07	2026-12-06T20:14	fix(tools): decode subprocess text as UTF-8
+16560	Danigamer05	2026-11-07	2026-12-06T20:14	feat(libc): implement the std::__sce_v2 ctype, numpunct and num_put virtuals for wchar_t
+16571	ycbuzi	2026-11-07	2026-12-06T20:14	feat(agc): run BDA byte access without storageBuffer8BitAccess
+16607	nEoMK79	2026-11-07	2026-12-06T20:14	fix(tools): write empty symbolized sample windows
+16631	mrfelek	2026-11-07	2026-12-06T20:14	fix(shader): follow pointer-keyed table chases up to 8 steps
+16790	wanderingbug	2026-11-07	2026-12-06T20:14	fix(libkernel): measure the Apple guest stack at the call
+16792	wanderingbug	2026-11-07	2026-12-03T16:29	fix(libc): read the host thread id with pthread_threadid_np on macOS
+16793	wanderingbug	2026-11-07	2026-12-06T20:14	test(macos): add the homebrew guest and MoltenVK square smokes
+16794	wanderingbug	2026-11-07	2026-12-06T20:14	build(macos): add the hardened-runtime probe
+16796	wanderingbug	2026-11-07	2026-12-06T20:14	fix(agc): read the Darwin environment with _NSGetEnviron
+16800	wanderingbug	2026-11-07	2026-12-03T16:15	fix(freetypeot): export only nid symbols on Apple
+16812	mrfelek	2026-11-07	2026-12-06T20:14	fix(shader): let a V# read again at dispatch feed plain reads
+16814	mrfelek	2026-11-07	2026-12-06T20:14	fix(shader): let a word of a V# read again at dispatch feed a pointer
+16826	Ragbie	2026-11-07	2026-12-06T20:14	fix(libSceNet): keep close-on-exec for fcntl on a sceNetSocket socket as FreeBSD does
+16831	Dextroid17	2026-11-07	2026-12-06T20:14	perf(agc): resident device buffers for hot staged ranges, copy-ins skipped while guest memory is unchanged (PPSA26344, APS5_NO_RESIDENT_RANGES=1 off)
+16837	MarcZX10	2026-11-07	2026-12-06T20:14	ci(pr-overlap): keep the first bot comment without closing the pipe
+16873	JAB-dev	2026-11-07	2026-12-06T20:14	fix(libkernel): read a size-0 _umtx_op timeout as a timespec
+16879	winstrex	2026-11-07	2026-12-06T20:14	perf(libSceAgcDriver): invalidate draw input snapshots by range
+16919	Danigamer05	2026-11-07	2026-12-06T20:14	feat(libc): implement the std::__sce_v2 num_get virtuals for char integers, bool and pointers
+16920	mnoori11	2026-11-07	2026-12-06T20:14	fix(libScePosixForWebKit): follow FreeBSD 11.4's getnameinfo for errors, short buffers and AF_LOCAL and AF_LINK
+16924	Danigamer05	2026-11-07	2026-12-06T20:14	feat(libc): implement the std::__sce_v2 num_get virtuals for wchar_t integers, bool and pointers
+16935	akkadbakkad89	2026-11-07	2026-12-06T20:14	feat(agc): scale unnormalized samples to the selected mip on multi-level 2D views
+16936	Deftera186	2026-11-07	2026-12-03T12:06	docs(libSceHttp2): record the synchronous WebSocket exports as unestablished
+16944	Danigamer05	2026-11-08	2026-12-06T20:14	feat(libc): implement the std::__sce_v2 num_get virtuals for char floating point
+16945	xXPBSXx	2026-11-08	2026-12-06T20:14	fix(libkernel): sceKernelMapNamedDirectMemory returns ENAMETOOLONG for a 32 character name and EFAULT for a NULL name
+16949	Danigamer05	2026-11-08	2026-12-06T20:14	feat(libc): implement the std::__sce_v2 num_get virtuals for wchar_t floating point
+16953	sherySJ	2026-11-08	2026-12-06T20:14	fix(agc): apply a T# MIN_LOD in the shader where the image view clamp mishandles image_sample_d_cl
+16971	AlexWhitehouse	2026-11-08	2026-12-06T20:14	feat(libSceIcu): build ICU data from source and implement C break iteration
+16975	Danigamer05	2026-11-08	2026-12-06T20:14	feat(libc): implement the std::__sce_v2 codecvt virtuals for wchar_t
+17022	frankea	2026-11-08	2026-12-06T20:14	fix(agc): forward the vertex gl_Layer through rect-list and barycentric stages
+17056	sherySJ	2026-11-08	2026-12-06T20:14	feat(agc): read color-target merges through typed storage images
+17144	fishingpvalues	2026-11-08	2026-12-06T20:14	feat(libSceSystemService): implement AppMessaging queue and event flags
+17241	fishingpvalues	2026-11-08	2026-12-06T20:14	feat(libSceLibreSsl3): implement OBJ_obj2txt
+17249	fishingpvalues	2026-11-08	2026-12-06T20:14	feat(libSceLibreSsl3): implement X509_set_pubkey
+17259	MarcZX10	2026-11-08	2026-12-06T20:14	feat(libc): rotate ANYPS5_LOG_FILE by size and add an optional frame hang watchdog
+17261	MarcZX10	2026-11-08	2026-12-06T20:14	feat(libc): add a breakpoint table for guest NIDs, off by default
+17263	slopgobblercobbler	2026-11-08	2026-12-03T13:09	test(libSceFios2): audit cache block alignment and async queue bounds
+17277	Danigamer05	2026-11-08	2026-12-06T20:14	feat(libc): implement the std::__sce_v2 collate and moneypunct virtuals
+17296	Danigamer05	2026-11-08	2026-12-06T20:14	feat(libc): implement the std::__sce_v2 messages virtuals
+17297	dkdhanda8	2026-11-08	2026-12-06T20:14	refactor(prx): name the Icu legacy export aliases the NID databases resolve
+17331	Danigamer05	2026-11-08	2026-12-06T20:15	feat(libc): implement the std::__sce_v2 money_put virtuals
+17339	slopgobblercobbler	2026-11-08	2026-12-03T12:49	test(libSceSaveData): audit container slot limits and mount parameter bounds
+17390	ThorstenFR-Cyber	2026-11-08	2026-12-06T20:15	feat(libcurl): implement buffer curl_m*printf over guest va_list
+17439	slopgobblercobbler	2026-11-08	2026-12-06T20:15	test(libkernel): audit flock operation flags and descriptor validation
+17450	slopgobblercobbler	2026-11-08	2026-12-06T20:15	test(libSceAudioOut): audit get port state structure validation and handle bounds
+17463	slopgobblercobbler	2026-11-08	2026-12-06T20:15	test(libkernel): audit kevent registration flags and change list validation
+17484	slopgobblercobbler	2026-11-08	2026-12-06T20:15	feat(libkernel): implement posix_fallocate and audit parameter bounds
+17496	slopgobblercobbler	2026-11-08	2026-12-03T12:53	test(libSceSaveData): audit search parameter validation and error boundaries
+17513	slopgobblercobbler	2026-11-08	2026-12-06T20:15	test(libkernel): audit mmap flag combinations and parameter validation
+17539	Danigamer05	2026-11-08	2026-12-06T20:15	feat(libc): implement the std::__sce_v2 money_get virtuals
+17553	xXPBSXx	2026-11-08	2026-12-06T20:15	fix(libkernel): sceKernelReleaseDirectMemory returns 0 for a length of 0
+17555	MarcZX10	2026-11-08	2026-12-06T20:15	feat(debug): pause and resume a guest thread at a breakpoint
+17556	MarcZX10	2026-11-08	2026-12-06T20:15	feat(debug): command interface on a FIFO or file
+17557	MarcZX10	2026-11-08	2026-12-06T20:15	feat(relinker): emit per-NID call hook table
+17558	MarcZX10	2026-11-08	2026-12-06T20:15	feat(tools): nid_names client for the debugger
+17568	Danigamer05	2026-11-08	2026-12-06T20:15	feat(libc): implement the std::__sce_v2 time_get virtuals
+17578	Danigamer05	2026-11-08	2026-12-06T20:15	feat(libc): implement the std::__sce_v2 time_put virtuals
+17606	Kikoarl	2026-11-09	2026-12-06T20:15	feat(shader): accept SDWA byte destination selectors on v_cvt_u16_f16
+17607	Danigamer05	2026-11-09	2026-12-06T20:15	feat(libc): implement the std::__sce_v2 unsigned short facet virtuals
+17610	Danigamer05	2026-11-09	2026-12-06T20:15	feat(libc): fill the std::__sce_v2 classic locale with its facets
+17611	SuarezPM	2026-11-09	2026-12-06T20:15	feat(agc): emulate mesh pipeline draws with a compute pass when VK_EXT_mesh_shader is unavailable
+17617	Queuse	2026-11-09	2026-12-06T20:15	fix(fios2): dispatch async work on a guest thread
+17623	johnohhh1	2026-11-09	2026-12-06T20:15	feat(agc): load and store signed packed image formats
+17719	MarcZX10	2026-11-09	2026-12-06T20:15	feat(libSceErrorDialog): show error dialogs as host message boxes with ANYPS5_ERROR_DIALOG_HOST
+17729	MarcZX10	2026-11-09	2026-12-06T20:15	feat(libSceMsgDialog.native): answer user messages from the host box with ANYPS5_MSG_DIALOG_HOST
+17746	QW1CKS	2026-11-09	2026-12-06T20:15	feat(libSceLibcInternal): format numbers through num_put
+17844	fishingpvalues	2026-11-09	2026-12-06T20:15	feat(libSceLibreSsl3): implement SSL_set_accept_state
+17852	DonRyuzaki	2026-11-09	2026-12-06T20:15	feat(icu): implement uprv_tzset
+17900	klosixgaming-arch	2026-11-09	2026-12-06T20:15	fix(libc): give abort and __stack_chk_fail the guest calling convention
+17916	DonRyuzaki	2026-11-09	2026-12-06T20:15	feat(icu): implement uprv_timezone
+17936	kali113	2026-11-09	2026-12-06T20:15	fix(libkernel_sys): answer sceKernelGetPhysPageSize for the mapping holding an address
+17943	chitters2004	2026-11-10	2026-12-06T20:15	perf(agc): record Vulkan draw commands on an encoder thread
+18029	chitters2004	2026-11-10	2026-12-06T20:15	perf(agc): record transfers in the encoder stream without waiting
+18082	liskeee	2026-11-10	2026-12-06T20:15	fix(agc): re-land pipeline cache persistence with pipeline binaries off on NVIDIA proprietary
+18083	ashwin280802	2026-11-10	2026-12-06T06:27	feat(libSceFreeTypeOl): implement format support helpers
+18106	hugodearaujo	2026-11-10	2026-12-06T20:15	fix(shader): let a re-read nested V#'s words and keys be spilled to VGPR lanes
+18107	hugodearaujo	2026-11-10	2026-12-06T20:15	fix(shader): plan several descriptors read by one load through a re-read nested V#
+18108	kali113	2026-11-10	2026-12-06T20:15	fix(libSceNet): socket option calls report unknown options, levels and short buffers like a PS5
+18112	akkadbakkad89	2026-11-10	2026-12-06T20:15	feat(libs): mirror libkernel exports through libkernel_web
+18145	fishingpvalues	2026-11-10	2026-12-06T20:15	feat(libSceLibreSsl3): implement SSL_CTX_set0_chain
+18146	fishingpvalues	2026-11-10	2026-12-06T20:15	feat(libSceLibreSsl3): implement SSL_CTX_add1_chain_cert
+18147	fishingpvalues	2026-11-10	2026-12-06T20:15	feat(libSceLibreSsl3): implement X509_new
+18173	Nesyth	2026-11-10	2026-12-06T20:15	perf(agc): encode recorder batches on encoder threads from a recorded command stream (APS5_DEFERRED_ENCODE)
+18177	puridanish284	2026-11-10	2026-12-06T20:15	feat(agc): materialize single-sample and one-fragment PS4 color target fast clears
+18190	akkadbakkad89	2026-11-10	2026-12-06T20:15	feat(libs): mirror libkernel exports through libkernel_sys
+18199	8O80	2026-11-10	2026-12-04T12:19	fix(tools): retain nonstandard skip reasons in list output
+18206	DonRyuzaki	2026-11-10	2026-12-06T20:15	feat(libSceGnmDriver): expose base draw default state
+18208	rocklouis055	2026-11-10	2026-12-06T20:15	feat(libSceIcu): implement the character name exports over ICU data
+18210	rocklouis055	2026-11-10	2026-12-06T20:15	feat(libSceIcu): implement u_strToTitle over the ICU break data
+18226	Nesyth	2026-11-10	2026-12-06T20:15	perf(agc): retry the draw pipeline and draw finisher mutexes before blocking
+18241	Kikoarl	2026-11-10	2026-12-06T20:16	feat(shader): accept SDWA byte destination selectors on v_cvt_f16_u16
+18293	klosixgaming-arch	2026-11-11	2026-12-06T20:16	perf(libc): arm clean 64 KiB guest blocks under APS5_ARM_BLOCKS
+18300	harry-z-kang	2026-11-11	2026-12-06T20:16	fix(libc): reject Windows guest commits over host regions
+18324	akkadbakkad89	2026-11-11	2026-12-06T20:16	feat(libkernel): implement the debug raise contract from firmware
+18347	xXPBSXx	2026-11-11	2026-12-06T20:16	fix(libc): _Mtx_trylock returns 4 for a destroyed handle and locks a pointer to a null handle
+18373	SHOnnay	2026-11-11	2026-12-06T20:16	feat(relinker): make PT_SCE_RELRO read-only in macOS output
+18400	SHOnnay	2026-11-11	2026-12-06T20:16	feat(libSceIcu): implement data-free ucnv converter exports over ICU
+18430	SHOnnay	2026-11-11	2026-12-06T20:16	feat(libSceJsc): implement WTF StringImpl and String creation and editing
+18431	bipinkrish	2026-11-11	2026-12-06T20:16	perf(libSceAudioOut): reuse output conversion buffers
+18432	bipinkrish	2026-11-11	2026-12-06T20:16	perf(relinker): reuse decoded control-flow instructions
+18433	bipinkrish	2026-11-11	2026-12-06T20:16	perf(shader): reuse stencil guard dominance checks
+18442	SHOnnay	2026-11-11	2026-12-06T20:16	feat(libSceJsc): implement WTF UTF-8 conversion and JSON value accessors
+18449	SHOnnay	2026-11-11	2026-12-06T20:16	fix(relinker): apply macOS fixups into executable pages at startup
+18460	matthewellis	2026-11-11	2026-12-06T20:16	feat(libSceLibreSsl): verify RSA-PSS signatures through EVP_DigestVerify
+18462	xXPBSXx	2026-11-11	2026-12-06T20:16	fix(libkernel): kevent accepts EV_ADD|EV_ONESHOT again on an armed one-shot timer and fires an overflowing one-shot period at once
+18468	alvaroelpob	2026-11-11	2026-12-06T20:16	feat(libcurl): implement curl_m[v]fprintf and curl_m[v]printf
+18503	alvaroelpob	2026-11-11	2026-12-06T20:16	feat(libwebrtc): implement rtcp::Pli::Pli()
+18523	Ragbie	2026-11-11	2026-12-06T20:16	fix(relinker): make PT_SCE_RELRO read-only in Windows output as FreeBSD rtld does
+18693	MarcZX10	2026-11-12	2026-12-06T20:16	feat(libc): add optional runtime PRX provider graph
+18757	virgit-1	2026-11-12	2026-12-06T20:16	perf(agc): learn a draw's relocation when its entry is inserted
+18819	xXPBSXx	2026-11-12	2026-12-06T20:16	fix(libSceAudioOut): sceAudioOut2PortCreate rejects other sampling frequencies and the measured port type 0x100 formats
+18829	DealPotato	2026-11-12	2026-12-06T20:16	perf(agc): let a CPU buffer fill wait only for the work over its range
+18887	slopgobblercobbler	2026-11-12	2026-12-06T20:16	test(libSceUserService): audit sceUserServiceGetIsSpartacusEnabled parameter and user ID bounds
+18945	heditrigui	2026-11-12	2026-12-03T15:23	feat(libScePlayGo): update scePlayGoSnapshot signature
+18956	mjnhbg3	2026-11-12	2026-12-06T20:16	fix(agc): honor release memory L2 write-back requests
+19024	fishingpvalues	2026-11-12	2026-12-06T20:16	feat(libSceLibreSsl3): implement RSAPublicKey_dup
+19033	fishingpvalues	2026-11-12	2026-12-06T20:16	feat(libSceLibreSsl3): implement ECDSA_do_verify
+19096	angrysandhill	2026-11-12	2026-12-06T20:16	fix(shader): store image channels by RDNA2's DST_SEL rule for the format
+19101	xXPBSXx	2026-11-12	2026-12-06T20:16	fix(libSceVideoOut): sceVideoOutSetWindowModeMargins refuses handles that are not open and margins outside 0 to 4095
+19181	Raghav314	2026-11-12	2026-12-06T20:16	feat(libc,libkernel,agc): name host threads on Linux
+19318	xNOTHlNGx	2026-11-13	2026-12-06T20:16	feat(libSceSsl): implement sceSslCreateSslConnection, sceSslDeleteSslConnection, sceSslReuseConnection, sceSslCheckRecvPending and sceSslGetSslError
+19393	kali113	2026-11-13	2026-12-03T19:59	fix(libSceAjm.native): register codecs per context as a PS5 does
+19398	muhmuhkuh	2026-11-13	2026-12-06T20:16	fix(agc): keep a pointer's upper half out of the relocated V# value words
+19428	IvanFogel	2026-11-13	2026-12-06T20:16	fix(agc): preserve authoritative stencil plane ownership
+19429	IvanFogel	2026-11-13	2026-12-06T20:16	fix(shader): preserve guarded indexed texture capture
+19434	akkadbakkad89	2026-11-13	2026-12-06T20:16	feat(libSceLibcInternal): forward the firmware libc-internal export surface
+19437	Sankalp7317	2026-11-13	2026-12-06T20:16	feat(libSceIcu): implement the formatted result handles
+19452	LeandroLP23	2026-11-13	2026-12-06T20:16	feat(shader): decode and translate the 64-bit DS src2 operations
+19454	SHOnnay	2026-11-13	2026-12-06T20:16	feat(libkernel): implement _umtx_op UMTX_OP_SHM
+19470	sumoondev	2026-11-13	2026-12-06T20:16	fix(relinker): reject overflowing ELF segment address ranges
+19479	LeandroLP23	2026-11-13	2026-12-06T20:16	feat(shader): decode and translate scalar stores and atomics
+19483	MarrasFederico	2026-11-13	2026-12-06T20:16	feat(libSceLibreSsl3): run libtls client sessions over guest sockets
+19525	PrivacyOnion	2026-11-13	2026-12-06T20:16	fix(libSceHmd2): copy reprojection status, gaze results, and output buffers via GuestCopyIn/Out
+19529	maxperso	2026-11-13	2026-12-06T20:16	feat(libcairo): implement cairo_in_fill
+19532	Superseabas	2026-11-13	2026-12-06T20:16	feat(libSceNpTrophy2): read the game, group, trophy and reward icons from trophyNN.ucp
+19557	IvanFogel	2026-11-13	2026-12-06T20:16	feat(agc): capture native depth and restore repeated replay windows
+19561	bxon11	2026-11-13	2026-12-06T20:16	feat(tools): compare sanitizer runs and identify new failures
+19562	IvanFogel	2026-11-13	2026-12-06T20:16	feat(icu): implement UTS46 IDNA domain conversion
+19592	Nawid3333	2026-11-13	2026-12-06T20:17	feat(shader): accept neg/abs on 16-bit integer DPP and SDWA sources
+19610	imellag	2026-11-13	2026-12-06T20:17	feat(agc): capture and replay frames on macOS
+19620	JJenkx	2026-11-13	2026-12-06T20:17	fix(agc): resolve unbounded indirect vertex inputs before copying
+19628	IvanFogel	2026-11-13	2026-12-06T20:17	feat(icu): implement localized date-time pattern generation
+19635	IvanFogel	2026-11-13	2026-12-06T20:17	feat(icu): implement numbering system selection and enumeration
+19645	IvanFogel	2026-11-13	2026-12-06T20:17	feat(icu): implement explicit-zone calendar state and cloning
+19670	IvanFogel	2026-11-13	2026-12-06T20:17	feat(icu): implement checked resource bundle readers
+19687	JJenkx	2026-11-13	2026-12-06T20:17	fix(agc): recheck packet flush reasons after pipeline drains
+19710	akkadbakkad89	2026-11-13	2026-12-06T20:17	feat(shader): model f32 directed rounding for scalar arithmetic
+19720	IvanFogel	2026-11-13	2026-12-06T20:17	feat(icu): implement classic number formatter APIs
+19789	RiverWhy	2026-11-13	2026-12-04T19:36	fix(tools): report a missing library oracle replay executable
+19804	milescoviello	2026-11-13	2026-12-06T20:17	fix(tools): reject a non-finite frame_capture_minimize replay timeout
+19821	c1b3r-p3d1a	2026-11-14	2026-12-06T20:17	feat(agc): replace point sprite inputs with the point coordinate
+19852	lgqdaxia	2026-11-14	2026-12-06T20:17	fix(shader): preserve runtime-proven formatted buffer read extents
+19864	DonRyuzaki	2026-11-14	2026-12-06T20:17	fix(libc): route exception deleting destructors through guest heap
+19904	xXPBSXx	2026-11-14	2026-12-06T20:17	fix(agc): import uniform initial multisample contents under a compressed CMASK
+19972	MarcZX10	2026-11-14	2026-12-06T20:17	feat(libSceIcu): implement uprv_stableBinarySearch
+19985	MarcZX10	2026-11-14	2026-12-06T20:17	feat(libSceIcu): implement uprv_sortArray
+20010	c1b3r-p3d1a	2026-11-14	2026-12-06T20:17	feat(agc): blend constant color factors into 11_11_10 float color targets
+20016	MarcZX10	2026-11-14	2026-12-04T09:58	feat(libSceVideoOut): add Toggle and Turbo modes to pad button bindings
+20030	XIIYAZ	2026-11-14	2026-12-06T20:17	fix(agc): apply the sampler LOD bias in the shader where the portability subset disables it
+20041	chitters2004	2026-11-14	2026-12-06T20:17	perf(agc): prove epochs whenever draws commit on the committer
+20043	XIIYAZ	2026-11-14	2026-12-06T20:17	fix(shader): keep a product or fma that rounds up to 2^-126 where the device flushes before rounding
+20063	XIIYAZ	2026-11-14	2026-12-06T20:17	fix(agc): keep unit flags unchanged when growing them fails under libc++
+20111	XIIYAZ	2026-11-14	2026-12-06T20:17	fix(shader): restore the per-instance hull PrimitiveId on MoltenVK, whose tessellation control dispatch spans instances
+20130	relativespace2K	2026-11-14	2026-12-06T20:17	fix(agc): reuse a data-only draw stage through a moved table and its data
+20131	c1b3r-p3d1a	2026-11-14	2026-12-06T20:17	feat(shader): read the eight-texel window of image_gather8h_pck
+20153	puridanish284	2026-11-14	2026-12-06T20:17	feat(agc): divide the PS4 vertex instance index by VGT_INSTANCE_STEP_RATE_0
+20172	XIIYAZ	2026-11-14	2026-12-06T20:17	fix(agc): store labels on the host once their batch completed on MoltenVK, whose GPU writes reach the host out of order
+20183	XIIYAZ	2026-11-14	2026-12-06T20:17	fix(agc): read-trap a pending image at a label only when it is host imported
+20206	Ducengarth	2026-11-14	2026-12-06T20:17	fix(tools): gate workflows whose triggers are a block sequence
+20216	Kikoarl	2026-11-14	2026-12-06T10:29	fix(libSceFont): safely copy out render weight scale in sceFontGetRenderEffectWeight
+20248	Queuse	2026-11-14	2026-12-06T20:17	feat(shader): add opt-in native buffer descriptor tables
+20272	Ducengarth	2026-11-14	2026-12-06T20:17	fix(tools): ignore a carriage return at the end of debt lines in check_conventions
+20362	Jawschamp	2026-11-15	2026-12-03T13:09	feat(libSceJxr): create decoders from files as jxrlib does
+20405	JJenkx	2026-11-15	2026-12-06T20:17	fix(agc): encode ACB and DCB semaphore envelopes
+20506	hyvvs	2026-11-15	2026-12-03T13:00	fix(libSceHidControl): check serial guest output
+20518	JJenkx	2026-11-15	2026-12-06T20:17	perf(agc): draw plain NGG triangle lists by distinct-vertex groups under APS5_MESH_REUSE
+20519	slopezjur	2026-11-15	2026-12-06T20:17	feat(agc): opt-in bindless image heap for sampled image tables
+20580	kali113	2026-11-15	2026-12-06T20:17	fix(libc): order read-trap resolution against the GPU mutex
+20630	PrivacyOnion	2026-11-15	2026-12-06T20:17	fix(libSceAudioOut): copy guest pointers via GuestCopyIn/GuestCopyOut
+20633	PrivacyOnion	2026-11-15	2026-12-06T20:17	fix(libSceAmpr): copy remaining command buffer and cnd name guest pointers via GuestCopyIn/Out
+20634	PrivacyOnion	2026-11-15	2026-12-05T16:05	fix(libSceFontFt): copy guest inputs and outputs safely
+20678	milescoviello	2026-11-15	2026-12-06T20:17	fix(libc): size CopyGuestString's buffer by the bytes it reads
+20728	JJenkx	2026-11-15	2026-12-06T20:17	feat(agc): sample sRGB images through UNORM views for SKIP_DEGAMMA
+20805	Tanju42	2026-11-15	2026-12-06T20:17	fix(libSceHttp): safely probe the outputs of the URI builders
+20852	slopgobblercobbler	2026-11-15	2026-12-05T09:35	test(libSceAudioIn): audit sceAudioInOpen port type, channel layout limits and status boundaries
+20864	slopgobblercobbler	2026-11-15	2026-12-06T20:17	test(libSceVideoOut): audit EOP flip handle bounds and token range limits
+20868	slopgobblercobbler	2026-11-15	2026-12-06T20:17	test(libSceAudioOut): audit AudioOut2 volume parameter bounds, muting toggles, and format validation
+20891	JJenkx	2026-11-15	2026-12-06T20:17	feat(agc): support unnormalized MC coordinate precision
+20937	slopgobblercobbler	2026-11-15	2026-12-03T13:03	test(libSceFios2): audit IO filter callbacks, psarc dearchiver descriptor, and cache bounds
+20944	JJenkx	2026-11-15	2026-12-06T20:17	feat(agc): support MC coordinate precision with min and max sampling
+20967	MarrasFederico	2026-11-15	2026-12-06T20:17	refactor(tls): share guest socket I/O callbacks
+20978	slopgobblercobbler	2026-11-15	2026-12-06T20:17	test(libkernel): audit virtual memory management (madvise, mprotect) bounds and page alignment limits
+20999	slopgobblercobbler	2026-11-15	2026-12-06T20:17	test(libSceVideoOut): audit buffer label address contiguous array, zero initialization, and handle bounds
+21000	slopgobblercobbler	2026-11-15	2026-12-03T12:49	test(libSceSaveData): audit directory search criteria, pattern matching, and internal search bounds
+21026	slopgobblercobbler	2026-11-15	2026-12-06T20:17	test(libkernel): audit sysctl security and jail nodes, bounds, and ENOENT rejection
+21028	slopgobblercobbler	2026-11-15	2026-12-05T09:36	test(libSceVideoOut): cover device capability size validation, mode set fill, and handle bounds
+21058	slopgobblercobbler	2026-11-15	2026-12-06T20:18	test(libkernel): audit sysctl MIB tree security/jail nodes, bounds queries, and error handling
+21112	slopgobblercobbler	2026-11-15	2026-12-03T13:36	test(libkernel): audit recvfrom and sendto flags validation, null buffer handling, and address truncation
+21115	slopgobblercobbler	2026-11-15	2026-12-03T12:49	test(libSceSaveData): audit all size, count, and mount bounds
+21132	slopgobblercobbler	2026-11-15	2026-12-06T20:18	test(libkernel): audit poll and select error precedence and TCP socket select readiness
+21135	slopgobblercobbler	2026-11-15	2026-12-06T20:18	test(libkernel): audit getpeername and getsockname truncation and error bounds
+21138	slopgobblercobbler	2026-11-15	2026-12-06T20:18	test(libSceVideoOut): audit VRR active status event registration and handle bounds
+21155	VicRaster	2026-11-15	2026-12-06T20:18	fix(agc): settle DCC colour pages in imported resident runs
+21167	gurtgg	2026-11-15	2026-12-03T13:00	fix(libScePngDec): clear stale input stream on create and validate streamed pre-IDAT chunks
+21195	roboterspinne	2026-11-15	2026-12-03T15:48	fix(libSceUsbd): return SCE_USBD_ERROR_INVALID_ARG from sceUsbdCancelTransfer for a null transfer
+21199	edubox	2026-11-15	2026-12-06T20:18	fix(shader): keep the destination of a buffer load through a TYPE 2 or 3 V#
+21211	Kikoarl	2026-11-15	2026-12-06T20:18	feat(agc): scale the presentation with NVIDIA DLSS under ANYPS5_UPSCALE=dlss
+21222	IvanFogel	2026-11-16	2026-12-06T20:18	feat(libSceIcu): implement currency service APIs
+21229	MarcZX10	2026-11-16	2026-12-06T20:18	docs(build): document the release, seed and manifest tools
+21236	MarcZX10	2026-11-16	2026-12-06T20:18	test(libc): cover std::uncaught_exceptions outside and inside a catch block
+21240	edubox	2026-11-16	2026-12-06T20:18	fix(shader): evaluate float-to-signed conversions in runtime SRT values
+21247	gurtgg	2026-11-16	2026-12-03T11:23	feat(libSceLibreSsl): implement EVP_PKEY_get1_EC_KEY and EC key lifecycle
+21261	GiannisG1	2026-11-16	2026-12-04T03:49	test(agc): adopt the device before the shadowed unit test's unlocked import
+21303	Gag21	2026-11-16	2026-12-06T20:18	perf(agc): back the GDS with shared memory on every GPU with host imports
+21460	frankea	2026-11-16	2026-12-06T20:18	fix(agc): queue CPU flips while APS5_AB runs so its phases advance
+21464	frankea	2026-11-16	2026-12-06T20:18	feat(libkernel_sys): implement scePthreadSuspend, scePthreadSuspendAll and scePthreadSingle
+21468	Zyylon	2026-11-16	2026-12-03T16:28	fix(libwebrtc): harden cold video, audio, and config guest pointers
+21472	hyvvs	2026-11-16	2026-12-03T15:16	fix(libSceFontFt): handle bitmap fonts without SFNT tables
+21540	MartinIndra02	2026-11-16	2026-12-05T17:15	fix(libSceAjm.native): copy batch descriptors, chunks, errors and IDs via GuestCopyIn/Out
+21547	Gruzzberry	2026-11-16	2026-12-04T08:40	fix(libSceNpManager): read and write guest memory through checked copies in User and NpEnv exports
+21548	Gruzzberry	2026-11-16	2026-12-03T11:28	fix(libSceJsc): write the SHA1 digest through a checked guest copy
+21550	Gruzzberry	2026-11-16	2026-12-04T16:32	fix(libSceJxr): access the image encoder and its stream through checked guest copies
+21551	Gruzzberry	2026-11-16	2026-12-06T20:18	fix(libSceNpCppWebApi): copy guest pointers in IntrusivePtr accessors and setters
+21553	Gruzzberry	2026-11-16	2026-12-03T15:45	fix(libSceNpCppWebApi): copy guest pointers for UserProfile and IntrusivePtr accessors
+21556	Gruzzberry	2026-11-16	2026-12-04T11:16	fix(libSceJson2): copy Initializer and MemAllocator guest pointers through checked copies
+21557	Gruzzberry	2026-11-16	2026-12-06T00:10	fix(libSceNpUniversalDataSystem): copy guest pointers safely in context and event exports
+21558	Gruzzberry	2026-11-16	2026-12-03T15:43	fix(libSceSdma): validate handles against the slot table before use
+21563	Gruzzberry	2026-11-16	2026-12-03T15:45	feat(libSceNpPartnerSubscription): implement Initialize and Terminate
+21569	kali113	2026-11-16	2026-12-06T20:18	fix(libkernel): bound virtual range names as the console does
+21571	kali113	2026-11-16	2026-12-06T20:18	fix(libkernel): look the thread up before the name in pthread renames
+21618	slopgobblercobbler	2026-11-16	2026-12-03T12:21	test(libSceAudioIn): audit open port parameter bounds, flags, and unopened handle rejection
+21625	slopgobblercobbler	2026-11-16	2026-12-06T20:18	test(libkernel): audit socket rcvbuf, sndbuf, and type option bounds and clamping
+21626	slopgobblercobbler	2026-11-16	2026-12-06T20:18	test(libkernel): audit socket linger and timeout option bounds and truncation
+21632	slopgobblercobbler	2026-11-16	2026-12-03T12:21	test(libScePad): audit light bar RGB ranges, reset states, and tracker bounds
+21644	slopgobblercobbler	2026-11-16	2026-12-03T12:21	test(libScePad): audit vibration speeds, tilt correction, and unopened validation
+21649	GiannisG1	2026-11-16	2026-12-06T20:18	fix(agc): probe sparse dma-buf binds before binding imports sparsely
+21653	JJenkx	2026-11-16	2026-12-06T20:18	fix(agc): preserve queue state when recording reset markers
+21655	slopgobblercobbler	2026-11-16	2026-12-06T20:18	test(libkernel): audit clock_settime parameter validation, EFAULT, and EPERM bounds
+21663	slopgobblercobbler	2026-11-16	2026-12-06T20:18	test(libkernel): audit getpriority and setpriority parameter validation and bounds
+21667	slopgobblercobbler	2026-11-16	2026-12-06T20:18	test(libSceVideoOut): audit sceVideoOutSetFlipRate, flip master, and vrr peg bounds
+21669	chitters2004	2026-11-16	2026-12-06T20:18	fix(agc): store the pieces an idle store leaves pending behind a CPU read
+21674	slopgobblercobbler	2026-11-16	2026-12-06T20:18	test(libSceVideoOut): audit sceVideoOutGetDeviceCapabilityInfo_ and sceVideoOutModeSetAny_ bounds
+21689	slopgobblercobbler	2026-11-16	2026-12-06T20:18	test(libSceVideoOut): audit sceVideoOutGetResolutionStatus and output status bounds
+21692	fishingpvalues	2026-11-16	2026-12-06T20:18	feat(libSceLibreSsl3): deep-copy the X509 issuer name
+21695	slopgobblercobbler	2026-11-16	2026-12-03T12:49	test(libSceVideoOut): audit sceVideoOutSetBufferAttribute2 and attribute parameter bounds
+21701	MarrasFederico	2026-11-16	2026-12-06T20:18	feat(libSceLibreSsl): decode X509 public keys and load PEM certificate stores
+21702	fishingpvalues	2026-11-16	2026-12-06T20:18	feat(libSceLibreSsl3): encode X509 extensions in X509_add1_ext_i2d
+21706	fishingpvalues	2026-11-16	2026-12-06T20:18	feat(libSceLibreSsl3): implement X509_NAME_add_entry_by_txt
+21724	mihai1859	2026-11-16	2026-12-03T14:10	fix(libc): guard insque and remque guest memory
+21725	milescoviello	2026-11-16	2026-12-06T20:18	fix(libSceNpCommon): parse sceNpUtilParseJid's text and write its outputs through checked copies
+21745	edubox	2026-11-16	2026-12-06T20:37	fix(shader): rebuild descriptor dwords deeper than the phi search bound
+21763	edubox	2026-11-16	2026-12-06T20:28	fix(shader): replicate a lane-invariant descriptor dword into both web arms
+21776	relativespace2K	2026-11-16	2026-12-06T20:18	feat(recompiler): run waterfall loops over per-lane T#s through image tables
+21923	Azaluz	2026-11-16	2026-12-06T20:18	perf(agc): release GPU mutex for early index waits
+21924	AlfaRojo	2026-11-16	2026-12-06T20:18	fix(shader): bound structured buffer accesses by their size
+21939	mjnhbg3	2026-11-16	2026-12-06T20:18	refactor(build): isolate Python tool test registration metadata
+21948	JJenkx	2026-11-16	2026-12-06T20:18	fix(agc): size HTILE that is not pipe-aligned by its own meta blocks
+21959	frankea	2026-11-16	2026-12-06T20:18	feat(libSceIcu): implement utext_setup, utext_openUChars and utext_openConstUnicodeString
+21970	AlfaRojo	2026-11-16	2026-12-06T20:18	fix(shader): address swizzled buffers like RDNA2
+21971	AlfaRojo	2026-11-16	2026-12-06T20:18	fix(shader): return zero from formatted buffer loads and drop stores off the element's alignment
+21993	Hampter588	2026-11-17	2026-12-06T20:18	feat(shader): decode all gfx1013 reference memory forms
+22001	talha-devp	2026-11-17	2026-12-06T20:18	perf(agc): record buffer fills across several host imports on the GPU
+22004	mjnhbg3	2026-11-17	2026-12-06T20:18	feat(tools): add pinned CTest result bundle CLI
+22025	chitters2004	2026-11-17	2026-12-06T20:18	perf(agc): plan handed-off draws on the finisher by default
+22029	chitters2004	2026-11-17	2026-12-06T20:18	fix(agc): store polled guest labels with release stores
+22034	angrysandhill	2026-11-17	2026-12-06T20:18	fix(shader): round v_add_f64 and v_mul_f64 in the directed FLOAT_MODE rounding modes
+22042	brajankw	2026-11-17	2026-12-06T20:18	fix(libc): count a backslash as a name character for NAME_MAX, as FreeBSD 11.4 does
+22048	brajankw	2026-11-17	2026-12-06T20:18	fix(libkernel): keep stream data queued when recvmsg cannot write its buffer, as FreeBSD 11.4 does
+22062	ycbuzi	2026-11-17	2026-12-06T20:19	fix(agc): publish multisample depth over pages only an import window touched
+22071	nicolasabosch	2026-11-17	2026-12-06T20:19	perf(shader): emit one wide store for multi-dword and 8-byte typed buffer stores
+22091	chaseb64	2026-11-17	2026-12-06T20:19	fix(libc): track guest exceptions caught by macOS host frames
+22132	domx4q	2026-11-17	2026-12-06T20:19	fix(libSceIcu): copy invariant conversion guest pointers safely
+22140	B-Howell	2026-11-17	2026-12-06T20:19	fix(agc): materialize GCN CMASK fast clears of only some tiles
+22156	chitters2004	2026-11-17	2026-12-06T20:19	fix(agc): copy guest memory shared with other threads byte-wise atomically
+22178	MarcZX10	2026-11-17	2026-12-06T20:19	test(tools): cover the stub, seed, packaging and selection tools
+22184	domx4q	2026-11-17	2026-12-06T20:19	fix(libSceAgc): copy end-of-pipe patch guest pointers safely
+22190	Nesyth	2026-11-17	2026-12-06T20:19	perf(agc): submit the recorder's closed batches from a queue submitter thread under APS5_ASYNC_SUBMIT
+22193	domx4q	2026-11-17	2026-12-06T20:19	fix(libSceAgc): copy DMA data and jump patch guest pointers safely
+22251	B-Howell	2026-11-17	2026-12-06T20:19	feat(agc): draw PS4 LS-HS-VS tessellation through the off-chip ring lowering
+22260	IvanFogel	2026-11-17	2026-12-06T20:19	fix(tools): qualify title runs with native build provenance
+22261	IvanFogel	2026-11-17	2026-12-06T20:19	fix(tools): respect Windows path boundaries for title exit ownership
+22263	IvanFogel	2026-11-17	2026-12-06T20:19	fix(tools): qualify title comparisons with recorded run context
+22267	IvanFogel	2026-11-17	2026-12-06T20:19	fix(tools): distinguish incomplete short title observations
+22274	nakajimayoshi	2026-11-17	2026-12-06T20:19	test(tools): add testing library header + new AGENTS.md rules
+22280	IvanFogel	2026-11-17	2026-12-06T20:19	fix(tools): release owned Windows title-session handles
+22282	IvanFogel	2026-11-17	2026-12-06T20:19	fix(tools): preserve machine evidence for each title run
+22326	zaryabzip	2026-11-17	2026-12-06T19:44	feat(srcutl): answer sceSrcUtilityGetDelaySamples from firmware 13.42's table
+22328	B-Howell	2026-11-17	2026-12-06T20:19	feat(shader): lower PS4 on-chip tessellation LDS through the off-chip ring
+22357	IvanFogel	2026-11-17	2026-12-06T20:19	fix(tools): record effective cache policy for title runs
+22363	zaryabzip	2026-11-17	2026-12-03T19:48	feat(gameupdate): make sceGameUpdateCheckTitle's firmware checks
+22382	Spacecer2	2026-11-17	2026-12-06T20:19	fix(shader): require index provenance for embedded fetch lifting
+22391	Kal0s-design	2026-11-17	2026-12-06T20:19	fix(libkernel): keep the native signal handler out of the allocator and the pending lock
+22407	domx4q	2026-11-17	2026-12-06T20:19	fix(libSceNKWebKit): copy WK container and string guest pointers safely
+22409	domx4q	2026-11-17	2026-12-03T15:12	fix(libwebrtc): copy SdpAudioFormat and EncodedInfo guest pointers safely
+22414	NumberGuan	2026-11-17	2026-12-04T17:45	fix(libSceFiber): reject unreadable fiber objects instead of faulting
+22416	domx4q	2026-11-17	2026-12-04T01:52	fix(libSceAgc): copy prim state and GS shader guest pointers safely
+22424	slopezjur	2026-11-17	2026-12-06T20:19	perf(shader): keep only the layout of unbounded bindless pointer tables
+22434	Nesyth	2026-11-17	2026-12-06T20:19	perf(agc): run queue-0 REWIND segments from a validated packet table and hand draw lookup and vertex decode to the finishers under APS5_LEAN_FRONT
+22439	B-Howell	2026-11-17	2026-12-06T20:19	feat(agc): draw PS4 ES-GS-VS geometry shaders through a Vulkan geometry stage
+22446	angrysandhill	2026-11-17	2026-12-06T20:19	fix(shader): round v_fma_f64 in the directed FLOAT_MODE rounding modes
+22447	SHOnnay	2026-11-17	2026-12-03T12:59	feat(libSceAddressSanitizer): implement the UBSan runtime handlers
+22461	domx4q	2026-11-17	2026-12-03T15:07	fix(libc): copy the UTF codecvt and multibyte conversion ranges safely
+22472	domx4q	2026-11-17	2026-12-03T15:07	fix(libSceNKWebKit): copy WTF::Persistence and WTF::URL guest pointers safely
+22476	domx4q	2026-11-17	2026-12-05T12:57	fix(libSceLibreSsl): copy cipher, key, rand, X509V3 and PEM guest pointers safely
+22478	domx4q	2026-11-17	2026-12-06T20:19	fix(libwebrtc): copy logging, video frame, RTCP, certificate and socket address guest pointers safely
+22479	slopgobblercobbler	2026-11-17	2026-12-06T20:19	test(libkernel): audit setsockopt and getsockopt IP and IPv6 level option bounds
+22514	puridanish284	2026-11-17	2026-12-06T20:19	feat(agc): draw PS4 color targets in the PRT tile modes
+22522	xXPBSXx	2026-11-17	2026-12-03T11:11	fix(libc): format devname_r names as the console does
+22531	bagodees	2026-11-17	2026-12-06T20:19	fix(agc): bind memory only for the backed slices of a depth plane copy
+22535	JJenkx	2026-11-17	2026-12-06T20:19	fix(agc): restore versioned draw queue defaults on reset
+22546	chitters2004	2026-11-17	2026-12-06T20:19	perf(agc): pipeline dispatches whenever draws commit on the committer
+22550	Scramblrrrr	2026-11-17	2026-12-06T20:19	fix(agc): settle small private color target imports
+22574	JJenkx	2026-11-17	2026-12-06T20:19	feat(agc): initialize compute hardware state from active defaults
+22583	JJenkx	2026-11-17	2026-12-06T20:19	fix(shader): sample one-slice volumes through plain, level-zero and explicit-LOD 2D accesses
+22585	Gag21	2026-11-17	2026-12-06T20:19	fix(libSceAudioOut): open the default output by name and follow its changes
+22594	mjnhbg3	2026-11-17	2026-12-06T20:19	feat(ci): publish pinned CTest result bundles
+22602	JJenkx	2026-11-17	2026-12-06T20:19	fix(shader): sample a single-texel image with any sampler that keeps X and Y addressing inside
+22628	JJenkx	2026-11-17	2026-12-06T20:19	fix(shader): preserve vector destinations through TYPE 2 and 3 buffer descriptors
+22639	hyvvs	2026-11-17	2026-12-05T12:57	fix(libSceFontFt): preserve unsupported font metric fields
+22647	Nesyth	2026-11-18	2026-12-06T20:19	perf(agc): commit draws from records resolved on the finisher, with the finisher's job slimmed, under APS5_DIRECT_DRAWS
+22649	hyvvs	2026-11-18	2026-12-03T13:00	fix(libSceFontFt): retain fonts when neighbor unlink fails
+22654	JJenkx	2026-11-18	2026-12-06T20:19	fix(agc): repeat a texture format's channels for the components it lacks
+22667	JJenkx	2026-11-18	2026-12-06T20:19	fix(agc): restore initialized defaults for context operation zero
+22675	MichonGoddijn231849	2026-11-18	2026-12-06T20:19	fix(shader): accept any T# swizzle on PCK2/PCK4 loads
+22690	milescoviello	2026-11-18	2026-12-06T20:19	fix(agc): poison only the pointer-table records a dispatch writes
+22692	Logan1h	2026-11-18	2026-12-06T20:19	perf(shader): store cached SPIR-V compressed with zstd
+22697	chitters2004	2026-11-18	2026-12-06T20:19	feat(agc): record graphics batches into sealed command streams
+22703	milescoviello	2026-11-18	2026-12-06T20:19	fix(agc): poison only the buffer-table records a dispatch writes
+22712	JJenkx	2026-11-18	2026-12-06T20:19	fix(agc): push initialized defaults for unversioned context operation three
+22723	hyvvs	2026-11-18	2026-12-03T13:00	fix(libSceFont): guard shared font reference increments
+22731	JJenkx	2026-11-18	2026-12-06T20:20	feat(agc): execute integer atomic memory packets
+22753	MichonGoddijn231849	2026-11-18	2026-12-06T20:20	fix(agc): sample point-filtered clamp-half-border axes like clamp-to-last-texel
+22835	mastershivek07	2026-11-18	2026-12-06T20:20	fix(tools): report invalid trace inputs
+22841	slopezjur	2026-11-18	2026-12-06T20:20	fix(agc): always advance idleEpoch in WakeDormantQueue0
+22888	Gruzzberry	2026-11-18	2026-12-06T20:20	fix(libSceLibreSsl3): copy d2i_X509_CRL guest pointers safely
+22890	Gruzzberry	2026-11-18	2026-12-03T11:28	fix(libSceLibreSsl3): copy X509V3_EXT_d2i extension guest pointer safely
+22891	Gruzzberry	2026-11-18	2026-12-03T15:29	fix(libSceNKWebKit): copy the domainSuffix guest String in isMatchingRegistrableDomainSuffix
+22932	Romannachwievor	2026-11-18	2026-12-06T20:20	fix(libc): pass long host paths relative to the root so macOS accepts guest paths up to PATH_MAX
+22942	tablefrogpillow	2026-11-18	2026-12-03T22:00	test(agc): cover clamp-half-border point sampling on real GPUs
+22943	madmirdog	2026-11-18	2026-12-06T20:20	fix(libc): handle overlapping dirname input and result
+22944	Ketz7	2026-11-18	2026-12-06T20:20	perf(agc): record BDA stores in per-range granule bits and a page map instead of the note_bda_write hash table
+22956	BunnyFl	2026-11-18	2026-12-03T12:52	feat(libSceNpGameIntent): answer four calls before initialization as firmware 13.42 does
+22961	milescoviello	2026-11-18	2026-12-06T20:20	fix(libSceLibcInternal): copy _Gettime's string in and write its length through a checked guest copy
+23004	GRG-DA	2026-11-18	2026-12-06T20:20	feat(shader): implement all gfx1013 reference forms
+23082	MrSourceee	2026-11-18	2026-12-06T20:20	feat(icu): implement data memory accessors
+23086	BunnyFl	2026-11-18	2026-12-03T12:52	feat(libSceNpManager): answer sceNpPush calls before sceNpPushInit
+23107	Callimann8	2026-11-18	2026-12-06T20:20	feat(libSceIcu): implement uenum_reset and the default next helpers
+23149	milescoviello	2026-11-18	2026-12-06T20:20	fix(libc): check that getenv, setenv, unsetenv and putenv's strings can be read before using them
+23150	plentilha	2026-11-18	2026-12-06T20:20	fix(libSceAjm.native): copy WVorbis header packet buffers safely
+23196	Divad27	2026-11-18	2026-12-06T20:20	feat(libSceIcu): implement the collator over ICU 78.1
+23226	madmirdog	2026-11-18	2026-12-03T14:43	fix(pad): preserve identify pulse spacing after a late tick
+23234	Feuris	2026-11-18	2026-12-06T20:20	perf(agc): skip address shadow publishes for gaps and pending storage units
+23242	slopezjur	2026-11-18	2026-12-06T20:20	perf(agc): note only the ranges table-read V#s can reach as pending reach
+23244	muhmuhkuh	2026-11-18	2026-12-06T20:20	perf(recompiler): run each wave of a multi-wave compute workgroup as its own host workgroup behind a runtime switch
+23250	Thimo188	2026-11-18	2026-12-06T08:45	feat(commondialog): return the current app id
+23252	oneandonlydean	2026-11-18	2026-12-06T20:20	feat(agc): resolve packed 11_11_10 float multisample targets
+23258	Colewiz7	2026-11-18	2026-12-06T20:20	feat(agc): truncate exports into 4_4_4_4 unorm targets with ROUND_MODE set
+23281	Colewiz7	2026-11-18	2026-12-06T20:20	feat(agc): truncate exports into 10_11_11 unorm targets with ROUND_MODE set
+23336	Callimann8	2026-11-18	2026-12-06T20:20	feat(libSceLibreSsl): implement SSL_set_session
+23348	ColonelRyzen	2026-11-18	2026-12-03T15:03	fix(libfontconfig): read set structs through checked guest copies
+23357	HistoryTeacher69	2026-11-18	2026-12-04T15:48	test: run more tool and guest tests on Windows
+23369	HistoryTeacher69	2026-11-18	2026-12-06T20:20	docs(build): list WinLibs GCC 16.2.0 r3 as a DWARF toolchain
+23377	caccialdo	2026-11-18	2026-12-03T21:59	feat(libSceAgc): implement sceAgcDcbSetShRegistersIndirect
+23395	simonbronk	2026-11-19	2026-12-06T20:20	fix(libc): bridge guest and host exceptions on macOS
+23409	frankea	2026-11-19	2026-12-06T20:20	feat(shader): plan 128 samplers per shader, keeping 32 direct
+23416	eaglescoutmaster	2026-11-19	2026-12-03T12:52	feat(libSceIdu): answer IsAppInstalled, GetPkgInstallStatus, NotificationShow and Term before initialization
+23418	milescoviello	2026-11-19	2026-12-06T20:20	fix(libSceNpUniversalDataSystem): copy record and event-property keys, strings and binary values through checked reads
+23545	VicRaster	2026-11-19	2026-12-06T20:20	fix(agc): support four-fragment compressed FMASK
+23553	malekaifa	2026-11-19	2026-12-06T20:20	fix(agc): clamp depth exports per viewport
+23573	Thimo188	2026-11-19	2026-12-06T20:20	feat(libSceLibreSsl3): decode X509 certificates from BIO
+23587	Romannachwievor	2026-11-19	2026-12-06T20:20	test(videoout): run the display tests on the macOS main thread
+23595	Romannachwievor	2026-11-19	2026-12-06T20:20	test(videoout): run the display tests with the cocoa driver on macOS
+23596	nydal91	2026-11-19	2026-12-06T20:20	feat(libSceAgcDriver): GPU-readback staging for writable-copy write-back
+23632	MichonGoddijn231849	2026-11-19	2026-12-06T20:20	fix(shader): clamp image_gather4h_pck rows and read array and 3D slices
+23636	pwnAtl4nt1s	2026-11-19	2026-12-06T20:20	feat(relinker): lower the remaining AVX2 instructions under --to-avx
+23666	MichonGoddijn231849	2026-11-19	2026-12-06T20:20	fix(shader): pick image_gather4_l levels as RDNA2 does, also on 2D arrays
+23674	JJenkx	2026-11-19	2026-12-06T20:20	fix(agc): synchronize pending image unit flags
+23675	itsonewi	2026-11-19	2026-12-03T21:57	Dev/word byte
+23679	itsonewi	2026-11-19	2026-12-03T21:57	Feat/word byte alu
+23684	al3w0f205	2026-11-19	2026-12-06T20:20	fix(savedata): copy mount and delete parameters safely from guest memory
+23689	plentilha	2026-11-19	2026-12-03T13:02	fix(libSceJxr): copy packet BitIo and stream pointers safely
+23696	Iamharshit00	2026-11-19	2026-12-06T20:20	feat(libSceGnmDriver): implement sceGnmRequestFlipAndSubmitDone
+23700	Romannachwievor	2026-11-19	2026-12-05T10:07	fix(relinker): spawn the autorun output directly so macOS keeps DYLD_ variables
+23739	yinx080	2026-11-19	2026-12-06T20:20	fix(agc): take a depth plane a shader wrote through its own view from that image, not from stale guest bytes
+23747	adiologydev	2026-11-19	2026-12-06T20:20	feat(relinker): lower reciprocal approximations with measured Zen 2 tables
+23774	milescoviello	2026-11-19	2026-12-06T20:20	fix(agc): clamp indexed draws to MAX_SIZE instead of refusing them
+23781	Urban225	2026-11-19	2026-12-06T20:20	feat(relinker): lower PDEP and PEXT under --to-rosetta and --to-avx
+23801	Callimann8	2026-11-19	2026-12-06T20:20	feat(libSceJsc): implement JSC::HandleSet::writeBarrier
+23805	akaydesu	2026-11-19	2026-12-03T16:42	refactor(libScePngDec): reuse validated chunk checksums
+23809	GiannisG1	2026-11-19	2026-12-06T20:20	feat(libSceLibcInternal): implement istreambuf_iterator equal
+23811	JJenkx	2026-11-19	2026-12-06T20:20	fix(agc): resolve reuse-enabled indirect mesh draws on the CPU
+23818	relativespace2K	2026-11-19	2026-12-06T20:20	fix(shader): give a mesh group its output vertex count
+23832	HighDaddyLudo	2026-11-19	2026-12-04T13:53	fix(tools): report release note rollback failures
+23842	swifttdma	2026-11-19	2026-12-06T20:20	feat(relinker): lower F16C VCVTPH2PS and VCVTPS2PH under --to-avx
+23853	amazedturnip	2026-11-19	2026-12-03T11:10	fix(libSceJsc): guard nonzero null ranges in WTF::Unicode UTF-8 converters
+23861	nvdw1	2026-11-19	2026-12-06T20:20	fix(relinker): convert RELR tables and targets that span load segments
+23881	brianmatute011	2026-11-19	2026-12-06T14:20	fix(libcairo): fault matrix pointers that Cairo dereferences
+23900	larpsahur333	2026-11-19	2026-12-06T20:20	feat(libSceIcu): implement the UText framework and the UChar string provider
+23913	kessler-drift	2026-11-19	2026-12-03T11:08	test(tools): copy Apple's Python framework parts with the title_run fake relinker
+23917	larpsahur333	2026-11-19	2026-12-06T20:21	feat(libSceIcu): implement the ICU hash table exports
+23921	amazedturnip	2026-11-19	2026-12-06T20:21	fix(libc): validate the guest exception_ptr in _M_addref and _M_release before dereference
+23953	PostMalloy	2026-11-19	2026-12-06T20:21	fix(libkernel): release joined threads beyond the 100 most recent, as libthr does
+23955	JJenkx	2026-11-19	2026-12-06T20:21	fix(agc): release retained image memory before evicting caches or placing allocations in host memory
+23970	DonRyuzaki	2026-11-19	2026-12-06T20:21	fix(tools): report title launch errors
+23975	MarcZX10	2026-11-19	2026-12-06T20:21	feat(libs): add ANYPS5_DNS_OVERRIDE host DNS override for guest lookups
+23976	chitters2004	2026-11-19	2026-12-06T20:21	fix(libc): report writes consumed before an alias at both of its views
+24015	malekaifa	2026-11-20	2026-12-06T20:21	fix(nid): preserve SCE executable dynamic strings
+24034	chitters2004	2026-11-20	2026-12-06T20:21	fix(libkernel): recheck a remap target's resident run after waiting for aliases
+24047	lordra9-svg	2026-11-20	2026-12-06T20:21	build(cmake): stop configuring when the toolchain cannot link statically
+24048	akaydesu	2026-11-20	2026-12-03T12:18	build(zlib): update to 1.4 and use it for libSceZlib
+24049	Colewiz7	2026-11-20	2026-12-06T20:21	feat(agc): average the samples of a 4_4_4_4 unorm CB resolve
+24060	chitters2004	2026-11-20	2026-12-06T20:21	fix(agc): keep the CPU writes a refused collect can still see
+24064	Romannachwievor	2026-11-20	2026-12-06T05:50	fix(libcurl): use poll backend on macOS
+24065	Romannachwievor	2026-11-20	2026-12-06T20:21	fix(libSceNet): wake UDP receives on abort and close
+24083	sherySJ	2026-11-20	2026-12-06T20:21	feat(agc): render layered draws into a depth view of several slices
+24134	Callimann8	2026-11-20	2026-12-03T10:58	feat(libSceJsc): implement the RemoteAutomationTarget copy constructor
+24176	SHOnnay	2026-11-20	2026-12-06T20:21	feat(libSceAddressSanitizer): port the compiler-rt ASan shadow runtime
+24200	headshotkills	2026-11-20	2026-12-06T20:21	test(relinker): read a non-ASCII relinker path in six Windows tests
+24217	DonRyuzaki	2026-11-20	2026-12-06T20:21	feat(libc): provide emulated TLS address
+24230	Callimann8	2026-11-20	2026-12-06T20:21	feat(libSceNKWebKit): implement the bmalloc::Cache null-cache slow paths
+24277	Sr-0w	2026-11-20	2026-12-06T20:21	feat(relinker): verify patches in Mach-O outputs
+24285	MarcZX10	2026-11-20	2026-12-03T15:14	feat(libSceVdecwrap): implement query info exports
+24287	Callimann8	2026-11-20	2026-12-03T10:58	feat(libSceJsc): implement JSC::CallFrame::isAnyWasmCallee
+24294	Script-hpp	2026-11-20	2026-12-06T20:21	fix(agc): read gl_FragCoord beside barycentric built-ins where the driver needs it
+24296	HistoryTeacher69	2026-11-20	2026-12-06T20:21	fix(libSceAudioOut): reuse idle SDL output devices so port close is fast on Windows
+24301	MarcZX10	2026-11-20	2026-12-03T12:46	feat(libSceAt9Enc): implement memory size query
+24307	MarcZX10	2026-11-20	2026-12-03T15:14	feat(libSceSystemLogger2Game): implement timestamp query
+24311	Jazeupoi	2026-11-20	2026-12-03T11:11	test(libc): read only the standard exception flags in the tiny asin and atan check
+24327	GiannisG1	2026-11-20	2026-12-06T20:21	fix(agc): take 16-bit depth bias units exactly on float depth targets
+24336	larpsahur333	2026-11-20	2026-12-06T20:21	feat(libSceIcu): implement the converter bulk conversion entry points
+24341	Romannachwievor	2026-11-20	2026-12-03T13:36	ci(build): run macOS full build and CPU tests nightly
+24360	JJenkx	2026-11-20	2026-12-04T19:07	fix(libc): implement remaining lgammal finite domains
+24363	larpsahur333	2026-11-20	2026-12-06T20:21	feat(libSceIcu): implement the CCSID converter opener
+24373	MarcZX10	2026-11-20	2026-12-03T12:46	feat(libSceVcodec): convert hardware budget status
+24377	QtnRBT	2026-11-20	2026-12-06T20:21	fix(libc): check SEEK_END targets on macOS streams like FreeBSD
+24402	Lystea11	2026-11-20	2026-12-06T20:21	feat(icu): implement guest date formatting with ICU 78.1
+24444	birdmarty	2026-11-20	2026-12-06T20:21	fix(agc): treat a storage image unit whose upload copy is due as having no copy
+24445	LeandroLP23	2026-11-20	2026-12-06T20:21	perf(agc): clear a storage image on the GPU when its guest memory holds one repeated pattern
+24472	SchmashinPrunes	2026-11-20	2026-12-06T20:21	feat(relinker): lower FMA under --to-avx
+24485	Killersparrow1	2026-11-20	2026-12-03T12:12	docs(readme): added Tamil translation
+24496	KrishnaGautam3007	2026-11-20	2026-12-06T15:49	fix(tools): queue pad input while the command file is open for reading
+24510	ashwin280802	2026-11-20	2026-12-06T20:21	perf(agc): read unit-shadow slabs in place for read-only address builds
+24523	Pipodi	2026-11-20	2026-12-06T20:21	perf(shader): prepare table-image packed 32-bit unsigned modes at use
+24528	AlfaRojo	2026-11-20	2026-12-06T20:21	fix(libSceHttp): validate the id of the send, receive, resolve, block size, header size and content length setters
+24542	Callimann8	2026-11-20	2026-12-06T20:21	fix(libcurl): pass CURLOPT_HTTPPOST forms to curl as host nodes
+24547	amer760	2026-11-20	2026-12-06T20:21	feat(libSceJsc): implement JSC::FreeList initializeBump and initializeList
+24553	MarcZX10	2026-11-20	2026-12-03T14:25	fix(libSceNpMatching2): keep peer info calls unimplemented until a title reaches them
+24572	frankea	2026-11-20	2026-12-06T20:21	fix(agc): replay stencil reference exports of indirect draws
+24632	Sheikh-Bilal65	2026-11-20	2026-12-06T20:21	fix(libSceAudioOut): check pointer bounds in sceAudioOutSetVolume
+24639	Sheikh-Bilal65	2026-11-20	2026-12-06T20:21	fix(libSceAudioOut): validate port handles and param array in sceAudioOutOutputs
+24641	Sheikh-Bilal65	2026-11-20	2026-12-06T20:21	fix(libkernel): copy timespec outputs safely in clock_gettime and clock_getres
+24648	Sheikh-Bilal65	2026-11-20	2026-12-05T17:18	fix(libSceAjm.native): safely copy guest batch records and outputs
+24657	MarcZX10	2026-11-20	2026-12-03T11:31	feat(libSceHttpCache): implement memory pool response APIs
+24660	olegon85	2026-11-20	2026-12-03T12:06	docs(debt): libSceOpusDec argument checks and magic-failure answer measured on 13.60
+24661	bagodees	2026-11-20	2026-12-06T20:21	perf(agc): relocate dispatch-cache entries whose user-data pointers or buffer descriptors moved
+24669	CodingBreadd	2026-11-20	2026-12-03T12:46	feat(libSceJson): implement the system JSON library
+24704	Script-hpp	2026-11-20	2026-12-06T20:21	fix(shader): give the mesh barycentric emulation corner positions only when the pixel shader reads barycentrics
+24712	c1b3r-p3d1a	2026-11-21	2026-12-04T20:17	test(libSceFios2): cover sceFiosPrintf and sceFiosVprintf
+24714	Romannachwievor	2026-11-21	2026-12-06T20:21	fix(shader): keep v_exp_f32 within RDNA precision on M1
+24731	Callimann8	2026-11-21	2026-12-06T20:21	feat(libSceComposite): implement sceCompositorAllocateIndex and sceCompositorReleaseIndex
+24735	frankea	2026-11-21	2026-12-06T20:21	fix(agc): check stencil replay depth feedback against buffer descriptors
+24736	CodingBreadd	2026-11-21	2026-12-05T16:24	feat(libSceWkFontConfig): look fonts up in the firmware font table
+24756	Mr-Fawx	2026-11-21	2026-12-06T20:21	feat(agc): select a Vulkan device by index with ANYPS5_GPU_INDEX
+24780	GiannisG1	2026-11-21	2026-12-06T20:21	fix(shader): return 0xffc00000 from NaN float samples as RDNA2 does
+24781	Jirka135	2026-11-21	2026-12-06T20:21	fix(shader): address buffers with ADD_TID in graphics stages
+24794	puffnfresh	2026-11-21	2026-12-06T20:21	feat(shader): fold XOR register swaps
+24795	nodex0	2026-11-21	2026-12-06T20:21	fix(http2): validate initialization against SSL and HTTP pool capacity
+24803	lukacpp	2026-11-21	2026-12-06T20:21	fix(shader): align runtime scalar buffer bases to a dword
+24819	XFlawless1	2026-11-21	2026-12-06T20:21	fix(libkernel): report module unwind names longer than MAX_PATH on Windows
+24820	Polak-Man	2026-11-21	2026-12-06T20:21	add French README translation
+24848	mauroalvare	2026-11-21	2026-12-06T20:22	perf(libc): copy guest data on the current host thread stack without a system call on Windows
+24862	CodingBreadd	2026-11-21	2026-12-03T21:41	feat(libSceGLSlimVSH): implement GLES2 shader compilation, linking, and uniforms
+24882	0x70776c	2026-11-21	2026-12-06T20:22	feat(libSceLibcInternal): implement std::_LStrcoll<wchar_t>
+24907	0x70776c	2026-11-21	2026-12-06T20:22	feat(libSceLibcInternal): implement char num_put::_Fput
+24911	0x70776c	2026-11-21	2026-12-06T20:22	feat(libSceLibcInternal): implement wide num_put::_Fput
+24915	momgaroganuchi-crypto	2026-11-21	2026-12-06T20:22	feat(relinker): record the host CPU features --to-avx output needs
+24919	0x70776c	2026-11-21	2026-12-04T17:51	feat(libSceNetCtl): implement sceNetCtlGetState2IpcInt
+24936	SHOnnay	2026-11-21	2026-12-06T20:22	feat(libSceAddressSanitizer): port the ASan heap allocator, fake stack and container annotations
+24987	tablefrogpillow	2026-11-21	2026-12-06T20:22	fix(agc): account the draw cache's retained DrawDecode storage
+25005	AgudoCore	2026-11-21	2026-12-03T17:14	test(hw-oracle): probe v_rcp_f32 zeros, infinities and NaN
+25010	mariushub	2026-11-21	2026-12-06T20:22	fix(agc): fold GPU-side indirect dispatches over the workgroup count limit
+25017	Jazeupoi	2026-11-21	2026-12-06T20:22	feat(libkernel): create SOCK_SEQPACKET socketpairs on macOS
+25024	mnoori11	2026-11-21	2026-12-06T20:22	fix(libc): return -1 from printf and vprintf when the write to stdout fails
+25051	gurtgg	2026-11-21	2026-12-03T10:51	fix(libScePad): reject signed negative zero and empty views in ParseHostVolumeLevel
+25052	gurtgg	2026-11-21	2026-12-03T10:51	fix(libc): prevent overflow and wraparound in PreciseWait deadline and tick conversions
+25097	gurtgg	2026-11-21	2026-12-03T14:23	fix(libSceErrorDialog): set ModalDialogOwnerErrorDialog in ErrorDialog::BuildRequest
+25099	gurtgg	2026-11-21	2026-12-03T14:23	fix(libc): support deep and non-LIFO __cxa_guard nesting in GuardSupport
+25100	gurtgg	2026-11-21	2026-12-06T20:22	fix(libSceAudioOut): avoid self-deadlock when shutdown triggers inside AudioOutCall
+25101	gurtgg	2026-11-21	2026-12-03T10:51	fix(libSceSystemService): support POSIX + flag and %v date specifier in strftime parser
+25104	gurtgg	2026-11-21	2026-12-03T10:50	fix(libScePad): treat zero-duration rumble commands as inactive in MakeRumbleCommand
+25105	gurtgg	2026-11-21	2026-12-03T14:33	fix(libScePad): suppress focus-mute change notifications while HostVolume is muted
+25112	mer4t	2026-11-21	2026-12-06T20:22	docs: add Turkish translations of the user docs
+25121	MarcZX10	2026-11-21	2026-12-04T19:25	feat(opusdec): create decoders on module context
+25134	Gonic0	2026-11-21	2026-12-06T20:22	fix(libkernel): drop the datagram whose recv faulted on macOS, as recvfrom does
+25161	XFlawless1	2026-11-21	2026-12-03T15:01	fix(libSceNKWebKit): check guest memory in WTF time dumps
+25198	gurtgg	2026-11-21	2026-12-03T14:43	fix(libkernel): release handles on partial MacActivity load failure and guard autorelease pools
+25253	gurtgg	2026-11-21	2026-12-03T19:52	fix(libc): validate exception pointer, unwind actions, and malformed LSDA in Personality
+25255	gurtgg	2026-11-21	2026-12-03T10:50	fix(libc): reject null callback in dl_iterate_phdr before host dispatch
+25257	gurtgg	2026-11-21	2026-12-03T10:50	fix(libScePad): zero off-mode parameter bytes in PadTriggerEffect::Build
+25258	gurtgg	2026-11-21	2026-12-03T10:50	fix(libScePad): skip already-connected slots in ControllerAssignment::SelectSlot
+25260	gurtgg	2026-11-21	2026-12-03T10:50	fix(libSceSystemService): validate RFC 3986 IPv6 literals in HostUrl authority
+25265	gurtgg	2026-11-21	2026-12-03T14:18	fix(libc): support arguments, stop_token dispatch, and rvalue tasks in StartHostJThread
+25268	gurtgg	2026-11-21	2026-12-03T10:50	fix(libc): zero padding bytes and preserve NaN in GuestLongDoubleStore
+25270	gurtgg	2026-11-21	2026-12-03T15:16	fix(libc): reject pseudo-handles in WindowsDescriptor helpers
+25280	LeandroLP23	2026-11-21	2026-12-06T20:22	perf(libkernel): find the next free direct-memory page with memchr
+25281	mcarkade	2026-11-21	2026-12-06T20:22	fix(tools): read converted macOS guest modules in import_audit
+25284	cochcoder	2026-11-21	2026-12-03T13:55	perf(audio): flatten settled host gain processing
+25285	cochcoder	2026-11-21	2026-12-03T13:55	perf(audio): accumulate rumble channels in one pass
+25287	mcarkade	2026-11-21	2026-12-06T20:22	fix(tools): run changed core/libs tests that link a project library without guest libc
+25289	DonRyuzaki	2026-11-21	2026-12-06T20:22	feat(libc): implement libc++ shared mutex base
+25337	Gonic0	2026-11-21	2026-12-04T03:16	test(agc): grow the sparse heap through the write watch on macOS
+25374	Filip722	2026-11-22	2026-12-06T20:22	perf(shader): encode packed RTZ halves without a round trip
+25404	DonRyuzaki	2026-11-22	2026-12-06T20:22	fix(shader): use guest lane for compute masks
+25419	mihiii1337	2026-11-22	2026-12-06T20:22	fix(shader): resolve complete Wave32 VCC words at their uses
+25422	Filip722	2026-11-22	2026-12-06T20:22	perf(shader): truncate normal RTZ color exports in binary32
+25451	Gonic0	2026-11-22	2026-12-06T20:22	fix(libSceNet): report IPPROTO_RAW for a raw socket created with protocol 0
+25454	olegon85	2026-11-22	2026-12-06T20:22	fix(libSceUserService): gate the getters on initialization like the console
+25457	cookie42073-cmd	2026-11-22	2026-12-06T20:22	fix(cmake): discover compiler tests by their declared class
+25465	JJenkx	2026-11-22	2026-12-06T20:22	perf(shader): use flat storage and compact tables in SpirvSpecialization
+25470	olegon85	2026-11-22	2026-12-06T20:22	fix(libSceUserService): gate the remaining console-measured getters on initialization
+25477	olegon85	2026-11-22	2026-12-06T20:22	fix(libSceUserService): gate the accessibility helpers on initialization like the console
+25483	relativespace2K	2026-11-22	2026-12-06T20:22	fix(relinker): accept short unwind ranges and name .esbak modules after their SELF
+25489	B-Howell	2026-11-22	2026-12-06T20:22	test(agc): rewrite the GCN tessellation constant buffer between driver draws
+25493	olegon85	2026-11-22	2026-12-06T20:22	fix(libSceUserService): gate the standalone accessibility getters like the console
+25500	olegon85	2026-11-22	2026-12-06T20:22	feat(libSceUserService): answer the hearing-assist user query measured on 13.60
+25534	Mouhand-Kaddo	2026-11-22	2026-12-06T20:22	fix(agc): release evicted depth plane copies and scale their budget
+25542	olegon85	2026-11-22	2026-12-03T12:42	feat(libSceAvSetting): answer the monitor-info getters measured on 13.60
+25557	adam25136	2026-11-22	2026-12-06T20:22	feat(agc): sample and publish PS4 multisampled depth targets
+25559	JJenkx	2026-11-22	2026-12-06T20:22	feat(tools): replay pipeline journals without a title
+25561	JJenkx	2026-11-22	2026-12-06T20:22	fix(agc): accept a GPU store of expanded HTILE words over native multisample depth
+25571	olegon85	2026-11-22	2026-12-03T12:30	feat(libSceAvSetting): answer the predicate exports measured on 13.60
+25573	MertSoylu	2026-11-22	2026-12-06T20:22	feat(libSceLibcInternal): implement numpunct, facet construction and stream runtime
+25574	JJenkx	2026-11-22	2026-12-06T20:22	fix(agc): clear native multisample depth on a GPU store of clear HTILE words
+25609	cryst4lpepsi	2026-11-22	2026-12-06T20:22	fix(shader): sum v_readfirstlane over the guest wave instead of shuffling it from the first lane
+25619	olegon85	2026-11-22	2026-12-03T12:30	feat(libSceAvSetting): answer the callback and setter exports measured on 13.60
+25644	olegon85	2026-11-22	2026-12-03T12:30	feat(libSceAvSetting): answer SetColorMode measured on 13.60
+25649	gge-services-bot	2026-11-22	2026-12-06T20:22	fix(tools): detect C-linkage postfix exports
+25674	DonRyuzaki	2026-11-22	2026-12-06T20:22	feat(libc): add libc++ string storage
+25684	puridanish284	2026-11-22	2026-12-06T20:22	feat(agc): draw PS4 color targets with CB_COLOR_INFO LINEAR_GENERAL
+25703	SHOnnay	2026-11-22	2026-12-06T20:22	feat(libSceAddressSanitizer): unwind and symbolize ASan stacks, add SanitizerCoverage
+25708	DonRyuzaki	2026-11-22	2026-12-06T20:22	feat(libc): add libc++ string append
+25716	JJenkx	2026-11-22	2026-12-06T20:22	fix(agc): accept a CPU write of expanded HTILE words over native multisample depth
+25725	DIMPM32145	2026-11-22	2026-12-06T20:22	feat(libSceIcu): implement uprv_dl_open, uprv_dl_close and uprv_dlsym_func
+25744	DonRyuzaki	2026-11-22	2026-12-06T20:22	feat(libc): add libc++ string sizing
+25750	DonRyuzaki	2026-11-22	2026-12-06T20:22	feat(libc): add libc++ string assignment
+25759	DonRyuzaki	2026-11-22	2026-12-06T20:22	feat(libc): add libc++ string replacement
+25763	DonRyuzaki	2026-11-22	2026-12-06T20:22	feat(libc): add libc++ string insertion
+25767	Lyrnc	2026-11-22	2026-12-06T20:22	fix(shader): give scalar f16 fma the hardware's NaN
+25808	PolkadotDom	2026-11-22	2026-12-06T20:22	fix(tools): allow missing weak-linked Mach-O dependencies
+25841	methmoussa	2026-11-22	2026-12-03T12:19	test(libSceNpTrophy2): check that metadata directories are not loaded as packages
+25881	laverna-insidias	2026-11-22	2026-12-03T10:38	feat(Party): implement the offline Party lifecycle and local users
+25949	methmoussa	2026-11-23	2026-12-06T20:22	test(kernel): reuse worker threads in the mutex handoff-then-destroy check
+25957	ynkmyz233	2026-11-23	2026-12-06T20:22	feat(libSceIcu): encode UTF-16 copies with the default converter
+25964	Kikoarl	2026-11-23	2026-12-03T21:36	feat(shader): support source modifiers in v_lshl_add_u32 and v_add_lshl_u32
+25978	Gonic0	2026-11-23	2026-12-06T20:22	feat(shader): emulate 64-bit GDS atomics on devices without them
+26012	brumskysb	2026-11-23	2026-12-06T20:23	fix(agc): load and query cube descriptors of two to five slices as RDNA2 does
+26036	birdmarty	2026-11-23	2026-12-06T20:23	fix(agc): take an indexed draw's base vertex as signed
+26040	puridanish284	2026-11-23	2026-12-06T20:23	feat(agc): render PS4 color views of several slices through the vertex render target index
+26041	brumskysb	2026-11-23	2026-12-06T20:23	fix(agc): read zero from a stride-0 OOB_SELECT 1 V# when every index is past NUM_RECORDS
+26064	ShootanoJumper	2026-11-23	2026-12-06T20:23	test(freetype): read library paths from the wide command line on Windows
+26066	ShootanoJumper	2026-11-23	2026-12-03T12:18	test(ajm): read ajmi library paths from the wide command line on Windows
+26069	relativespace2K	2026-11-23	2026-12-06T20:23	fix(agc): order a guest store against a guarded publication on Linux
+26070	ShootanoJumper	2026-11-23	2026-12-03T12:18	test(gnm): take test paths from the wide command line on Windows
+26073	deoxiDEau	2026-11-23	2026-12-06T20:23	fix(tools): preserve completed title exit status 259
+26076	ShootanoJumper	2026-11-23	2026-12-05T10:39	test: re-run self-spawning tests through a wide command line on Windows
+26084	kripotker	2026-11-23	2026-12-06T20:23	refactor(agc): link missing draw pipelines after releasing the GPU mutex
+26089	Dr-Coconut	2026-11-23	2026-12-06T20:23	fix(libSceNet): fail a send during a TCP connect with ENOTCONN on Linux, as FreeBSD 11.4 does
+26090	Dr-Coconut	2026-11-23	2026-12-06T20:23	fix(libSceNet): fail sceNetConnect to port 0 with EADDRNOTAVAIL, as libkernel's connect does
+26097	DannyOppenheimer	2026-11-23	2026-12-06T20:23	fix(shader): round v_cubema_f32 in the directed FLOAT_MODE rounding modes
+26099	DannyOppenheimer	2026-11-23	2026-12-06T20:23	fix(shader): round v_div_fmas_f32 in the directed FLOAT_MODE rounding modes
+26100	DannyOppenheimer	2026-11-23	2026-12-06T20:23	fix(shader): round v_mad_legacy_f32 and v_mac_legacy_f32 in the directed FLOAT_MODE rounding modes
+26101	DannyOppenheimer	2026-11-23	2026-12-06T20:38	fix(shader): round v_div_fmas_f64 in the directed FLOAT_MODE rounding modes
+26113	ShootanoJumper	2026-11-23	2026-12-05T12:59	test(libressl): load LibreSSL libraries through wide paths on Windows
+26126	ShootanoJumper	2026-11-23	2026-12-03T14:23	test: resolve export lookups through wide library paths on Windows
+26127	ShootanoJumper	2026-11-23	2026-12-03T14:23	test: load net and kernel libraries through wide paths in the remaining tests
+26131	IvanFogel	2026-11-23	2026-12-06T20:23	feat(icu): implement custom break rules and iterator cloning
+26133	ArnoStar	2026-11-23	2026-12-06T20:23	fix(tools): name the missing branch when pr_overlap --base is not on GitHub
+26145	ArnoStar	2026-11-23	2026-12-03T17:33	test(agc): say why the fiber optimization test skips without SPIRV-Tools
+26146	IvanFogel	2026-11-23	2026-12-06T20:23	fix(ngs2): ramp standard mastering gain across the next grain
+26156	IvanFogel	2026-11-23	2026-12-06T20:23	feat(icu): implement Unicode output callback writers
+26173	IvanFogel	2026-11-23	2026-12-06T20:23	feat(icu): format numbers with field position iterators
+26174	malekaifa	2026-11-23	2026-12-06T20:23	fix(libkernel): target pthread cond signalto wakeups
+26206	GeremC	2026-11-23	2026-12-06T20:23	fix(libkernel): check signal dispositions before taking the pending lock in sigsuspend
+26232	m4ce-w1ndu	2026-11-23	2026-12-06T20:23	feat(relinker): resolve executable relocations to local, hidden and internal symbols
+26242	malekaifa	2026-11-23	2026-12-03T11:37	test(libSceHttp): cover abort request stub
+26258	MarrasFederico	2026-11-23	2026-12-06T20:23	feat(libSceLibreSsl3): accept libtls server sessions over guest sockets
+26300	gnavarro24	2026-11-23	2026-12-06T20:23	feat(libkernel_sys): implement mkfifoat for the current directory and absolute paths
+26356	gnavarro24	2026-11-23	2026-12-06T20:23	feat(libScePosixForWebKit): implement glob and globfree
+26365	Capmare	2026-11-23	2026-12-06T20:23	perf(shader): grow the result memo budget while dropped results are missed again
+26367	malekaifa	2026-11-23	2026-12-03T10:41	fix(nid): validate Mach-O dylib name offsets
+26370	Buraddomoon	2026-11-23	2026-12-06T20:23	refactor(libs): share the remaining compiled SDK version reads
+26390	ToRaNek	2026-11-23	2026-12-04T20:17	fix(libSceIcu): normalize the keywords of uloc_canonicalize as ICU does
+26393	ToRaNek	2026-11-23	2026-12-04T20:17	fix(libSceIcu): read the text after '@' as a POSIX variant when it has no '='
+26394	ToRaNek	2026-11-23	2026-12-04T20:17	fix(libSceIcu): drop root and und from a locale ID only where ICU does
+26395	ToRaNek	2026-11-23	2026-12-06T20:23	fix(libSceNKWebKit): keep the first value of a repeated key in WKDictionaryCreate
+26396	ToRaNek	2026-11-23	2026-12-03T13:26	fix(libSceNKWebKit): read URL::user, password and protocolHostAndPort without the valid bit
+26405	ToRaNek	2026-11-23	2026-12-05T10:39	fix(libSceJxr): translate the end of the WMP record for native code on hosts with a 32-bit long
+26406	ToRaNek	2026-11-23	2026-12-04T20:17	fix(libSceIcu): keep trailing and doubled separators in the base name of a locale ID
+26420	ToRaNek	2026-11-23	2026-12-06T20:23	fix(libSceNKWebKit): store a NULL item in WK arrays and dictionaries
+26452	hamdanpor-ctrl	2026-11-23	2026-12-06T20:23	feat(libSceIcu): implement the UnicodeSet span methods and applyIntPropertyValue
+26521	Gonic0	2026-11-24	2026-12-06T20:23	fix(relinker): probe the destination of a VCVTPS2PH store before it under --to-rosetta
+26613	17bryen	2026-11-24	2026-12-06T20:23	feat(agc): time GPU command classes in one present of N (APS5_PROFILE_GPU_EVERY)
+26627	cookie42073-cmd	2026-11-24	2026-12-06T20:23	fix(tools): preserve unknown and reported interval trace loss
+26630	JJenkx	2026-11-24	2026-12-06T20:23	fix(agc): size tessellation ESGS items from the domain program
+26646	Gonic0	2026-11-24	2026-12-06T20:23	fix(libc): keep aliased direct memory on the macOS write watch
+26674	hamdanpor-ctrl	2026-11-24	2026-12-06T20:23	feat(libSceIcu): implement Normalizer2Impl::addLcccChars
+26686	malekaifa	2026-11-24	2026-12-06T20:23	fix(agc): work around AMD mesh barrier compiler crash
+26691	JJenkx	2026-11-24	2026-12-06T20:23	perf(agc): reuse one tessellation capture buffer per recorder
+26700	vishnuvardhan3333	2026-11-24	2026-12-03T11:39	feat(libSceVideodec2): implement sceVideodec2CreateDecoderBid and sceVideodec2MapMemory
+26719	mihiii1337	2026-11-24	2026-12-06T20:23	fix(tools): preserve phase starts and exact test counts
+26720	edubox	2026-11-24	2026-12-06T19:05	feat(libSceNpSignaling): report the heap statistics from the module's mspace
+26740	heditrigui	2026-11-24	2026-12-06T20:23	feat(libSceNKWebKit): implement WKBundlePage zoom factor accessors
+26756	androidbaklava	2026-11-24	2026-12-06T20:23	fix(shader): keep waves that end early at their workgroup's later barriers
+26759	nexus1692	2026-11-24	2026-12-06T20:23	test(libSceNgs2): cover the FFT work-size geometry and argument checks
+26766	JJenkx	2026-11-24	2026-12-06T20:23	build(shader): update SPIRV-Tools for float-control optimization
+26796	kripotker	2026-11-24	2026-12-06T20:23	fix(libc): port casinhl, casinl, cacosl and cacoshl from FreeBSD's catrigl.c
+26797	xXPBSXx	2026-11-24	2026-12-06T20:23	fix(shader): refuse a descriptor web once it holds 512 states
+26798	Sanjaysrinivas	2026-11-24	2026-12-06T20:23	test(libSceJemspace): verify default guest heap integration
+26802	nikmparis217-ux	2026-11-24	2026-12-06T20:23	fix(agc): bind a PS4 V# of the range limit up to the end of the registered run behind it
+26805	MarcZX10	2026-11-24	2026-12-06T20:23	fix(nid): keep excluded SCE imports unpatched in library mode
+26806	Romannachwievor	2026-11-24	2026-12-06T20:23	fix(libkernel): reject 0.0.0.0/8 multicast interface addresses on every host
+26812	Romannachwievor	2026-11-24	2026-12-03T15:17	test(libkernel): probe the start block the main stack move keeps
+26819	ukrainianspy-12	2026-11-24	2026-12-06T20:23	fix(agc): correct write-watch lifetime and stencil invalidation
+26834	gurtgg	2026-11-24	2026-12-03T10:31	feat(libSceVenc): validate nested parameter sizes and implement codec-3 sceVencQueryHeader
+26835	gurtgg	2026-11-24	2026-12-03T15:20	feat(libSceVideoOutSecondary): implement firmware 13.60 slot table exports KJWkt9y7YC4 and s+isXKLpwS0
+26847	malekaifa	2026-11-25	2026-12-06T20:23	fix(tools): account for upstream-added lines in rebase verify
+26852	Ducengarth	2026-11-25	2026-12-06T20:23	feat(libSceFreeTypeOt): implement ft_validator_run
+26864	Ducengarth	2026-11-25	2026-12-03T16:31	fix(libSceFreeTypeOt): forward FT_Get_PS_Font_Private on Windows
+26913	Capmare	2026-11-25	2026-12-06T20:24	perf(agc): find the last lookup record of each texture with a hash table
+27009	mcarkade	2026-11-25	2026-12-06T20:24	feat(release): check Linux archive ABI requirements
+27010	malekaifa	2026-11-25	2026-12-03T10:31	fix(libSceFaceTracker): copy callback outputs through guest memory
+27013	setheerwagen	2026-11-25	2026-12-06T20:24	feat(tools): add pr_overlap --from-file to take names from a file
+27131	malekaifa	2026-11-25	2026-12-06T20:24	fix(libSceNet): copy kernel timeouts from guest memory safely
+27133	oneandonlydean	2026-11-25	2026-12-06T20:24	perf(agc): learn a draw relocation on the finisher instead of draining it
+27134	kattkaries	2026-11-25	2026-12-06T20:24	fix(libSceNet): probe guest msg_name before writing it in sceNetRecvmsg
+27137	vishnuvardhan3333	2026-11-25	2026-12-03T11:37	fix(libSceVorbisDec): copy guest buffers and outputs safely
+27164	Quimera996	2026-11-25	2026-12-06T20:24	fix(libc): copy checked guest bytes in process on macOS
+27171	oneandonlydean	2026-11-25	2026-12-06T20:24	fix(agc): fail the fast proof when a depth surface holds a sampled texture's address
+27172	gurtgg	2026-11-25	2026-12-03T11:37	feat(libSceCamera): validate inventory exports and implement sceCameraIsVrCaptureEnable
+27173	gurtgg	2026-11-25	2026-12-03T10:31	feat(libSceTtsCoreG3Bc): implement 6 verified engine helper exports
+27174	gurtgg	2026-11-25	2026-12-03T10:31	feat(libSceResourceArbitrator): implement pre-init, shm, and feature checks
+27175	gurtgg	2026-11-25	2026-12-03T10:31	feat(libSceVideoNativeExtEssential): model Initialize, Finalize, and instance validation
+27177	akkadbakkad89	2026-11-25	2026-12-06T20:24	perf(agc): relocate draws whose vertex fetch tables move through user words
+27178	Thimo188	2026-11-25	2026-12-06T20:24	feat(libSceIcu): implement usearch_open
+27179	Thimo188	2026-11-25	2026-12-06T20:24	feat(libSceIcu): implement usearch_getMatchedLength
+27180	Thimo188	2026-11-25	2026-12-06T20:24	feat(libSceIcu): implement usearch_reset
+27181	Thimo188	2026-11-25	2026-12-06T20:24	feat(libSceIcu): implement usearch_setOffset
+27182	Thimo188	2026-11-25	2026-12-06T20:24	feat(libSceIcu): implement usearch_setAttribute
+27183	Thimo188	2026-11-25	2026-12-06T20:24	feat(libSceIcu): implement usearch_setPattern
+27184	Thimo188	2026-11-25	2026-12-06T20:24	feat(libSceIcu): implement usearch_setText
+27185	Thimo188	2026-11-25	2026-12-06T20:24	feat(libSceIcu): implement usearch_next
+27186	Thimo188	2026-11-25	2026-12-06T20:24	feat(libSceIcu): implement usearch_getCollator
+27188	gurtgg	2026-11-25	2026-12-03T15:49	fix(libSceUsbStorage): return 13.60 error codes on uninitialized and unregistered calls
+27189	gurtgg	2026-11-25	2026-12-06T20:24	feat(libSceUserService): implement 13.60 inventory settings validation and state
+27190	gurtgg	2026-11-25	2026-12-03T10:25	feat(libSceSysCore): add missing 13.60 exports and null-output guard
+27191	gurtgg	2026-11-25	2026-12-03T10:25	fix(libSceRemotePlayClientIpc): implement callback registration and idle terminate
+27193	gurtgg	2026-11-25	2026-12-03T10:25	feat(libSceUgcServiceS3): implement 13.60 client lifecycle, request state, and validation
+27194	gurtgg	2026-11-25	2026-12-03T10:25	feat(libSceNpSns): implement 13.60 request lifecycle and parameter validation
+27195	gurtgg	2026-11-25	2026-12-03T10:25	feat(libSceShareFactoryUtil): implement lifecycle, null/guest pointer checks, and error codes
+27196	gurtgg	2026-11-25	2026-12-03T13:55	fix(libSceLibreSsl3): enforce OID arc bounds and leading-whitespace rejection in OBJ_txt2obj
+27220	malekaifa	2026-11-25	2026-12-03T16:18	fix(libSceFreeType): validate property guest values
+27236	pushkarreddyy	2026-11-25	2026-12-06T15:59	fix(libSceJxr): probe guest pointers in factory, stream, and bit-io exports
+27255	malekaifa	2026-11-25	2026-12-06T20:24	fix(relinker): export absolute symbols within Windows images
+27274	malekaifa	2026-11-25	2026-12-06T20:24	fix(codegen): preserve MULX memory source aliases
+27275	methmoussa	2026-11-25	2026-12-06T20:24	fix(libkernel): read and write sceKernelWaitSema's timeout through guest copies
+27277	gurtgg	2026-11-25	2026-12-06T06:09	feat(libSceAudiodecCpu): implement DVD LPCM decode and HE-VAG lifecycle
+27279	gurtgg	2026-11-25	2026-12-03T11:17	feat(libSceVideodec2): implement 13.60 validation gates for slice decode exports
+27281	gurtgg	2026-11-25	2026-12-03T11:17	feat(libSceVdecSavc2): implement sceSdecCreateSw2 and sceSdecDestroySw2 handle lifecycle
+27282	gurtgg	2026-11-25	2026-12-03T11:17	feat(libSceAudioOut): implement 13.60 validation gates for AudioOut2 inventory exports
+27283	gurtgg	2026-11-25	2026-12-03T10:31	feat(libSceOpusCeltEnc): implement multistream encoder create and ctl
+27284	gurtgg	2026-11-25	2026-12-03T11:16	feat(libSceImageUtil): implement callback registration and agent stop exports
+27285	gurtgg	2026-11-25	2026-12-03T10:26	feat(libSceAudioPropagation): validate system handles in inventory query exports
+27286	gurtgg	2026-11-25	2026-12-03T10:24	feat(libSceGvMp4Parser): implement 13.60 validation and return gates
+27287	gurtgg	2026-11-25	2026-12-03T11:16	feat(libSceNpTrophy2): implement 13.60 system handle, context, callback, and icon URI exports
+27288	JJenkx	2026-11-25	2026-12-06T20:24	fix(agc): add an opt-in label flush deadline for packet boundaries
+27328	magnub	2026-11-25	2026-12-06T20:24	fix(tools): report a libc++abi termination as a title run's first error
+27330	Jazeupoi	2026-11-25	2026-12-06T20:24	fix(libc): place Windows hints inside the system reserved range at the hint
+27338	TheExtreMeLeGend	2026-11-25	2026-12-03T10:16	fix(libSceZlib): wake another waiter after an interrupted completion …
+27339	TheExtreMeLeGend	2026-11-25	2026-12-06T20:24	fix(libc): check guest input in strtonum
+27343	GabbeHags	2026-11-25	2026-12-06T20:24	fix(agc): stop counting newly cached storage images as batch-kept bytes
+27353	gurtgg	2026-11-25	2026-12-03T10:16	feat(libSceVideoDecoderArbitration): delegate lifecycle to libSceVideoArbitration
+27355	gurtgg	2026-11-25	2026-12-03T12:33	feat(libSceCustomMusicAudioOut): bridge audio output and timestamps via libSceAudioOut
+27356	gurtgg	2026-11-25	2026-12-03T10:07	feat(libSceVdecSavc): implement sceSdecCreateSw and sceSdecDestroySw handle lifecycle
+27359	gurtgg	2026-11-25	2026-12-03T10:07	feat(libSceShareUtility): implement ShareUtility and Advance initialization lifecycle
+27367	kattkaries	2026-11-25	2026-12-06T20:24	fix(libSceNgs2): probe guest lock writability in sceNgs2ModuleQueueEnumItems
+27376	cookie42073-cmd	2026-11-26	2026-12-06T20:24	fix(test): isolate the PR overlap base fixture
+27382	gurtgg	2026-11-26	2026-12-03T10:07	feat(libSceVdecSvp9): implement 13.60 memory/frame-buffer queries and pre-decoder validation
+27383	gurtgg	2026-11-26	2026-12-03T10:07	feat(libSceSystemTts): implement callback, lookup, status, and validation from 13.60
+27384	gurtgg	2026-11-26	2026-12-03T10:06	feat(libSceContentListController): implement 13.60 USB content list, shuffle, and audio metadata exports
+27410	ynkmyz233	2026-11-26	2026-12-06T20:24	feat(libSceIcu): implement converter alias table queries
+27413	Zedas030	2026-11-26	2026-12-03T08:39	docs(user): add German translations of the user docs
+27422	zaryabzip	2026-11-26	2026-12-03T19:48	feat(parsers): declare the 13.42 GIF and JPEG exports nothing binds
+27430	SwayLE3	2026-11-26	2026-12-06T20:24	feat(libSceLibreSsl): implement X509_check_issued
+27437	DerKarussellbremser	2026-11-26	2026-12-06T20:24	fix(agc): import uneven planes of a native multisample D32S8 target without HTILE
+27447	HenriksApsitis	2026-11-26	2026-12-03T14:00	fix(libSceRtc): use the host UTC offset directly
+27451	DerKarussellbremser	2026-11-26	2026-12-06T20:24	fix(agc): read a sparse buffer piece the guest decommitted as zeros
+27471	mcarkade	2026-11-26	2026-12-06T20:24	docs(trace): preserve multi-arm syntax in Markdown tables
+27502	fishingpvalues	2026-11-26	2026-12-06T20:24	feat(libSceLibreSsl): implement the EC private key accessors
+27504	fishingpvalues	2026-11-26	2026-12-06T20:24	feat(libSceLibreSsl): implement SSL_set_session and SSL_SESSION_free
+27505	JJenkx	2026-11-26	2026-12-03T12:36	fix(libc): report incomplete purge pushback restoration
+27512	NobleBrains	2026-11-26	2026-12-06T20:24	fix(libc): copy JumpBuffer mask state through guest helpers
+27517	fishingpvalues	2026-11-26	2026-12-06T20:24	feat(libSceLibreSsl): implement PEM_write_bio_X509
+27518	fishingpvalues	2026-11-26	2026-12-06T20:24	feat(libSceLibreSsl): implement SSL_CTX_load_verify_mem
+27521	fishingpvalues	2026-11-26	2026-12-06T20:24	feat(libSceLibreSsl3): implement d2i_X509_bio
+27526	fishingpvalues	2026-11-26	2026-12-06T20:24	feat(libSceLibreSsl): implement i2d_X509_PUBKEY
+27536	sschandra2006	2026-11-26	2026-12-06T20:24	feat(libSceLibcInternal): implement _Wcsftime
+27537	JJenkx	2026-11-26	2026-12-06T20:24	fix(libc): preserve pushed-back input across stream status operations
+27539	kiansaeidnia	2026-11-26	2026-12-06T20:24	fix(libkernel): record O_NONBLOCK on Windows null-device standard descriptors
+27540	kiansaeidnia	2026-11-26	2026-12-06T20:24	feat(libc): implement libc++ promise<void>, future<void> and future_error
+27547	nexus1692	2026-11-26	2026-12-06T20:24	test(build): pin the MinGW DWARF unwind tables for sysv_abi frames
+27556	Ducengarth	2026-11-26	2026-12-06T20:24	feat(libSceLibreSsl3): implement SSL_is_quic and SSL_set_quic_transport_params
+27561	heditrigui	2026-11-26	2026-12-05T07:11	feat(libSceFreeTypeOt): forward FT_Get_PFR_Advance, FT_Get_PFR_Kerning and FT_Get_PFR_Metrics on Windows
+27563	lgqdaxia	2026-11-26	2026-12-06T20:24	fix(libkernel): allow nested unbacked reservations at Windows game startup
+27566	gnavarro24	2026-11-26	2026-12-06T20:24	feat(libc): implement ftok
+27568	gnavarro24	2026-11-26	2026-12-06T20:24	feat(libc): implement fmtcheck
+27569	gnavarro24	2026-11-26	2026-12-06T20:24	feat(libc): implement confstr
+27578	kiansaeidnia	2026-11-26	2026-12-06T20:24	feat(libc): add libc++ string __grow_by, copy assignment and operator+
+27581	kiansaeidnia	2026-11-26	2026-12-06T20:24	feat(libc): implement libc++ filesystem::__absolute
+27582	kiansaeidnia	2026-11-26	2026-12-06T20:25	feat(libc): implement libc++ ios_base::failure and iostream_category
+27585	sschandra2006	2026-11-26	2026-12-03T12:33	feat(libSceOpusSilkEnc): implement sceOpusSilkEncCancel
+27598	u-instinct11	2026-11-26	2026-12-04T02:47	docs(progress): show how to regenerate a window of history
+27611	JJenkx	2026-11-26	2026-12-06T20:25	fix(http2): reserve completion storage and preserve async lifecycle
+27617	Ducengarth	2026-11-26	2026-12-06T20:25	fix(tools): verify the pull request pages after the pr_overlap scan
+27619	kiansaeidnia	2026-11-26	2026-12-06T20:25	fix(libc): start the Windows initial thread with FreeBSD's x87 control word
+27623	Ducengarth	2026-11-26	2026-12-06T15:51	fix(libSceXml): keep retired generation headers so stale node ids never read freed memory
+27628	SanneA	2026-11-26	2026-12-06T20:25	50 commit to contribute
+27632	AasishDairelSahayaGrinspan	2026-11-26	2026-12-06T20:25	fix(libSceNpCommon): halt on an uninitialized semaphore instead of throwing
+27635	nikmparis217-ux	2026-11-26	2026-12-06T20:25	fix(agc): lower the GCN packets GNM rewrites in buffers a PS4 command buffer calls or chains to
+27636	AasishDairelSahayaGrinspan	2026-11-26	2026-12-06T20:25	fix(libSceNgs2.native): publish PS4 voice state flags for paused and starved samplers
+27637	zaidwhy	2026-11-26	2026-12-06T20:25	fix(libSceLibreSsl3): run d2i_X509_CRL's post-decode step
+27638	JJenkx	2026-11-26	2026-12-06T20:25	fix(http2): copy async options and uploads through the checked guest reader
+27639	karahanjustin	2026-11-26	2026-12-06T20:25	fix(build): hide the bundled FFmpeg archives' symbols on macOS
+27646	kripotker	2026-11-26	2026-12-06T20:25	fix(libc): port ctanh, ctan and the double inverse trigonometric functions from FreeBSD 11.4
+27648	Felipebmaitan	2026-11-26	2026-12-06T20:25	fix(agc): pair transparent-black table samplers with image numeric types
+27650	JJenkx	2026-11-26	2026-12-05T14:28	fix(libc): resynchronize glibc's cached offset when fpurge resumes input
+27651	Ynryo	2026-11-26	2026-12-06T20:25	docs(build): document frame_replay_sweep
+27653	Ynryo	2026-11-26	2026-12-06T20:25	feat(libSceIcu): implement ucal calendar and timezone exports
+27655	Ynryo	2026-11-26	2026-12-06T20:25	feat(libSceIcu): implement uldn locale display name exports
+27656	Ynryo	2026-11-26	2026-12-06T20:25	feat(libSceIcu): implement uidna UTS46 exports
+27657	Ynryo	2026-11-26	2026-12-06T20:25	feat(libSceIcu): implement uplrules open, close and getKeywords
+27658	Ynryo	2026-11-26	2026-12-06T20:25	feat(libSceIcu): implement unumf number formatter exports
+27659	Ynryo	2026-11-26	2026-12-06T20:25	feat(libSceIcu): implement udtitvfmt and ufmtval_getString exports
+27664	gurtgg	2026-11-26	2026-12-06T20:25	fix(libkernel): return EFAULT and preserve errno on unreadable PthreadSem pointers
+27668	lgqdaxia	2026-11-26	2026-12-06T20:25	fix(relinker): preserve FS/GS accesses during Windows red-zone conversion
+27670	JJenkx	2026-11-26	2026-12-06T20:25	feat(agc): sample unnormalized anisotropic samplers through scaled coordinates
+27672	DerKarussellbremser	2026-11-26	2026-12-06T20:25	fix(agc): raise a color-only single-sample scan with MSAA_ENABLE to the target's samples
+27678	nedara312-art	2026-11-26	2026-12-03T21:24	test(relinker): cover MOVBE red-zone memory operands
+27688	Ducengarth	2026-11-27	2026-12-06T20:25	perf(agc): rebase cached address-based draw templates onto the current address space
+27690	mcarkade	2026-11-27	2026-12-06T20:25	fix(ci): include both paths for renamed test inputs
+27695	AasishDairelSahayaGrinspan	2026-11-27	2026-12-06T20:25	fix(libc): handle fwrite size*count overflow without throwing
+27698	frankea	2026-11-27	2026-12-06T20:25	feat(agc): draw color-writing draws over a depth target with fewer samples at the rasterizer's samples
+27712	angrysandhill	2026-11-27	2026-12-06T20:25	fix(shader): round an f64 output modifier overflow in the FLOAT_MODE round mode
+27726	sschandra2006	2026-11-27	2026-12-03T09:57	feat(libScePatchCheckerClient): implement scePatchCheckerInitialize lifecycle tracking
+27727	sschandra2006	2026-11-27	2026-12-03T09:57	feat(libSceFlexContent): implement sceFlexContentInitialize lifecycle tracking
+27729	sschandra2006	2026-11-27	2026-12-03T09:57	feat(libSceTtsEngine): implement sceTtsEngineInitialize lifecycle tracking
+27730	sschandra2006	2026-11-27	2026-12-05T11:08	feat(libSceVideoRecording): answer sceVideoRecordingSetInfo without throwing
+27731	sschandra2006	2026-11-27	2026-12-03T09:57	feat(libSceRazorCpu_debug): return uninitialized error from capture exports
+27732	sschandra2006	2026-11-27	2026-12-03T09:57	feat(libSceTextToSpeech): answer init without a text-to-speech server
+27744	snoozedDev	2026-11-27	2026-12-06T20:25	fix(shader): declare no 16-bit float mode where it loses the driver's f32 denormal flush
+27748	bipinkrish	2026-11-27	2026-12-03T13:58	fix(libScePngDec): check the pixel stream checksum before writing the last row
+27750	edubox	2026-11-27	2026-12-06T20:25	feat(libSceMetadataReaderWriter): implement the field count, parser interface copy and value assignment
+27751	edubox	2026-11-27	2026-12-06T19:54	feat(prx): answer the forwarding InetStat and USB map aliases
+27760	bipinkrish	2026-11-27	2026-12-05T11:07	fix(libSceVideoOut): assign waiting controllers when a player disconnects
+27765	MarrasFederico	2026-11-27	2026-12-06T16:42	feat(libSceLibreSsl3): decode subjectAltName and issuerAltName in X509V3_EXT_d2i
+27770	MarrasFederico	2026-11-27	2026-12-03T12:29	feat(libSceLibreSsl3): decode authorityInfoAccess and subjectInfoAccess in X509V3_EXT_d2i
+27773	snoozedDev	2026-11-27	2026-12-06T20:25	fix(shader): clear inactive lanes in the mask outputs of carry, v_mad_*64 and v_div_scale instructions, as RDNA2 does
+27775	malekaifa	2026-11-27	2026-12-06T20:25	fix(agc): flush pending writes before copying root command buffers
+27779	lgqdaxia	2026-11-27	2026-12-06T20:25	fix(shader): preserve adjusted sampler table reads during Windows loading
+27782	fishingpvalues	2026-11-27	2026-12-06T20:25	feat(shader): decode and translate the remaining gfx1013 instruction forms
+27783	gurtgg	2026-11-27	2026-12-03T08:39	fix(libc): read MSGVERB from guest environment in fmtmsg
+27786	gurtgg	2026-11-27	2026-12-03T08:39	fix(libc): avoid 2^31 recurrence loop in jn for INT_MIN order
+27797	edubox	2026-11-27	2026-12-06T19:28	feat(libSceFsInternalForVsh): map the scheduler result to a priority and a slot
+27801	Jazeupoi	2026-11-27	2026-12-06T20:25	fix(libkernel): hold sceKernelRaiseException on a thread that blocks the signal
+27807	MauriceSirius	2026-11-27	2026-12-06T20:25	fix(agc): decode DrawIndexIndirect modifier bit-1 fields
+27808	Ling-Mo-han	2026-11-27	2026-12-03T21:02	feat(agc): let APS5_PM4_RING_WORDS set how many command words a dump keeps
+27809	MauriceSirius	2026-11-27	2026-12-06T20:25	fix(relinker): bind unnamed local STT_TLS relocations in executables and share OwnTlsSymbol
+27811	snoozedDev	2026-11-27	2026-12-06T20:25	fix(shader): inline read_bda_span on NVIDIA in wave64 modules that hold two lanes per invocation
+27812	DerKarussellbremser	2026-11-27	2026-12-06T20:25	perf(shader): read a read-only buffer's base misalignment at run time
+27813	cmsierrave-coder	2026-11-27	2026-12-06T20:25	fix(libkernel): copy sceKernelGetModuleInfoForUnwind output through guest helpers
+27814	notaxeltv	2026-11-27	2026-12-06T20:25	feat(libSceNpCppWebApi): export IntrusivePtr<FilterProfanityResponse>::operator bool
+27815	gnavarro24	2026-11-27	2026-12-06T20:25	feat(libc): implement the stringlist functions
+27818	gnavarro24	2026-11-27	2026-12-06T20:25	feat(libSceLibcInternal): implement eui64_aton and eui64_ntoa
+27819	gnavarro24	2026-11-27	2026-12-06T20:25	feat(libSceLibcInternal): implement the inet_net and inet_nsap conversions
+27822	gnavarro24	2026-11-27	2026-12-06T20:25	feat(libSceLibcInternal): implement the IPv6 option ancillary-data functions
+27823	gnavarro24	2026-11-27	2026-12-06T20:25	feat(libc): implement radixsort and sradixsort
+27824	gnavarro24	2026-11-27	2026-12-06T20:25	feat(libSceLibcInternal): implement the IPv6 routing-header functions
+27825	MauriceSirius	2026-11-27	2026-12-06T20:25	feat(relinker): extend --trace-imports to weak and non-PLT function imports
+27833	JJenkx	2026-11-27	2026-12-06T20:25	fix(agc): order transfer writes before staging buffer reuse
+27835	RavenCurseBurg	2026-11-27	2026-12-06T20:25	perf(tools): reuse host link checks for matching commands
+27836	RavenCurseBurg	2026-11-27	2026-12-03T09:24	fix(input-mapper): preserve composition keystrokes in the picker
+27837	RavenCurseBurg	2026-11-27	2026-12-03T19:14	feat(input-mapper): capture dedicated editing keys
+27838	RavenCurseBurg	2026-11-27	2026-12-03T19:14	feat(input-mapper): complete the Simplified Chinese interface and diagnostics
+27844	RavenCurseBurg	2026-11-27	2026-12-06T20:25	fix(tools): preserve configure seed bytes on redirected stdout
+27847	MauriceSirius	2026-11-27	2026-12-06T20:25	fix(shader): preserve target robustness and synchronization options in serialized requests
+27848	MauriceSirius	2026-11-27	2026-12-06T20:25	feat(relinker): bind Windows executable named imports inside the PT_TLS initialization image
+27851	RavenCurseBurg	2026-11-27	2026-12-06T20:26	fix(tools): recognize sys/stat.h in the public header package
+27852	RavenCurseBurg	2026-11-27	2026-12-06T20:26	test(tools): split slow pull request overlap checks
+27859	GiannisG1	2026-11-27	2026-12-06T20:26	fix(shader): compute v_rcp_f64, v_rsq_f64 and v_sqrt_f64 of denormal operands on scaled values
+27864	DeSunShine	2026-11-27	2026-12-06T20:26	feat(libc): load a host library named by APS5_PRELOAD before the title's entry
+27865	MauriceSirius	2026-11-27	2026-12-06T20:26	feat(relinker): model FS-segment TLS operands in unused-import reachability
+27866	MauriceSirius	2026-11-27	2026-12-06T20:26	feat(relinker): bind module-qualified guest imports with two-level Mach-O ordinals on macOS
+27870	JayanshJ	2026-11-27	2026-12-06T20:26	fix(libSceAgcDriver): keep the Vulkan drivers loaded between device opens
+27872	DerKarussellbremser	2026-11-27	2026-12-06T20:26	perf(agc): build the compute pipelines of queue 0's dispatches ahead
+27885	nexus1692	2026-11-27	2026-12-06T20:26	feat(libSceLibcInternal): implement the wchar_t num_get pointer do_get
+27900	MarrasFederico	2026-11-27	2026-12-03T15:12	feat(libSceLibreSsl3): decode cRLDistributionPoints and freshestCRL in X509V3_EXT_d2i
+27901	MarrasFederico	2026-11-27	2026-12-06T20:26	feat(libSceLibreSsl3): decode certificateIssuer CRL entries and match them by issuer
+27906	Ducengarth	2026-11-27	2026-12-06T20:26	fix(libkernel): map app0.zar files with execute access on Windows
+27915	angrysandhill	2026-11-27	2026-12-06T20:26	fix(shader): give infinity when an output modifier overflows v_rcp_f32, v_rcp_iflag_f32 or v_exp_f32
+27921	gurtgg	2026-11-27	2026-12-03T16:18	fix(libSceAgc): probe guest packet pointers in branch target patchers
+27922	gurtgg	2026-11-27	2026-12-03T08:34	fix(libkernel): pause before retrying in MutexOperations::SpinAcquire
+27927	gurtgg	2026-11-27	2026-12-05T12:20	fix(libc): resolve verbatim Windows paths in versioned _Stat
+27929	gurtgg	2026-11-27	2026-12-03T09:18	fix(libSceVideodec): validate output buffers before decoding and lock decoder state
+27930	gurtgg	2026-11-27	2026-12-04T16:14	fix(libSceXml): validate guest handles and roll back failed NodeList allocations
+27931	gurtgg	2026-11-27	2026-12-03T08:34	fix(libkernel): handle oversized JIT lengths as ENOMEM and pre-check writable outputs
+27933	Cai-piroska	2026-11-27	2026-12-06T20:26	fix(libc): retry a failed host thread-local slot allocation
+27937	kleinergoo7	2026-11-27	2026-12-06T20:26	feat(libs): general system-library fixes from PS4 title bring-up
+27938	JJenkx	2026-11-27	2026-12-05T12:09	fix(libSceNKWebKit): validate guest pointers in CrossThreadTaskHandler exports
+27947	Meh7an	2026-11-27	2026-12-06T20:26	fix(shader): keep adjusted table S# reads planning-only
+27958	JJenkx	2026-11-27	2026-12-05T12:15	fix(libSceNKWebKit): validate guest pointers in CrossOriginPreflightResultCache exports
+27966	lgqdaxia	2026-11-27	2026-12-06T20:26	fix(agc): support 4_4_4_4 component orders during PPSA38500 loading
+27972	Jirka135	2026-11-27	2026-12-05T12:59	test(shader): pin the f16 output modifier against the FP16_OVFL clamp as measured on gfx1151
+27973	JJenkx	2026-11-27	2026-12-06T10:27	fix(libSceNKWebKit): validate guest pointers in ResourceRequestBase exports
+27979	chitters2004	2026-11-28	2026-12-06T20:26	fix(agc): make pooled depth-only recording safe to execute, retain and fail
+27980	JustDownTV	2026-11-28	2026-12-06T20:26	fix(relinker): reject Linux RELATIVE addends outside the ELF image
+27983	Vemast	2026-11-28	2026-12-04T15:33	fix(libSceFreeTypeOt): validate guest pointers in Raccess functions
+27984	17bryen	2026-11-28	2026-12-06T20:26	perf(agc): read a capture's own queued labels from their known values instead of waiting for the GPU
+27985	kiansaeidnia	2026-11-28	2026-12-06T20:26	fix(libkernel): make cond relock and pthread_once waits alertable on Windows
+27995	sammybourke42666-debug	2026-11-28	2026-12-06T20:26	feat(libcairo): implement cairo_pattern_reference
+28001	muhmuhkuh	2026-11-28	2026-12-06T20:26	fix(agc): build the store-pages compute variant before taking the GPU mutex
+28006	Ducengarth	2026-11-28	2026-12-06T20:26	fix(libkernel): map file pages past the end of the file on Windows
+28012	JJenkx	2026-11-28	2026-12-05T08:10	fix(libwebrtc): validate guest pointers in RtpPacketReceived exports
+28013	Ducengarth	2026-11-28	2026-12-06T20:26	fix(libkernel): deliver past-end file faults as SIGSEGV on Linux
+28016	JJenkx	2026-11-28	2026-12-04T13:43	fix(libSceLibreSsl): validate guest pointers in CMAC exports
+28019	JJenkx	2026-11-28	2026-12-06T20:26	fix(libSceFreeType): validate guest pointers in Glyph exports
+28030	JJenkx	2026-11-28	2026-12-03T09:05	fix(libc): validate directory handles and guest pointers in Directory exports
+28043	fabv12610	2026-11-28	2026-12-06T20:26	fix(libkernel): capture the configured guest firmware version
+28044	B-Howell	2026-11-28	2026-12-06T10:28	fix(libScePad): buffer injected pad changes between scePadRead calls
+28045	Plyxen	2026-11-28	2026-12-06T20:26	fix(libc): scan /proc/self/maps without a new descriptor or allocation
+28051	akkadbakkad89	2026-11-28	2026-12-06T20:26	feat(libkernel): record semaphore operations in a memory ring dumped on fatal paths
+28056	milescoviello	2026-11-28	2026-12-06T17:53	fix(libSceAjm.native): read a job's input and write its outputs with one checked copy each
+28059	KainanP	2026-11-28	2026-12-06T20:26	fix(agc): accept DISABLE_CUBE_WRAP samplers without VK_EXT_non_seamless_cube_map
+28060	kevinfavv	2026-11-28	2026-12-06T20:26	test(agc): leave the host GPU driver's own allocations out of the draw allocation census on macOS
+28069	Capex11	2026-11-28	2026-12-03T07:03	feat(libc): implement remaining strptime specifiers
+28070	lgqdaxia	2026-11-28	2026-12-06T20:26	fix(shader): cull rect-list patches with NaN positions during PPSA38500 loading
+28071	kripotker	2026-11-28	2026-12-06T20:26	fix(libc): port ccosh, csinh, cexp, ccos and csin from FreeBSD 11.4
+28072	kripotker	2026-11-28	2026-12-05T12:20	fix(libc): grow the hsearch table and ignore hcreate's size, as FreeBSD 11.4 does
+28077	DerKarussellbremser	2026-11-28	2026-12-06T20:26	perf(agc): bind a read-only buffer only as far as its constant-offset scalar loads reach
+28090	gurtgg	2026-11-28	2026-12-06T20:26	feat(agc): support dynamic texture numeric-class pairing for border sampler table entries
+28095	gurtgg	2026-11-28	2026-12-06T20:26	fix(agc): avoid blocking InvocationFor under APS5_ASYNC_DRAW_COMPILE
+28098	u-instinct11	2026-11-28	2026-12-06T20:26	fix(tools): fetch pull request heads with the partial clone filter
+28102	brajankw	2026-11-28	2026-12-06T20:26	fix(shader): give equivalent specialized modules one identity
+28114	JJenkx	2026-11-28	2026-12-06T20:26	fix(agc): record draw committer timings in the frame timing log
+28118	brajankw	2026-11-28	2026-12-06T20:26	fix(agc): render 1_5_5_5 targets under every swap and keep DCC variants apart by key bytes
+28119	B-Howell	2026-11-28	2026-12-06T20:26	fix(agc): keep storage-image stores to non-resident pages invisible
+28125	alexander-src	2026-11-28	2026-12-06T20:26	perf(codegen): stream AMD64-only scan and dispatch matcher on opcode
+28127	Ducengarth	2026-11-28	2026-12-04T14:53	fix(tools): list each cross-trial replay issue once in offline reports
+28132	faycalbaklouti	2026-11-28	2026-12-06T20:26	fix(shader): plan a table S# whose dword 3 carries _a adjust values
+28133	MarrasFederico	2026-11-28	2026-12-03T07:04	feat(libSceLibreSsl3): decode certificatePolicies in X509V3_EXT_d2i
+28140	Ducengarth	2026-11-28	2026-12-06T20:26	feat: trace the silent fallbacks of APR, equeue, direct memory and AudioOut
+28142	yuriy1337	2026-11-28	2026-12-06T20:26	feat(agc): emulate barycentrics of mesh draws run as compute in the readback vertex shader
+28150	AlexOnGidhup	2026-11-28	2026-12-06T20:26	fix(agc): skip empty indirect draws of programs read on the CPU by memory state
+28161	v7lthronyx1	2026-11-28	2026-12-06T20:26	fix(relinker): resolve constant syscall numbers across prefixed gap stubs
+28162	Nawid3333	2026-11-28	2026-12-06T19:53	fix(tools): name the runtime libraries a library oracle module cannot load
+28164	olegon85	2026-11-28	2026-12-06T20:26	fix(relinker): map guest page 0 under a fixed base with --linux-page-zero-alias
+28166	Meh7an	2026-11-28	2026-12-06T20:26	fix(agc): keep registered-range queries from pinning guest ranges
+28169	Ducengarth	2026-11-28	2026-12-06T20:26	fix(agc): stamp an image's GPU write after collecting the guest writes before it
+28171	matiasblancor	2026-11-28	2026-12-05T23:56	fix(libc): stop file_position closing a pipe handle behind the CRT
+28172	JJenkx	2026-11-29	2026-12-06T20:26	fix(libkernel): back only GPU-visible flexible memory with a memfd on Linux
+28175	cmsierrave-coder	2026-11-29	2026-12-06T20:26	feat(libkernel): execute AIO requests asynchronously
+28176	cmsierrave-coder	2026-11-29	2026-12-06T20:26	fix(agc): load single extra mips from their backing images
+28178	kiansaeidnia	2026-11-29	2026-12-06T20:27	feat(relinker): bind a Windows executable's imported DTPMOD64/DTPOFF64 to the guest TLS export
+28182	relativespace2K	2026-11-29	2026-12-06T20:27	ci: compile the changed library sources on Linux for pull requests
+28186	gurtgg	2026-11-29	2026-12-06T20:27	perf(agc): look up guest allocations directly in RegisteredReadableCovers and RegisteredReadableEnd
+28187	gurtgg	2026-11-29	2026-12-06T20:27	perf(agc): cache exhausted over-budget reclaim within image-table resolution
+28192	lgqdaxia	2026-11-29	2026-12-06T20:27	fix(agc): decode GFX10 single-component DCC clears in PPSA38500 loading
+28193	GabbeHags	2026-11-29	2026-12-06T20:27	feat(agc): bytes moved between guest memory and the GPU in the summary line
+28195	DerKarussellbremser	2026-11-29	2026-12-06T20:27	fix(agc): upload a resident heap mirror's changed blocks in waves
+28197	lgqdaxia	2026-11-29	2026-12-06T20:27	fix(agc): blend RGBA4 targets during PPSA38500 loading on Windows
+28198	lgqdaxia	2026-11-29	2026-12-06T20:27	fix(agc): select the alpha clear value for single-channel Vulkan storage images
+28209	kteal	2026-11-29	2026-12-06T20:27	fix(agc): clamp biased raster depth to matching viewport bounds
+28211	Akshay82480sharma	2026-11-29	2026-12-06T20:27	fix(tools): retry gh CLI calls on Windows wsarecv disconnects
+28214	ashwin280802	2026-11-29	2026-12-06T20:27	fix(agc): reuse the batch's upload scratch for heap mirror publishes
+28216	sandivd	2026-11-29	2026-12-06T20:27	feat(shader): translate s_scratch_load from the wave-uniform scalar base
+28220	EEkebin	2026-11-29	2026-12-06T20:27	perf(agc): prebuild missing compute pipelines on dispatch cache hits
+28223	alexander-src	2026-11-29	2026-12-03T06:50	perf(codegen): use consteval lookup tables and single-pass decode in X64InstructionDecoder
+28225	doenermitzwiebeln-ship-it	2026-11-29	2026-12-06T20:27	Fix access app0 wok
+28228	EEkebin	2026-11-29	2026-12-06T20:27	perf(shader): reuse compute pipelines across sampled component changes
+28229	Meh7an	2026-11-29	2026-12-06T20:27	fix(agc): put back depth and stencil of quad-masked pixels
+28234	EEkebin	2026-11-29	2026-12-06T20:27	fix(agc): let periodic cache saves drain speculative compute work
+28237	GabbeHags	2026-11-29	2026-12-06T20:27	feat(agc): submissions by cause and waits for GPU writes in the summary line
+28238	Mhamednoui	2026-11-29	2026-12-06T20:27	fix(agc): keep the rewatch proof of pages that stay in the write watch
+28240	Meh7an	2026-11-29	2026-12-06T20:27	perf(agc): allocate sampled textures from their base level
+28242	notaxeltv	2026-11-29	2026-12-06T20:27	fix(shader): accept scalar ReadLane as table key on helper-free stages
+28249	GabbeHags	2026-11-29	2026-12-06T20:27	feat(agc): process and thread CPU time per present in the summary line
+28250	notaxeltv	2026-11-29	2026-12-06T20:27	fix(agc): assemble line-strip inputs into geometry programs
+28252	Meh7an	2026-11-29	2026-12-06T20:27	perf(agc): queue first-visit pipeline library builds from the worker
+28253	Ducengarth	2026-11-29	2026-12-06T20:27	fix(libkernel): check scePthreadCreate's thread and attribute pointers before creating the thread
+28255	notaxeltv	2026-11-29	2026-12-06T20:27	fix(libkernel): keep thread stacks registered through dtors
+28259	beardsciences	2026-11-29	2026-12-06T20:40	fix(libSceAvPlayer): send the looping-back warning when a non-looping source ends
+28262	notaxeltv	2026-11-29	2026-12-06T20:40	fix(shader): size line-strip mesh inputs like AGC assembly
+28263	NobleBrains	2026-11-29	2026-12-03T08:26	fix(libcairo): guard FontPipeline guest write checks with HostWrite
+28264	notaxeltv	2026-11-29	2026-12-06T20:27	fix(agc): watch AMM mapper-window pages on Windows
+28266	Ducengarth	2026-11-29	2026-12-04T12:24	test(libSceSysmodule): link the test runtime's libc.prx to the loaded libc instead of copying it
+28268	italianproject423	2026-11-29	2026-12-06T20:27	fix(agc): preserve storage snapshots on unwatched surfaces
+28276	kiansaeidnia	2026-11-29	2026-12-06T20:27	fix(relinker): scan past data in the code segment under --frame-red-zone
+28277	kiansaeidnia	2026-11-29	2026-12-06T20:27	feat(relinker): route SDK link, symlink, readlink and pathconf stubs to libkernel_sys
+28279	Remi-Bon	2026-11-29	2026-12-06T20:27	feat(shader): share split callee parts across callers that differ outside the callee's registers
+28280	Remi-Bon	2026-11-29	2026-12-06T20:27	perf(shader): cache the split callee analysis across rebuilds of a call table
+28284	ibrahimmaq14	2026-11-29	2026-12-06T20:27	fix(libc): honor strtod flush-to-zero with DAZ enabled
+28289	Remi-Bon	2026-11-29	2026-12-06T20:27	perf(agc): skip a split table call dispatch while its part pipelines build in the background
+28290	chitters2004	2026-11-29	2026-12-06T20:27	fix(agc): keep a submitted batch owned until a wait proves it complete
+28291	chitters2004	2026-11-29	2026-12-06T20:27	fix(agc): own a storage texture view before its cache entry can fail
+28292	chitters2004	2026-11-29	2026-12-06T20:27	fix(agc): seed fresh D32 Z64 depth surfaces from guest memory
+28293	chitters2004	2026-11-29	2026-12-06T20:27	fix(agc): keep retired host imports alive until no batch reads them
+28295	zeezey	2026-11-29	2026-12-06T20:27	fix(shader): read bound compute buffer fields at run time
+28296	zeezey	2026-11-29	2026-12-06T20:27	feat(shader): name the values that differ between a program's compute pipelines
+28299	kiansaeidnia	2026-11-29	2026-12-06T20:27	fix(libkernel): run sceKernelRaiseException handlers on Linux only in guest code or a libkernel wait
+28300	Herolias	2026-11-29	2026-12-06T20:27	fix(libkernel): place a fixed reservation at any page-aligned address whatever its alignment
+28301	kallmek3nny	2026-11-29	2026-12-06T20:27	fix(libkernel): copy the named direct and system flexible map slots through guest copies
+28304	GabbeHags	2026-11-29	2026-12-06T20:27	fix(libc): store Windows read traps before a section remap or host import
+28311	zeezey	2026-11-29	2026-12-06T20:40	fix(agc): render DCC-compressed 4_4_4_4 unorm color targets
+28312	paulk161	2026-11-29	2026-12-06T20:27	feat(libSceLibcInternal): implement std::numpunct<char> constructors and deleting destructor
+28314	paulk161	2026-11-30	2026-12-06T19:08	feat(xml): implement DOM Node traversal and mutation methods
+28316	peacocksir	2026-11-30	2026-12-06T20:27	fix(shader): order flat accesses routed to LDS with the wave LDS barrier
+28319	milescoviello	2026-11-30	2026-12-06T20:41	fix(agc): count read-trapped guest pages as accessible on Linux
+28321	olegon85	2026-11-30	2026-12-06T20:40	feat(agc): pair sampler-table border samplers with their image numeric class
+28322	jtech333	2026-11-30	2026-12-06T20:28	feat(libSceNet): implement sceNetResolverConnect*
+28323	cmsierrave-coder	2026-11-30	2026-12-06T20:28	fix(libkernel): preserve Linux write watch on equivalent fixed remaps
+28324	DannyOppenheimer	2026-11-30	2026-12-06T20:28	fix(shader): honor explicit LOD on 3D samples of 1D textures
+28325	DannyOppenheimer	2026-11-30	2026-12-06T20:28	fix(shader): allow 3D mip loads through 1D textures
+28330	Zyylon	2026-11-30	2026-12-06T20:28	fix(libSceNet): open HostWrite and preserve errno in sceNetSyncSignal and sceNetSyncWait
+28332	oneandonlydean	2026-11-30	2026-12-06T20:28	perf(shader): scale the image-table key scan bound with the column
+28333	malekaifa	2026-11-30	2026-12-06T20:28	perf(agc): skip address shadow publishes for gaps and pending storage units
+28335	arcwiser	2026-11-30	2026-12-06T20:28	fix(libSceAjm.native): read WVorbis setup parameter safely
+28336	aarushvan	2026-11-30	2026-12-06T20:28	fix(libSceFreeTypeOt): reject numeric fields beyond stream frames
+28348	Zyylon	2026-11-30	2026-12-06T19:32	fix(libSceLibreSsl3): open HostWrite and guard errno in SSL_CTX chain cert helpers
+28350	zeezey	2026-11-30	2026-12-06T20:28	fix(agc): keep DCC keys in the merge descriptor of a color target
+28356	GalaxyGamingFR	2026-11-30	2026-12-05T11:38	fix(agc_test_split): skip the lines of a multi-line bracket comment\r
+28357	GalaxyGamingFR	2026-11-30	2026-12-04T14:50	fix(agc_test_split): keep # lines inside a multi-line command in fragments\r
+28369	Jazeupoi	2026-11-30	2026-12-06T20:28	fix(libkernel): keep errno across timed condition waits on macOS
+28372	17bryen	2026-11-30	2026-12-06T20:28	feat(shader): keep cached shaders whose final-step input is unchanged
+28376	malekaifa	2026-11-30	2026-12-06T20:28	[supersedes #24906] feat(shader): link table-call callees at run time
+28381	malekaifa	2026-11-30	2026-12-06T20:28	perf(agc): wait for guest registry quiet after idle-store handoff
+28384	17bryen	2026-11-30	2026-12-06T20:28	feat(shader): keep cached shaders across shader cache format bumps
+28385	JJenkx	2026-11-30	2026-12-06T20:28	test(agc): check the draw core reservation on Windows
+28387	zeezey	2026-11-30	2026-12-06T20:28	feat(shader): name image modes and unfolded sizes in the variant trace
+28388	Remi-Bon	2026-11-30	2026-12-06T20:28	fix(agc): capture every descriptor set a split table call part declares
+28389	Remi-Bon	2026-11-30	2026-12-06T20:28	fix(agc): take the pipeline cache snapshot lock only on the Intel Windows driver
+28390	zeezey	2026-11-30	2026-12-06T20:28	feat(shader): opt-in run-time dword 3 for formatted compute buffers
+28391	zeezey	2026-11-30	2026-12-06T20:28	fix(agc): save the pipeline cache alongside pipeline creation after a bounded wait
+28394	SeyfullahGundogdu	2026-11-30	2026-12-06T20:28	perf(agc): wait on driver lock words with WaitOnAddress on Windows
+28396	muhmuhkuh	2026-11-30	2026-12-06T20:28	fix(agc): fold indirect mesh draws across Z layers past maxMeshWorkGroupCount[0]
+28400	Remi-Bon	2026-11-30	2026-12-06T20:28	feat(agc): accept rounded alpha-to-coverage with other quad offsets
+28401	markov12	2026-11-30	2026-12-03T23:12	test(relinker): deliver a fault through the MULX and ANDN spill sequences
+28403	muhmuhkuh	2026-11-30	2026-12-06T20:28	perf(shader): decode compact resource plans directly and drop IR storage
+28404	Joey-Magnus	2026-11-30	2026-12-06T20:28	fix(agc): add opt-in APS5_SPILL_ALL_HOST to survive an exhausted device heap
+28410	muhmuhkuh	2026-11-30	2026-12-06T20:28	perf(shader): share image table decode memo by image interface
+28411	atinseau	2026-11-30	2026-12-06T20:28	perf(agc): cut driver CPU work found profiling Black Ops II on macOS
+28414	muhmuhkuh	2026-11-30	2026-12-06T20:28	perf(shader): cache decoded image table columns across resolutions
+28417	cjt42554-crypto	2026-11-30	2026-12-06T20:28	fix(relinker): accept untyped guest exports for typed imports
+28421	Cai-piroska	2026-11-30	2026-12-06T20:28	fix(agc): wait for a queued compute pipeline with precise sleeps on Windows
+28422	GalaxyGamingFR	2026-11-30	2026-12-03T10:38	fix(shader): map GCN s_dcache_inv to RDNA S_DCACHE_INV
+28423	snrubrm	2026-11-30	2026-12-06T20:28	feat(libSceLibreSsl3): implement the HKDF EVP_PKEY method
+28425	aseel-707	2026-11-30	2026-12-06T20:28	feat(libSceIcu): implement UTrie2 exports and utrie2_swap
+28427	muhmuhkuh	2026-11-30	2026-12-06T20:28	perf(agc): use logged allocation changes in unwindowed refreshImports
+28433	mohammed78620	2026-11-30	2026-12-03T16:19	test(libSceNpEntitlementAccess): cover GetAddcontEntitlementInfoListIndividual
+28434	RafaelMendes1407	2026-11-30	2026-12-06T20:28	perf(libkernel): allow narrowing guest pthread affinity on Linux
+28435	RafaelMendes1407	2026-11-30	2026-12-04T19:28	perf(agc): check local writer buckets before broad ranges
+28445	markov12	2026-11-30	2026-12-06T20:28	test(relinker): register the red-zone execution test everywhere and name the macOS skip reason
+28446	DannyOppenheimer	2026-11-30	2026-12-06T20:28	fix(shader): implement f32 denormal modes 1 and 2 for gfx10.1 f32 mad/mac
+28448	DannyOppenheimer	2026-11-30	2026-12-06T20:28	feat(shader): support address-offset and alignment in 32-bit DS src2
+28449	GalaxyGamingFR	2026-11-30	2026-12-06T20:28	fix(libkernel): keep the child waitable for waitpid with WNOWAIT on Linux
+28451	Remi-Bon	2026-11-30	2026-12-06T20:28	fix(agc): class an image table entry by the format of the view it samples
+28453	markov12	2026-11-30	2026-12-06T20:28	test(relinker): run the red-zone execution harness through the Darwin signal context
+28468	zeezey	2026-11-30	2026-12-06T20:28	fix(agc): make a new storage image when the DCC keys at its key address change pipe alignment
+28469	17bryen	2026-11-30	2026-12-06T20:39	perf(shader): shrink image table reads (decode dst_sel once, one case for packed conversion modes, share identical mode switches)
+28470	17bryen	2026-11-30	2026-12-06T20:28	perf(agc): late-bind bindless heap entries and push title writes to them
+28476	17bryen	2026-11-30	2026-12-06T20:28	perf(agc): size the background compute compile limit from free host memory
+28480	DannyOppenheimer	2026-11-30	2026-12-06T20:28	fix(shader): wire s_dcache_discard cache invalidation and scalar glc/dlc coherence
+28482	milescoviello	2026-11-30	2026-12-06T20:28	test(agc): nest storage image publications in fast and striped map-time import gate holds
+28486	17bryen	2026-12-01	2026-12-06T20:28	perf(shader): one guard per direct 32-bit buffer atomic and store
+28487	17bryen	2026-12-01	2026-12-06T20:28	perf(agc): read mesh pipelines' sampled image tables through the bindless heap
+28488	17bryen	2026-12-01	2026-12-06T20:28	feat(agc): keep the pipeline journal across translator front-end changes and format bumps
+28490	zeezey	2026-12-01	2026-12-06T20:28	fix(shader): key a null descriptor on its own fields
+28491	krishsavaliya7	2026-12-01	2026-12-05T03:53	test(libSceRtc): add boundary, precedence, and null-pointer checks
+28492	lgqdaxia	2026-12-01	2026-12-06T20:29	fix(agc): preserve pipeline cache entries during concurrent Windows saves
+28496	DerKarussellbremser	2026-12-01	2026-12-06T20:29	fix(agc): claim multisampled memory in a draw recorded from its recipe
+28502	Plyxen	2026-12-01	2026-12-06T20:29	perf(tools): let pr_overlap --branch skip the heads it already has
+28514	bobczan	2026-12-01	2026-12-04T18:21	test(libSceLibreSsl): exercise the CMAC copies the guest pointer probes skipped
+28517	kirigayakazima	2026-12-01	2026-12-03T10:34	fix(relinker): require VEX.vvvv=1111 in permute and widen/broadcast decoders
+28519	xXPBSXx	2026-12-01	2026-12-06T20:29	fix(libSceAgc): write the debug markers as one SET_UCONFIG_REG packet with text length and colour
+28520	1PoPTRoN	2026-12-01	2026-12-06T20:29	fix(shader): validate shader cache and journal loads
+28521	Gag21	2026-12-01	2026-12-06T20:29	perf(agc): deduplicate recently kept objects per batch in Recorder::Keep
+28522	Gag21	2026-12-01	2026-12-06T20:29	perf(agc): enable EpochProofs and TargetStateMemo by default
+28523	Gag21	2026-12-01	2026-12-06T20:29	perf(agc): cache bound graphics descriptor sets, vertex and index buffers in CommandState
+28525	GODOSTROYER	2026-12-01	2026-12-06T20:29	fix(shader): give programs that write LDS only through flat accesses a wave LDS scope
+28527	hedibravofox	2026-12-01	2026-12-04T19:33	test(libSceIcu): keep the HELLO heap string alive in the hash test
+28535	Dr-Coconut	2026-12-01	2026-12-06T20:29	fix(libSceNet): fail a send on a never-connected stream socket with ENOTCONN, as libkernel's send does
+28536	mahmudintaginting2024	2026-12-01	2026-12-06T20:29	fix(tools): drop joined -o, --output, and --write-dependencies in check_compile
+28537	atinseau	2026-12-01	2026-12-06T20:29	fix(agc): retire a batch with query pools only after its fence signals
+28548	milescoviello	2026-12-01	2026-12-04T17:57	test(relinker): check libc's runtime CLZERO emulation on Windows
+28549	GODOSTROYER	2026-12-01	2026-12-06T20:29	chore(libSceIcu): name 154 placeholder exports
+28559	oneandonlydean	2026-12-01	2026-12-06T20:29	fix(agc): keep the driver's reads of known-zero guest pages out of Windows write-watch
+28560	lgqdaxia	2026-12-01	2026-12-06T20:29	fix(agc): avoid a false depth-sampling DCC warning during PPSA38500 loading on Windows
+28564	muhmuhkuh	2026-12-01	2026-12-06T20:29	fix(agc): support rect-list primitive inputs in geometry shaders
+28566	zeezey	2026-12-01	2026-12-06T20:29	fix(agc): sample a depth surface over an HTILE fill as its clear depth
+28568	GODOSTROYER	2026-12-01	2026-12-06T20:29	feat(libSceLibcInternal): implement locale and facet leftovers
+28569	GODOSTROYER	2026-12-01	2026-12-06T20:29	feat(libSceIcu): implement the Normalizer2Impl, Hangul and normalizer factory queries
+28571	GODOSTROYER	2026-12-01	2026-12-06T20:29	chore(libSceIcu): name 59 dllexport-emitted placeholder exports
+28575	GODOSTROYER	2026-12-01	2026-12-03T03:26	feat(libwebrtc): implement Network and AsyncPacketSocket teardown on a sigslot model
+28576	GODOSTROYER	2026-12-01	2026-12-06T20:29	feat(jsc): implement WTF text, atom string, stack trace and temporary file exports
+28577	GODOSTROYER	2026-12-01	2026-12-06T20:29	chore(libwebrtc): name 50 exports recovered from their NIDs
+28578	GODOSTROYER	2026-12-01	2026-12-06T20:29	feat(libwebrtc): implement eight exports made simple by their recovered names
+28579	GODOSTROYER	2026-12-01	2026-12-06T20:29	feat(libSceIcu): implement icu::Hashtable inline exports
+28580	JJenkx	2026-12-01	2026-12-03T23:21	test(agc): run the compare helpers read trap test on Windows
+28582	daviaaze	2026-12-01	2026-12-06T20:29	perf(shader): skip revalidation after unchanged descriptor compaction
+28583	daviaaze	2026-12-01	2026-12-06T20:29	perf(agc): limit writeback transfers to kept ranges
+28586	leskal	2026-12-01	2026-12-06T20:29	fix(agc): accept the PS4 copy VS render target index as a geometry gl_Layer
+28590	zeezey	2026-12-01	2026-12-06T20:29	fix(agc): count the samples of merging draws that kill under late tests
+28597	cmsierrave-coder	2026-12-01	2026-12-06T20:29	feat(libSceAudio3d): implement 3D object spatialization, mixing, and port flush
+28603	MertCtn	2026-12-02	2026-12-06T20:29	fix(libkernel): return ESRCH for cpuset_getid of a jail
+28605	leskal	2026-12-02	2026-12-06T20:29	feat(agc): draw PS4 thick 1D color targets as 3D volumes
+28610	lgqdaxia	2026-12-02	2026-12-06T20:29	perf(libc): avoid per-page placeholder queries during PPSA38500 startup
+28620	lgqdaxia	2026-12-02	2026-12-06T20:29	fix(agc): stop false texture eviction notices during PPSA38500 story rendering on Windows
+28622	muhmuhkuh	2026-12-02	2026-12-06T20:29	feat(agc): add offline shader precompile tool and request journal
+28624	muhmuhkuh	2026-12-02	2026-12-06T20:29	perf(agc): skip cold pipelines for empty GPU-side indirect dispatches
+28630	DannyOppenheimer	2026-12-02	2026-12-06T20:29	fix(shader): apply the v_mad_f32 and v_mac_f32 output modifier with f32 denormals kept
+28631	milescoviello	2026-12-02	2026-12-06T20:29	fix(agc): count mapped shader cache files in the registration preparation budget
+28638	muhmuhkuh	2026-12-02	2026-12-06T20:29	perf(shader): fold specialized selections, dedup SRT guards and emit branchless f32 NaN selects
+28640	u-instinct11	2026-12-02	2026-12-06T10:27	fix(tools): preserve replay sweep case labels in Markdown
+28646	bkoroglu1	2026-12-02	2026-12-06T20:29	fix(libSceVideoOut): reject an unwritable EOP flip token before reserving
+28647	uzairmalek001-glitch	2026-12-02	2026-12-06T20:29	feat(libc): record the guest call site of missing functions (#28497)
+28655	mihai1859	2026-12-02	2026-12-06T20:29	feat(libc): implement libc++ base streambuf transfers
+28657	mihai1859	2026-12-02	2026-12-06T20:29	feat(libc): expose libc++ base streambuf locale hook and RTTI
+28659	jassycliq	2026-12-02	2026-12-06T20:29	fix(agc): bind a moved dispatch's own shader data words and thread limit
+28660	olegon85	2026-12-02	2026-12-06T20:29	feat(libSceAgcDriver): bind indexed shader buffer descriptors
+28665	JJenkx	2026-12-02	2026-12-06T20:29	perf(agc): keep an unchanged native depth plane snapshot across a clear
+28667	oneandonlydean	2026-12-02	2026-12-06T20:29	fix(agc): end a native multisample depth surface when another target reuses its partly filled HTILE
+28668	leskal	2026-12-02	2026-12-06T20:29	fix(geometry): read GSVS ring offsets that a copy program keeps in VCC
+28669	lgqdaxia	2026-12-02	2026-12-06T20:29	fix(libSceSaveData.native): discard uncommitted writes during PPSA38500 story loading
+28671	jmarette	2026-12-02	2026-12-06T20:29	feat(relinker): lower XSAVEC and compacted XRSTOR under --to-rosetta
+28673	lgqdaxia	2026-12-02	2026-12-06T20:29	fix(agc): preserve bindless compute layouts during PPSA38500 loading on Windows
+28681	GabbeHags	2026-12-02	2026-12-06T20:29	perf(agc): test the occasional write flag before the trapped overlap scan at a label
+28687	jmarette	2026-12-02	2026-12-06T20:29	fix(libkernel): split EVFILT_VNODE notes into FreeBSD hints on macOS
+28692	oneandonlydean	2026-12-02	2026-12-06T20:30	feat(agc): print fault-time indirect dispatch words in the device-loss report
+28694	JJenkx	2026-12-03	2026-12-06T20:30	perf(agc): charge a resident MSAA target to the batch budget once
+28697	JJenkx	2026-12-03	2026-12-06T20:30	fix(libc): harden guest pointer validation in LibcxxLocaleFacet
+28699	JJenkx	2026-12-03	2026-12-04T17:43	fix(libSceLibcInternal): harden guest pointer validation in FacetReferences
+28702	milescoviello	2026-12-03	2026-12-06T20:30	feat(libkernel): hold long guest sleeps through host shader and pipeline builds
+28704	milescoviello	2026-12-03	2026-12-06T20:30	feat(agc): create the device with pageable device-local memory where offered
+28705	paulk161	2026-12-03	2026-12-06T20:30	fix(agc): split 64-bit ds inc/dec limit compares
+28709	cmsierrave-coder	2026-12-03	2026-12-06T20:30	feat(libc): implement the libc++ streambuf base destructor
+28710	cmsierrave-coder	2026-12-03	2026-12-06T20:30	feat(libc): implement the libc++ streambuf base constructor
+28714	yassine-ceo	2026-12-03	2026-12-03T08:12	feat(tools): reserve review-queue slots per area
+28716	lgqdaxia	2026-12-03	2026-12-06T20:30	fix(agc): release undrawn graphics plans while PPSA38500 loads on Windows
+28718	zaryabzip	2026-12-03	2026-12-03T07:48	feat(libSceSocialScreen): check SetMode, ConfigureSeparateMode and the ignore flag's arguments as firmware 13.42 does
+28726	Plyxen	2026-12-03	2026-12-06T20:30	fix(libc): accept watched guest pages in the GuestWritable probe
+28732	JJenkx	2026-12-03	2026-12-06T20:30	fix(libwebrtc): harden guest pointer validation in RtcpReceiverReport
+28738	JJenkx	2026-12-03	2026-12-06T20:30	fix(ci): select tests for CTest verdict-only edits
+28740	JJenkx	2026-12-03	2026-12-04T13:42	fix(libc): harden guest pointer and callback validation in ArraySupport
+28742	Plyxen	2026-12-03	2026-12-06T20:30	feat(libc): implement libc++ istream destructors
+28745	JJenkx	2026-12-03	2026-12-04T13:10	fix(libc): harden guest pointer validation in LibcxxWeakCount
+28750	ashwin280802	2026-12-03	2026-12-06T20:30	fix(agc): fall back to host memory for device-local Buffer
+28752	Jazeupoi	2026-12-03	2026-12-06T20:30	fix(agc,libkernel,userservice): prime the remaining host shared mutexes on Windows
+28756	JJenkx	2026-12-03	2026-12-04T17:41	fix(libSceIcu): harden guest pointer and callback validation in Unescape
+28758	LeandroLP23	2026-12-03	2026-12-06T20:30	feat(libc): implement libc++ basic_ostream<char> core members
+28763	Avinesh	2026-12-03	2026-12-06T20:30	docs(build): add openSUSE to the Linux build requirements
+28765	slopezjur	2026-12-03	2026-12-06T20:30	perf(agc): overlay fresh unit shadows directly in the BDA page table
+28766	oneandonlydean	2026-12-03	2026-12-06T20:30	perf(agc): make the demand-driven texture budget the default
+28768	oneandonlydean	2026-12-03	2026-12-06T20:30	perf(agc): turn the heap mirror retry and the import retire credit on by default
+28770	kiansaeidnia	2026-12-03	2026-12-06T20:30	fix(relinker): start a deferred Linux module's deferred dependencies before it
+28772	suryasarkar2	2026-12-03	2026-12-06T20:30	fix(relinker): read extended section header numbering in the ELF reader
+28773	akkadbakkad89	2026-12-03	2026-12-06T20:30	feat(shader): eliminate election-idiom v_readlane_b32 via exact first-lane rewrite
+28775	lgqdaxia	2026-12-03	2026-12-06T20:30	perf(agc): bound dense write-back snapshots while PPSA38500 loads a save on Windows
+28777	ashwin280802	2026-12-03	2026-12-06T20:30	perf(agc): pre-index held mirrors and sort eviction candidates in sweepMirrors
+28780	GiannisG1	2026-12-03	2026-12-06T20:30	fix(shader): keep cube modes for computed texel offsets without maintenance8
+28786	Meh7an	2026-12-03	2026-12-06T20:30	perf(agc): compare the unwatched textures of an image table on the compare helpers
+28787	Meh7an	2026-12-03	2026-12-06T20:30	perf(agc): keep the texture of a table entry its parallel compare found unchanged
+28793	JJenkx	2026-12-03	2026-12-06T20:30	fix(agc): retire the GPU flush hook before device teardown
+28798	mihai1859	2026-12-03	2026-12-05T05:01	feat(libc): expose libc++ input stream type information
+28799	JJenkx	2026-12-03	2026-12-06T10:27	fix(libSceLibcInternal): harden guest pointer and callback validation in WideNumPutField
+28801	Biologisten	2026-12-03	2026-12-06T20:30	perf(libkernel): keep the view that zeroes reused direct memory
+28804	oneandonlydean	2026-12-03	2026-12-06T20:30	fix(agc): keep a native multisample depth surface current when the guest has released one of its planes
+28805	DerKarussellbremser	2026-12-03	2026-12-06T20:30	perf(agc): release idle sampled textures before the storage cache evicts an image of the last two presents
+28807	slopezjur	2026-12-03	2026-12-06T20:30	perf(agc): LRU carried shadows with in-place adoption and budget-gated partial BDA overlays
+28808	RafaelMendes1407	2026-12-03	2026-12-06T20:30	perf: stop guest umtx busy-waits, partition Linux driver/guest CPUs, replay fragment draw stages
+28809	JJenkx	2026-12-03	2026-12-06T20:30	fix(libc): validate guest pointers in _Vacopy and _new_setup
+28814	DerKarussellbremser	2026-12-03	2026-12-06T20:30	perf(agc): give a storage view past slice 0 of a thin array an image of the viewed slices only
+28818	JJenkx	2026-12-03	2026-12-04T07:23	fix(libc): harden guest pointer, callback, and tie-cycle checks in LibcxxIstream
+28820	oneandonlydean	2026-12-03	2026-12-06T20:30	perf(shader): emit the f32 NaN repair without its own selection
+28822	JJenkx	2026-12-04	2026-12-04T12:04	fix(libc): harden gethostname guest pointer writes
+28823	MertCtn	2026-12-04	2026-12-06T20:30	fix(libkernel): return EPERM for foreign cpusets, answer domain targets
+28825	MertCtn	2026-12-04	2026-12-04T12:04	feat(libScePosixForWebKit): ignore unknown nftw flag bits
+28827	MertCtn	2026-12-04	2026-12-04T03:17	feat(libSceFont): implement sceFontControl from the 4.03 module
+28828	MertCtn	2026-12-04	2026-12-06T20:30	fix(tools): read import_audit preprocessor branches once per macro assignment
+28829	MertCtn	2026-12-04	2026-12-05T15:34	docs(json2): track AssignPayload handle and type guards as explicitly unsupported
+28832	MertCtn	2026-12-04	2026-12-06T20:30	fix(libcurl): release stale mime state when adopting easy handles
+28834	JJenkx	2026-12-04	2026-12-04T12:14	fix(libSceLibreSsl): harden EVP_DigestVerifyInit and EVP_DigestVerifyFinal guest pointers
+28836	JJenkx	2026-12-04	2026-12-05T09:24	fix(libSceLibcInternal): harden getopt, getopt_long and getopt_long_only guest pointers
+28837	lgqdaxia	2026-12-04	2026-12-06T20:30	perf(agc): retain imported buffer tails during PPSA38500 save loading on Windows
+28839	LeandroLP23	2026-12-04	2026-12-06T20:37	feat(libc): implement the libc++ basic_ostream<char> arithmetic inserters
+28845	oneandonlydean	2026-12-04	2026-12-06T20:30	perf(agc): copy draw inputs with NVIDIA's driver on Linux as on Windows
+28853	JJenkx	2026-12-04	2026-12-06T20:30	fix(tools): complete shallow history before checking PR overlap
+28855	cmsierrave-coder	2026-12-04	2026-12-05T02:31	feat(libSceNpToolkit2): add core lifecycle and offline request PRX
+28858	oneandonlydean	2026-12-04	2026-12-06T20:30	perf(agc): limit the resident depth gate of sampled lookups to 16-bit depth planes
+28861	JJenkx	2026-12-04	2026-12-06T20:30	perf(shader): keep the BDA lookup exit loop rolled
+28865	oneandonlydean	2026-12-04	2026-12-06T20:30	fix(agc): include the geometry stage in the push constant layout for tessellation capture draws
+28866	Stan2032	2026-12-04	2026-12-06T20:30	fix(shader): plan lane-table waterfalls whose skipped lanes never reach the image
+28870	Logan1h	2026-12-04	2026-12-06T20:30	perf(agc): decode scanout through per-axis offset tables
+28872	MertCtn	2026-12-04	2026-12-05T11:51	feat(libSceNKWebKit): answer MIME media queries without a media engine
+28875	MarrasFederico	2026-12-04	2026-12-06T20:30	fix(agc): match D24 raster rounding on D16 storage imports
+28878	MertCtn	2026-12-04	2026-12-06T20:31	feat(shader): sample packed 11_11_10, 10_11_11 and 2_10_10_10 UScaled/SScaled images
+28880	MertCtn	2026-12-04	2026-12-04T13:17	fix(libSceAudioIn): route negative mute types to the service tail
+28881	m4ce-w1ndu	2026-12-04	2026-12-05T23:25	fix(relinker): bound SCE relative relocation tables by PT_SCE_DYNLIBDATA
+28882	Ducengarth	2026-12-04	2026-12-06T20:31	fix(agc): leave a map-time import to first use when the GPU lock is held
+28888	RuiRDA	2026-12-04	2026-12-06T20:31	fix(ci): ignore disabled workflow test registrations
+28892	sheriffmohammed	2026-12-04	2026-12-06T20:31	fix(libc): write the numeric conversion end pointers through checked guest copies
+28893	oneandonlydean	2026-12-04	2026-12-06T20:31	perf(agc): index register-array moves by lane in compute and mesh programs
+28894	MarrasFederico	2026-12-04	2026-12-06T20:31	fix(agc): publish mixed-edge storage images before completion labels
+28900	NobleBrains	2026-12-04	2026-12-04T15:47	fix(libSceSysmodule): guard handle in sceSysmoduleMapLibcForLibkernel with HostWrite
+28901	MertCtn	2026-12-04	2026-12-05T15:29	feat(libSceAudioIn): return 0x80260100 for unavailable vmic service
+28903	MertCtn	2026-12-04	2026-12-04T23:13	feat(libSceGameLiveStreaming): take the screen mode in ScreenSetMode
+28904	MertCtn	2026-12-04	2026-12-05T09:23	docs(libSceGameLiveStreaming): drop settled void screen signatures
+28908	JJenkx	2026-12-04	2026-12-06T20:31	perf(agc): compare captured regions that share a page from one copy
+28911	oneandonlydean	2026-12-04	2026-12-06T20:31	perf(shader): reuse a repeated NaN bit test in a block when specializing
+28914	milescoviello	2026-12-04	2026-12-06T20:31	perf(agc): keep a full sampled texture cache from refusing textures over entries unused for seconds
+28915	LODIBIDO	2026-12-04	2026-12-06T20:31	feat(libSceIcu): forward RTTI class identifiers to the bundled ICU
+28920	JJenkx	2026-12-04	2026-12-06T20:31	fix(agc): back frame replay's GPU ranges with shared memory on Linux
+28921	oneandonlydean	2026-12-04	2026-12-06T20:31	perf(agc): let the draw finisher leave its reserved core on Windows
+28924	brajankw	2026-12-04	2026-12-06T20:31	fix(agc): account for draw cache recipe attachment
+28925	brajankw	2026-12-04	2026-12-06T20:31	fix(agc): reserve host memory during background pipeline compilation
+28926	brajankw	2026-12-04	2026-12-06T20:31	perf(agc): index pass hazards by image handle
+28928	brajankw	2026-12-04	2026-12-06T20:31	feat(agc): report recorded dispatches on device loss
+28929	brajankw	2026-12-04	2026-12-06T20:31	fix(agc): use depth upload images for layered storage writes
+28930	brajankw	2026-12-04	2026-12-06T20:31	perf(agc): prebuild inline draw pipelines before taking the GPU mutex
+28933	brajankw	2026-12-04	2026-12-06T20:31	fix(agc): propagate covering depth stores to retired plane owners
+28934	brajankw	2026-12-04	2026-12-06T20:31	perf(agc): bound concurrent background pipeline admission
+28935	brajankw	2026-12-04	2026-12-06T20:31	perf(agc): back off when a texture reclaim frees nothing
+28936	brajankw	2026-12-04	2026-12-06T20:31	perf(agc): let active split dispatches build without background slots
+28937	brajankw	2026-12-04	2026-12-06T20:31	fix(agc): trim sampled mip allocation outside the viewed range
+28938	brajankw	2026-12-04	2026-12-06T20:31	fix(agc): invalidate a retired depth clear when its HTILE is replaced
+28940	brajankw	2026-12-04	2026-12-06T17:56	fix(ajm): decode MP3 packets that fit the batch output
+28941	brajankw	2026-12-04	2026-12-06T20:31	perf(agc): submit queued dispatch pipeline prebuilds from the worker
+28943	brajankw	2026-12-04	2026-12-06T20:31	fix(agc): report invalid indirect dispatch limits
+28945	brajankw	2026-12-04	2026-12-06T20:31	fix(agc): blend DCC-compressed packed 4_4_4_4 color targets
+28946	brajankw	2026-12-04	2026-12-06T12:10	fix(acm): track completed batches by context
+28947	brajankw	2026-12-04	2026-12-06T15:40	fix(acm): execute queued forward FFT jobs
+28948	brajankw	2026-12-04	2026-12-06T20:31	perf(agc): skip setup for settled empty indirect draws
+28949	brajankw	2026-12-04	2026-12-06T15:39	fix(acm): execute and normalize queued inverse FFT jobs
+28950	brajankw	2026-12-04	2026-12-06T20:31	perf(agc): share tracked image tables across queue threads
+28951	brajankw	2026-12-04	2026-12-06T20:31	fix(audioout2): bound guest PCM reads to the current grain
+28952	brajankw	2026-12-04	2026-12-06T20:31	feat(agc): refuse waits during speculative guest reads
+28953	brajankw	2026-12-04	2026-12-06T20:31	fix(agc): invalidate carried shadows across guest aliases
+28954	brajankw	2026-12-04	2026-12-06T20:31	fix(agc): retry failed background compute pipelines at first use
+28955	brajankw	2026-12-04	2026-12-06T20:38	feat(audioout2): trace submitted PCM to an explicit output file
+28956	brajankw	2026-12-04	2026-12-06T20:37	fix(agc): schedule quad-mask restore pipelines on the draw thread
+28957	brajankw	2026-12-04	2026-12-06T20:37	refactor(agc): share dispatch identity with background scheduling
+28958	brajankw	2026-12-04	2026-12-06T20:31	perf(agc): bound prebuilds of skipped empty dispatches
+28959	brajankw	2026-12-04	2026-12-06T20:31	perf(agc): reprove live image table entries on the consuming queue
+28960	brajankw	2026-12-04	2026-12-06T20:31	fix(libkernel): share pipeline clock holds with guest sleeps
+28962	brajankw	2026-12-04	2026-12-06T20:36	fix(agc): hold guest time through queue shader and pipeline builds
+28963	brajankw	2026-12-04	2026-12-06T20:31	perf(agc): scope remembered image table invalidation to checked ranges
+28964	brajankw	2026-12-04	2026-12-06T20:36	fix(libkernel): keep a single guest deadline for held sleeps
+28965	brajankw	2026-12-04	2026-12-06T20:31	perf(agc): reserve a separate budget for large image tables
+28966	brajankw	2026-12-04	2026-12-06T20:31	perf(agc): cache page states in the AMM mapper window
+28968	brajankw	2026-12-04	2026-12-06T20:31	perf(agc): remember tables with a variant that needs a fresh lookup
+28969	brajankw	2026-12-04	2026-12-06T20:31	fix(libc): collect writes across read-only zero pages
+28970	brajankw	2026-12-04	2026-12-06T20:31	fix(libc): pin a readable range while its mapping is used
+28971	brajankw	2026-12-04	2026-12-06T20:35	feat(agc): report guest memory use within host imports
+28972	keypaa	2026-12-04	2026-12-05T17:14	feat(libSceOpusDec): implement the multistream decoder context lifecycle
+28975	brajankw	2026-12-04	2026-12-06T20:31	fix(libc): refuse shared pages when baselining private write tracking
+28980	brajankw	2026-12-04	2026-12-06T20:31	perf(agc): return private sampled ranges to Windows write tracking
+28982	brajankw	2026-12-04	2026-12-06T20:32	fix(agc): preserve resident imports during alias growth
+28983	brajankw	2026-12-04	2026-12-06T20:32	perf(agc): memoize tracked image table proofs within a collect epoch
+28984	brajankw	2026-12-04	2026-12-06T20:35	perf(agc): retain storage upload baselines as page digests
+28985	brajankw	2026-12-04	2026-12-06T20:32	perf(agc): collect merged image table ranges on reuse
+28986	brajankw	2026-12-04	2026-12-06T20:32	perf(agc): retain image table snapshots with unchanged DCC keys
+28993	JJenkx	2026-12-04	2026-12-06T20:32	perf(agc): answer the busy check from the GPU progress watcher
+28995	brajankw	2026-12-04	2026-12-06T20:32	perf(agc): retain partly committed sampled table textures
+28996	brajankw	2026-12-04	2026-12-06T20:32	perf(agc): release host copies of watched sampled snapshots
+28999	brajankw	2026-12-04	2026-12-06T20:32	perf(shader): share image table resolutions across programs
+29000	brajankw	2026-12-04	2026-12-06T20:32	perf(shader): reload released specialized module words on demand
+29002	brajankw	2026-12-04	2026-12-06T20:32	fix(agc): finish frame captures on failure
+29008	brajankw	2026-12-04	2026-12-06T20:32	perf(shader): share runtime image modes between shader infos
+29012	JJenkx	2026-12-04	2026-12-06T20:32	perf(agc): compare a single-key surface's repeated elements in place
+29013	brajankw	2026-12-04	2026-12-06T20:32	perf(agc): hash committed guest pages in place
+29015	brajankw	2026-12-04	2026-12-06T20:32	fix(shader): preserve descriptor offsets through guarded edges
+29017	brajankw	2026-12-04	2026-12-06T20:32	fix(shader): prove half-wave scan masks on each loop edge
+29018	brajankw	2026-12-04	2026-12-06T20:32	fix(agc): clamp minimum LOD for all paired sampler elements
+29019	alialhkmmm-cell	2026-12-04	2026-12-06T20:32	fix(tools): report links to headings a change removed
+29025	brajankw	2026-12-04	2026-12-06T20:32	fix(shader): plan adjusted samplers behind runtime buffer descriptors
+29032	brajankw	2026-12-04	2026-12-06T20:32	feat(agc): replay journaled compute pipelines on a compile-only device
+29033	brajankw	2026-12-04	2026-12-06T20:32	feat(agc): warm the Vulkan pipeline cache from the command line
+29037	brajankw	2026-12-04	2026-12-06T20:32	feat(agc): trace image table repeats during capture
+29038	brajankw	2026-12-04	2026-12-06T20:32	feat(agc): report environment feature switches at boot
+29039	brajankw	2026-12-04	2026-12-06T20:43	feat(agc): include shader cache identity in the boot manifest
+29042	brajankw	2026-12-04	2026-12-06T20:32	fix(agc): charge bindless key table uploads to the recorder budget
+29047	brajankw	2026-12-04	2026-12-06T05:28	test(hw-oracle): probe image dimensions with fully backed slices
+29048	brajankw	2026-12-04	2026-12-06T05:28	test(hw-oracle): isolate buffer descriptor dword 3 fields in probes
+29049	brajankw	2026-12-04	2026-12-06T19:45	test(hw-oracle): probe null and invalid image descriptors with valid backing
+29050	brajankw	2026-12-04	2026-12-06T05:28	test(agc): synchronize draw recipe lifetime checks
+29051	brajankw	2026-12-04	2026-12-06T20:32	feat(agc): benchmark journaled compute pipeline builds offline
+29052	brajankw	2026-12-04	2026-12-06T20:32	test(agc): isolate queue pipeline prebuild caches
+29053	brajankw	2026-12-04	2026-12-06T20:32	feat(agc): seed a new pipeline cache key from a compatible prior key
+29055	brajankw	2026-12-04	2026-12-06T20:32	feat(agc): replay resumed capture submissions on every pass
+29056	brajankw	2026-12-04	2026-12-06T04:39	feat(agc): encode versioned pipeline translation input records
+29058	brajankw	2026-12-04	2026-12-06T20:32	feat(agc): trace stable pipeline identities at first use
+29059	brajankw	2026-12-04	2026-12-06T20:32	feat(agc): report queue progress at flip boundaries
+29060	brajankw	2026-12-04	2026-12-06T20:32	feat(agc): trace packed and actual graphics stage identities
+29066	brajankw	2026-12-04	2026-12-06T20:32	fix(agc): move keys out of a full bindless probe window
+29067	brajankw	2026-12-04	2026-12-06T20:32	fix(agc): retire unserved bindless keys when the table is full
+29069	brajankw	2026-12-05	2026-12-06T20:32	fix(agc): bound recycled draw descriptors
+29070	brajankw	2026-12-05	2026-12-06T20:32	perf(agc): memoize sampled texture digest matches
+29071	MertCtn	2026-12-05	2026-12-05T15:04	feat(libSceFont): recognize the PS5-only system font sets
+29072	brajankw	2026-12-05	2026-12-06T20:32	perf(agc): reuse sampled digest alias lists while mappings stay stable
+29073	brajankw	2026-12-05	2026-12-06T17:58	perf(agc): keep the active storage-image working set
+29074	brajankw	2026-12-05	2026-12-06T17:58	perf(agc): account for storage images held by tables
+29076	brajankw	2026-12-05	2026-12-06T19:49	fix(agc): count shared bindless image backing once
+29080	brajankw	2026-12-05	2026-12-06T10:59	fix(agc): reclaim idle buffer allocations by device heap
+29081	brajankw	2026-12-05	2026-12-06T15:58	fix(agc): bound whole-buffer reclaim under heap pressure
+29082	brajankw	2026-12-05	2026-12-06T17:58	fix(agc): bound host-backed sampled-cache admission
+29083	brajankw	2026-12-05	2026-12-06T17:58	fix(agc): scope sampled admission to its active budget source
+29084	brajankw	2026-12-05	2026-12-06T19:52	fix(agc): recheck pending producers before serving bindless entries
+29085	brajankw	2026-12-05	2026-12-06T20:41	test(agc): replay a skipped indirect dispatch pipeline offline
+29086	brajankw	2026-12-05	2026-12-06T17:58	feat(agc): record materialized compute pipeline inputs
+29087	brajankw	2026-12-05	2026-12-06T19:41	fix(agc): refresh lazy heap snapshots after alias writes at present
+29089	brajankw	2026-12-05	2026-12-06T19:46	perf(agc): keep bindless entries over unchanged committed ranges
+29090	brajankw	2026-12-05	2026-12-06T17:58	feat(agc): record materialized graphics pipeline inputs
+29091	brajankw	2026-12-05	2026-12-06T18:16	fix(agc): bound recorded inputs per pipeline
+29092	brajankw	2026-12-05	2026-12-06T20:10	fix(agc): clean up abandoned mapped pipeline cache saves
+29093	brajankw	2026-12-05	2026-12-06T19:19	feat(agc): start capture while queues wait on guest writes
+29094	brajankw	2026-12-05	2026-12-06T19:22	test(agc): cover busy capture rollback and queue holds
+29095	brajankw	2026-12-05	2026-12-06T19:43	fix(agc): preserve sampler border classes on the bindless heap
+29096	brajankw	2026-12-05	2026-12-06T17:58	feat(agc): check compute journal entries against recorded inputs
+29097	brajankw	2026-12-05	2026-12-06T17:58	feat(agc): restore captured shader requests for offline translation
+29098	brajankw	2026-12-05	2026-12-06T20:40	feat(agc): rebuild recorded compute pipelines across cache keys
+29099	cmsierrave-coder	2026-12-05	2026-12-06T19:32	feat(libc): implement libc++ time_put range formatting
+29100	cmsierrave-coder	2026-12-05	2026-12-06T20:20	feat(libc): implement libc++ ofstream open
+29101	brajankw	2026-12-05	2026-12-06T19:32	feat(agc): let offline compilation use heap layouts without descriptor sets
+29102	brajankw	2026-12-05	2026-12-06T18:04	feat(agc): check matching and substituted graphics inputs
+29103	brajankw	2026-12-05	2026-12-06T19:32	feat(shader): capture device descriptor limits in replay requests
+29104	brajankw	2026-12-05	2026-12-06T19:32	feat(shader): read eligible compute image fields at run time
+29105	brajankw	2026-12-05	2026-12-06T19:32	feat(shader): read eligible graphics descriptor strides at run time
+29106	brajankw	2026-12-05	2026-12-06T19:32	fix(agc): fall back when a runtime graphics draw exceeds device limits
+29107	brajankw	2026-12-05	2026-12-06T19:32	fix(agc): record rebuilt runtime graphics stages for replay
+29108	brajankw	2026-12-05	2026-12-06T20:38	fix(agc): bound input writer shutdown and retain incomplete results
+29110	brajankw	2026-12-05	2026-12-06T20:36	feat(agc): rebuild recorded graphics pipelines across cache keys
+29111	JJenkx	2026-12-05	2026-12-06T10:42	feat(libc): expose narrow libc++ stream vtables
+29113	brajankw	2026-12-05	2026-12-06T20:32	fix(agc): report whether a warmed pipeline cache was published
+29115	brajankw	2026-12-05	2026-12-06T20:29	fix(agc): retain pipeline input losses across retranslation
+29116	brajankw	2026-12-05	2026-12-06T20:13	fix(agc): refuse warming when launch settings disable cache reuse
+29117	brajankw	2026-12-05	2026-12-06T20:06	fix(agc): respect compile headroom and refuse foreign target journals
+29118	brajankw	2026-12-05	2026-12-06T19:55	fix(agc): stage bindless key retirement until admission succeeds
+29119	brajankw	2026-12-05	2026-12-06T19:32	fix(agc): defer compile-only draws that carry an occlusion counter
+29120	brajankw	2026-12-05	2026-12-06T19:32	fix(agc): retain the write mask in unclamped blend replay accounting
+29121	brajankw	2026-12-05	2026-12-06T19:32	feat(agc): warm bindless pipelines when recorded heap capacities match
+29123	brajankw	2026-12-05	2026-12-06T19:32	fix(agc): defer attachment-dependent warmed pipeline layouts
+29128	cmsierrave-coder	2026-12-05	2026-12-05T14:53	fix(libSceAvPlayer): report AVC aspect ratios from the bitstream
+29135	JJenkx	2026-12-05	2026-12-06T13:52	feat(libc): refill narrow libc++ filebuf input
+29136	JJenkx	2026-12-05	2026-12-06T10:42	feat(libc): implement narrow libc++ filebuf positioning
+29137	JJenkx	2026-12-05	2026-12-06T10:42	feat(libc): implement narrow libc++ filebuf putback
+29141	JJenkx	2026-12-05	2026-12-06T10:42	feat(libc): imbue narrow libc++ filebuf locale
+29152	NobleBrains	2026-12-05	2026-12-06T07:37	feat(libSceIcu): implement the res_* resource data readers
+29153	kattkaries	2026-12-05	2026-12-06T07:37	fix(libSceLibreSsl3): probe guest output bignums in EC_POINT_get_affine_coordinates_GFp
+29156	MertCtn	2026-12-05	2026-12-05T17:57	test(libSceFontFt): cover alias table reads
+29159	MertCtn	2026-12-05	2026-12-06T15:59	feat(libSceMat): implement host allocator and tracker model
+29168	Sheikh-Bilal65	2026-12-05	2026-12-06T15:59	fix(libkernel): probe mutex slot safely in scePthreadMutexUnlock
+29172	Sheikh-Bilal65	2026-12-05	2026-12-05T21:09	fix(libkernel): copy guest module path in dlopen
+29178	Sheikh-Bilal65	2026-12-05	2026-12-06T10:59	fix(libkernel): copy sceKernelWaitSema timeout safely
+29188	adam25136	2026-12-05	2026-12-06T15:59	fix(shader): report unimplemented RDNA vector opcodes as unsupported instructions
+29190	ColonelRyzen	2026-12-05	2026-12-06T10:42	feat(libSceIcu): route the trie swappers through the data swap session
+29191	m4ce-w1ndu	2026-12-05	2026-12-05T22:55	fix(relinker): wrap EIP-relative call-site displacements modulo 2^32
+29200	frankea	2026-12-05	2026-12-06T19:28	feat(agc): let color draws write stencil over a depth target with fewer samples than the rasterizer
+29202	maxcurzi	2026-12-05	2026-12-06T11:05	test(agc): skip f64 rows that depend on denormals when the device's compute shaders flush them
+29203	MertCtn	2026-12-05	2026-12-05T22:59	feat(react-native): implement WebAppLauncher forwarder bridges
+29206	MertCtn	2026-12-05	2026-12-06T01:02	fix(relinker): declare longPathAware in generated Windows manifests
+29207	MertCtn	2026-12-05	2026-12-06T02:28	fix(relinker): report shared imports served by an address-0 export on Linux
+29211	MertCtn	2026-12-05	2026-12-06T17:59	feat(libSceAddressSanitizer): implement leftover UBSan handlers, report data and sanitizer data exports
+29213	MertCtn	2026-12-05	2026-12-06T15:59	feat(libSceMusicFrameworkInterface): translate media results, round-trip stored state
+29217	MertCtn	2026-12-06	2026-12-06T01:18	feat(libSceEsvm): declare the Widevine provisioning and decoder-mode exports
+29218	brajankw	2026-12-06	2026-12-06T17:59	fix(agc): query storage image support and fall back when the usage is refused
+29221	hundoukam	2026-12-06	2026-12-06T06:06	fix(relinker): decode DW_CFA_set_loc with the CIE pointer encoding
+29223	hundoukam	2026-12-06	2026-12-06T06:06	fix(relinker): drop empty PT_LOAD segments from Linux output
+29227	zeezey	2026-12-06	2026-12-06T19:20	fix(agc): prove a sampled depth clear from a pipe-aligned Z descriptor's HTILE
+29246	klosixgaming-arch	2026-12-06	2026-12-06T15:59	fix(libkernel): release thread registry before guest outputs
+29248	klosixgaming-arch	2026-12-06	2026-12-06T13:42	fix(libc): unregister the Windows crash handlers when libc.prx unloads
+29253	klosixgaming-arch	2026-12-06	2026-12-06T10:43	fix(libc): avoid same-thread crash reporter deadlock
+29254	klosixgaming-arch	2026-12-06	2026-12-06T07:51	fix(libc): capture mixed-case Windows recipe settings
+29255	klosixgaming-arch	2026-12-06	2026-12-06T19:07	fix(libc): resolve initial working directories through Windows handles
+29256	klosixgaming-arch	2026-12-06	2026-12-06T17:59	fix(libc): emulate CLWB on x86-64 hosts without CLWB support
+29257	klosixgaming-arch	2026-12-06	2026-12-06T07:48	fix(relinker): keep converted cache flush NOPs out of relocation padding
+29259	klosixgaming-arch	2026-12-06	2026-12-06T14:02	test(relinker): generate a large synthetic executable and time its conversion
+29260	klosixgaming-arch	2026-12-06	2026-12-06T15:59	fix(libkernel): reject unwritable clock outputs
+29261	klosixgaming-arch	2026-12-06	2026-12-06T19:06	fix(libkernel): check wait pointer access before queuing
+29262	klosixgaming-arch	2026-12-06	2026-12-06T14:01	refactor(relinker): store code analysis instruction starts in a bitmap
+29263	milescoviello	2026-12-06	2026-12-06T19:06	perf(agc): trim only the refused heap's pooled memory after a device-local refusal
+29265	klosixgaming-arch	2026-12-06	2026-12-06T10:43	fix(relinker): keep FS and GS accesses out of red-zone stubs
+29267	klosixgaming-arch	2026-12-06	2026-12-06T19:05	test(libkernel): add a lock and wait contention benchmark
+29268	cmsierrave-coder	2026-12-06	2026-12-06T19:28	feat(libc): expose narrow libc++ basic_istream<char> vtable
+29269	cmsierrave-coder	2026-12-06	2026-12-06T19:28	feat(libc): expose narrow libc++ basic_stringstream<char> vtable and VTT
+29270	cmsierrave-coder	2026-12-06	2026-12-06T19:28	feat(libc): export narrow libc++ std::__1::cout and std::__1::cerr
+29271	cmsierrave-coder	2026-12-06	2026-12-06T20:32	feat(libc): expose narrow libc++ basic_stringbuf<char> vtable
+29272	cmsierrave-coder	2026-12-06	2026-12-06T20:28	feat(libc): expose narrow libc++ basic_istringstream<char> vtable and VTT
+29273	cmsierrave-coder	2026-12-06	2026-12-06T20:32	feat(libc): expose narrow libc++ basic_ostringstream<char> vtable and VTT
+29274	Plyxen	2026-12-06	2026-12-06T12:38	fix(libharfbuzz): call GuestFault only for inputs HarfBuzz faults on
+29279	Remi-Bon	2026-12-06	2026-12-06T18:54	fix(agc): publish host-only multisampled color before a GPU read of it
+29280	Remi-Bon	2026-12-06	2026-12-06T17:59	feat(agc): blend destination alpha into reversed-order targets in the pixel shader
+29281	Remi-Bon	2026-12-06	2026-12-06T17:59	feat(shader): merge several table call sites of one compute shader into one split call
+29283	Remi-Bon	2026-12-06	2026-12-06T19:20	fix(agc): accept point-preclamp, POINT_ANISO_ADJ and PRT blend-zero samplers
+29285	Ducengarth	2026-12-06	2026-12-06T15:59	fix(agc): stop saving pipeline cache data that the next run ignores
+29287	Remi-Bon	2026-12-06	2026-12-06T17:59	fix(agc): accept a transparent-black border on an image table entry of the other numeric class
+29288	magnub	2026-12-06	2026-12-06T15:58	fix(agc): size the v_mac test's expected rows without naming main's local array, so clang builds it
+29293	milescoviello	2026-12-06	2026-12-06T17:59	perf(agc): skip the trim and cache release for a short time after they freed nothing
+29295	arvind2109	2026-12-06	2026-12-06T15:59	fix(libkernel): report the guard size from the thread attribute queries
+29301	Ducengarth	2026-12-06	2026-12-06T15:59	fix(libkernel): install a static mutex once when sce and POSIX first use race
+29302	muhmuhkuh	2026-12-06	2026-12-06T19:34	fix(agc): record deltas of GPU-visible host ranges in frame captures
+29304	Ducengarth	2026-12-06	2026-12-06T15:59	fix(libkernel): wake a umtx mutex waiter in MUTEX_WAKE2 when the owner died
+29305	Ducengarth	2026-12-06	2026-12-06T19:05	fix(libkernel): wake blocked readers when the last umtx rwlock writer times out
+29307	Ducengarth	2026-12-06	2026-12-06T19:04	fix(libkernel): keep event triggers that arrive while a knote is disabled
+29311	klosixgaming-arch	2026-12-06	2026-12-06T17:59	build(cmake): add opt-in ANYPS5_LTO and ANYPS5_MARCH options
+29314	ashwin280802	2026-12-06	2026-12-06T16:00	fix(agc): bound TextureDetiler descriptor pools
+29315	ashwin280802	2026-12-06	2026-12-06T18:07	fix(agc): reclaim sampled textures pinned by ResourceCache
+29316	klosixgaming-arch	2026-12-06	2026-12-06T19:31	fix(libSceLibcInternal): guard inet_neta, ether_aton, and ether_ntoa guest memory accesses
+29317	klosixgaming-arch	2026-12-06	2026-12-06T20:22	feat(tools): check Windows PRX modules for __emutls_get_address imports
+29318	klosixgaming-arch	2026-12-06	2026-12-06T18:52	feat(tools): add standalone Vulkan DMA-BUF vs VRAM staging copy benchmark
+29319	klosixgaming-arch	2026-12-06	2026-12-06T17:59	fix(libkernel): preserve errno and restore guest FP state in signal handlers
+29320	klosixgaming-arch	2026-12-06	2026-12-06T17:59	fix(libSceNpManager): decide inert exports from 13.60 module and validate premium parameter size
+29321	klosixgaming-arch	2026-12-06	2026-12-06T17:59	fix(agc): isolate driver shader disk cache under FrameReplay --cold-pipelines
+29322	Ducengarth	2026-12-06	2026-12-06T17:59	fix(libkernel): release a cancelled joiner's reference to its target
+29323	klosixgaming-arch	2026-12-06	2026-12-06T17:59	feat(libSceVideoOut): add ANYPS5_WINDOW_SIZE and 1440p resolution status support
+29324	klosixgaming-arch	2026-12-06	2026-12-06T17:59	feat(libSceSystemService): support host language/subtitle presets and path boundary checks
+29325	klosixgaming-arch	2026-12-06	2026-12-06T19:26	fix(libc): preserve errno in fault forwarding and emit single-write host diagnostics
+29332	Ducengarth	2026-12-06	2026-12-06T17:59	fix(libkernel): report module info for every open handle of a module
+29333	Ducengarth	2026-12-06	2026-12-06T17:59	fix(libSceFios2): resolve path operations through the registered overlays
+29335	Ducengarth	2026-12-06	2026-12-06T17:59	fix(libSceAudioOut): open and close host devices outside the port lock
+29336	upipibi	2026-12-06	2026-12-06T19:14	fix(libSceIcu): read UTF-16 copy and search operands through the guest and fault where ICU does
+29337	upipibi	2026-12-06	2026-12-06T18:18	fix(libSceLibreSsl3): return where LibreSSL 4.0.0 returns instead of throwing
+29338	upipibi	2026-12-06	2026-12-06T18:26	feat(libSceLibreSsl): answer the ssl3_ctrl commands SSL_ctrl passes on
+29339	Ducengarth	2026-12-06	2026-12-06T18:55	fix(libSceAjm): report an MP3 input that ends inside a frame header as partial
+29340	anova44	2026-12-06	2026-12-06T17:59	perf(agc): build a BDA page table into a retired table of as many ranges
+29341	NobleBrains	2026-12-06	2026-12-06T19:00	fix(libSceFreeTypeOt): copy FT_GlyphLoader_New output via GuestCopyOut
+29342	Ducengarth	2026-12-06	2026-12-06T17:59	fix(libSceNgs2): restart a playing or paused sampler voice played again without a filter
+29343	NobleBrains	2026-12-06	2026-12-06T17:49	fix(libSceLibreSsl3): guard EVP_PKEY_free and EVP_PKEY_set1_RSA with HostWrite
+29344	NobleBrains	2026-12-06	2026-12-06T17:49	fix(libSceLibreSsl3): write SSL_set_info_callback through WriteField
+29345	paulk161	2026-12-06	2026-12-06T17:59	fix(shader): omit color outputs for storage target merges
+29346	Ducengarth	2026-12-06	2026-12-06T17:59	fix(libSceNgs2): report a pending PLAY in sceNgs2VoiceGetState for submixer, reverb and custom mastering voices
+29348	Ducengarth	2026-12-06	2026-12-06T17:59	fix(libSceNgs2): clear the matrix of a voice without channels when matrix levels of count 0 are buffered
+29349	Ducengarth	2026-12-06	2026-12-06T17:59	fix(libSceNgs2): apply a buffered setup in the matrix info and channel count queries
+29352	Ducengarth	2026-12-06	2026-12-06T17:59	fix(libSceNgs2): count the channels of a buffered setup in the rack's active channel works
+29353	NobleBrains	2026-12-06	2026-12-06T19:04	fix(libSceLibreSsl): read SSL_CTX_use_certificate_ASN1 input through CopyGuestIn
+29354	Ducengarth	2026-12-06	2026-12-06T18:58	fix(libSceNgs2): keep the commands before a rejected one when sceNgs2VoiceRunCommands is buffered
+29355	NobleBrains	2026-12-06	2026-12-06T17:49	fix(libSceLibreSsl): validate guest pointers in SSL_set_SSL_CTX and SSL_set_bio
+29356	NobleBrains	2026-12-06	2026-12-06T19:03	fix(libSceLibreSsl): read d2i_RSA_PUBKEY input through guest copies
+29357	slopezjur	2026-12-06	2026-12-06T19:24	perf(agc): enable dispatch overlap on queue 0 and read-only BDA dispatches
+29360	Ducengarth	2026-12-06	2026-12-06T19:46	fix(libSceAudiodec): keep the PCM of an access unit that did not fit so a retry decodes it once
+29361	NobleBrains	2026-12-06	2026-12-06T19:46	fix(libSceLibreSsl): copy the X509_STORE_add_lookup method through CopyGuestRecord
+29362	NobleBrains	2026-12-06	2026-12-06T19:46	fix(libSceLibreSsl): guard X509_STORE_add_cert with CopyGuestRecord and HostWrite
+29363	m4ce-w1ndu	2026-12-06	2026-12-06T19:46	fix(relinker): reject negative signed FDE address ranges in EH frame reader
+29364	zaryabzip	2026-12-06	2026-12-06T20:22	feat(libSceVideoOut): link flip slaves to a flip master
+29365	Ducengarth	2026-12-06	2026-12-06T19:46	fix(libSceAudiodec): search the raw M4AAC layouts again after the context is cleared
+29366	zaryabzip	2026-12-06	2026-12-06T20:21	feat(libSceAjm.native): answer RUN_GET_CODEC_INFO for Opus instances
+29368	Nawid3333	2026-12-06	2026-12-06T19:46	fix(libc): leave errno alone when fseeko is asked for SEEK_SET -1
+29369	Nawid3333	2026-12-06	2026-12-06T19:46	feat(libSceLibcInternal): implement _Fgpos and _Fspos
+29370	Ducengarth	2026-12-06	2026-12-06T19:46	fix(libSceVideoOut): stop compositing an overlay buffer that was unregistered until the overlay flips again
+29371	RuiRDA	2026-12-06	2026-12-06T20:22	fix(ci): retain renamed inputs in Windows PR test selection
+29372	brajankw	2026-12-06	2026-12-06T19:46	fix(agc): check segment heap attribution without a process delta
+29373	zaryabzip	2026-12-06	2026-12-06T19:51	feat(libSceAjm.native): apply the RESAMPLE control flag's ratio
+29374	Ducengarth	2026-12-06	2026-12-06T19:46	fix(libScePad): start integrating the orientation at scePadResetOrientation
+29375	Romannachwievor	2026-12-06	2026-12-06T19:46	test(libSceIcu): give guest_icu_comparisons 60 s on macOS
+29376	Ducengarth	2026-12-06	2026-12-06T19:46	fix(libScePad): stop the trigger rumble fallback while trigger effects are disabled
+29377	cmsierrave-coder	2026-12-06	2026-12-06T19:45	feat(libc): implement narrow libc++ basic_filebuf<char> constructor
+29378	cmsierrave-coder	2026-12-06	2026-12-06T19:45	feat(libc): implement narrow libc++ basic_filebuf<char> destructor
+29379	cmsierrave-coder	2026-12-06	2026-12-06T19:45	feat(libc): expose narrow libc++ basic_ofstream<char> vtable and VTT
+29386	Ducengarth	2026-12-06	2026-12-06T19:45	fix(libSceAvPlayer): leave the player as it was when a start is refused for its arguments
+29387	Romannachwievor	2026-12-06	2026-12-06T19:45	fix(libc): keep EACCES on macOS when the rename target's parent is not writable
+29388	Romannachwievor	2026-12-06	2026-12-06T19:45	fix(libSceNet): answer a zero-length receive on an empty datagram socket at once on macOS too
+29393	paulk161	2026-12-06	2026-12-06T19:45	fix(videoout): skip unrelated waits when reopening a port
+29394	veosett	2026-12-06	2026-12-06T20:24	fix(tools): avoid measuring A/B pace across missing phases
+29395	upipibi	2026-12-06	2026-12-06T19:45	fix(libSceLibreSsl3): read RSA_check_key's key fields in LibreSSL's order and fault on an unreadable key
+29396	Ducengarth	2026-12-06	2026-12-06T19:45	fix(libSceMsgDialog): keep the player's answer when the title closes an answered dialog
+29397	m4ce-w1ndu	2026-12-06	2026-12-06T19:45	fix(relinker): zero-fill unbacked PE section tails in Windows TLS templates
+29398	Ducengarth	2026-12-06	2026-12-06T19:45	fix(libSceIme): deliver each text event with the text of its own edit
+29400	Ducengarth	2026-12-06	2026-12-06T19:45	fix(libSceFont): drop the cached render layout when a renderer is bound or rebound
+29401	Nawid3333	2026-12-06	2026-12-06T19:51	fix(libc): keep errno when resolving a path, so fopen that creates a file leaves it alone
+29403	benjaminmathias	2026-12-06	2026-12-06T19:54	test(tools): cover run_report_summary triage usage, coverage contradictions and anyps5.modified
+29404	benjaminmathias	2026-12-06	2026-12-06T19:53	test(tools): cover presentmon_compare manifest format, run status, duplicate ids and mixed runtimes
+29405	benjaminmathias	2026-12-06	2026-12-06T19:54	test(tools): cover pr_unchanged per-PR failures and the unchecked summary
+29406	benjaminmathias	2026-12-06	2026-12-06T19:59	fix(libSceFreeType): copy FT_Open_Face open-args guest pointer safely
+29408	23f2002914	2026-12-06	2026-12-06T20:42	perf(relinker): bound strict filter import lookups
+29409	Ducengarth	2026-12-06	2026-12-06T20:33	fix(libSceKeyboard): keep host keyboard and mouse input from the title while the IME dialog holds input
+29410	slopezjur	2026-12-06	2026-12-06T20:41	perf(agc): add wildcard image-read run access and narrow compute dispatch barriers
+29411	cmsierrave-coder	2026-12-06	2026-12-06T20:14	fix(trophy2): retry saving an eligible platinum
+29412	cmsierrave-coder	2026-12-06	2026-12-06T20:19	fix(savedata): reset orphaned block quotas when creating saves
+29413	Ducengarth	2026-12-06	2026-12-06T20:24	fix(libSceVideodec2): keep queued parameter sets across sceVideodec2Reset
+29414	cmsierrave-coder	2026-12-06	2026-12-06T20:20	fix(avplayer): stop playback on demux read errors

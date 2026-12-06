@@ -42,7 +42,7 @@ The Windows GTX 1050 session (session_0125gxvd74UvPFHQeoXg7xKv) has no environme
 |---|---|---|
 | 1 | ccr-a0f6b9a2-wgezat | Is #28235 |
 | 2 | topic/shader-flat-lds-wave-order | Closed, superseded by #28316 |
-| 3 | topic/agc-draw-key-point-registers | After #28235 merges |
+| 3 | topic/agc-draw-key-point-registers | DROP upstream plan: duplicates #19821's 47c61b7 (29 Nov, same registers) |
 | 4 | topic/agc-draw-snapshot-epoch-zero | With #3 |
 | 5 | topic/shader-bda-store-one-lookup | Stan's call; overlaps #22944 (say which goes first) |
 | 6 | topic/shader-spirv-opt-inline | Stan's call, after #5 |
