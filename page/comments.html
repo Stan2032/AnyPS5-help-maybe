@@ -51,26 +51,12 @@ textarea{display:block;width:100%;border:0;margin:0;padding:18px 22px;font:13.5p
 </style>
 <div class="band"><div class="wrap">
 <h1>Comments to post</h1>
-<p class="lead">One short note to post. Your #28866 and #21776 both wait on the maintainer (CI approval, then merge); you already asked for the CI approval on 5 Dec. Last checked: 6 Dec, 23:00 UTC.</p>
+<p class="lead">Nothing to post right now. Main merged #20519, so #21776 needs a rebase (and a cache format bump to 102); once relativespace2K does that, I update your #28866 to match. Last checked: 6 Dec, 23:30 UTC.</p>
 
 <section class="now" id="now">
-<h2 class="gh">Do now (1)</h2>
+<h2 class="gh">Do now (0)</h2>
 <div class="queue">
-<section class="ticket" id="c28761d16">
- <div class="head"><div class="num">1</div><div>
-  <span class="stamp">Do now</span>
-  <h2>Your issue #28761: the d16 test is still broken after the issue was closed</h2>
-  <p class="who"><b>Who you&#x27;re answering:</b> nobody directly. oneandonlydean closed #28761 as completed when #29202 merged, but #29202 only covers the five f64 tests; this note keeps the sixth (d16) from being forgotten until your roundedShift PR can go up. No @-mention.</p>
-  <p class="who"><b>Where it goes:</b> a new comment at the bottom of issue #28761 (closed issues still take comments).</p>
- </div></div>
- <ol class="steps"><li>Press <b>Copy comment</b>.</li><li>Press <b>Open #28761</b>.</li><li>Scroll to the very bottom, paste in <b>Add a comment</b>, press the green <b>Comment</b> button (not &ldquo;Reopen&rdquo;).</li><li>Tell me it&#x27;s up.</li></ol>
- <div class="actions"><button class="btn" data-copy="tc28761d16">Copy comment</button><a class="btn ghost" href="https://github.com/boykopovar/AnyPS5/issues/28761" target="_blank" rel="noopener">Open #28761</a><span class="copied"></span></div>
- <textarea id="tc28761d16" readonly style="min-height:200px">#29202 covers the five f64 tests, but the sixth, `agc_driver_d16_depth_copy`, still fails on lavapipe from Mesa 26.1: on main 0090424 it passes on Mesa 25.2.8 and 26.0.8 and fails on 26.2.6 and on Mesa main. The fix is the `roundedShift` sticky-bit change discussed above, on my branch https://github.com/Stan2032/AnyPS5-help-maybe/tree/fix/agc-depth-convert-sticky-bit. Merged onto 0090424, the test passes on all four with the validation layer loaded and no `VUID-`. I&#x27;ll open it as a PR once #28866 is merged and link it here.
-
-AI-assisted: yes.
-</textarea>
- <p class="note">Checked 6 Dec ~23:00 UTC: #29202 merged (fd95331) and closed #28761 as completed; DepthConvert.comp unchanged on main; d16 on main 0090424f18b: pass 25.2.8 / 26.0.8, fail 26.2.6 / Mesa main; main + fix/agc-depth-convert-sticky-bit: pass on all four with validation 1.4.363.1, 0 VUID; check_conventions and debt_fold pass.</p>
-</section>
+<p class="empty">Nothing to post or do right now.</p>
 </div>
 </section>
 <details class="group" id="waiting">
@@ -153,6 +139,14 @@ Every log of this change shows `Insert instance layer &quot;VK_LAYER_KHRONOS_val
  </ul>
 </section>
 <div class="queue">
+<section class="ticket done" id="c28761d16">
+ <div class="head"><div class="num">✓</div><div>
+  <span class="stamp">Posted 6 Dec</span>
+  <h2>#28761: the d16 test is still broken after the issue closed</h2>
+  <p class="where">Up, the newest comment on the closed issue.</p>
+  <p class="clinks"><a href="https://github.com/boykopovar/AnyPS5/issues/28761#issuecomment-7466548653" target="_blank" rel="noopener">Your comment</a></p>
+ </div></div>
+</section>
 <section class="ticket done" id="c28469sw">
  <div class="head"><div class="num">✓</div><div>
   <span class="stamp">Posted 6 Dec</span>
