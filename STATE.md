@@ -25,7 +25,7 @@ How items are chosen: impact = open issues one fix resolves (a title that stops 
 2. **After #28866 merges:** reopen #28235; open the roundedShift PR (page Waiting ticket; re-check open PRs on DepthConvert.comp and the d16 tests that day); then fork PR 9 (Watch Dogs nested join) as a follow-up, unless Pinos4uro reports first.
 3. **Reactive:** replies from peacocksir (#28316 skip lines), JJenkx (#28861), relativespace2K (#21776 span fix, fork PR 10), Plyxen (#28761), Pinos4uro (WDL), Tamalero (#13538), oneandonlydean (#28866 CI).
 4. **#28761's five f64 tests:** maxcurzi opened #29202 (5 Dec) with the same probe-and-skip design. Help it land: independent lavapipe runs (25.2.8, 26.0.8, 26.2.6, Mesa main), red arm, MarcZX10's div_scale note.
-5. **Giant compute shaders (~8 issues: 12089, 6118, 25019/24525, 13538...):** watch 28469 for a Mafia replay; fork PRs 5 and 6 wait on Stan's call vs 22944.
+5. **Giant compute shaders (~8 issues: 12089, 6118, 25019/24525, 13538...):** watch 28469 for a Mafia replay; PR 5 goes after #22944 (Stan, 6 Dec); stacked branch ready.
 6. **Parked:** CPU submission cost (crowded); f16 NaN repair (not worth it); note-loop DontUnroll (22944 removes the loop).
 
 ## Ideas (unverified; test before anything is posted)
@@ -44,8 +44,8 @@ The Windows GTX 1050 session (session_0125gxvd74UvPFHQeoXg7xKv) has no environme
 | 2 | topic/shader-flat-lds-wave-order | Closed, superseded by #28316 |
 | 3 | topic/agc-draw-key-point-registers | DROP upstream plan: duplicates #19821's 47c61b7 (29 Nov, same registers) |
 | 4 | topic/agc-draw-snapshot-epoch-zero | With #3 |
-| 5 | topic/shader-bda-store-one-lookup | Stan's call; overlaps #22944 (say which goes first) |
-| 6 | topic/shader-spirv-opt-inline | Stan's call, after #5 |
+| 5 | topic/shader-bda-store-one-lookup (+ topic/shader-bda-store-one-lookup-on-22944 = 59b1e4759c2 on 22944 97edeec) | Stan decided 6 Dec: #22944 first, then PR 5 from the -on-22944 branch (re-verified 6 Dec: RADV -30-40% time, -18-22% peak on top of 97edeec; same hashes; red arm) |
+| 6 | topic/shader-spirv-opt-inline | After #5 (opt-in mode) |
 | 7 | fix/agc-depth-convert-sticky-bit (ebc4d36d2a8) | roundedShift PR; page Waiting ticket 2; after the 28515 PR |
 | 9 | topic/shader-lane-table-nested-join (3df50b9d87a) | Watch Dogs e001c80100 (nested join), based on #28866's branch; follow-up PR after #28866, or folded in if maintainers prefer |
 | 10 | topic/lane-table-span-bound (ef185a790d5, base base/pr21776-a18f8b8) | relativespace2K (6 Dec, 7462947881): agrees, not in #21776; he will open a follow-up with the reach bound + verifyLaneImageTable check after #21776 merges. Keep the branch; cherry-picks clean onto 9c88547 |
