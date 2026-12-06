@@ -288,6 +288,17 @@ void vertexPointListTests() {
         Require(vertex.pointList && vertex.paClVsOutCntl == ((1u << 16u) | (1u << 21u)) && vertex.pointSize == 1.0f && vertex.pointSizeMin == 1.0f && vertex.pointSizeMax == 1.0f, "the vertex stage did not receive the vertex point size");
     }
     {
+        auto queue = pointState(0, 0x00200020u, 0x00100004u);
+        queue.context[0x1b5] = 2;
+        std::vector<AgcDriver::Graphics::RegisterRead> log;
+        {
+            const AgcDriver::Graphics::RegisterReadLogScope logScope(&log);
+            static_cast<void>(AgcDriver::Graphics::DecodeState(queue));
+        }
+        Require(std::ranges::any_of(log, [](const auto read) { return read.bank == AgcDriver::Graphics::RegisterBank::Context && read.offset == 0x280; }), "a point list decode did not read PA_SU_POINT_SIZE");
+        for (const auto read : log) Require(AgcDriver::Graphics::DrawKeyCovers(read), "DrawKeyRegisters lacks a register a point list decode reads: " + std::string(AgcDriver::Graphics::RegisterBankName(read.bank)) + " " + std::to_string(read.offset));
+    }
+    {
         const auto state = AgcDriver::Graphics::DecodeState(pointState(0, 0x00200020u, 0x00100004u));
         Require(state.vertexPoints && state.pointSize == 4.0f && state.pointSizeMin == 0.5f && state.pointSizeMax == 2.0f, "a register point size did not decode as diameters");
         ShaderRecompiler::ShaderVertexStageInfo vertex{};

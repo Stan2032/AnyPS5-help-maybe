@@ -141,6 +141,18 @@ void testFingerprints() {
     check(registers.Fingerprint(low) == lowHash && registers.Fingerprint(high) == registers.RecomputeFingerprint(*high), "projection switch lost a masked write");
 }
 
+void testPointRegisters() {
+    for (const std::uint32_t offset : {0x1b5u, 0x280u, 0x281u}) {
+        QueueState queue;
+        queue.userConfig[0x242] = 1;
+        queue.context[offset] = 0x00080008u;
+        const auto before = RegisterStateKey(queue);
+        queue.context[offset] = 0x00400040u;
+        check(RegisterStateKey(queue) != before, "a point register the draw decoders read did not change the draw key");
+        check(RegisterStateKey(queue) == RegisterStateKey(queue, false, false), "incremental fingerprint missed a point register");
+    }
+}
+
 void testShaderSetKey() {
     QueueState queue;
     queue.shader[0x008] = 1;
@@ -159,6 +171,7 @@ int main() {
     try {
         testFingerprints();
         testShaderSetKey();
+        testPointRegisters();
         std::puts("Register fingerprint dependencies and mutations passed");
         return 0;
     } catch (const std::exception& error) {
