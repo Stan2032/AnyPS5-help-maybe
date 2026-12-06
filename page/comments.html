@@ -51,37 +51,12 @@ textarea{display:block;width:100%;border:0;margin:0;padding:18px 22px;font:13.5p
 </style>
 <div class="band"><div class="wrap">
 <h1>Comments to post</h1>
-<p class="lead">One comment: lavapipe results for #29202 (the fix for five of your #28761 tests), plus a one-line catch that would otherwise turn CI red later. Last checked: 6 Dec.</p>
+<p class="lead">Nothing to post right now. Waiting on maxcurzi (#29202), relativespace2K (#21776 cache bump), oneandonlydean (#28866 CI), peacocksir, JJenkx, matiasblancor. Last checked: 6 Dec.</p>
 
 <section class="now" id="now">
-<h2 class="gh">Do now (1)</h2>
+<h2 class="gh">Do now (0)</h2>
 <div class="queue">
-<section class="ticket" id="c29202">
- <div class="head"><div class="num">1</div><div>
-  <span class="stamp">Do now (useful)</span>
-  <h2>PR #29202 (maxcurzi, fixes five of your #28761 tests): lavapipe results and one CI catch</h2>
-  <p class="who"><b>Who you&#x27;re answering:</b> maxcurzi, who opened #29202 to skip your #28761 f64 tests on flushing lavapipe (and credits you for the d16 fix). @-mentioned. Nobody else has run it on lavapipe; this also answers MarcZX10&#x27;s review note with data.</p>
-  <p class="who"><b>Where it goes:</b> a new comment at the bottom of pull request #29202 (the <b>Conversation</b> tab).</p>
- </div></div>
- <ol class="steps"><li>Press <b>Copy comment</b>.</li><li>Press <b>Open PR #29202</b>.</li><li>Scroll to the very bottom, paste in <b>Add a comment</b>, press the green <b>Comment</b> button.</li><li>Tell me it&#x27;s up.</li></ol>
- <div class="actions"><button class="btn" data-copy="tc29202">Copy comment</button><a class="btn ghost" href="https://github.com/boykopovar/AnyPS5/pull/29202" target="_blank" rel="noopener">Open PR #29202</a><span class="copied"></span></div>
- <textarea id="tc29202" readonly style="min-height:240px">@maxcurzi I ran this on lavapipe here (main f1462d3 + 706e39a, LLVM 20.1.2):
-- Mesa 25.2.8 and 26.0.8 (the CI runner&#x27;s version): all five pass on main and with the PR, with no rows skipped.
-- Mesa 26.2.6 and Mesa main (2f052e90): all five fail on main. With the PR, all five skip, 160 rows (8, 35, 89, 22, 6), the same as yours.
-
-One thing will still turn the Linux job red once the runner moves to Mesa 26.1 or later. `tools/check_skips.py --job linux` on that run&#x27;s JUnit file fails on `agc_driver_f64_div_scale_denormal_modes`. Its summary line is still `skipped, 35 device-dependent results were not checked`, which doesn&#x27;t match the device-limitation pattern. The other four print `the device flushes f64 denormals ...` and pass. With div_scale&#x27;s line changed to the same wording when the probe measured flushing, check_skips passes all five on 26.2.6 and on Mesa main:
-
-```cpp
-std::printf(flushed ? &quot;skipped, the device flushes f64 denormals without DenormPreserve support, %u results not checked\n&quot;
-                    : &quot;skipped, %u device-dependent results were not checked\n&quot;, skipped);
-```
-
-On MarcZX10&#x27;s note about div_scale: on lavapipe, none of the 35 skipped rows matches any mode&#x27;s `Expected` value. For every denormal input, lavapipe returns `0x0400000000000000` (`0x8400000000000000` for a negative input), so requiring a match with a mode&#x27;s table would fail all 35. What does hold here is that each row&#x27;s result is the same in all five float modes.
-
-AI-assisted: yes.
-</textarea>
- <p class="note">Checked 6 Dec ~00:45 UTC on four lavapipe builds; CI&#x27;s own tools/check_skips.py run on the results, before and after the one-line change. Evidence: data/ci-2608/evidence.txt.</p>
-</section>
+<p class="empty">Nothing to post or do right now.</p>
 </div>
 </section>
 <details class="group" id="waiting">
@@ -134,7 +109,7 @@ Every log shows `Insert instance layer &quot;VK_LAYER_KHRONOS_validation&quot;`,
 </div>
 </details>
 <details class="group" id="history">
-<summary>Done and history (29 finished items)</summary>
+<summary>Done and history (30 finished items)</summary>
 <section class="posted" id="posted">
  <h2>Posted</h2>
  <p class="where">Newest first. Each link opens the comment itself; I add new ones as you post them.</p>
@@ -163,6 +138,14 @@ Every log shows `Insert instance layer &quot;VK_LAYER_KHRONOS_validation&quot;`,
  </ul>
 </section>
 <div class="queue">
+<section class="ticket done" id="c29202">
+ <div class="head"><div class="num">✓</div><div>
+  <span class="stamp">Posted 6 Dec</span>
+  <h2>#29202: lavapipe results and the check_skips catch</h2>
+  <p class="where">Up. If maxcurzi changes the div_scale line, I&#x27;ll re-run check_skips on his new head.</p>
+  <p class="clinks"><a href="https://github.com/boykopovar/AnyPS5/pull/29202#issuecomment-7454113325" target="_blank" rel="noopener">Your comment</a></p>
+ </div></div>
+</section>
 <section class="ticket done" id="c28866red">
  <div class="head"><div class="num">✓</div><div>
   <span class="stamp">Posted 5 Dec</span>
