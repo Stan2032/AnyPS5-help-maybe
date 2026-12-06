@@ -388,3 +388,5 @@ Comment on https://github.com/boykopovar/AnyPS5/issues/28515. Short: what fails,
 ## 38. #28866 CodeRabbit 6 Dec review: 4 Majors are #21776 code (blame) — POSTED 6 Dec by Stan (issuecomment-7456334281; earlier text ending "report back"). Was READY 6 Dec ~10:00 UTC (ticket c28866cr; data/ci-2608/c28866cr.md)
 ## 39. #28866 partial-quad answer + gather debt — POSTED 6 Dec by Stan (issuecomment-7457724744). Was READY 6 Dec ~11:30 UTC (ticket c28866pq; data/ci-2608/c28866pq.md)
 ## 40. #28469 reply to milescoviello: the 1/4-7 compares in a logged module are table-image swizzles — POSTED 6 Dec by Stan (issuecomment-7464498699). Was READY 6 Dec ~19:45 UTC, optional (page ticket c28469sw; text data/28469-swizzle/comment.md; evidence data/28469-swizzle/findings.txt)
+## 41. #28761 d16 note after #29202 closed the issue — READY 6 Dec ~23:00 UTC (page ticket c28761d16; text data/ci-2608/c28761d16.md)
+## (refresh) roundedShift PR text (Waiting ticket p28761) rewritten 6 Dec for #28761 closed via #29202, 4 Mesas incl. 26.0.8, main 0090424f18b, #28875 overlap note; data/ci-2608/p28761-pr-body.md
