@@ -16,7 +16,7 @@ Treat every line as a dated snapshot; re-check live before acting. Results and h
 - **#28913** (brajankw umbrella): watch "admit concurrent long pipeline builds within a byte budget" and "resolve sampler indices through waterfall control flow".
 - **#28515** (PPSA01859): eudaryon in-game frames on our branch; fix is #28866.
 - **Competing PRs for the 28515 shader** (replayed on 5ff6ec4): #28773, #28242 still fail; #6488, #10193 stale. Only #21776 + our two commits prepare it.
-- **#28476**: oneandonlydean asked the author for an NVIDIA-only memory rule. **#22944**: head d6eaec1 (unchanged since 1 Dec).
+- **#28476**: oneandonlydean asked the author for an NVIDIA-only memory rule. **#22944**: head 97edeec (6 Dec: 5-line runtime fix in BdaResources.cpp; codegen unchanged since Stan's 30 Nov measurement).
 - **#13538**: Stan posted NIR vs ACO memory + nir-pass-rss patch (7416017778); waiting on Tamalero.
 
 ## Next (replaces TODO.md since 5 Dec; re-rank when an item finishes)
