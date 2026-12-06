@@ -3,6 +3,7 @@
 Newest first. One entry per decision or result. Keep each short.
 
 ## 2026-12-06
+- **Posted by Stan:** #28866 partial-quad follow-up (7457724744), last on thread; no maintainer comment or CI approval yet.
 - **~11:30 UTC:** Stan posted CodeRabbit triage on #28866 (7456334281, earlier text promising a report). maxcurzi applied our check_skips fix to #29202 (432e87d, 7454360804) and asked oneandonlydean to approve CI (7454604119); Cai-piroska Windows RX 9070 XT/RTX 3080 Ti 5/5; MarcZX10 approved. Verified 432e87d here: check_skips rc 0 on 25.2.8, 26.0.8 (0 skipped) and 26.2.6, Mesa main (5 skipped, all expected). blawesom on #21776: RADV RX 9070 XT 44/44 vs main 42/42. Ticket c28866pq (the promised answer).
 - **Gather-LOD check:** scratch ShaderMemory test (not kept): TableWaterfallCode with image_gather4_l (0xf1100108/0x00820a0e) plans a lane table and emits 8 OpImageGather, no Lod operand, 0 OpImageFetch. Main's debt file (batch-28 "Explicit-LOD gathers") already lists tables as gathering the base level; #23666 keeps the NoTable gate. Folded into ticket c28866cr.
 - **Partial-quad check (task 72):** ImageSampleExplicitLod(flags, stage) returns true for every non-pixel stage, so ImplicitDerivatives is false in compute; both captures #28866/PR 9 fix are compute (ImageSampleRaw x300/x556 in IR). In pixel stage 21776 already gives skipped lanes NullCode in accepted cases (its PartialWave32 / partially skipped loads tests); our proofs reach the same path. Ticket c28866cr text updated with the answer (not yet posted).

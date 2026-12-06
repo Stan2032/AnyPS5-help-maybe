@@ -386,4 +386,4 @@ Comment on https://github.com/boykopovar/AnyPS5/issues/28515. Short: what fails,
 ## 36. #29202 lavapipe results + check_skips catch + div_scale data — POSTED 6 Dec by Stan (issuecomment-7454113325). Was READY 6 Dec ~00:45 UTC (ticket c29202; data/ci-2608/c29202.md)
 ## 37. #28866 update note (21776 9c88547, re-checked, CI waits, Conventions repo-wide) — POSTED 6 Dec by Stan (issuecomment-7455028655). Was READY 6 Dec ~09:00 UTC (ticket c28866upd; data/ci-2608/c28866upd.md)
 ## 38. #28866 CodeRabbit 6 Dec review: 4 Majors are #21776 code (blame) — POSTED 6 Dec by Stan (issuecomment-7456334281; earlier text ending "report back"). Was READY 6 Dec ~10:00 UTC (ticket c28866cr; data/ci-2608/c28866cr.md)
-## 39. #28866 partial-quad answer + gather debt — READY 6 Dec ~11:30 UTC (ticket c28866pq; data/ci-2608/c28866pq.md)
+## 39. #28866 partial-quad answer + gather debt — POSTED 6 Dec by Stan (issuecomment-7457724744). Was READY 6 Dec ~11:30 UTC (ticket c28866pq; data/ci-2608/c28866pq.md)

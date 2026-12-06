@@ -51,28 +51,12 @@ textarea{display:block;width:100%;border:0;margin:0;padding:18px 22px;font:13.5p
 </style>
 <div class="band"><div class="wrap">
 <h1>Comments to post</h1>
-<p class="lead">One comment: the partial-quad answer you promised on #28866. Also: maxcurzi applied your check_skips fix to #29202 (verified here on four lavapipes). Last checked: 6 Dec, 11:30 UTC.</p>
+<p class="lead">Nothing to post right now. Your #28866 and #21776 both wait on the maintainer (CI approval, then merge). Last checked: 6 Dec.</p>
 
 <section class="now" id="now">
-<h2 class="gh">Do now (1)</h2>
+<h2 class="gh">Do now (0)</h2>
 <div class="queue">
-<section class="ticket" id="c28866pq">
- <div class="head"><div class="num">1</div><div>
-  <span class="stamp">Do now</span>
-  <h2>Your PR #28866: the answer you promised on the partial-quad finding</h2>
-  <p class="who"><b>Who you&#x27;re answering:</b> your own comment&#x27;s promise (&ldquo;I&#x27;ll check &hellip; and report back&rdquo;) and CodeRabbit&#x27;s partial-quad finding. Checked: it can&#x27;t affect the shaders your PR fixes. No @-mention.</p>
-  <p class="who"><b>Where it goes:</b> a new comment at the bottom of your PR #28866 (the <b>Conversation</b> tab).</p>
- </div></div>
- <ol class="steps"><li>Press <b>Copy comment</b>.</li><li>Press <b>Open PR #28866</b>.</li><li>Scroll to the very bottom, paste in <b>Add a comment</b>, press the green <b>Comment</b> button.</li><li>Tell me it&#x27;s up.</li></ol>
- <div class="actions"><button class="btn" data-copy="tc28866pq">Copy comment</button><a class="btn ghost" href="https://github.com/boykopovar/AnyPS5/pull/28866" target="_blank" rel="noopener">Open PR #28866</a><span class="copied"></span></div>
- <textarea id="tc28866pq" readonly style="min-height:200px">Follow-up on the partial-quad finding: this PR&#x27;s new cases can&#x27;t reach it in the shaders it fixes. `ImageSampleExplicitLod` (`Resources.hpp`) treats every sample outside the pixel stage as explicit-LOD, so `ImplicitDerivatives` is false in compute, and #28515&#x27;s shader (like Watch Dogs: Legion&#x27;s) is compute. In pixel shaders, #21776 already gives skipped lanes `NullCode` in cases it accepts on its own (its &quot;waterfall under a partial EXEC&quot; and &quot;partially skipped descriptor loads&quot; tests). This PR&#x27;s new proof cases lead to that same path, so whether partial quads are safe there is a question for #21776&#x27;s design.
-
-On the gather finding: the debt file already lists it (&quot;Explicit-LOD gathers ... Tables ... gather base level&quot;). I compiled a lane-table `image_gather4_l` to check: it emits 8 `OpImageGather`, none with an LOD, and no fetch path.
-
-AI-assisted: yes.
-</textarea>
- <p class="note">Checked 6 Dec: ImageSampleExplicitLod body in Resources.hpp; #21776&#x27;s own partial-lane tests; scratch compile of a lane-table image_gather4_l (8 OpImageGather, no Lod); debt entry in docs/dev/debt batch-28.</p>
-</section>
+<p class="empty">Nothing to post or do right now.</p>
 </div>
 </section>
 <details class="group" id="waiting">
@@ -125,7 +109,7 @@ Every log shows `Insert instance layer &quot;VK_LAYER_KHRONOS_validation&quot;`,
 </div>
 </details>
 <details class="group" id="history">
-<summary>Done and history (32 finished items)</summary>
+<summary>Done and history (33 finished items)</summary>
 <section class="posted" id="posted">
  <h2>Posted</h2>
  <p class="where">Newest first. Each link opens the comment itself; I add new ones as you post them.</p>
@@ -154,6 +138,14 @@ Every log shows `Insert instance layer &quot;VK_LAYER_KHRONOS_validation&quot;`,
  </ul>
 </section>
 <div class="queue">
+<section class="ticket done" id="c28866pq">
+ <div class="head"><div class="num">✓</div><div>
+  <span class="stamp">Posted 6 Dec</span>
+  <h2>#28866: partial-quad answer and gather debt</h2>
+  <p class="where">Up, the newest comment. Waiting on the maintainer (CI approval, #21776 merge).</p>
+  <p class="clinks"><a href="https://github.com/boykopovar/AnyPS5/pull/28866#issuecomment-7457724744" target="_blank" rel="noopener">Your comment</a></p>
+ </div></div>
+</section>
 <section class="ticket done" id="c28866cr">
  <div class="head"><div class="num">✓</div><div>
   <span class="stamp">Posted 6 Dec</span>
