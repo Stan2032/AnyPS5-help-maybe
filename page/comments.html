@@ -72,7 +72,7 @@ textarea{display:block;width:100%;border:0;margin:0;padding:18px 22px;font:13.5p
 
 The explicit-LOD gather finding also isn&#x27;t specific to lane tables. Main&#x27;s LOD-honouring gather path (`SpirvImageEmitter.cpp` ~L2127, from #12790) already requires `table == NoTable`, so any table-backed image takes the plain `OpImageGather` today. The two Minor findings are the heap-span point raised on #21776.
 
-I&#x27;ll leave the #21776 ones to relativespace2K.
+One caveat on the partial-quad finding: this PR accepts waterfalls where some lanes skip the descriptor load, so it can widen where that #21776 case applies. #28515&#x27;s shader is compute, where it doesn&#x27;t arise. I&#x27;ll check whether the new cases can reach an implicit-derivative sample in a fragment shader and report back. The rest I&#x27;ll leave to relativespace2K.
 
 AI-assisted: yes.
 </textarea>
