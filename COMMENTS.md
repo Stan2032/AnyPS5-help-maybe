@@ -390,6 +390,6 @@ Comment on https://github.com/boykopovar/AnyPS5/issues/28515. Short: what fails,
 ## 40. #28469 reply to milescoviello: the 1/4-7 compares in a logged module are table-image swizzles — POSTED 6 Dec by Stan (issuecomment-7464498699). Was READY 6 Dec ~19:45 UTC, optional (page ticket c28469sw; text data/28469-swizzle/comment.md; evidence data/28469-swizzle/findings.txt)
 ## 41. #28761 d16 note after #29202 closed the issue — POSTED 6 Dec by Stan (issuecomment-7466548653). Was READY 6 Dec ~23:00 UTC (page ticket c28761d16; text data/ci-2608/c28761d16.md)
 ## (refresh) roundedShift PR text (Waiting ticket p28761) rewritten 6 Dec for #28761 closed via #29202, 4 Mesas incl. 26.0.8, main 0090424f18b, #28875 overlap note; data/ci-2608/p28761-pr-body.md
-## 42. New issue: agc_driver_image_table_bindless segfaults on lavapipe (after #20519) — READY 7 Dec ~00:30 UTC (page ticket ibindless; text data/ci-2608/i-bindless-segv.md)
+## 42. New issue: bindless segfault — POSTED 7 Dec by Stan. Was READY 7 Dec ~00:30 UTC (page ticket ibindless; text data/ci-2608/i-bindless-segv.md)
 ## 43. #21776 merge-with-main offer — WITHDRAWN 7 Dec (relativespace2K rebased himself to 2ca5bb9, same resolution). Was READY 7 Dec ~01:00 UTC, optional, after #42 (page ticket c21776merge; text data/ci-2608/c21776merge.md)
-## 44. #28866 update note (21776 2ca5bb9, format 102, b7ea6ed) — READY 7 Dec ~10:30 UTC, after #42 (page ticket c28866upd2; text data/ci-2608/c28866upd2.md)
+## 44. #28866 update note — POSTED 7 Dec by Stan. Was READY 7 Dec ~10:30 UTC, after #42 (page ticket c28866upd2; text data/ci-2608/c28866upd2.md)
