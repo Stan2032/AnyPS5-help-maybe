@@ -2,6 +2,10 @@
 
 Newest first. One entry per decision or result. Keep each short.
 
+## 2026-12-07
+- **Bindless segfault on main (after #20519):** agc_driver_image_table_bindless segfaults on lavapipe 25.2.8/26.0.8/26.2.6 on main ff62088 (JIT fault, 4th RunPointer in RunPointerTests = UnboundedPointerCode run, still with Keys[1]=0; VVL silent); other 8 bindless tests and agc_driver_image_table pass. Issue ticket ibindless (COMMENTS #42).
+- **#21776 x main ff62088 merged locally** (ab82b45, pushed prep/21776-merge-main-ff62088): TableColumn union (dynamic + laneKey + implicitDerivatives, fieldCount 23, encoder/decoder order checked), FormatVersion 102, ShaderMemory both test blocks kept. 223/224 (only the bindless segfault). + #28866 commits: clean, 28515 prepares 1,846,120. + PR 9 (prep/28866-pr9-on-main-ff62088 = 5b29e25): WDL 3,883,807, 215/215 excl. bindless, waterfall 8/16 lanes 0 VUID, conventions pass. Offer ticket c21776merge (COMMENTS #43).
+
 ## 2026-12-06
 - **Posted by Stan:** #28761 d16 note (7466548653), renders complete, last on thread.
 - **~23:30 UTC check-all:** no new questions to Stan anywhere. milescoviello (#28469, 7464547984) accepted the correction (his counts were pre-specialization). MarcZX10 partial review on #21776 (6207452602). Heads unchanged (21776 9c88547, 28866 9dbc3bd, 28861, 28316, 22944 97edeec, 28469, 19821, 28875). **Main merged #20519** (a14dcb0, bindless heap for compute sampled table images): #21776 now has `needs rebase` (conflicts ShaderMemory.cpp, ControlFlowInfo.hpp, ShaderDiskCache.cpp) and main's FormatVersion is now 101 too, so #21776 will need 102. #28866 and fork PRs 8/9/10 conflict with main through #21776. Both captures still fail on main ff62088 (same dword-0 chain), so the fix is still needed. Fork branches 1/4/5/6/7 and PR5-on-22944 merge clean with main. Plan: when relativespace2K rebases #21776, merge its head into #28866's branch, re-verify, push.

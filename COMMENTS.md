@@ -391,3 +391,4 @@ Comment on https://github.com/boykopovar/AnyPS5/issues/28515. Short: what fails,
 ## 41. #28761 d16 note after #29202 closed the issue — POSTED 6 Dec by Stan (issuecomment-7466548653). Was READY 6 Dec ~23:00 UTC (page ticket c28761d16; text data/ci-2608/c28761d16.md)
 ## (refresh) roundedShift PR text (Waiting ticket p28761) rewritten 6 Dec for #28761 closed via #29202, 4 Mesas incl. 26.0.8, main 0090424f18b, #28875 overlap note; data/ci-2608/p28761-pr-body.md
 ## 42. New issue: agc_driver_image_table_bindless segfaults on lavapipe (after #20519) — READY 7 Dec ~00:30 UTC (page ticket ibindless; text data/ci-2608/i-bindless-segv.md)
+## 43. #21776 merge-with-main offer to relativespace2K — READY 7 Dec ~01:00 UTC, optional, after #42 (page ticket c21776merge; text data/ci-2608/c21776merge.md)
