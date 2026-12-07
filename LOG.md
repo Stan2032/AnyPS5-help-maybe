@@ -3,6 +3,7 @@
 Newest first. One entry per decision or result. Keep each short.
 
 ## 2026-12-07
+- **#21776 rebased by relativespace2K** (2ca5bb9, main 38524be, format 102, fieldCount 23: same as our resolution; Plyxen approved 6215603851, MarcZX10 no findings 6215097952). Pushed #28866 branch b7ea6ed (merge of 2ca5bb9; diff vs 21776 = our 2 files; 225/226, only the bindless segfault; 28515 prepares; waterfall 8/16 0 VUID; conventions pass; fork CI green) and fork PR 9 0d38faa (WDL 3,883,807; 217/217 excl. bindless). Ticket c28866upd2.
 - **Bindless segfault on main (after #20519):** agc_driver_image_table_bindless segfaults on lavapipe 25.2.8/26.0.8/26.2.6 on main ff62088 (JIT fault, 4th RunPointer in RunPointerTests = UnboundedPointerCode run, still with Keys[1]=0; VVL silent); other 8 bindless tests and agc_driver_image_table pass. Issue ticket ibindless (COMMENTS #42).
 - **#21776 x main ff62088 merged locally** (ab82b45, pushed prep/21776-merge-main-ff62088): TableColumn union (dynamic + laneKey + implicitDerivatives, fieldCount 23, encoder/decoder order checked), FormatVersion 102, ShaderMemory both test blocks kept. 223/224 (only the bindless segfault). + #28866 commits: clean, 28515 prepares 1,846,120. + PR 9 (prep/28866-pr9-on-main-ff62088 = 5b29e25): WDL 3,883,807, 215/215 excl. bindless, waterfall 8/16 lanes 0 VUID, conventions pass. Offer ticket c21776merge (COMMENTS #43).
 

@@ -51,7 +51,7 @@ textarea{display:block;width:100%;border:0;margin:0;padding:18px 22px;font:13.5p
 </style>
 <div class="band"><div class="wrap">
 <h1>Comments to post</h1>
-<p class="lead">One new issue to file: main&#x27;s new bindless test crashes on lavapipe. #21776 needs a rebase after #20519; I&#x27;ve test-merged it locally. Last checked: 7 Dec, 00:30 UTC.</p>
+<p class="lead">Two to post, in order: the bindless crash issue, then a short #28866 update note. #21776 is rebased (format 102) and approved again by Plyxen; your #28866 now sits on it. Last checked: 7 Dec, 10:30 UTC.</p>
 
 <section class="now" id="now">
 <h2 class="gh">Do now (2)</h2>
@@ -82,26 +82,26 @@ AI-assisted: yes.
 </textarea>
  <p class="note">Checked 7 Dec ~00:30 UTC on main ff62088: segfault 2/2 on 25.2.8, 1/1 on 26.0.8, 1/1 on 26.2.6 (plus 1 on the merged #21776 tree); 8 other bindless tests and agc_driver_image_table pass; gdb: fault in JIT, after 4th RunPointer in RunPointerTests; Keys[1]=0 still crashes there; VVL 1.4.363.1 silent; no existing issue or PR found.</p>
 </section>
-<section class="ticket" id="c21776merge">
+<section class="ticket" id="c28866upd2">
  <div class="head"><div class="num">2</div><div>
-  <span class="stamp">Do now (optional, after ticket 1)</span>
-  <h2>#21776: offer relativespace2K the merge with the new main</h2>
-  <p class="who"><b>Who you&#x27;re answering:</b> relativespace2K, whose #21776 now needs a rebase because of #20519. Offering a tested resolution; he may prefer his own. Your #28866 waits on this.</p>
-  <p class="who"><b>Where it goes:</b> a new comment at the bottom of PR #21776. Post it after the bindless issue (ticket 1), since it says that crash is &ldquo;reported separately&rdquo;.</p>
+  <span class="stamp">Do now (after ticket 1)</span>
+  <h2>Your PR #28866: note that it&#x27;s updated to #21776&#x27;s rebased head</h2>
+  <p class="who"><b>Who you&#x27;re answering:</b> nobody directly; it tells reviewers the branch moved (b7ea6ed) and was re-checked, like your 6 Dec update. Post it after the bindless issue (ticket 1), since it says that crash is &ldquo;reported separately&rdquo;.</p>
+  <p class="who"><b>Where it goes:</b> a new comment at the bottom of your PR #28866.</p>
  </div></div>
- <ol class="steps"><li>Press <b>Copy comment</b>.</li><li>Press <b>Open PR #21776</b>.</li><li>Scroll to the very bottom, paste, press <b>Comment</b>.</li><li>Tell me it&#x27;s up.</li></ol>
- <div class="actions"><button class="btn" data-copy="tc21776merge">Copy comment</button><a class="btn ghost" href="https://github.com/boykopovar/AnyPS5/pull/21776" target="_blank" rel="noopener">Open PR #21776</a><span class="copied"></span></div>
- <textarea id="tc21776merge" readonly style="min-height:300px">@relativespace2K #20519 now conflicts with this branch in three places, in case it saves you time: I merged main ff62088 into 9c88547 here: https://github.com/Stan2032/AnyPS5-help-maybe/commit/ab82b457c2d
+ <ol class="steps"><li>Press <b>Copy comment</b>.</li><li>Press <b>Open PR #28866</b>.</li><li>Scroll to the very bottom, paste, press <b>Comment</b>.</li><li>Tell me it&#x27;s up.</li></ol>
+ <div class="actions"><button class="btn" data-copy="tc28866upd2">Copy comment</button><a class="btn ghost" href="https://github.com/boykopovar/AnyPS5/pull/28866" target="_blank" rel="noopener">Open PR #28866</a><span class="copied"></span></div>
+ <textarea id="tc28866upd2" readonly style="min-height:260px">Updated this branch to #21776&#x27;s new head 2ca5bb9 (main merged in, disk cache format 102). This PR still adds only `ResourceTracker.cpp` and the two `WaterfallImages.cpp` cases on top of it, and it merges cleanly with main.
 
-- `TableColumn`: main added `dynamic`, this branch adds `laneKey` and `implicitDerivatives`. `operator==` compares all three, and the field count in `ShaderDiskCache.cpp` is 23. The plan encoder and decoder already write and read all three in the same order.
-- `FormatVersion`: main is at 101 now as well, so the merge sets 102.
-- `ShaderMemory.cpp`: both sides only added test functions at the same place, so both are kept.
-
-On lavapipe (Mesa 25.2.8), `ctest -R &#x27;^agc_shader_|table|waterfall|disk_cache|bindless&#x27;` passes 223 of 224. The one failure, `agc_driver_image_table_bindless`, segfaults the same way on plain main (reported separately). With #28866&#x27;s two commits on top, both captures (PPSA01859&#x27;s and Watch Dogs: Legion&#x27;s, the latter with the nested-join follow-up) still prepare, and `check_conventions.py` passes.
+Re-checked at b7ea6ed on lavapipe (Mesa 25.2.8):
+- PPSA01859&#x27;s `shader_217207ec00_failed.req` still prepares with `agc_shader_replay --prepare` (1,846,120 SPIR-V words).
+- `ctest -R &#x27;^agc_shader_|table|waterfall|disk_cache|bindless&#x27;`: 225 of 226 pass. The one failure, `agc_driver_image_table_bindless`, segfaults the same way on plain main (reported separately).
+- `agc_driver_waterfall_images`, with its 32-lane gate lowered locally, passes at 8 and 16 lanes with the validation layer and no `VUID-`.
+- `check_conventions.py` passes.
 
 AI-assisted: yes.
 </textarea>
- <p class="note">Checked 7 Dec ~01:00 UTC: merge ab82b45 (pushed as prep/21776-merge-main-ff62088); 223/224 with the bindless segfault the only failure (also on plain main); + #28866: 28515 prepares 1,846,120; + PR 9: WDL prepares 3,883,807, 215/215 (bindless excluded), waterfall 8/16 lanes 0 VUID, conventions pass (prep/28866-pr9-on-main-ff62088).</p>
+ <p class="note">Checked 7 Dec ~10:30 UTC: relativespace2K rebased #21776 to 2ca5bb9 (format 102, same resolution as ours; Plyxen approved). Branch pushed b7ea6ed (fast-forward merge); upstream #28866 shows b7ea6ed; merges clean with main 75af31a; 225/226 (bindless segfault only); 28515 prepares; waterfall 8/16 lanes 0 VUID; conventions pass. Fork PR 9 updated to 0d38faa: WDL prepares 3,883,807, 217/217 excl. bindless.</p>
 </section>
 </div>
 </section>

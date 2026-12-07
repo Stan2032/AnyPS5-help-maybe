@@ -47,9 +47,9 @@ The Windows GTX 1050 session (session_0125gxvd74UvPFHQeoXg7xKv) has no environme
 | 5 | topic/shader-bda-store-one-lookup (+ topic/shader-bda-store-one-lookup-on-22944 = 59b1e4759c2 on 22944 97edeec) | Stan decided 6 Dec: #22944 first, then PR 5 from the -on-22944 branch (re-verified 6 Dec: RADV -30-40% time, -18-22% peak on top of 97edeec; same hashes; red arm) |
 | 6 | topic/shader-spirv-opt-inline | After #5 (opt-in mode) |
 | 7 | fix/agc-depth-convert-sticky-bit (ebc4d36d2a8) | roundedShift PR; page Waiting ticket 2; after the 28515 PR |
-| 9 | topic/shader-lane-table-nested-join (3df50b9d87a) | Watch Dogs e001c80100 (nested join), based on #28866's branch; follow-up PR after #28866, or folded in if maintainers prefer |
+| 9 | topic/shader-lane-table-nested-join (0d38faa4ffd) | Watch Dogs e001c80100 (nested join), based on #28866's branch; follow-up PR after #28866, or folded in if maintainers prefer |
 | 10 | topic/lane-table-span-bound (ef185a790d5, base base/pr21776-a18f8b8) | relativespace2K (6 Dec, 7462947881): agrees, not in #21776; he will open a follow-up with the reach bound + verifyLaneImageTable check after #21776 merges. Keep the branch; cherry-picks clean onto 9c88547 |
-| 8 | topic/shader-lane-table-observed-loads (9dbc3bdce0a) | = upstream PR #28866 (head 9dbc3bdce0a) |
+| 8 | topic/shader-lane-table-observed-loads (b7ea6ed564d) | = upstream PR #28866 (head b7ea6ed564d, on 21776 2ca5bb9) |
 
 Fork PR bodies 3-5 had bare upstream #N, and those did show on upstream pages (#28235 lists fork #2 and #3). Rewritten without # on 4 Dec; upstream-ready originals in data/fork-pr-bodies/. Existing cross-reference events stay.
 
