@@ -47,10 +47,10 @@ The Windows GTX 1050 session (session_0125gxvd74UvPFHQeoXg7xKv) has no environme
 | 5 | topic/shader-bda-store-one-lookup (+ topic/shader-bda-store-one-lookup-on-22944 = 59b1e4759c2 on 22944 97edeec) | Stan decided 6 Dec: #22944 first, then PR 5 from the -on-22944 branch (re-verified 6 Dec: RADV -30-40% time, -18-22% peak on top of 97edeec; same hashes; red arm) |
 | 6 | topic/shader-spirv-opt-inline | After #5 (opt-in mode) |
 | 7 | fix/agc-depth-convert-sticky-bit (ebc4d36d2a8) | roundedShift PR; page Waiting ticket 2; after the 28515 PR |
-| 9 | topic/shader-lane-table-nested-join (0d38faa4ffd) | Watch Dogs e001c80100 (nested join), based on #28866's branch; follow-up PR after #28866, or folded in if maintainers prefer |
+| 9 | topic/shader-lane-table-nested-join (8c744e8bd35, on #28866 5116eeb; diff vs it = 2 files) | Watch Dogs e001c80100 (nested join), based on #28866's branch; follow-up PR after #28866, or folded in if maintainers prefer |
 | 11 | fix/agc-flat-lds-bounds-run-on-lavapipe (6168d84a30b, on main 46ee784) | drop the 4-line skip in FlatApertureLdsBounds.cpp (left after #28316 merged). Passes 3/3 on lavapipe 25.2.8/26.0.8/26.2.6/main with VVL, 0 VUID; with #28316's fix reverted it fails. Open as PR when the 1-open-PR limit allows (after #28866). |
 | 10 | topic/lane-table-span-bound (ef185a790d5, base base/pr21776-a18f8b8) | relativespace2K (6 Dec, 7462947881): agrees, not in #21776; he will open a follow-up with the reach bound + verifyLaneImageTable check after #21776 merges. Keep the branch; cherry-picks clean onto 9c88547 |
-| 8 | topic/shader-lane-table-observed-loads (2518bc941c6, pushed by Dean 10 Dec: main merged in) | = upstream PR #28866; don't push over a maintainer's head |
+| 8 | topic/shader-lane-table-observed-loads (5116eeb64e6, Dean merged main twice on 10 Dec) | = upstream PR #28866; don't push over a maintainer's head |
 
 Fork PR bodies 3-5 had bare upstream #N, and those did show on upstream pages (#28235 lists fork #2 and #3). Rewritten without # on 4 Dec; upstream-ready originals in data/fork-pr-bodies/. Existing cross-reference events stay.
 

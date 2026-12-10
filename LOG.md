@@ -3,6 +3,7 @@
 Newest first. One entry per decision or result. Keep each short.
 
 ## 2026-12-10
+- **Dean merged main into #28866 again** (5116eeb, ~19:47 UTC; still on 21776 2ca5bb9). Fork PR 9 updated to 8c744e8 (merge of 5116eeb; diff vs #28866 = 2 files): 253/253 related, WDL prepares 4,041,443 words, 28515 1,846,305, waterfall 8/16 lanes 0 VUID (on 2518bc9 base), conventions pass.
 - **flat_aperture_lds_bounds skip removal** (fork fix/agc-flat-lds-bounds-run-on-lavapipe 6168d84): 4 lines dropped on main 46ee784; passes 3/3 x 4 Mesas with VVL, 0 VUID; red arm (28316's SpirvFlowEmitter change reverted) fails on 25.2.8/26.0.8; conventions pass. Waits for PR slot. #30095: no duplicate (GitHub similar-issues hint only).
 - **#28861 regression on main 46ee784:** flat_apertures_2/_4/_5 segfault on lavapipe 25.2.8 and 26.0.8 (_3 passes now), all pass on 26.2.6; one-line revert (DontUnroll -> MaskNone) passes all on 25.2.8/26.0.8. Main CI push runs cancelled/queued, logs need sign-in. Issue ticket iflatap (COMMENTS #47).
 - **Bindless fix prototype** (fork prep/21776-lane-tables-off-bindless = 83340a4 on 21776 fde46a7): ImageResource.laneTable set from column laneKey before RequireRuntimeAddressesLowered; BindlessCandidate refuses it; info encoder + mixBindlessInterface (asserts 56), format 104. Bindless on: waterfall passes w=256/512 0 VUID; off passes; 241/242 (Mesa bindless segfault); conventions pass. Ticket c21776bindlessfix (COMMENTS #46).
