@@ -51,12 +51,33 @@ textarea{display:block;width:100%;border:0;margin:0;padding:18px 22px;font:13.5p
 </style>
 <div class="band"><div class="wrap">
 <h1>Comments to post</h1>
-<p class="lead">Nothing to post. Bindless issue and #28866 update posted 7 Dec. Waiting on maintainers (#28866 CI approval, #21776 merge). Last checked: 7 Dec.</p>
+<p class="lead">One comment to post: #21776&#x27;s lane tables don&#x27;t compile with main&#x27;s bindless heap on. Dean merged main into your #28866 on 10 Dec. Last checked: 10 Dec.</p>
 
 <section class="now" id="now">
-<h2 class="gh">Do now (0)</h2>
+<h2 class="gh">Do now (1)</h2>
 <div class="queue">
-<p class="empty">Nothing to post or do right now.</p>
+<section class="ticket" id="c21776bindless">
+ <div class="head"><div class="num">1</div><div>
+  <span class="stamp">Do now</span>
+  <h2>#21776: its lane tables fail to compile when main&#x27;s bindless heap is on</h2>
+  <p class="who"><b>Who you&#x27;re answering:</b> relativespace2K (#21776&#x27;s author). Confirms, with a reproduction, the CodeRabbit finding on your #28866 that turns out to be #21776&#x27;s code meeting main&#x27;s new bindless path. Worth knowing before #21776 (and then your #28866) merge.</p>
+  <p class="who"><b>Where it goes:</b> a new comment at the bottom of PR #21776.</p>
+ </div></div>
+ <ol class="steps"><li>Press <b>Copy comment</b>.</li><li>Press <b>Open PR #21776</b>.</li><li>Scroll to the very bottom, paste, press <b>Comment</b>.</li><li>Tell me it&#x27;s up.</li></ol>
+ <div class="actions"><button class="btn" data-copy="tc21776bindless">Copy comment</button><a class="btn ghost" href="https://github.com/boykopovar/AnyPS5/pull/21776" target="_blank" rel="noopener">Open PR #21776</a><span class="copied"></span></div>
+ <textarea id="tc21776bindless" readonly style="min-height:300px">@relativespace2K with main&#x27;s bindless heap on (#20519, `APS5_BINDLESS_IMAGES=1`), this branch&#x27;s lane tables don&#x27;t compile. On fde46a7 (lavapipe, Mesa 25.2.8, with the waterfall test&#x27;s 32-lane gate lowered locally so it runs on 8 lanes):
+
+- `agc_driver_waterfall_images` passes with `APS5_BINDLESS_IMAGES` unset.
+- With `APS5_BINDLESS_IMAGES=1`, the first case already fails, also with `--masked-invalid-table-only`: `SPIR-V emission failed: ... opcode=ImageRead reason=has a bindless table handle without its local heap dwords`.
+
+With a local print added to that check in `BindlessColumnOf` (`SpirvImageEmitter.cpp`), the failing column has `laneKey` set, `dynamic` clear, a handle with 8 arguments (the expected width), and no kept heap words (`bindlessHandleWords` has no entry for the handle; 4 are expected). `ResourceMaterializer::BindlessCandidate` and `ResourceTracker`&#x27;s `LoweredImage` don&#x27;t look at `laneKey`, so lane-keyed images are lowered to the heap without the words the emitter needs. This is the same point CodeRabbit raised on #28866 (pullrequestreview-6219823503, around `ResourceTracker.cpp` line 2030).
+
+Two ways out: keep lane-keyed images off the bindless path (check the column&#x27;s `laneKey` where the image is chosen for lowering), or record the heap words for lane-keyed handles too. I haven&#x27;t tried either, and bindless is opt-in, so the default path is unaffected.
+
+AI-assisted: yes.
+</textarea>
+ <p class="note">Checked 10 Dec on #21776 fde46a7 (main b63a42e merged), lavapipe 25.2.8, gate lowered locally: bindless off: full + masked-only pass; bindless on: both fail at emission. Diagnostic print (local, reverted): laneKey=1 dynamic=0 args=8 width=8 kept=0 heapWords=4. Same failure on #28866 head 2518bc9. BindlessCandidate/LoweredImage don't check laneKey. Bindless is opt-in (APS5_BINDLESS_IMAGES=1 and device support).</p>
+</section>
 </div>
 </section>
 <details class="group" id="waiting">
