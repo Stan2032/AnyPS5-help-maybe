@@ -51,36 +51,12 @@ textarea{display:block;width:100%;border:0;margin:0;padding:18px 22px;font:13.5p
 </style>
 <div class="band"><div class="wrap">
 <h1>Comments to post</h1>
-<p class="lead">One follow-up to post: a tested fix for the bindless point you raised on #21776. Last checked: 10 Dec.</p>
+<p class="lead">Nothing to post. Both #21776 bindless comments are up; waiting on relativespace2K. Last checked: 10 Dec, 19:20 UTC.</p>
 
 <section class="now" id="now">
-<h2 class="gh">Do now (1)</h2>
+<h2 class="gh">Do now (0)</h2>
 <div class="queue">
-<section class="ticket" id="c21776bindlessfix">
- <div class="head"><div class="num">1</div><div>
-  <span class="stamp">Do now</span>
-  <h2>#21776: follow-up with a tested fix for the bindless point</h2>
-  <p class="who"><b>Who you&#x27;re answering:</b> your own comment from today (no reply yet). Offers relativespace2K a tested one-commit fix; he may prefer his own.</p>
-  <p class="who"><b>Where it goes:</b> a new comment at the bottom of PR #21776.</p>
- </div></div>
- <ol class="steps"><li>Press <b>Copy comment</b>.</li><li>Press <b>Open PR #21776</b>.</li><li>Scroll to the very bottom, paste, press <b>Comment</b>.</li><li>Tell me it&#x27;s up.</li></ol>
- <div class="actions"><button class="btn" data-copy="tc21776bindlessfix">Copy comment</button><a class="btn ghost" href="https://github.com/boykopovar/AnyPS5/pull/21776" target="_blank" rel="noopener">Open PR #21776</a><span class="copied"></span></div>
- <textarea id="tc21776bindlessfix" readonly style="min-height:300px">Following up on the bindless point: I tried the first option, keeping lane-keyed images off the heap. As one commit on fde46a7: https://github.com/Stan2032/AnyPS5-help-maybe/commit/83340a4ef39
-
-- `ImageResource` gets `laneTable`, which the tracker sets from the column&#x27;s `laneKey` before the bindless checks. `BindlessCandidate` refuses those images, so they stay on the image-table path.
-- The new field goes into the info encoder and `mixBindlessInterface`, whose field-count asserts go to 56, and the disk cache format moves to 104.
-
-On lavapipe (Mesa 25.2.8), with the waterfall test&#x27;s 32-lane gate lowered locally:
-- `agc_driver_waterfall_images` passes with `APS5_BINDLESS_IMAGES=1` at 8 and 16 lanes (validation layer, no `VUID-`), and still passes with it unset. Without the commit, the bindless run fails at the first case as described above.
-- `ctest -R &#x27;^agc_shader_|table|waterfall|disk_cache|bindless&#x27;`: 241 of 242 pass. The failure is `agc_driver_image_table_bindless`, the lavapipe Mesa crash from #29543, which main now skips on lavapipe.
-- `check_conventions.py` passes.
-
-It only changes which images take the heap, so lane tables keep working the way they do with bindless off. Take it, adapt it, or do it your own way.
-
-AI-assisted: yes.
-</textarea>
- <p class="note">Checked 10 Dec: commit 83340a4 on fde46a7 (fork branch prep/21776-lane-tables-off-bindless). Bindless on: waterfall passes w=256/512, 0 VUID (before: emission failure at first case); bindless off passes; 241/242 related (bindless image_table segfault = Mesa #29543); conventions pass. 21776 head still fde46a7, no reply yet.</p>
-</section>
+<p class="empty">Nothing to post or do right now.</p>
 </div>
 </section>
 <details class="group" id="waiting">

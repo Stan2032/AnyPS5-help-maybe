@@ -394,4 +394,4 @@ Comment on https://github.com/boykopovar/AnyPS5/issues/28515. Short: what fails,
 ## 43. #21776 merge-with-main offer — WITHDRAWN 7 Dec (relativespace2K rebased himself to 2ca5bb9, same resolution). Was READY 7 Dec ~01:00 UTC, optional, after #42 (page ticket c21776merge; text data/ci-2608/c21776merge.md)
 ## 44. #28866 update note — POSTED 7 Dec by Stan. Was READY 7 Dec ~10:30 UTC, after #42 (page ticket c28866upd2; text data/ci-2608/c28866upd2.md)
 ## 45. #21776 lane tables vs bindless heap — POSTED 10 Dec by Stan. Was READY 10 Dec (page ticket c21776bindless; text data/ci-2608/c21776bindless.md)
-## 46. #21776 bindless fix follow-up (commit 83340a4) — READY 10 Dec (page ticket c21776bindlessfix; text data/ci-2608/c21776bindlessfix.md)
+## 46. #21776 bindless fix follow-up — POSTED 10 Dec by Stan (issuecomment-7597535964). Was READY 10 Dec (page ticket c21776bindlessfix; text data/ci-2608/c21776bindlessfix.md)
