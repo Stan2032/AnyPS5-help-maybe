@@ -395,4 +395,4 @@ Comment on https://github.com/boykopovar/AnyPS5/issues/28515. Short: what fails,
 ## 44. #28866 update note — POSTED 7 Dec by Stan. Was READY 7 Dec ~10:30 UTC, after #42 (page ticket c28866upd2; text data/ci-2608/c28866upd2.md)
 ## 45. #21776 lane tables vs bindless heap — POSTED 10 Dec by Stan. Was READY 10 Dec (page ticket c21776bindless; text data/ci-2608/c21776bindless.md)
 ## 46. #21776 bindless fix follow-up — POSTED 10 Dec by Stan (issuecomment-7597535964). Was READY 10 Dec (page ticket c21776bindlessfix; text data/ci-2608/c21776bindlessfix.md)
-## 47. New issue: flat_apertures_2/4/5 segfault on lavapipe <26.2 since #28861 — READY 10 Dec (page ticket iflatap; text data/ci-2608/i-flatapertures.md)
+## 47. Issue #30095 flat_apertures since #28861 — POSTED 10 Dec by Stan (no real duplicate found; GitHub's similar-issues hint only). Was READY 10 Dec (page ticket iflatap; text data/ci-2608/i-flatapertures.md)
