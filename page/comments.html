@@ -51,12 +51,38 @@ textarea{display:block;width:100%;border:0;margin:0;padding:18px 22px;font:13.5p
 </style>
 <div class="band"><div class="wrap">
 <h1>Comments to post</h1>
-<p class="lead">Nothing to post. Both #21776 bindless comments are up; waiting on relativespace2K. Last checked: 10 Dec, 19:20 UTC.</p>
+<p class="lead">One new issue to file: #28861 left three tests crashing on lavapipe before Mesa 26.2. Last checked: 10 Dec, 21:00 UTC.</p>
 
 <section class="now" id="now">
-<h2 class="gh">Do now (0)</h2>
+<h2 class="gh">Do now (1)</h2>
 <div class="queue">
-<p class="empty">Nothing to post or do right now.</p>
+<section class="ticket" id="iflatap">
+ <div class="head"><div class="num">1</div><div>
+  <span class="stamp">Do now</span>
+  <h2>New issue: #28861 left three tests crashing on lavapipe before Mesa 26.2</h2>
+  <p class="who"><b>Why:</b> you warned JJenkx on #28861 (4 Dec) that it crashes llvmpipe before Mesa 26.2; it was merged on 9 Dec anyway. Re-checked on today&#x27;s main, with a one-line revert as control. No @-mention (#28861 links it to JJenkx and oneandonlydean).</p>
+  <p class="who"><b>Where it goes:</b> a new issue on boykopovar/AnyPS5. Title (copy it too): <b>AGC test: flat_apertures_2/4/5 segfault on lavapipe before Mesa 26.2 since #28861</b></p>
+ </div></div>
+ <ol class="steps"><li>Press <b>Copy text</b>.</li><li>Press <b>New issue</b>, choose a blank issue if asked.</li><li>Paste the title above and the text, press <b>Create</b>.</li><li>Tell me it&#x27;s up.</li></ol>
+ <div class="actions"><button class="btn" data-copy="tiflatap">Copy text</button><a class="btn ghost" href="https://github.com/boykopovar/AnyPS5/issues/new" target="_blank" rel="noopener">New issue</a><span class="copied"></span></div>
+ <textarea id="tiflatap" readonly style="min-height:300px">Since #28861 (keep the BDA lookup exit loop rolled) was merged, `agc_driver_flat_apertures_2`, `_4` and `_5` segfault on lavapipe before Mesa 26.2. On main 46ee784, `ctest -R &#x27;^agc_driver_flat_apertures(_[2-5])?$&#x27;` with `ANYPS5_REQUIRE_VULKAN=1`:
+
+| lavapipe | `_2` | `_3` | `_4` | `_5` |
+|---|---|---|---|---|
+| Mesa 25.2.8 | segfault | pass | segfault | segfault |
+| Mesa 26.0.8 | segfault | pass | segfault | segfault |
+| Mesa 26.2.6 | pass | pass | pass | pass |
+
+With only #28861&#x27;s one line reverted on the same main (`LoopControlDontUnrollMask` back to `LoopControlMaskNone` on the outer lookup loop in `SpirvBdaLookup.cpp`), all four pass on 25.2.8 and 26.0.8.
+
+The crash is in llvmpipe, not in this code: as I reported on #28861 before it was merged, Mesa commit 63b89856 (MR !42620) fixes it, and that commit is in 26.2.x but not in 26.0.8 or 26.1.8. On 4 Dec the CI Linux runner used llvmpipe from Mesa 26.0.8. I can&#x27;t see main&#x27;s current CI logs, so I don&#x27;t know whether its runner has moved since.
+
+Options I can see: skip those three tests on llvmpipe before 26.2, leave the loop unrolled on llvmpipe only, or move the CI runner to Mesa 26.2 or later.
+
+AI-assisted: yes.
+</textarea>
+ <p class="note">Checked 10 Dec ~21:00 UTC on main 46ee784: _2/_4/_5 Exception (segfault) on 25.2.8 and 26.0.8, _3 passes; all pass on 26.2.6. One-line revert of 28861 (66536506) on same main: all pass on 25.2.8 and 26.0.8. No existing issue/PR on flat_apertures since 8 Dec. Main CI: recent push runs cancelled/queued; logs need sign-in, runner Mesa unknown now (26.0.8 on 4 Dec per Plyxen).</p>
+</section>
 </div>
 </section>
 <details class="group" id="waiting">
