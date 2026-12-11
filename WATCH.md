@@ -44,18 +44,18 @@ How to check (cheap first):
 
 | Check | Last checked | State | Note |
 |---|---|---|---|
-| flat_apertures_2/4/5 on lavapipe 25.2.8/26.0.8 | 2026-12-10 21:00 | segfault on main 46ee784 (from #28861) | #30107 skips |
-| agc_driver_resident_heap_mirror on lavapipe 25.2.8/26.0.8 | 2026-12-11 11:00 | segfault on #22944 2016a9e (main test, unchanged by 22944); passes with #28861's line reverted; passes on 26.2.6 | NOT in #30107's skip list; confirm on main |
+| flat_apertures_2/4/5 on lavapipe 25.2.8/26.0.8 | 2026-12-11 12:40 | pass on main 3c5153f with skip disabled (a121297) | #30107 skip now redundant |
+| agc_driver_resident_heap_mirror on lavapipe 25.2.8/26.0.8 | 2026-12-11 12:40 | passes on main 3c5153f (26.0.8 avx), fixed by a121297 | none |
 | agc_driver_image_table_bindless on lavapipe | 2026-12-10 | segfault (Mesa bug); skipped on main by #29676 | Mesa MR 45970 |
 | d16_depth_copy on lavapipe 26.2.6+ | 2026-12-06 | fails on main; fork PR 7 fixes | PR slot |
 | flat_aperture_lds_bounds | 2026-12-10 | skipped on lavapipe by 4 lines; fork branch removes them | PR slot |
-| Upstream main | 2026-12-11 11:48 | ecc8f43 (fork main 321 behind) | full ^agc_ on 26.0.8 (1b6f32f): 47 fail; 43 pass with #28861 line reverted; CI-exact (avx) A/B on 3c5153f running |
+| Upstream main | 2026-12-11 12:40 | ecc8f43 (fork main synced) | a121297 (boykopovar, via #29501 merge 11 Dec) makes llvmpipe unroll the outer BDA loop: on 3c5153f avx 26.0.8, 46/47 of 1b6f32f's failures pass (present_upscale fails); #30107 skip disabled -> flat_apertures 1-5 pass 3/3 on 25.2.8/26.0.8 avx+native, 0 VUID | ticket #50 c30095skip (optional) |
 
 ## Fork (Stan2032/AnyPS5-help-maybe)
 
 | Branch | Last checked | Head | vs main | Note |
 |---|---|---|---|---|
-| main | 2026-12-11 11:48 | ba925ae | 321 behind, 0 ahead | sync |
+| main | 2026-12-11 12:40 | ecc8f43 | 0 behind, 0 ahead | synced |
 | topic/shader-lane-table-observed-loads (= #28866) | 2026-12-11 09:55 | fb4b562 | CONFLICT | on 21776 0d71c78; merges on top only |
 | topic/shader-lane-table-nested-join (PR 9, WDL) | 2026-12-11 09:55 | afaf18e | CONFLICT | on #28866 fb4b562; after #28866 |
 | fix/agc-depth-convert-sticky-bit (PR 7) | 2026-12-11 09:55 | ebc4d36 | clean | after #28866 |
