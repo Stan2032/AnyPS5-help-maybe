@@ -54,7 +54,7 @@ How to check (cheap first):
 
 | Branch | Last checked | Head | vs main | Note |
 |---|---|---|---|---|
-| main | 2026-12-11 00:45 | 182c24f | 519 behind, 0 ahead | fast-forward due |
+| main | 2026-12-11 01:00 | ba925aea842 | synced | |
 | topic/shader-lane-table-observed-loads (= #28866) | 2026-12-11 00:45 | 5116eeb | clean | Dean's head; don't push over |
 | topic/shader-lane-table-nested-join (PR 9, WDL) | 2026-12-11 00:45 | 8c744e8 | clean | after #28866 |
 | fix/agc-depth-convert-sticky-bit (PR 7) | 2026-12-11 00:45 | ebc4d36 | clean | after #28866 |
