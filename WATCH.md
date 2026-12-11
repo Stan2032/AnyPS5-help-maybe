@@ -13,32 +13,32 @@ How to check (cheap first):
 
 | Item | What we care about | Last checked | State at last check | Waiting on / next |
 |---|---|---|---|---|
-| #28866 (Stan) | our 28515 fix; contains 21776 2ca5bb9 | 2026-12-11 00:45 | open, head fb4b562 (pushed 11 Dec 03:00: merge of 21776 0d71c78 onto Dean's 5116eeb; verified), clean vs main, 15 comments, MarcZX10 approved | maintainer CI approval + merge; update note ticket c28866upd3 |
-| #21776 (relativespace2K) | base of #28866 | 2026-12-11 00:45 | open, head 0d71c78 = main merge (format 122) + lane-tables-off-bindless fix (format 123), clean vs main, 55 comments | re-run done 11 Dec 01:30 (all pass); reply ticket c21776rerun ready for Stan |
-| #22944 (Ketz7) | PR 5 goes after it | 2026-12-11 00:45 | open, head e02155b, clean vs main, 25 comments; oneandonlydean asked Ketz7 to redo on Retable() (9 Dec) | Ketz7 rebase, then restack PR 5 |
-| #30107 (oneandonlydean) | fixes #30095 (skip flat_apertures 2/4/5 on llvmpipe <26.2) | 2026-12-11 00:45 | open | merge |
-| #19821 (c1b3r-p3d1a) | covers fork PR 3 (draw key) | 2026-12-11 00:45 | open, head 36ae33a, CONFLICT vs main | none for us |
-| #28469 (17bryen) | swizzle question answered | 2026-12-11 00:45 | open, head d85cadc, clean | none |
-| #28476 (17bryen) | Stan's RADV figures | 2026-12-11 00:45 | open, 20 comments | none |
-| #28780 (GiannisG1) | cache format collisions (Plyxen note) | 2026-12-11 00:45 | open, head 0e081f3, clean | none |
-| #29015 / #29025 (brajankw) | overlap with lane-table code | 2026-12-11 00:45 | open, heads a5f0e9e / 5db3211, clean | re-check captures if they merge |
-| #29017 (brajankw) | overlap | 2026-12-11 00:45 | MERGED 7 Dec | none |
-| #28316, #28861, #28875, #29202, #29676 | | 2026-12-11 00:45 | all MERGED (8, 9, 9, 6, 8 Dec) | none |
+| #28866 (Stan) | our 28515 fix; contains 21776 0d71c78 | 2026-12-11 09:55 | open, head fb4b562, **CONFLICT vs main (needs rebase again)**, 16 comments (Stan's update 7616518650 says 'merges cleanly' - true at prep, stale at posting); new CodeRabbit inline discussion_r4879056639 (ResourceMaterializer L1151-1152, lane-table heap skips GCN buffer-descriptor normalization) | triage CodeRabbit inline; wait for 21776 rebase then follow |
+| #21776 (relativespace2K) | base of #28866 | 2026-12-11 09:55 | open, head 0d71c78, CONFLICT vs main (needs rebase), 58 comments; Alexofbulgaria RTX 2070 bindless on/off 16/16 0 VUID (7608977565); relativespace2K: covered on 3 implementations, waiting on Actions (7608998661); Stan's re-run up (7616529333) | relativespace2K rebase |
+| #22944 (Ketz7) | PR 5 goes after it | 2026-12-11 09:55 | open, head 2016a9e (Ketz7 redid on Retable() e02155b, merged main 77ec184 in 2016a9e; RX 7900 XT 101/101, llvmpipe 203/203), needs rebase again, 27 comments | **restack PR 5 onto 2016a9e** |
+| #30107 (oneandonlydean) | fixes #30095 | 2026-12-11 09:55 | open, head 7bb7a5d, clean | merge |
+| #19821 (c1b3r-p3d1a) | covers fork PR 3 (draw key) | 2026-12-11 09:55 | open, head 36ae33a, CONFLICT vs main | none for us |
+| #28469 (17bryen) | swizzle question answered | 2026-12-11 09:55 | MERGED 11 Dec 02:27 | none |
+| #28476 (17bryen) | Stan's RADV figures | 2026-12-11 09:55 | open, 20 comments | none |
+| #28780 (GiannisG1) | cache format collisions (Plyxen note) | 2026-12-11 09:55 | open, head 0e081f3, clean | none |
+| #29015 / #29025 (brajankw) | overlap with lane-table code | 2026-12-11 09:55 | open, heads a5f0e9e / 5db3211, clean | re-check captures if they merge |
+| #29017 (brajankw) | overlap | 2026-12-11 09:55 | MERGED 7 Dec | none |
+| #28316, #28861, #28875, #29202, #29676 | | 2026-12-11 09:55 | all MERGED (8, 9, 9, 6, 8 Dec) | none |
 
 ## Issues / discussions
 
 | Item | Last checked | State at last check | Waiting on / next |
 |---|---|---|---|
-| #30095 (Stan, flat_apertures since #28861) | 2026-12-11 00:45 | open, 1 comment: oneandonlydean "#30107 skips those three tests" (7599951070) | #30107 merge |
-| #29543 (Stan, bindless lavapipe segfault) | 2026-12-11 00:45 | open, 7 comments; cause Mesa MR 45970; #29676 skips on lavapipe | Mesa MR 45970 |
-| #28761 (Stan) | 2026-12-11 00:45 | closed via #29202; d16 test still needs fork PR 7 (Stan's note 7466548653) | PR slot |
-| #28515 (PPSA01859) | 2026-12-11 00:45 | open, 13 comments, last upd 3 Dec | #28866 merge |
-| #7345 (RE4) | 2026-12-11 00:45 | open, last upd 4 Dec; reporter silent | reporter's shader |
-| #13538 (Tamalero) | 2026-12-11 00:45 | open, 38 comments, last 9 Dec (NIR >20 GB on real program) | none asked of Stan |
-| Discussion #21176 (Watch Dogs) | 2026-12-11 00:45 | last comment Stan 4 Dec; Pinos4uro silent since 16 Nov | Pinos4uro |
-| #28913 (brajankw tracking) | 2026-12-11 00:45 | open, upd 10 Dec | none |
-| #28700 (backlog proposal) | 2026-12-11 00:45 | open, last upd 3 Dec | none |
-| Mesa MR 45970 (gallivm empty exec) | 2026-12-11 00:45 | opened (not merged), target main | merge -> #29543 skips can go |
+| #30095 (Stan, flat_apertures since #28861) | 2026-12-11 09:55 | open, 1 comment: oneandonlydean "#30107 skips those three tests" (7599951070) | #30107 merge |
+| #29543 (Stan, bindless lavapipe segfault) | 2026-12-11 09:55 | open, 7 comments; cause Mesa MR 45970; #29676 skips on lavapipe | Mesa MR 45970 |
+| #28761 (Stan) | 2026-12-11 09:55 | closed via #29202; d16 test still needs fork PR 7 (Stan's note 7466548653) | PR slot |
+| #28515 (PPSA01859) | 2026-12-11 09:55 | open, 13 comments, last upd 3 Dec | #28866 merge |
+| #7345 (RE4) | 2026-12-11 09:55 | open, last upd 4 Dec; reporter silent | reporter's shader |
+| #13538 (Tamalero) | 2026-12-11 09:55 | open, 38 comments, last 9 Dec (NIR >20 GB on real program) | none asked of Stan |
+| Discussion #21176 (Watch Dogs) | 2026-12-11 09:55 | last comment Stan 4 Dec; Pinos4uro silent since 16 Nov | Pinos4uro |
+| #28913 (brajankw tracking) | 2026-12-11 09:55 | open, upd 10 Dec | none |
+| #28700 (backlog proposal) | 2026-12-11 09:55 | open, last upd 3 Dec | none |
+| Mesa MR 45970 (gallivm empty exec) | 2026-12-11 09:55 | opened (not merged), target main | merge -> #29543 skips can go |
 
 ## Main health (local lavapipe checks)
 
@@ -48,22 +48,22 @@ How to check (cheap first):
 | agc_driver_image_table_bindless on lavapipe | 2026-12-10 | segfault (Mesa bug); skipped on main by #29676 | Mesa MR 45970 |
 | d16_depth_copy on lavapipe 26.2.6+ | 2026-12-06 | fails on main; fork PR 7 fixes | PR slot |
 | flat_aperture_lds_bounds | 2026-12-10 | skipped on lavapipe by 4 lines; fork branch removes them | PR slot |
-| Upstream main | 2026-12-11 00:45 | ba925ae | |
+| Upstream main | 2026-12-11 09:55 | ba925ae | |
 
 ## Fork (Stan2032/AnyPS5-help-maybe)
 
 | Branch | Last checked | Head | vs main | Note |
 |---|---|---|---|---|
-| main | 2026-12-11 01:00 | ba925aea842 | synced | |
-| topic/shader-lane-table-observed-loads (= #28866) | 2026-12-11 03:00 | fb4b562 | clean | on 21776 0d71c78; merges on top only |
-| topic/shader-lane-table-nested-join (PR 9, WDL) | 2026-12-11 03:40 | afaf18e | clean | on #28866 fb4b562; after #28866 |
-| fix/agc-depth-convert-sticky-bit (PR 7) | 2026-12-11 00:45 | ebc4d36 | clean | after #28866 |
-| fix/agc-flat-lds-bounds-run-on-lavapipe | 2026-12-11 00:45 | 6168d84 | clean | after #28866 |
-| topic/shader-bda-store-one-lookup (PR 5) | 2026-12-11 00:45 | 4075260 | clean | after #22944 |
-| topic/shader-bda-store-one-lookup-on-22944 | 2026-12-11 00:45 | 59b1e47 | CONFLICT (22944 moved) | restack when 22944 rebases |
+| main | 2026-12-11 09:55 | ba925ae | 185 behind, 0 ahead | sync |
+| topic/shader-lane-table-observed-loads (= #28866) | 2026-12-11 09:55 | fb4b562 | CONFLICT | on 21776 0d71c78; merges on top only |
+| topic/shader-lane-table-nested-join (PR 9, WDL) | 2026-12-11 09:55 | afaf18e | CONFLICT | on #28866 fb4b562; after #28866 |
+| fix/agc-depth-convert-sticky-bit (PR 7) | 2026-12-11 09:55 | ebc4d36 | clean | after #28866 |
+| fix/agc-flat-lds-bounds-run-on-lavapipe | 2026-12-11 09:55 | 6168d84 | clean | after #28866 |
+| topic/shader-bda-store-one-lookup (PR 5) | 2026-12-11 09:55 | 4075260 | clean | after #22944 |
+| topic/shader-bda-store-one-lookup-on-22944 | 2026-12-11 09:55 | 59b1e47 | CONFLICT (22944 moved) | restack when 22944 rebases |
 | topic/shader-spirv-opt-inline (PR 6) | 2026-12-11 01:30 | 640f5e1 | CONFLICT (docs/dev/ENVIRONMENT.md only) | resolve when PR 6 is due |
-| topic/agc-draw-snapshot-epoch-zero (PR 4) | 2026-12-11 00:45 | 4ff50c7 | clean | |
-| topic/agc-draw-key-point-registers (PR 3) | 2026-12-11 00:45 | 679b787 | CONFLICT | dropped (dup of #19821) |
-| topic/lane-table-span-bound (PR 10) | 2026-12-11 00:45 | ef185a7 | CONFLICT | relativespace2K follow-up |
-| prep/21776-lane-tables-off-bindless | 2026-12-11 00:45 | 83340a4 | CONFLICT | superseded by 21776 0d71c78 |
-| ccr-a0f6b9a2-wgezat (= closed #28235) | 2026-12-11 00:45 | dc4894d | clean | reopen after #28866 |
+| topic/agc-draw-snapshot-epoch-zero (PR 4) | 2026-12-11 09:55 | 4ff50c7 | clean | |
+| topic/agc-draw-key-point-registers (PR 3) | 2026-12-11 09:55 | 679b787 | CONFLICT | dropped (dup of #19821) |
+| topic/lane-table-span-bound (PR 10) | 2026-12-11 09:55 | ef185a7 | CONFLICT | relativespace2K follow-up |
+| prep/21776-lane-tables-off-bindless | 2026-12-11 09:55 | 83340a4 | CONFLICT | superseded by 21776 0d71c78 |
+| ccr-a0f6b9a2-wgezat (= closed #28235) | 2026-12-11 09:55 | dc4894d | clean | reopen after #28866 |
