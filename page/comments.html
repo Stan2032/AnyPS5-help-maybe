@@ -51,28 +51,12 @@ textarea{display:block;width:100%;border:0;margin:0;padding:18px 22px;font:13.5p
 </style>
 <div class="band"><div class="wrap">
 <h1>Comments to post</h1>
-<p class="lead">One optional note: #30107&#x27;s skip is no longer needed since boykopovar&#x27;s a121297. Last checked: 11 Dec 12:40 UTC.</p>
+<p class="lead">Nothing to post. Your #30095 note is up (11 Dec). Last checked: 11 Dec 15:50 UTC.</p>
 
 <section class="now" id="now">
-<h2 class="gh">Do now (1)</h2>
+<h2 class="gh">Do now (0)</h2>
 <div class="queue">
-<section class="ticket" id="c30095skip">
- <div class="head"><div class="num">1</div><div>
-  <span class="stamp">Optional · ready 11 Dec</span>
-  <h2>#30095: the flat_apertures skip is no longer needed</h2>
-  <p class="who"><b>Who you&#x27;re answering:</b> oneandonlydean&#x27;s closing comment on your issue #30095 (&ldquo;If the segfault still shows on a build with that commit, please reopen&rdquo;). This is the reverse: main no longer crashes, so the skip only hides tests. Nobody is @-mentioned.</p>
-  <p class="who"><b>Where it goes:</b> a comment on #30095 (closed issues still take comments). Don&#x27;t press Reopen.</p>
- </div></div>
- <ol class="steps"><li>Press <b>Copy comment</b>.</li><li>Press <b>Open #30095</b>, scroll to the bottom, paste into the comment box, press <b>Comment</b>.</li><li>Tell me it&#x27;s up.</li></ol>
- <div class="actions"><button class="btn" data-copy="tc30095skip">Copy comment</button> <a class="btn ghost" href="https://github.com/boykopovar/AnyPS5/issues/30095" target="_blank" rel="noopener">Open #30095</a> <span class="copied"></span></div>
- <textarea id="tc30095skip" readonly>Follow-up after the close: boykopovar&#x27;s a121297 (&quot;allow llvmpipe to unroll BDA lookup exits&quot;, on main since #29501 was merged today) lets llvmpipe unroll the outer lookup loop again, so the crash Mesa 63b89856 fixes no longer happens there, and the #30107 skip now only hides parts 2, 4 and 5.
-
-On main 3c5153f with the `CrashesOldLlvmpipe` check disabled locally, `agc_driver_flat_apertures` and parts 2 to 5 pass 3 runs out of 3 on llvmpipe from Mesa 25.2.8 and 26.0.8 (the runner&#x27;s), with and without `GALLIUM_OVERRIDE_CPU_CAPS=avx`, with the validation layer loaded and no `VUID-` lines.
-
-The crash was also wider than those three parts. On main 1b6f32f, before a121297, a full `^agc_` run on 26.0.8 had 43 tests segfaulting that pass with #28861&#x27;s line reverted, among them `runtime_buffer_spans*`, `raw_pointer_store_pending*`, `address_draw_space_reuse*`, `resident_heap_mirror` and `pixel_interlock`. On 3c5153f with the runner&#x27;s `avx` setting, all 43 pass. So nothing else is needed for them, and the skip can go whenever convenient.
-
-AI-assisted: yes.</textarea>
-</section>
+<p class="empty">Nothing to post or do right now.</p>
 </div>
 </section>
 <details class="group" id="waiting">
@@ -155,6 +139,13 @@ Every log of this change shows `Insert instance layer &quot;VK_LAYER_KHRONOS_val
  </ul>
 </section>
 <div class="queue">
+<section class="ticket done" id="c30095skip">
+ <div class="head"><div class="num">✓</div><div>
+  <span class="stamp">Posted 11 Dec</span>
+  <h2>#30095: the flat_apertures skip is no longer needed</h2>
+  <p class="where">Up, the newest comment on the closed issue. Nothing more needed.</p>
+ </div></div>
+</section>
 <section class="ticket done" id="c21776bindless">
  <div class="head"><div class="num">✓</div><div>
   <span class="stamp">Posted 10 Dec</span>
