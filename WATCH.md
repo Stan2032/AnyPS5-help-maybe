@@ -13,13 +13,13 @@ How to check (cheap first):
 
 | Item | What we care about | Last checked | State at last check | Waiting on / next |
 |---|---|---|---|---|
-| #28866 (Stan) | our 28515 fix; contains 21776 0d71c78 | 2026-12-11 09:55 | open, head fb4b562, **CONFLICT vs main (needs rebase again)**, 16 comments (Stan's update 7616518650 says 'merges cleanly' - true at prep, stale at posting); new CodeRabbit inline discussion_r4879056639 (ResourceMaterializer L1151-1152, lane-table heap skips GCN buffer-descriptor normalization) | triage CodeRabbit inline; wait for 21776 rebase then follow |
+| #28866 (Stan) | our 28515 fix; contains 21776 0d71c78 | 2026-12-11 11:48 | open, head fb4b562, **CONFLICT vs main (needs rebase again)**, 16 comments (Stan's update 7616518650 says 'merges cleanly' - true at prep, stale at posting); new CodeRabbit inline discussion_r4879056639 (ResourceMaterializer L1151-1152, lane-table heap skips GCN buffer-descriptor normalization) | triage CodeRabbit inline; wait for 21776 rebase then follow |
 | #21776 (relativespace2K) | base of #28866 | 2026-12-11 09:55 | open, head 0d71c78, CONFLICT vs main (needs rebase), 58 comments; Alexofbulgaria RTX 2070 bindless on/off 16/16 0 VUID (7608977565); relativespace2K: covered on 3 implementations, waiting on Actions (7608998661); Stan's re-run up (7616529333) | relativespace2K rebase |
 | #22944 (Ketz7) | PR 5 goes after it | 2026-12-11 09:55 | open, head 2016a9e (Ketz7 redid on Retable() e02155b, merged main 77ec184 in 2016a9e; RX 7900 XT 101/101, llvmpipe 203/203), needs rebase again, 27 comments | PR 5 restacked 11 Dec (98e2e30) |
-| #30107 (oneandonlydean) | fixes #30095 | 2026-12-11 09:55 | open, head 7bb7a5d, clean | merge |
+| #30107 (oneandonlydean) | fixes #30095 | 2026-12-11 11:48 | MERGED 11 Dec 10:51 (8e82753); skips flat_apertures 2/4/5 on llvmpipe < 26.2 only | see main-health row: 40 more #28861 victims |
 | #19821 (c1b3r-p3d1a) | covers fork PR 3 (draw key) | 2026-12-11 09:55 | open, head 36ae33a, CONFLICT vs main | none for us |
 | #28469 (17bryen) | swizzle question answered | 2026-12-11 09:55 | MERGED 11 Dec 02:27 | none |
-| #28476 (17bryen) | Stan's RADV figures | 2026-12-11 09:55 | open, 20 comments | none |
+| #28476 (17bryen) | Stan's RADV figures | 2026-12-11 11:48 | MERGED 11 Dec (oneandonlydean); no Dec 10-11 comment to Stan found (web reader, partial page) | none |
 | #28780 (GiannisG1) | cache format collisions (Plyxen note) | 2026-12-11 09:55 | open, head 0e081f3, clean | none |
 | #29015 / #29025 (brajankw) | overlap with lane-table code | 2026-12-11 09:55 | open, heads a5f0e9e / 5db3211, clean | re-check captures if they merge |
 | #29017 (brajankw) | overlap | 2026-12-11 09:55 | MERGED 7 Dec | none |
@@ -29,7 +29,7 @@ How to check (cheap first):
 
 | Item | Last checked | State at last check | Waiting on / next |
 |---|---|---|---|
-| #30095 (Stan, flat_apertures since #28861) | 2026-12-11 09:55 | open, 1 comment: oneandonlydean "#30107 skips those three tests" (7599951070) | #30107 merge |
+| #30095 (Stan, flat_apertures since #28861) | 2026-12-11 11:48 | CLOSED by oneandonlydean (7618401555): fixed by #30107; "If the segfault still shows on a build with that commit, please reopen." | full-suite A/B on main with 30107 (main-health row) |
 | #29543 (Stan, bindless lavapipe segfault) | 2026-12-11 09:55 | open, 7 comments; cause Mesa MR 45970; #29676 skips on lavapipe | Mesa MR 45970 |
 | #28761 (Stan) | 2026-12-11 09:55 | closed via #29202; d16 test still needs fork PR 7 (Stan's note 7466548653) | PR slot |
 | #28515 (PPSA01859) | 2026-12-11 09:55 | open, 13 comments, last upd 3 Dec | #28866 merge |
@@ -49,13 +49,13 @@ How to check (cheap first):
 | agc_driver_image_table_bindless on lavapipe | 2026-12-10 | segfault (Mesa bug); skipped on main by #29676 | Mesa MR 45970 |
 | d16_depth_copy on lavapipe 26.2.6+ | 2026-12-06 | fails on main; fork PR 7 fixes | PR slot |
 | flat_aperture_lds_bounds | 2026-12-10 | skipped on lavapipe by 4 lines; fork branch removes them | PR slot |
-| Upstream main | 2026-12-11 09:55 | ba925ae | |
+| Upstream main | 2026-12-11 11:48 | ecc8f43 (fork main 321 behind) | full ^agc_ on 26.0.8 (1b6f32f): 47 fail; 43 pass with #28861 line reverted; CI-exact (avx) A/B on 3c5153f running |
 
 ## Fork (Stan2032/AnyPS5-help-maybe)
 
 | Branch | Last checked | Head | vs main | Note |
 |---|---|---|---|---|
-| main | 2026-12-11 09:55 | ba925ae | 185 behind, 0 ahead | sync |
+| main | 2026-12-11 11:48 | ba925ae | 321 behind, 0 ahead | sync |
 | topic/shader-lane-table-observed-loads (= #28866) | 2026-12-11 09:55 | fb4b562 | CONFLICT | on 21776 0d71c78; merges on top only |
 | topic/shader-lane-table-nested-join (PR 9, WDL) | 2026-12-11 09:55 | afaf18e | CONFLICT | on #28866 fb4b562; after #28866 |
 | fix/agc-depth-convert-sticky-bit (PR 7) | 2026-12-11 09:55 | ebc4d36 | clean | after #28866 |
@@ -68,3 +68,4 @@ How to check (cheap first):
 | topic/lane-table-span-bound (PR 10) | 2026-12-11 09:55 | ef185a7 | CONFLICT | relativespace2K follow-up |
 | prep/21776-lane-tables-off-bindless | 2026-12-11 09:55 | 83340a4 | CONFLICT | superseded by 21776 0d71c78 |
 | ccr-a0f6b9a2-wgezat (= closed #28235) | 2026-12-11 09:55 | dc4894d | clean | reopen after #28866 |
+- Note: after the 11 Dec worker restart this session can't reach upstream's GitHub API or pages (403 'not enabled'); search/issues and git fetch still work; thread text via the web-fetch reader.
