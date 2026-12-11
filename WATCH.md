@@ -14,7 +14,7 @@ How to check (cheap first):
 | Item | What we care about | Last checked | State at last check | Waiting on / next |
 |---|---|---|---|---|
 | #28866 (Stan) | our 28515 fix; contains 21776 2ca5bb9 | 2026-12-11 00:45 | open, head 5116eeb (Dean merged main 10 Dec twice), clean vs main, 15 comments, MarcZX10 approved | maintainer CI approval + merge; may need 21776's new head 0d71c78 (format 123) |
-| #21776 (relativespace2K) | base of #28866 | 2026-12-11 00:45 | open, head 0d71c78 = main merge (format 122) + lane-tables-off-bindless fix (format 123), clean vs main, 55 comments | **relativespace2K asks Stan to re-run the bindless waterfall run on lavapipe on 0d71c78 (7602522614)** |
+| #21776 (relativespace2K) | base of #28866 | 2026-12-11 00:45 | open, head 0d71c78 = main merge (format 122) + lane-tables-off-bindless fix (format 123), clean vs main, 55 comments | re-run done 11 Dec 01:30 (all pass); reply ticket c21776rerun ready for Stan |
 | #22944 (Ketz7) | PR 5 goes after it | 2026-12-11 00:45 | open, head e02155b, clean vs main, 25 comments; oneandonlydean asked Ketz7 to redo on Retable() (9 Dec) | Ketz7 rebase, then restack PR 5 |
 | #30107 (oneandonlydean) | fixes #30095 (skip flat_apertures 2/4/5 on llvmpipe <26.2) | 2026-12-11 00:45 | open | merge |
 | #19821 (c1b3r-p3d1a) | covers fork PR 3 (draw key) | 2026-12-11 00:45 | open, head 36ae33a, CONFLICT vs main | none for us |

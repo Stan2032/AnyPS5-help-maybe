@@ -51,12 +51,30 @@ textarea{display:block;width:100%;border:0;margin:0;padding:18px 22px;font:13.5p
 </style>
 <div class="band"><div class="wrap">
 <h1>Comments to post</h1>
-<p class="lead">Nothing to post. Issue #30095 (flat_apertures since #28861) is up; checked: no real duplicate. Last checked: 10 Dec.</p>
+<p class="lead">One reply to post: relativespace2K asked you to re-run his bindless fix on lavapipe; it all passes. Last checked: 11 Dec, 01:30 UTC.</p>
 
 <section class="now" id="now">
-<h2 class="gh">Do now (0)</h2>
+<h2 class="gh">Do now (1)</h2>
 <div class="queue">
-<p class="empty">Nothing to post or do right now.</p>
+<section class="ticket" id="c21776rerun">
+ <div class="head"><div class="num">1</div><div>
+  <span class="stamp">Do now</span>
+  <h2>#21776: the lavapipe re-run relativespace2K asked you for</h2>
+  <p class="who"><b>Who you&#x27;re answering:</b> relativespace2K, who took your bindless fix into his own commit (0d71c78) and asked you to re-run it on lavapipe (<a href="https://github.com/boykopovar/AnyPS5/pull/21776#issuecomment-7602522614" target="_blank" rel="noopener">his comment</a>). Everything passes.</p>
+  <p class="who"><b>Where it goes:</b> a new comment at the bottom of PR #21776.</p>
+ </div></div>
+ <ol class="steps"><li>Press <b>Copy comment</b>.</li><li>Press <b>Open PR #21776</b>.</li><li>Scroll to the very bottom, paste, press <b>Comment</b>.</li><li>Tell me it&#x27;s up.</li></ol>
+ <div class="actions"><button class="btn" data-copy="tc21776rerun">Copy comment</button><a class="btn ghost" href="https://github.com/boykopovar/AnyPS5/pull/21776" target="_blank" rel="noopener">Open PR #21776</a><span class="copied"></span></div>
+ <textarea id="tc21776rerun" readonly style="min-height:240px">@relativespace2K re-ran it on 0d71c78 on lavapipe (Mesa 25.2.8 and 26.0.8, LLVM 20.1.2), with the waterfall test&#x27;s 32-lane gate lowered locally so it runs on lavapipe&#x27;s subgroups:
+
+- `agc_driver_waterfall_images` passes with `APS5_BINDLESS_IMAGES=1` and with it unset, at 8 and 16 lanes (`LP_NATIVE_VECTOR_WIDTH` 256 and 512), on both Mesa versions: 8 of 8 runs. Every log shows the validation layer (1.4.363.1) inserted and no `VUID-`; the bindless runs set up the heap.
+- `ctest -R &#x27;^agc_shader_|table|waterfall|disk_cache|bindless&#x27;`: 253 of 253 pass (on this base the lavapipe bindless heap tests are skipped since #29676, so the #29543 crash doesn&#x27;t show up).
+- `check_conventions.py` passes.
+
+AI-assisted: yes.
+</textarea>
+ <p class="note">Checked 11 Dec ~01:30 UTC on 21776 0d71c78: 253/253 related; waterfall (gate lowered) 8/8 runs pass: bindless on/off x LP width 256/512 x Mesa 25.2.8/26.0.8, VVL inserted, 0 VUID, heap set up on bindless runs; conventions pass.</p>
+</section>
 </div>
 </section>
 <details class="group" id="waiting">
