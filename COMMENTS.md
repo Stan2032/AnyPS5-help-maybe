@@ -399,4 +399,4 @@ Comment on https://github.com/boykopovar/AnyPS5/issues/28515. Short: what fails,
 ## 48. #21776 lavapipe re-run of 0d71c78 — POSTED 11 Dec by Stan. Was READY 11 Dec (page ticket c21776rerun; text data/ci-2608/c21776bindlessrerun.md)
 ## 49. #28866 update note (fb4b562) — POSTED 11 Dec by Stan. Was READY 11 Dec, after #48 (page ticket c28866upd3; text data/ci-2608/c28866upd3.md)
 ## 50. #30095 follow-up: #30107's skip no longer needed (a121297) — POSTED 11 Dec by Stan. Was READY 11 Dec ~12:40 UTC, optional (page ticket c30095skip; text data/ci-2608/c30095skip.md)
-## 51. #28866 update note (8f666b2 = merge of 21776 c0afc14) — READY 11 Dec ~16:25 UTC (page ticket c28866upd4; text data/ci-2608/c28866upd4.md)
+## 51. #28866 update note (8f666b2 = merge of 21776 c0afc14) — POSTED 11 Dec by Stan. Was READY 11 Dec ~16:25 UTC (page ticket c28866upd4; text data/ci-2608/c28866upd4.md)

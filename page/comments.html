@@ -51,30 +51,12 @@ textarea{display:block;width:100%;border:0;margin:0;padding:18px 22px;font:13.5p
 </style>
 <div class="band"><div class="wrap">
 <h1>Comments to post</h1>
-<p class="lead">One note: #28866 is updated to #21776&#x27;s new head and re-checked. Last checked: 11 Dec 16:25 UTC.</p>
+<p class="lead">Nothing to post. Your #28866 update note is up (11 Dec). Last checked: 11 Dec 17:00 UTC.</p>
 
 <section class="now" id="now">
-<h2 class="gh">Do now (1)</h2>
+<h2 class="gh">Do now (0)</h2>
 <div class="queue">
-<section class="ticket" id="c28866upd4">
- <div class="head"><div class="num">1</div><div>
-  <span class="stamp">Ready 11 Dec</span>
-  <h2>#28866: update note after merging #21776&#x27;s new head</h2>
-  <p class="who"><b>Who you&#x27;re answering:</b> nobody directly. It tells reviewers your PR now matches #21776&#x27;s latest (c0afc14) and what was re-checked. The &ldquo;needs rebase&rdquo; label is still showing; the bot should clear it on its next pass, since the branch now merges cleanly. Nobody is @-mentioned.</p>
-  <p class="who"><b>Where it goes:</b> a comment on your PR #28866.</p>
- </div></div>
- <ol class="steps"><li>Press <b>Copy comment</b>.</li><li>Press <b>Open #28866</b>, scroll to the bottom, paste into the comment box, press <b>Comment</b>.</li><li>Tell me it&#x27;s up.</li></ol>
- <div class="actions"><button class="btn" data-copy="tc28866upd4">Copy comment</button> <a class="btn ghost" href="https://github.com/boykopovar/AnyPS5/pull/28866" target="_blank" rel="noopener">Open #28866</a> <span class="copied"></span></div>
- <textarea id="tc28866upd4" readonly>Updated to #21776&#x27;s current head c0afc14 with a plain merge on top (8f666b2). The diff against #21776 is still only `ResourceTracker.cpp` and `WaterfallImages.cpp`, and it merges cleanly with main e738153.
-
-Re-checked on Linux with llvmpipe from Mesa 25.2.8 and 26.0.8 (the runner&#x27;s), validation layer loaded, no `VUID-` lines:
-- The 48 tests whose names start with `agc_shader_memory`, `agc_shader_disk_cache`, `agc_shader_lane_table`, `agc_driver_image_table` or `agc_driver_waterfall_images`: none fail on either Mesa; 5 skip on llvmpipe (main&#x27;s own image-table skips, and the waterfall test&#x27;s 32-lane gate).
-- `agc_driver_waterfall_images` with its 32-lane gate lowered locally: passes at `LP_NATIVE_VECTOR_WIDTH` 256 and 512, with `APS5_BINDLESS_IMAGES=1` and unset, on both Mesas (8 of 8).
-- The #28515 capture still prepares (1,066,976 SPIR-V words).
-- `tools/check_conventions.py` passes.
-
-AI-assisted: yes.</textarea>
-</section>
+<p class="empty">Nothing to post or do right now.</p>
 </div>
 </section>
 <details class="group" id="waiting">
@@ -157,6 +139,13 @@ Every log of this change shows `Insert instance layer &quot;VK_LAYER_KHRONOS_val
  </ul>
 </section>
 <div class="queue">
+<section class="ticket done" id="c28866upd4">
+ <div class="head"><div class="num">✓</div><div>
+  <span class="stamp">Posted 11 Dec</span>
+  <h2>#28866: update note after merging #21776&#x27;s new head</h2>
+  <p class="where">Up. Waiting on CI approval and #21776&#x27;s merge.</p>
+ </div></div>
+</section>
 <section class="ticket done" id="c30095skip">
  <div class="head"><div class="num">✓</div><div>
   <span class="stamp">Posted 11 Dec</span>
