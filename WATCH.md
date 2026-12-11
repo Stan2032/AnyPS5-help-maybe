@@ -56,7 +56,7 @@ How to check (cheap first):
 |---|---|---|---|---|
 | main | 2026-12-11 01:00 | ba925aea842 | synced | |
 | topic/shader-lane-table-observed-loads (= #28866) | 2026-12-11 03:00 | fb4b562 | clean | on 21776 0d71c78; merges on top only |
-| topic/shader-lane-table-nested-join (PR 9, WDL) | 2026-12-11 03:00 | 8c744e8 | clean | behind #28866 fb4b562: re-merge + verify |
+| topic/shader-lane-table-nested-join (PR 9, WDL) | 2026-12-11 03:40 | afaf18e | clean | on #28866 fb4b562; after #28866 |
 | fix/agc-depth-convert-sticky-bit (PR 7) | 2026-12-11 00:45 | ebc4d36 | clean | after #28866 |
 | fix/agc-flat-lds-bounds-run-on-lavapipe | 2026-12-11 00:45 | 6168d84 | clean | after #28866 |
 | topic/shader-bda-store-one-lookup (PR 5) | 2026-12-11 00:45 | 4075260 | clean | after #22944 |

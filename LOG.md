@@ -3,6 +3,7 @@
 Newest first. One entry per decision or result. Keep each short.
 
 ## 2026-12-11
+- **Fork PR 9 -> afaf18e** (merge of #28866 fb4b562; diff vs it = 2 files): 253/253, WDL 4,041,443, 28515 1,846,305, waterfall 4/4 (bindless on/off x 256/512) 0 VUID, conventions pass, pushed.
 - **Sweep 00:45 + WATCH.md created** (Stan: tracking centre, sweep before acting). relativespace2K took the bindless fix as 0d71c78 (format 123) and asked Stan for a lavapipe re-run (7602522614); oneandonlydean answered #30095 with #30107 (skip 2/4/5 on llvmpipe <26.2). Fork main synced to ba925ae.
 - **21776 0d71c78 re-run:** 253/253; waterfall 8/8 runs (bindless on/off x 256/512 x Mesa 25.2.8/26.0.8) VVL 0 VUID; conventions pass. Ticket c21776rerun (#48).
 - **#28866 -> fb4b562** (merge of 0d71c78 onto Dean's 5116eeb; FormatVersion 122/123 conflict -> 123). First attempt's script didn't stop on the conflict: tests ran on stale binaries and it correctly did NOT push; redone with checks gating the push. 253/253, 28515 1,846,305, waterfall 4/4 0 VUID, conventions pass, pushed. Ticket c28866upd3 (#49). Lesson: gate on `git merge` exit status, not grep of CONFLICT.
