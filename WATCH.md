@@ -13,8 +13,8 @@ How to check (cheap first):
 
 | Item | What we care about | Last checked | State at last check | Waiting on / next |
 |---|---|---|---|---|
-| #28866 (Stan) | our 28515 fix; contains 21776 0d71c78 | 2026-12-11 11:48 | open, head fb4b562, **CONFLICT vs main (needs rebase again)**, 16 comments (Stan's update 7616518650 says 'merges cleanly' - true at prep, stale at posting); new CodeRabbit inline discussion_r4879056639 (ResourceMaterializer L1151-1152, lane-table heap skips GCN buffer-descriptor normalization) | triage CodeRabbit inline; wait for 21776 rebase then follow |
-| #21776 (relativespace2K) | base of #28866 | 2026-12-11 09:55 | open, head 0d71c78, CONFLICT vs main (needs rebase), 58 comments; Alexofbulgaria RTX 2070 bindless on/off 16/16 0 VUID (7608977565); relativespace2K: covered on 3 implementations, waiting on Actions (7608998661); Stan's re-run up (7616529333) | relativespace2K rebase |
+| #28866 (Stan) | our 28515 fix; contains 21776 c0afc14 | 2026-12-11 16:25 | open, head 8f666b2 (pushed 11 Dec, merge of 21776 c0afc14, cache format 124), clean vs main e738153; bot label "needs rebase" still shown; 16 comments | ticket #51 update note; CI approval; 21776 merge |
+| #21776 (relativespace2K) | base of #28866 | 2026-12-11 16:25 | open, head c0afc14 (merged main, cache format 124), clean vs main | merge |
 | #22944 (Ketz7) | PR 5 goes after it | 2026-12-11 09:55 | open, head 2016a9e (Ketz7 redid on Retable() e02155b, merged main 77ec184 in 2016a9e; RX 7900 XT 101/101, llvmpipe 203/203), needs rebase again, 27 comments | PR 5 restacked 11 Dec (98e2e30) |
 | #30107 (oneandonlydean) | fixes #30095 | 2026-12-11 11:48 | MERGED 11 Dec 10:51 (8e82753); skips flat_apertures 2/4/5 on llvmpipe < 26.2 only | see main-health row: 40 more #28861 victims |
 | #19821 (c1b3r-p3d1a) | covers fork PR 3 (draw key) | 2026-12-11 09:55 | open, head 36ae33a, CONFLICT vs main | none for us |
@@ -56,8 +56,8 @@ How to check (cheap first):
 | Branch | Last checked | Head | vs main | Note |
 |---|---|---|---|---|
 | main | 2026-12-11 12:40 | ecc8f43 | 0 behind, 0 ahead | synced |
-| topic/shader-lane-table-observed-loads (= #28866) | 2026-12-11 09:55 | fb4b562 | CONFLICT | on 21776 0d71c78; merges on top only |
-| topic/shader-lane-table-nested-join (PR 9, WDL) | 2026-12-11 09:55 | afaf18e | CONFLICT | on #28866 fb4b562; after #28866 |
+| topic/shader-lane-table-observed-loads (= #28866) | 2026-12-11 16:25 | 8f666b2 | clean | on 21776 c0afc14 |
+| topic/shader-lane-table-nested-join (PR 9, WDL) | 2026-12-11 16:25 | 811b12f | clean | on #28866 8f666b2; WDL capture 2,006,282 words; after #28866 |
 | fix/agc-depth-convert-sticky-bit (PR 7) | 2026-12-11 09:55 | ebc4d36 | clean | after #28866 |
 | fix/agc-flat-lds-bounds-run-on-lavapipe | 2026-12-11 09:55 | 6168d84 | clean | after #28866 |
 | topic/shader-bda-store-one-lookup (PR 5) | 2026-12-11 09:55 | 4075260 | clean | after #22944 |
