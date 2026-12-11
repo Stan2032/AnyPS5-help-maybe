@@ -15,7 +15,7 @@ How to check (cheap first):
 |---|---|---|---|---|
 | #28866 (Stan) | our 28515 fix; contains 21776 c0afc14 | 2026-12-11 16:25 | open, head 8f666b2 (pushed 11 Dec, merge of 21776 c0afc14, cache format 124), clean vs main e738153; bot label "needs rebase" still shown; 16 comments | ticket #51 update note; CI approval; 21776 merge |
 | #21776 (relativespace2K) | base of #28866 | 2026-12-11 16:25 | open, head c0afc14 (merged main, cache format 124), clean vs main | merge |
-| #22944 (Ketz7) | PR 5 goes after it | 2026-12-11 09:55 | open, head 2016a9e (Ketz7 redid on Retable() e02155b, merged main 77ec184 in 2016a9e; RX 7900 XT 101/101, llvmpipe 203/203), needs rebase again, 27 comments | PR 5 restacked 11 Dec (98e2e30) |
+| #22944 (Ketz7) | PR 5 goes after it | 2026-12-11 17:30 | open, head 7c5aa48, clean vs main | merge |
 | #30107 (oneandonlydean) | fixes #30095 | 2026-12-11 11:48 | MERGED 11 Dec 10:51 (8e82753); skips flat_apertures 2/4/5 on llvmpipe < 26.2 only | see main-health row: 40 more #28861 victims |
 | #19821 (c1b3r-p3d1a) | covers fork PR 3 (draw key) | 2026-12-11 09:55 | open, head 36ae33a, CONFLICT vs main | none for us |
 | #28469 (17bryen) | swizzle question answered | 2026-12-11 09:55 | MERGED 11 Dec 02:27 | none |
@@ -61,7 +61,7 @@ How to check (cheap first):
 | fix/agc-depth-convert-sticky-bit (PR 7) | 2026-12-11 09:55 | ebc4d36 | clean | after #28866 |
 | fix/agc-flat-lds-bounds-run-on-lavapipe | 2026-12-11 09:55 | 6168d84 | clean | after #28866 |
 | topic/shader-bda-store-one-lookup (PR 5) | 2026-12-11 09:55 | 4075260 | clean | after #22944 |
-| topic/shader-bda-store-one-lookup-on-22944 | 2026-12-11 11:00 | 98e2e30 (merge of 22944 2016a9e) | follows 22944 | BDA tests pass except resident_heap_mirror (fails identically on 22944 alone: llvmpipe <26.2 + #28861); red arm OK |
+| topic/shader-bda-store-one-lookup-on-22944 | 2026-12-11 17:30 | 49d610e (merge of 22944 7c5aa48) | clean vs main ff75730 | 64/64 BDA-related tests on 25.2.8/26.0.8 avx VVL 0 VUID; red arm fails "2 write lookups", green after; conventions pass |
 | topic/shader-spirv-opt-inline (PR 6) | 2026-12-11 01:30 | 640f5e1 | CONFLICT (docs/dev/ENVIRONMENT.md only) | resolve when PR 6 is due |
 | topic/agc-draw-snapshot-epoch-zero (PR 4) | 2026-12-11 09:55 | 4ff50c7 | clean | |
 | topic/agc-draw-key-point-registers (PR 3) | 2026-12-11 09:55 | 679b787 | CONFLICT | dropped (dup of #19821) |
