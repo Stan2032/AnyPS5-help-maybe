@@ -15,7 +15,7 @@ How to check (cheap first):
 |---|---|---|---|---|
 | #28866 (Stan) | our 28515 fix; contains 21776 0d71c78 | 2026-12-11 09:55 | open, head fb4b562, **CONFLICT vs main (needs rebase again)**, 16 comments (Stan's update 7616518650 says 'merges cleanly' - true at prep, stale at posting); new CodeRabbit inline discussion_r4879056639 (ResourceMaterializer L1151-1152, lane-table heap skips GCN buffer-descriptor normalization) | triage CodeRabbit inline; wait for 21776 rebase then follow |
 | #21776 (relativespace2K) | base of #28866 | 2026-12-11 09:55 | open, head 0d71c78, CONFLICT vs main (needs rebase), 58 comments; Alexofbulgaria RTX 2070 bindless on/off 16/16 0 VUID (7608977565); relativespace2K: covered on 3 implementations, waiting on Actions (7608998661); Stan's re-run up (7616529333) | relativespace2K rebase |
-| #22944 (Ketz7) | PR 5 goes after it | 2026-12-11 09:55 | open, head 2016a9e (Ketz7 redid on Retable() e02155b, merged main 77ec184 in 2016a9e; RX 7900 XT 101/101, llvmpipe 203/203), needs rebase again, 27 comments | **restack PR 5 onto 2016a9e** |
+| #22944 (Ketz7) | PR 5 goes after it | 2026-12-11 09:55 | open, head 2016a9e (Ketz7 redid on Retable() e02155b, merged main 77ec184 in 2016a9e; RX 7900 XT 101/101, llvmpipe 203/203), needs rebase again, 27 comments | PR 5 restacked 11 Dec (98e2e30) |
 | #30107 (oneandonlydean) | fixes #30095 | 2026-12-11 09:55 | open, head 7bb7a5d, clean | merge |
 | #19821 (c1b3r-p3d1a) | covers fork PR 3 (draw key) | 2026-12-11 09:55 | open, head 36ae33a, CONFLICT vs main | none for us |
 | #28469 (17bryen) | swizzle question answered | 2026-12-11 09:55 | MERGED 11 Dec 02:27 | none |
@@ -45,6 +45,7 @@ How to check (cheap first):
 | Check | Last checked | State | Note |
 |---|---|---|---|
 | flat_apertures_2/4/5 on lavapipe 25.2.8/26.0.8 | 2026-12-10 21:00 | segfault on main 46ee784 (from #28861) | #30107 skips |
+| agc_driver_resident_heap_mirror on lavapipe 25.2.8/26.0.8 | 2026-12-11 11:00 | segfault on #22944 2016a9e (main test, unchanged by 22944); passes with #28861's line reverted; passes on 26.2.6 | NOT in #30107's skip list; confirm on main |
 | agc_driver_image_table_bindless on lavapipe | 2026-12-10 | segfault (Mesa bug); skipped on main by #29676 | Mesa MR 45970 |
 | d16_depth_copy on lavapipe 26.2.6+ | 2026-12-06 | fails on main; fork PR 7 fixes | PR slot |
 | flat_aperture_lds_bounds | 2026-12-10 | skipped on lavapipe by 4 lines; fork branch removes them | PR slot |
@@ -60,7 +61,7 @@ How to check (cheap first):
 | fix/agc-depth-convert-sticky-bit (PR 7) | 2026-12-11 09:55 | ebc4d36 | clean | after #28866 |
 | fix/agc-flat-lds-bounds-run-on-lavapipe | 2026-12-11 09:55 | 6168d84 | clean | after #28866 |
 | topic/shader-bda-store-one-lookup (PR 5) | 2026-12-11 09:55 | 4075260 | clean | after #22944 |
-| topic/shader-bda-store-one-lookup-on-22944 | 2026-12-11 09:55 | 59b1e47 | CONFLICT (22944 moved) | restack when 22944 rebases |
+| topic/shader-bda-store-one-lookup-on-22944 | 2026-12-11 11:00 | 98e2e30 (merge of 22944 2016a9e) | follows 22944 | BDA tests pass except resident_heap_mirror (fails identically on 22944 alone: llvmpipe <26.2 + #28861); red arm OK |
 | topic/shader-spirv-opt-inline (PR 6) | 2026-12-11 01:30 | 640f5e1 | CONFLICT (docs/dev/ENVIRONMENT.md only) | resolve when PR 6 is due |
 | topic/agc-draw-snapshot-epoch-zero (PR 4) | 2026-12-11 09:55 | 4ff50c7 | clean | |
 | topic/agc-draw-key-point-registers (PR 3) | 2026-12-11 09:55 | 679b787 | CONFLICT | dropped (dup of #19821) |

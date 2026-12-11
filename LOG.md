@@ -3,6 +3,7 @@
 Newest first. One entry per decision or result. Keep each short.
 
 ## 2026-12-11
+- **PR 5 restacked on #22944 2016a9e** (98e2e30, plain merge, diff vs 22944 = PR 5's 2 files): BDA tests with VVL 0 VUID; red arm fails with '2 write lookups', green after; conventions pass; pushed. agc_driver_resident_heap_mirror segfaults 3/3 on 25.2.8 and 26.0.8 with and without PR 5, passes on 26.2.6, and passes on 25.2.8/26.0.8 with #28861's DontUnroll reverted -> a 4th #28861 victim not in #30107. Full main sweep on 26.0.8 running.
 - **Fork PR 9 -> afaf18e** (merge of #28866 fb4b562; diff vs it = 2 files): 253/253, WDL 4,041,443, 28515 1,846,305, waterfall 4/4 (bindless on/off x 256/512) 0 VUID, conventions pass, pushed.
 - **Sweep 00:45 + WATCH.md created** (Stan: tracking centre, sweep before acting). relativespace2K took the bindless fix as 0d71c78 (format 123) and asked Stan for a lavapipe re-run (7602522614); oneandonlydean answered #30095 with #30107 (skip 2/4/5 on llvmpipe <26.2). Fork main synced to ba925ae.
 - **21776 0d71c78 re-run:** 253/253; waterfall 8/8 runs (bindless on/off x 256/512 x Mesa 25.2.8/26.0.8) VVL 0 VUID; conventions pass. Ticket c21776rerun (#48).
