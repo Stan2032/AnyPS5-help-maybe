@@ -2,6 +2,11 @@
 
 Newest first. One entry per decision or result. Keep each short.
 
+## 2026-12-11
+- **Sweep 00:45 + WATCH.md created** (Stan: tracking centre, sweep before acting). relativespace2K took the bindless fix as 0d71c78 (format 123) and asked Stan for a lavapipe re-run (7602522614); oneandonlydean answered #30095 with #30107 (skip 2/4/5 on llvmpipe <26.2). Fork main synced to ba925ae.
+- **21776 0d71c78 re-run:** 253/253; waterfall 8/8 runs (bindless on/off x 256/512 x Mesa 25.2.8/26.0.8) VVL 0 VUID; conventions pass. Ticket c21776rerun (#48).
+- **#28866 -> fb4b562** (merge of 0d71c78 onto Dean's 5116eeb; FormatVersion 122/123 conflict -> 123). First attempt's script didn't stop on the conflict: tests ran on stale binaries and it correctly did NOT push; redone with checks gating the push. 253/253, 28515 1,846,305, waterfall 4/4 0 VUID, conventions pass, pushed. Ticket c28866upd3 (#49). Lesson: gate on `git merge` exit status, not grep of CONFLICT.
+
 ## 2026-12-10
 - **Dean merged main into #28866 again** (5116eeb, ~19:47 UTC; still on 21776 2ca5bb9). Fork PR 9 updated to 8c744e8 (merge of 5116eeb; diff vs #28866 = 2 files): 253/253 related, WDL prepares 4,041,443 words, 28515 1,846,305, waterfall 8/16 lanes 0 VUID (on 2518bc9 base), conventions pass.
 - **flat_aperture_lds_bounds skip removal** (fork fix/agc-flat-lds-bounds-run-on-lavapipe 6168d84): 4 lines dropped on main 46ee784; passes 3/3 x 4 Mesas with VVL, 0 VUID; red arm (28316's SpirvFlowEmitter change reverted) fails on 25.2.8/26.0.8; conventions pass. Waits for PR slot. #30095: no duplicate (GitHub similar-issues hint only).

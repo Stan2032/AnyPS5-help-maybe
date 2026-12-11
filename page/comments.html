@@ -51,10 +51,10 @@ textarea{display:block;width:100%;border:0;margin:0;padding:18px 22px;font:13.5p
 </style>
 <div class="band"><div class="wrap">
 <h1>Comments to post</h1>
-<p class="lead">One reply to post: relativespace2K asked you to re-run his bindless fix on lavapipe; it all passes. Last checked: 11 Dec, 01:30 UTC.</p>
+<p class="lead">Two to post, in order: the lavapipe re-run relativespace2K asked for, then a short #28866 update note. Last checked: 11 Dec, 03:00 UTC.</p>
 
 <section class="now" id="now">
-<h2 class="gh">Do now (1)</h2>
+<h2 class="gh">Do now (2)</h2>
 <div class="queue">
 <section class="ticket" id="c21776rerun">
  <div class="head"><div class="num">1</div><div>
@@ -74,6 +74,27 @@ textarea{display:block;width:100%;border:0;margin:0;padding:18px 22px;font:13.5p
 AI-assisted: yes.
 </textarea>
  <p class="note">Checked 11 Dec ~01:30 UTC on 21776 0d71c78: 253/253 related; waterfall (gate lowered) 8/8 runs pass: bindless on/off x LP width 256/512 x Mesa 25.2.8/26.0.8, VVL inserted, 0 VUID, heap set up on bindless runs; conventions pass.</p>
+</section>
+<section class="ticket" id="c28866upd3">
+ <div class="head"><div class="num">2</div><div>
+  <span class="stamp">Do now (after ticket 1)</span>
+  <h2>Your PR #28866: note that it now carries #21776&#x27;s bindless fix</h2>
+  <p class="who"><b>Who you&#x27;re answering:</b> nobody directly; tells Dean and reviewers the branch moved to fb4b562 (on #21776 0d71c78) and was re-checked. Post after ticket 1.</p>
+  <p class="who"><b>Where it goes:</b> a new comment at the bottom of your PR #28866.</p>
+ </div></div>
+ <ol class="steps"><li>Press <b>Copy comment</b>.</li><li>Press <b>Open PR #28866</b>.</li><li>Scroll to the very bottom, paste, press <b>Comment</b>.</li><li>Tell me it&#x27;s up.</li></ol>
+ <div class="actions"><button class="btn" data-copy="tc28866upd3">Copy comment</button><a class="btn ghost" href="https://github.com/boykopovar/AnyPS5/pull/28866" target="_blank" rel="noopener">Open PR #28866</a><span class="copied"></span></div>
+ <textarea id="tc28866upd3" readonly style="min-height:260px">Updated this branch to #21776&#x27;s new head 0d71c78, which keeps lane-keyed table images off main&#x27;s bindless heap (disk cache format 123), so this PR now carries that fix too. It still adds only `ResourceTracker.cpp` and the two `WaterfallImages.cpp` cases on top of #21776, and it merges cleanly with main.
+
+Re-checked at fb4b562 on lavapipe (Mesa 25.2.8):
+- PPSA01859&#x27;s `shader_217207ec00_failed.req` still prepares with `agc_shader_replay --prepare` (1,846,305 SPIR-V words).
+- `ctest -R &#x27;^agc_shader_|table|waterfall|disk_cache|bindless&#x27;`: 253 of 253 pass.
+- `agc_driver_waterfall_images`, with its 32-lane gate lowered locally, passes at 8 and 16 lanes with `APS5_BINDLESS_IMAGES=1` and with it unset, validation layer on, no `VUID-`.
+- `check_conventions.py` passes.
+
+AI-assisted: yes.
+</textarea>
+ <p class="note">Checked 11 Dec ~03:00 UTC: fb4b562 = merge of 21776 0d71c78 onto Dean's 5116eeb (FormatVersion conflict 122/123 resolved to 123); diff vs 21776 = our 2 files; clean vs main; 253/253; 28515 1,846,305; waterfall 4/4 (bindless on/off x 256/512) 0 VUID; conventions pass; pushed as a plain merge on top.</p>
 </section>
 </div>
 </section>

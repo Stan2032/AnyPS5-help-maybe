@@ -13,7 +13,7 @@ How to check (cheap first):
 
 | Item | What we care about | Last checked | State at last check | Waiting on / next |
 |---|---|---|---|---|
-| #28866 (Stan) | our 28515 fix; contains 21776 2ca5bb9 | 2026-12-11 00:45 | open, head 5116eeb (Dean merged main 10 Dec twice), clean vs main, 15 comments, MarcZX10 approved | maintainer CI approval + merge; may need 21776's new head 0d71c78 (format 123) |
+| #28866 (Stan) | our 28515 fix; contains 21776 2ca5bb9 | 2026-12-11 00:45 | open, head fb4b562 (pushed 11 Dec 03:00: merge of 21776 0d71c78 onto Dean's 5116eeb; verified), clean vs main, 15 comments, MarcZX10 approved | maintainer CI approval + merge; update note ticket c28866upd3 |
 | #21776 (relativespace2K) | base of #28866 | 2026-12-11 00:45 | open, head 0d71c78 = main merge (format 122) + lane-tables-off-bindless fix (format 123), clean vs main, 55 comments | re-run done 11 Dec 01:30 (all pass); reply ticket c21776rerun ready for Stan |
 | #22944 (Ketz7) | PR 5 goes after it | 2026-12-11 00:45 | open, head e02155b, clean vs main, 25 comments; oneandonlydean asked Ketz7 to redo on Retable() (9 Dec) | Ketz7 rebase, then restack PR 5 |
 | #30107 (oneandonlydean) | fixes #30095 (skip flat_apertures 2/4/5 on llvmpipe <26.2) | 2026-12-11 00:45 | open | merge |
@@ -55,13 +55,13 @@ How to check (cheap first):
 | Branch | Last checked | Head | vs main | Note |
 |---|---|---|---|---|
 | main | 2026-12-11 01:00 | ba925aea842 | synced | |
-| topic/shader-lane-table-observed-loads (= #28866) | 2026-12-11 00:45 | 5116eeb | clean | Dean's head; don't push over |
-| topic/shader-lane-table-nested-join (PR 9, WDL) | 2026-12-11 00:45 | 8c744e8 | clean | after #28866 |
+| topic/shader-lane-table-observed-loads (= #28866) | 2026-12-11 03:00 | fb4b562 | clean | on 21776 0d71c78; merges on top only |
+| topic/shader-lane-table-nested-join (PR 9, WDL) | 2026-12-11 03:00 | 8c744e8 | clean | behind #28866 fb4b562: re-merge + verify |
 | fix/agc-depth-convert-sticky-bit (PR 7) | 2026-12-11 00:45 | ebc4d36 | clean | after #28866 |
 | fix/agc-flat-lds-bounds-run-on-lavapipe | 2026-12-11 00:45 | 6168d84 | clean | after #28866 |
 | topic/shader-bda-store-one-lookup (PR 5) | 2026-12-11 00:45 | 4075260 | clean | after #22944 |
 | topic/shader-bda-store-one-lookup-on-22944 | 2026-12-11 00:45 | 59b1e47 | CONFLICT (22944 moved) | restack when 22944 rebases |
-| topic/shader-spirv-opt-inline (PR 6) | 2026-12-11 00:45 | 640f5e1 | **CONFLICT (new)** | look at conflict |
+| topic/shader-spirv-opt-inline (PR 6) | 2026-12-11 01:30 | 640f5e1 | CONFLICT (docs/dev/ENVIRONMENT.md only) | resolve when PR 6 is due |
 | topic/agc-draw-snapshot-epoch-zero (PR 4) | 2026-12-11 00:45 | 4ff50c7 | clean | |
 | topic/agc-draw-key-point-registers (PR 3) | 2026-12-11 00:45 | 679b787 | CONFLICT | dropped (dup of #19821) |
 | topic/lane-table-span-bound (PR 10) | 2026-12-11 00:45 | ef185a7 | CONFLICT | relativespace2K follow-up |
