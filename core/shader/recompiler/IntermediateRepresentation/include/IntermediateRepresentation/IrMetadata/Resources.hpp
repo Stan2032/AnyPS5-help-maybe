@@ -105,6 +105,7 @@ struct ImageResource {
     bool constantSwizzle = false;
     bool constantSwizzleCompatible = true;
     bool cubeFaceCompatible = true;
+    bool shortCubeCompatible = true;
     bool flatVolumeCompatible = true;
     bool singleMipPlaneBiasCompatible = false;
     bool volumeArraySampleCompatible = false;
@@ -130,6 +131,7 @@ struct ImageResource {
     std::uint32_t table = NoTable;
     TableOperation tableOperation = TableOperation::Supported;
     bool nestedTable = false;
+    bool laneTable = false;
     bool targetMerge = false;
     ImageOverwrite overwrite;
 

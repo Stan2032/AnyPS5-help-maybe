@@ -148,7 +148,7 @@ constexpr std::size_t fieldCount() {
 
 static_assert(fieldCount<ShaderInfo>() == 24, "ShaderInfo changed: update the info encoder");
 static_assert(fieldCount<BufferResource>() == 14, "BufferResource changed: update the info encoder");
-static_assert(fieldCount<ImageResource>() == 55, "ImageResource changed: update the info encoder");
+static_assert(fieldCount<ImageResource>() == 57, "ImageResource changed: update the info encoder");
 static_assert(fieldCount<SamplerResource>() == 9, "SamplerResource changed: update the info encoder");
 static_assert(fieldCount<SampledResourcePair>() == 4, "SampledResourcePair changed: update the info encoder");
 static_assert(fieldCount<StageInput>() == 5, "StageInput changed: update the info encoder");
@@ -157,7 +157,7 @@ static_assert(fieldCount<IrResourcePlan>() == 25, "IrResourcePlan changed: updat
 static_assert(fieldCount<GuestRegister>() == 2, "GuestRegister changed: update the plan value encoder");
 static_assert(fieldCount<MemoryInfo>() == 32, "MemoryInfo changed: update the plan encoder");
 static_assert(fieldCount<DescriptorSource>() == 4, "DescriptorSource changed: update the plan encoder");
-static_assert(fieldCount<TableColumn>() == 23, "TableColumn changed: update the plan encoder");
+static_assert(fieldCount<TableColumn>() == 25, "TableColumn changed: update the plan encoder");
 static_assert(fieldCount<KeyDomain>() == 4, "KeyDomain changed: update the plan encoder");
 static_assert(fieldCount<ResourceBlock>() == 5, "ResourceBlock changed: update the plan encoder");
 static_assert(fieldCount<SrtRead>() == 2, "SrtRead changed: update the plan encoder");
@@ -894,6 +894,7 @@ void encodeShaderInfo(Writer& writer, const ShaderInfo& info) {
         out.Value(image.constantSwizzle);
         out.Value(image.constantSwizzleCompatible);
         out.Value(image.cubeFaceCompatible);
+        out.Value(image.shortCubeCompatible);
         out.Value(image.flatVolumeCompatible);
         out.Value(image.singleMipPlaneBiasCompatible);
         out.Value(image.volumeArraySampleCompatible);
@@ -919,6 +920,7 @@ void encodeShaderInfo(Writer& writer, const ShaderInfo& info) {
         out.Value(image.table);
         out.Value(image.tableOperation);
         out.Value(image.nestedTable);
+        out.Value(image.laneTable);
         out.Value(image.targetMerge);
         encodeOverwrite(out, image.overwrite);
     });
@@ -1018,6 +1020,7 @@ void decodeShaderInfo(Reader& reader, ShaderInfo& info) {
         in.Value(image.constantSwizzle);
         in.Value(image.constantSwizzleCompatible);
         in.Value(image.cubeFaceCompatible);
+        in.Value(image.shortCubeCompatible);
         in.Value(image.flatVolumeCompatible);
         in.Value(image.singleMipPlaneBiasCompatible);
         in.Value(image.volumeArraySampleCompatible);
@@ -1043,6 +1046,7 @@ void decodeShaderInfo(Reader& reader, ShaderInfo& info) {
         in.Value(image.table);
         in.Value(image.tableOperation);
         in.Value(image.nestedTable);
+        in.Value(image.laneTable);
         in.Value(image.targetMerge);
         decodeOverwrite(in, image.overwrite);
     });
@@ -1326,6 +1330,8 @@ bool encodePlan(Writer& writer, const IrResourcePlan& plan) {
         });
         out.Value(column.unkeyed);
         out.Value(column.indirect);
+        out.Value(column.laneKey);
+        out.Value(column.implicitDerivatives);
         out.Value(column.indirectOffset);
         out.Value(column.indirectImmediate);
         out.List(column.pointerHops, [](Writer& hops, const PointerHop& hop) {
@@ -1496,6 +1502,8 @@ bool decodePlan(Reader& reader, IrResourcePlan& plan) {
         });
         in.Value(column.unkeyed);
         in.Value(column.indirect);
+        in.Value(column.laneKey);
+        in.Value(column.implicitDerivatives);
         in.Value(column.indirectOffset);
         in.Value(column.indirectImmediate);
         in.List(column.pointerHops, 8, [](Reader& hops, PointerHop& hop) {
@@ -1565,6 +1573,7 @@ bool decodePlan(Reader& reader, IrResourcePlan& plan) {
         if (!source.tableColumn.has_value()) continue;
         const auto& column = *source.tableColumn;
         if (column.buffer && (column.sampler || column.dwordCount != 4u)) return false;
+        if (column.laneKey && column.dwordCount != 8u) return false;
         const auto& parent = plan.descriptorSources[column.heapSource].tableColumn;
         if (parent.has_value() && (column.buffer || column.address || column.indirect || !parent->buffer || !parent->indirect || plan.descriptorSources[parent->heapSource].tableColumn.has_value())) return false;
         if (column.pointerKeyed && (!column.indirect || column.buffer || parent.has_value())) return false;
