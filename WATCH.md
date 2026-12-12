@@ -13,7 +13,7 @@ How to check (cheap first):
 
 | Item | What we care about | Last checked | State at last check | Waiting on / next |
 |---|---|---|---|---|
-| #28866 (Stan) | our 28515 fix; contains 21776 8f70747 | 2026-12-12 11:30 | open, head 15f6b4c (pushed 12 Dec, merge of 21776 8f70747), clean vs main; 17 comments; DannyOppenheimer #30446 cross-ref (lane numbering on narrow hosts) | CI approval; 21776 merge; #30446 interaction check running |
+| #28866 (Stan) | our 28515 fix; contains 21776 8f70747 | 2026-12-12 11:30 | open, head 15f6b4c (pushed 12 Dec, merge of 21776 8f70747), clean vs main; 17 comments; DannyOppenheimer #30446 cross-ref (lane numbering on narrow hosts) | CI approval; 21776 merge; #30446 checked: no interaction (12 Dec) |
 | #21776 (relativespace2K) | base of #28866 | 2026-12-12 11:30 | open, head 8f70747 (merged main); Plyxen re-approved at 8f70747 (credits Stan for the bindless report; merge-order note vs #28780 field count) | merge |
 | #22944 (Ketz7) | PR 5 goes after it | 2026-12-11 17:30 | open, head 7c5aa48, clean vs main | merge |
 | #30107 (oneandonlydean) | fixes #30095 | 2026-12-11 11:48 | MERGED 11 Dec 10:51 (8e82753); skips flat_apertures 2/4/5 on llvmpipe < 26.2 only | see main-health row: 40 more #28861 victims |
