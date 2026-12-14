@@ -51,12 +51,28 @@ textarea{display:block;width:100%;border:0;margin:0;padding:18px 22px;font:13.5p
 </style>
 <div class="band"><div class="wrap">
 <h1>Comments to post</h1>
-<p class="lead">Nothing to post. Your #28866 update note is up (11 Dec). Last checked: 11 Dec 17:00 UTC.</p>
+<p class="lead">One reply: oneandonlydean asked for an update on #29543. Last checked: 14 Dec 12:20 UTC.</p>
 
 <section class="now" id="now">
-<h2 class="gh">Do now (0)</h2>
+<h2 class="gh">Do now (1)</h2>
 <div class="queue">
-<p class="empty">Nothing to post or do right now.</p>
+<section class="ticket" id="c29543upd">
+ <div class="head"><div class="num">1</div><div>
+  <span class="stamp">Ready 14 Dec</span>
+  <h2>#29543: answer oneandonlydean&#x27;s &ldquo;any update?&rdquo;</h2>
+  <p class="who"><b>Who you&#x27;re answering:</b> oneandonlydean (&ldquo;any update? @Stan2032&rdquo;, 14 Dec) on your bindless issue #29543. The reply says the Mesa fix is still unmerged, AnyPS5 has nothing left to do, and leaves closing to him. Nobody is @-mentioned.</p>
+  <p class="who"><b>Where it goes:</b> a comment on #29543.</p>
+ </div></div>
+ <ol class="steps"><li>Press <b>Copy comment</b>.</li><li>Press <b>Open #29543</b>, scroll to the bottom, paste into the comment box, press <b>Comment</b>.</li><li>Tell me it&#x27;s up.</li></ol>
+ <div class="actions"><button class="btn" data-copy="tc29543upd">Copy comment</button> <a class="btn ghost" href="https://github.com/boykopovar/AnyPS5/issues/29543#issuecomment-7694083015" target="_blank" rel="noopener">Open #29543</a> <span class="copied"></span></div>
+ <textarea id="tc29543upd" readonly>No change on the Mesa side yet. The fix, Mesa MR 45970 (&quot;gallivm: fix uniform global loads under an empty exec mask&quot;, https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/45970), is still open and not merged; its last activity is Dextroid17&#x27;s tested-by report on 9 Dec.
+
+Nothing is left on the AnyPS5 side: main still skips the bindless-heap image-table runs on llvmpipe (the #29676 check in `ImageTable.cpp`, which names this issue), so CI is not affected. That skip has no Mesa version bound, so it would need one once a Mesa release with the fix exists.
+
+Fine by me to close this now, or to keep it open as the reminder for that skip, whichever you prefer.
+
+AI-assisted: yes.</textarea>
+</section>
 </div>
 </section>
 <details class="group" id="waiting">
