@@ -10,3 +10,10 @@ Probe (data/re4/probe.patch; ShaderMemory --re4-probe) on #28866 7ee54d4 (= #217
 - Fix (local audit/re4 50727e4): for wave64, take that split word, collect equalities from the low word's component-0 ballots and the high word's component-1 ballots, keep only those proven in both halves (sound: each lane's bit implies its own half's ballot conditions; ignored conjuncts like loop phis only weaken the proof). After it: all descriptor-compare wave64 variants plan as lane tables and compile.
 - Still failing (not RE4's form): per-lane T# load + key-only compare (needs 'equal keys imply equal T#').
 - Execution test (ImageTable.cpp RunPixelLaneTableTests, wave64 pixel draw, key = base + ((x>>2)&1), per-lane buffer_load_dwordx4 idxen, readfirstlane descriptor-compare saveexec loop, image_sample, pixel check): threw RE4's error before the fix; rerun after fix pending.
+
+## Fix verified (17 Dec, local audit/re4)
+- Execution: wave64 pixel draw, per-lane buffer_load_dwordx4 idxen T#, s_and_saveexec_b64 descriptor-compare readfirstlane waterfall, image_sample_lz: every pixel correct on lavapipe 25.2.8 and 26.0.8, VVL loaded (2 inserts), 0 VUID, whole agc_driver_image_table_tests rc 0.
+- Control: with ResourceTracker.cpp from #28866 7ee54d4 the same draw aborts with RE4's error (ReadFirstLane(CompositeExtractU32x4(LoadBufferU32x4(...)))).
+- Soundness: forcing either half of the wave64 mask to all lanes (s_mov_b32 s30/s31, -1 before s_and_saveexec_b64) is still refused.
+- ImpliedEqualities/FoldWaterfallDescriptors are #21776's code (1a948a7), not main's -> offer the fix to relativespace2K for #21776 (as with the bindless fix).
+- Open questions for RE4: (1) implicit-LOD image_sample with per-lane T# -> #21776 poisons the table (LaneModes) unless all keys select one image: RE4 would get past the abort but could lose those samples; (2) key-only-compare waterfalls over per-lane loaded T# still refused.
