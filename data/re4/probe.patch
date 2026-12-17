@@ -1,0 +1,143 @@
+From 64aadf96c03544bcc292f9b703ba3c271fb9489b Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 17 Dec 2026 10:56:54 +0000
+Subject: [PATCH] probe: RE4-shaped pixel lane tables (local experiment, not
+ for upstream)
+
+---
+ .../libSceAgcDriver/tests/ShaderMemory.cpp    | 108 ++++++++++++++++++
+ 1 file changed, 108 insertions(+)
+
+diff --git a/core/libs/prx/libSceAgcDriver/tests/ShaderMemory.cpp b/core/libs/prx/libSceAgcDriver/tests/ShaderMemory.cpp
+index 854d8481158..7d304f6e431 100644
+--- a/core/libs/prx/libSceAgcDriver/tests/ShaderMemory.cpp
++++ b/core/libs/prx/libSceAgcDriver/tests/ShaderMemory.cpp
+@@ -1,3 +1,4 @@
++#include <deque>
+ #include "prx/libSceAgcDriver/Execution/include/ShaderMemory.hpp"
+ #include "prx/libSceAgcDriver/Execution/include/GuestMemory.hpp"
+ #include "prx/libc/include/GuestAllocations.hpp"
+@@ -7973,6 +7974,109 @@ void verifyLaneTableOffsetCarry() {
+     require(!TableTouched(compiled.regions, records.data(), sizeof(records)), "lane table offset carry: the wrapped second record aliased and read the first record");
+ }
+ 
++void probeRe4PixelLaneTable() {
++    using namespace ShaderRecompiler;
++    static TableTexture texture;
++    alignas(4096) static std::array<std::array<std::uint32_t, 8>, 4> records{};
++    alignas(256) static std::array<std::uint32_t, 64> output{};
++    static std::array<std::uint32_t, 20> userData{};
++    records[0] = TableT(texture.bytes.data(), TableFormat8888UNorm, TableType2D);
++    records[1] = TableT(texture.bytes.data(), TableFormat8888UNorm, TableType2D);
++    const auto table = TableV(records.data(), 32u, 4u);
++    const auto out = TableV(output.data(), 4u, static_cast<std::uint32_t>(output.size()));
++    constexpr std::array<std::uint32_t, 4> sampler{0x00000092u, 0x00fff000u, 0u, 0u};
++    userData.fill(0u);
++    std::copy(table.begin(), table.end(), userData.begin());
++    std::copy(out.begin(), out.end(), userData.begin() + 4);
++    std::copy(sampler.begin(), sampler.end(), userData.begin() + 16);
++    const auto report = [](const char* name, const RecompileRequest& request) {
++        try {
++            const auto plan = GetResourcePlan(request);
++            std::string what = "no image";
++            if (!plan->info.images.empty()) {
++                const auto& image = plan->info.images[0];
++                const auto& source = plan->descriptorSources.at(image.source);
++                what = image.table == NoTable ? "image without a table" : (source.tableColumn.has_value() && source.tableColumn->laneKey ? "LANE TABLE" : "table (not lane-keyed)");
++            }
++            const auto compiled = CompileTable(request);
++            const auto& words = compiled.result->spirv.Words();
++            static int dumped = 0;
++            const std::string path = "/tmp/claude-0/-home-user/85889a9d-9064-5b75-bd99-586aa48a3cfc/scratchpad/re4/spv/case" + std::to_string(dumped++) + ".spv";
++            if (std::FILE* file = std::fopen(path.c_str(), "wb")) { std::fwrite(words.data(), 4, words.size(), file); std::fclose(file); }
++            std::cout << "[re4-probe] " << name << ": planned, " << plan->info.images.size() << " image(s), first: " << what << "; compiled " << words.size() << " SPIR-V words, NonUniform=" << ScanTableSpirv(words).nonUniform << ", faults=" << compiled.result->imageTableFaults << " -> " << path << "\n";
++        } catch (const std::exception& error) {
++            std::cout << "[re4-probe] " << name << ": THROWS: " << error.what() << "\n";
++        }
++    };
++    auto computeCode = TableWaterfallCode;
++    computeCode[0] = 0x7e020300u;
++    auto compute = TableRequest(computeCode, {0u, 0u});
++    compute.context.userData = userData;
++    compute.context.waveSize = 32u;
++    compute.context.compute = ShaderComputeStageInfo{{32u, 1u, 1u}, 0u, {false, false, false}, false, 1u};
++    report("compute, key = v0 (control)", compute);
++    static std::deque<std::vector<std::uint32_t>> kept;
++    const auto pixelRequest = [&](const std::vector<std::uint32_t>& source, bool wave32) {
++        const auto& code = kept.emplace_back(source);
++        auto request = TableRequest(code, {0u, 0u});
++        request.shader.stage = ShaderStage::Fragment;
++        request.context.compute.reset();
++        ShaderPixelStageInfo pixel{};
++        pixel.interpolatorCount = 1u;
++        pixel.wave32 = wave32;
++        pixel.inputAddr = PixelInputBit(PixelInput::PerspectiveCenter);
++        pixel.hasPerspectiveCenterVgpr = true;
++        pixel.targetExportMapping.fill(0xe4u);
++        request.context.pixel = pixel;
++        request.context.userData = userData;
++        request.context.waveSize = wave32 ? 32u : 64u;
++        return request;
++    };
++    auto pixelCode = TableWaterfallCode;
++    pixelCode[0] = 0xc8060002u;
++    report("pixel wave32, key = v_interp_mov_f32 attr0.x", pixelRequest(pixelCode, true));
++    report("pixel wave64, key = v_interp_mov_f32 attr0.x", pixelRequest(pixelCode, false));
++    auto offenCode = pixelCode;
++    std::replace(offenCode.begin(), offenCode.end(), 0xe0382000u, 0xe0381000u);
++    std::replace(offenCode.begin(), offenCode.end(), 0xe0382010u, 0xe0381010u);
++    report("pixel wave32, key = interp, byte-offset (offen) loads", pixelRequest(offenCode, true));
++    auto offenCompute = computeCode;
++    std::replace(offenCompute.begin(), offenCompute.end(), 0xe0382000u, 0xe0381000u);
++    std::replace(offenCompute.begin(), offenCompute.end(), 0xe0382010u, 0xe0381010u);
++    auto computeOffen = TableRequest(offenCompute, {0u, 0u});
++    computeOffen.context.userData = userData;
++    computeOffen.context.waveSize = 32u;
++    computeOffen.context.compute = ShaderComputeStageInfo{{32u, 1u, 1u}, 0u, {false, false, false}, false, 1u};
++    report("compute, key = v0, byte-offset (offen) loads", computeOffen);
++    const std::vector<std::uint32_t> firstLane{
++        0xc8060002u, 0x2c1c0082u, 0x7e1e0280u, 0x7e140280u, 0xe0382000u, 0x80000201u, 0xe0382010u, 0x80000601u,
++        0xbf8c3f70u, 0xbe94037eu, 0x7e100502u, 0x7e120503u, 0x7e140504u, 0x7e160505u, 0x7e180506u, 0x7e1a0507u,
++        0x7e1c0508u, 0x7e1e0509u, 0xbe98037eu, 0x7da40408u, 0x7da40609u, 0x7da4080au, 0x7da40a0bu, 0x7da40c0cu,
++        0x7da40e0du, 0x7da4100eu, 0x7da4120fu, 0xf0000f08u, 0x00020a0eu, 0xbe9a037eu, 0x8a7e1a18u, 0xbf85ffeau,
++        0xbf8c3f70u, 0xbefe0314u, 0xe0702000u, 0x80010a00u, 0xbf810000u,
++    };
++    report("pixel wave32, interp key, v_readfirstlane waterfall", pixelRequest(firstLane, true));
++    report("pixel wave64, interp key, v_readfirstlane waterfall", pixelRequest(firstLane, false));
++    alignas(64) static std::array<std::uint32_t, 4> srtTable{};
++    srtTable = table;
++    static std::array<std::uint32_t, 22> srtUserData{};
++    std::copy(userData.begin(), userData.end(), srtUserData.begin());
++    const auto srtAddress = static_cast<std::uint64_t>(reinterpret_cast<std::uintptr_t>(srtTable.data()));
++    srtUserData[20] = static_cast<std::uint32_t>(srtAddress);
++    srtUserData[21] = static_cast<std::uint32_t>(srtAddress >> 32u);
++    std::fill(srtUserData.begin(), srtUserData.begin() + 4, 0u);
++    const auto srtPixel = [&](const std::vector<std::uint32_t>& body, bool wave32) {
++        std::vector<std::uint32_t> code{0xf408000au, 0xfa000000u, 0xbf8cc07fu};
++        code.insert(code.end(), body.begin(), body.end());
++        auto request = pixelRequest(code, wave32);
++        request.context.userData = srtUserData;
++        return request;
++    };
++    report("pixel wave32, interp key, readfirstlane, table V# from SRT memory", srtPixel(firstLane, true));
++    report("pixel wave64, interp key, readfirstlane, table V# from SRT memory", srtPixel(firstLane, false));
++    report("pixel wave32, interp key, readlane, table V# from SRT memory", srtPixel(pixelCode, true));
++}
++
+ void verifyLaneImageTable() {
+     using namespace ShaderRecompiler;
+     namespace Abi = ImageTableAbi;
+@@ -15824,6 +15928,10 @@ int main(int argc, char** argv) {
+             std::cout << "The wave64 pixel entry-lane proof handles loop-carried saved EXEC masks on a 32-lane host\n";
+             return 0;
+         }
++        if (argc == 2 && std::string_view(argv[1]) == "--re4-probe") {
++            probeRe4PixelLaneTable();
++            return 0;
++        }
+         if (argc == 2 && std::string_view(argv[1]) == "--lane-table-offset-carry") {
+             verifyLaneTableOffsetCarry();
+             std::cout << "A lane-table record past the 32-bit offset range is poisoned without aliasing a wrapped record\n";
+-- 
+2.43.0
+
