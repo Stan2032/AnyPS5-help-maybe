@@ -404,3 +404,4 @@ Comment on https://github.com/boykopovar/AnyPS5/issues/28515. Short: what fails,
 ## 53. #28866 reply to cmsierrave-coder's changes-requested review (rebase done 14 Dec) — MERGED into ticket 55 (17 Dec). Was READY 17 Dec ~09:30 UTC, optional (page ticket c28866rebase; text data/ci-2608/c28866rebase.md)
 ## 54. #7345 RE4 branch-test ask (wave64 fix, fork PR 11) — READY 17 Dec (page ticket c7345branch; text data/re4/c7345branch.md)
 ## 55. #28866 note: rebase done + wave64 commit 8dcce07 (RE4 fix) — READY 17 Dec (page ticket c28866wave64; text data/re4/c28866wave64.md); post before 54
+## 56. #21776 question: LaneModes per mode instead of per record (evidence: pixel-exact implicit LOD incl. mixed sizes) — READY 17 Dec, after 55 and 54 (page ticket c21776lanemodes; text data/re4/c21776lanemodes.md)

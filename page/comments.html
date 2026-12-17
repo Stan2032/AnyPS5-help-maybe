@@ -51,10 +51,10 @@ textarea{display:block;width:100%;border:0;margin:0;padding:18px 22px;font:13.5p
 </style>
 <div class="band"><div class="wrap">
 <h1>Comments to post</h1>
-<p class="lead">Two comments: the #28866 note first, then the RE4 test ask. Last checked: 17 Dec.</p>
+<p class="lead">Three comments, in order: #28866 note, RE4 test ask, then a question to relativespace2K. Last checked: 17 Dec.</p>
 
 <section class="now" id="now">
-<h2 class="gh">Do now (2)</h2>
+<h2 class="gh">Do now (3)</h2>
 <div class="queue">
 <section class="ticket" id="c28866wave64">
  <div class="head"><div class="num">1</div><div>
@@ -94,6 +94,27 @@ AI-assisted: yes.</textarea>
 A fix is now part of #28866 (branch `topic/shader-lane-table-observed-loads` of https://github.com/Stan2032/anyps5-help-maybe, which also contains #21776 and merges cleanly with current `main`). A synthetic pixel shader of this shape (per-lane `buffer_load_dwordx4` T#, `v_readfirstlane` waterfall, wave64) now plans as an image table and draws every pixel correctly on lavapipe, and without the change it aborts with your error. I have no PS5 title to run, so I can&#x27;t tell whether RE4 gets further.
 
 If you, or @MuteRex for RE2 (same error), can build that branch and run the title, the result would show whether this was the blocker. If it still stops, the new error line would point at the next one.
+
+AI-assisted: yes.</textarea>
+</section>
+<section class="ticket" id="c21776lanemodes">
+ <div class="head"><div class="num">3</div><div>
+  <span class="stamp">Ready 17 Dec · after the two above</span>
+  <h2>#21776: ask relativespace2K whether the one-image rule under implicit LOD can be one-mode</h2>
+  <p class="who"><b>Who you&#x27;re answering:</b> relativespace2K, author of #21776. A question with evidence, not a change: his test asserts the current behaviour on purpose. Nobody is @-mentioned.</p>
+  <p class="who"><b>Where it goes:</b> a comment on PR #21776.</p>
+ </div></div>
+ <ol class="steps"><li>Press <b>Copy comment</b>.</li><li>Press <b>Open #21776</b>, scroll to the bottom, paste, press <b>Comment</b>.</li><li>Tell me it&#x27;s up.</li></ol>
+ <div class="actions"><button class="btn" data-copy="tc21776lanemodes">Copy comment</button> <a class="btn ghost" href="https://github.com/boykopovar/AnyPS5/pull/21776" target="_blank" rel="noopener">Open #21776</a> <span class="copied"></span></div>
+ <textarea id="tc21776lanemodes" readonly>A question on the LaneModes fault for lane tables under implicit derivatives (the shared-mode check in `ResourceMaterializer`, and the &quot;different records of one mode under an LOD query&quot; assertion in `ShaderMemory.cpp`): is one image *record* needed there, or would one *mode* be enough?
+
+The emitter switches on the record&#x27;s mode, so mixed modes do diverge inside a quad. Records of one mode only differ in the NonUniform slot, though. I tried comparing modes instead of record codes (a local change, not pushed). Wave64 pixel draws that sample a per-lane T# with implicit LOD through a lane table (the descriptor-compare `s_and_saveexec_b64` waterfall now covered by #28866) then have 0 of 2048 pixels wrong on llvmpipe 25.2.8 and 26.0.8, with the validation layer loaded and no `VUID-` lines:
+- three 64x64 textures in 4-pixel stripes (each quad uses one) and in 1-pixel stripes (each quad mixes two), at LOD 0 and 1;
+- a 64x64 and a 32x32 texture mixed the same ways, where each pixel gets its own texture&#x27;s level.
+
+With the record check unchanged, the same draws are faulted with LaneModes.
+
+This matters for titles like Resident Evil 4 (#7345), whose waterfall is in a pixel shader. If the one-record rule protects a case these draws don&#x27;t cover (an LOD query, or how the console&#x27;s waterfall evaluates derivatives), I&#x27;d like to know it before proposing anything.
 
 AI-assisted: yes.</textarea>
 </section>
