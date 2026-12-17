@@ -402,3 +402,4 @@ Comment on https://github.com/boykopovar/AnyPS5/issues/28515. Short: what fails,
 ## 51. #28866 update note (8f666b2 = merge of 21776 c0afc14) — POSTED 11 Dec by Stan. Was READY 11 Dec ~16:25 UTC (page ticket c28866upd4; text data/ci-2608/c28866upd4.md)
 ## 52. #29543 reply to oneandonlydean's 'any update?' (7694083015): Mesa MR 45970 still open; nothing left on AnyPS5 side — POSTED 15 Dec by Stan. Was READY 14 Dec ~12:20 UTC (page ticket c29543upd; text data/ci-2608/c29543upd.md)
 ## 53. #28866 reply to cmsierrave-coder's changes-requested review (rebase done 14 Dec) — READY 17 Dec ~09:30 UTC, optional (page ticket c28866rebase; text data/ci-2608/c28866rebase.md)
+## 54. #7345 RE4 branch-test ask (wave64 fix, fork PR 11) — READY 17 Dec (page ticket c7345branch; text data/re4/c7345branch.md)

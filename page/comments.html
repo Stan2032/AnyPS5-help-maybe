@@ -51,10 +51,10 @@ textarea{display:block;width:100%;border:0;margin:0;padding:18px 22px;font:13.5p
 </style>
 <div class="band"><div class="wrap">
 <h1>Comments to post</h1>
-<p class="lead">One optional note: answer the &ldquo;rebase&rdquo; review on #28866, which is already done. Last checked: 17 Dec 09:30 UTC.</p>
+<p class="lead">RE4: likely blocker found and fixed on a fork branch; ask the reporter to test it. Last checked: 17 Dec.</p>
 
 <section class="now" id="now">
-<h2 class="gh">Do now (1)</h2>
+<h2 class="gh">Do now (-38)</h2>
 <div class="queue">
 <section class="ticket" id="c28866rebase">
  <div class="head"><div class="num">1</div><div>
@@ -66,6 +66,23 @@ textarea{display:block;width:100%;border:0;margin:0;padding:18px 22px;font:13.5p
  <ol class="steps"><li>Press <b>Copy comment</b>.</li><li>Press <b>Open #28866</b>, scroll to the bottom, paste into the comment box, press <b>Comment</b>.</li><li>Tell me it&#x27;s up.</li></ol>
  <div class="actions"><button class="btn" data-copy="tc28866rebase">Copy comment</button> <a class="btn ghost" href="https://github.com/boykopovar/AnyPS5/pull/28866" target="_blank" rel="noopener">Open #28866</a> <span class="copied"></span></div>
  <textarea id="tc28866rebase" readonly>@cmsierrave-coder the rebase you asked for is done: on 14 Dec the branch took current `main` and #21776&#x27;s head 7093dff (7ee54d4), and it still merges cleanly with today&#x27;s `main` (4ef9c13). Could you take another look when you have time?
+
+AI-assisted: yes.</textarea>
+</section>
+<section class="ticket" id="c7345branch">
+ <div class="head"><div class="num">2</div><div>
+  <span class="stamp">Ready 17 Dec</span>
+  <h2>#7345 (RE4): ask the reporter to test the wave64 fix branch</h2>
+  <p class="who"><b>Who you&#x27;re answering:</b> the RE4 reporter, who offered in the opening post to test a branch, and MuteRex (RE2, same error), who is @-mentioned. Our 4 Dec capture ask got no reply, so this asks for a test instead.</p>
+  <p class="who"><b>Where it goes:</b> a comment on issue #7345.</p>
+ </div></div>
+ <ol class="steps"><li>Press <b>Copy comment</b>.</li><li>Press <b>Open #7345</b>, scroll to the bottom, paste, press <b>Comment</b>.</li><li>Tell me it&#x27;s up.</li></ol>
+ <div class="actions"><button class="btn" data-copy="tc7345branch">Copy comment</button> <a class="btn ghost" href="https://github.com/boykopovar/AnyPS5/issues/7345" target="_blank" rel="noopener">Open #7345</a> <span class="copied"></span></div>
+ <textarea id="tc7345branch" readonly>A likely cause of this abort: even with #21776 (the waterfall/image-table PR), a wave64 pixel-shader waterfall written with `s_and_saveexec_b64` still fails with &quot;GetImageResource dword 0 is not a valid runtime value&quot; and the same `ReadFirstLane(SelectU32(IEqual32(GetBuiltin…` chain as in your log. The lane-mask proof only handled wave32.
+
+A fix is on the branch `topic/shader-lane-table-wave64-halves` of https://github.com/Stan2032/anyps5-help-maybe (on top of #21776 and #28866; it merges cleanly with current `main`). A synthetic pixel shader of this shape (per-lane `buffer_load_dwordx4` T#, `v_readfirstlane` waterfall, wave64) now plans as an image table and draws every pixel correctly on lavapipe, and without the change it aborts with your error. I have no PS5 title to run, so I can&#x27;t tell whether RE4 gets further.
+
+If you, or @MuteRex for RE2 (same error), can build that branch and run the title, the result would show whether this was the blocker. If it still stops, the new error line would point at the next one.
 
 AI-assisted: yes.</textarea>
 </section>
