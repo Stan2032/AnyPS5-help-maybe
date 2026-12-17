@@ -32,3 +32,4 @@ Probe (data/re4/probe.patch; ShaderMemory --re4-probe) on #28866 7ee54d4 (= #217
 - Compute wave64 s_and_saveexec_b64 waterfall (RE2 shape, MuteRex): throws without the fix, LANE TABLE with it (probe).
 - 17 Dec 15:40: wave64 fix folded into #28866 (fast-forward to 8dcce07, Stan agreed); PR 9 re-verified and pushed as 80bd650.
 - Mixed sizes: 64x64 + 32x32 same-mode textures, 4-px and 1-px stripes, LOD 1 and 2: 0/2048 wrong on both Mesas, VVL 0 VUID (mode-level check). Question drafted for relativespace2K (ticket 56).
+- LLVM-style waterfall (v_cmp_eq_u64_e64 on descriptor pairs + s_and_b64 + s_and_saveexec_b64, wave64 pixel): LANE TABLE with the fix (probe).
