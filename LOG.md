@@ -208,3 +208,4 @@ Newest first. One entry per decision or result. Keep each short.
 - **Fork #2 closed:** #28316 duplicates it.
 - **Fork #3 and #4** made as drafts, queued behind #28235.
 - **#28200:** answered.
+- 17 Dec sweep of main 0261429 (avx): 26.0.8 only present_upscale fails = artifact of my self-built 26.0.8 ICD (no WSI, 'VK_KHR_surface missing'); passes on Ubuntu 25.2.8. 26.2.6 only d16_depth_copy (fork PR 7). No new unfiled failures.
