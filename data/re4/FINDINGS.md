@@ -30,3 +30,4 @@ Probe (data/re4/probe.patch; ShaderMemory --re4-probe) on #28866 7ee54d4 (= #217
 - But agc_shader_memory asserts the record-level fault on purpose: "different records of one mode under an LOD query did not fault" (ShaderMemory.cpp ~8143). So this is relativespace2K's design call; bring as a question with this evidence. Untested: same mode, different sizes in one quad.
 - RE4 relevance: if its waterfall samples with implicit LOD and quads/tables hold several textures, #21776 would fault that table (no abort; missing samples).
 - Compute wave64 s_and_saveexec_b64 waterfall (RE2 shape, MuteRex): throws without the fix, LANE TABLE with it (probe).
+- 17 Dec 15:40: wave64 fix folded into #28866 (fast-forward to 8dcce07, Stan agreed); PR 9 re-verified and pushed as 80bd650.

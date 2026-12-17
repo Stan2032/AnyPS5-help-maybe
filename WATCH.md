@@ -13,7 +13,7 @@ How to check (cheap first):
 
 | Item | What we care about | Last checked | State at last check | Waiting on / next |
 |---|---|---|---|---|
-| #28866 (Stan) | our 28515 fix; contains 21776 8f70747 | 2026-12-12 12:40 | open, head 15f6b4c, clean vs main febf840; 18 comments: CodeRabbit inline "lane table capture can read a different dword" at ResourceMaterializer.cpp ~1180 = 21776 code (blame 1a948a7, note only); CodeRabbit paused auto-reviews (tags Stan, no action) | CI approval; 21776 merge |
+| #28866 (Stan) | our 28515 fix + RE4 wave64 fix | 2026-12-17 15:40 | open, head 8dcce07 (wave64 commit folded in 17 Dec), clean vs main 91f3554 | ticket 55 note (post first), ticket 54 RE4 ask; CI approval; 21776 merge |
 | #21776 (relativespace2K) | base of #28866 | 2026-12-12 11:30 | open, head 8f70747 (merged main); Plyxen re-approved at 8f70747 (credits Stan for the bindless report; merge-order note vs #28780 field count) | merge |
 | #22944 (Ketz7) | PR 5 goes after it | 2026-12-11 17:30 | open, head 7c5aa48, clean vs main | merge |
 | #30107 (oneandonlydean) | fixes #30095 | 2026-12-11 11:48 | MERGED 11 Dec 10:51 (8e82753); skips flat_apertures 2/4/5 on llvmpipe < 26.2 only | see main-health row: 40 more #28861 victims |
@@ -56,9 +56,8 @@ How to check (cheap first):
 | Branch | Last checked | Head | vs main | Note |
 |---|---|---|---|---|
 | main | 2026-12-12 12:40 | febf840 | 0 behind, 0 ahead | synced |
-| topic/shader-lane-table-observed-loads (= #28866) | 2026-12-12 11:30 | 15f6b4c | clean | on 21776 8f70747; fork CI green |
-| topic/shader-lane-table-nested-join (PR 9, WDL) | 2026-12-12 11:30 | c155765 | clean | on #28866 15f6b4c; WDL 2,006,282 words |
-| topic/shader-lane-table-wave64-halves (fork PR 11, RE4) | 2026-12-17 | 8dcce07 | clean | on #28866 7ee54d4; wave64 s_and_saveexec_b64 waterfall fix; fold into #28866 or follow-up |
+| topic/shader-lane-table-observed-loads (= #28866) | 2026-12-17 15:40 | 8dcce07 | clean | 7ee54d4 + wave64 fix (fork PR 11 folded in, closed as merged) |
+| topic/shader-lane-table-nested-join (PR 9, WDL) | 2026-12-17 15:40 | 80bd650 | clean | on #28866 8dcce07; 50/50, wf 8/8, WDL 2,018,338, 28515 1,071,962 |
 | fix/agc-depth-convert-sticky-bit (PR 7) | 2026-12-11 09:55 | ebc4d36 | clean | after #28866 |
 | fix/agc-flat-lds-bounds-run-on-lavapipe | 2026-12-11 09:55 | 6168d84 | clean | after #28866 |
 | topic/shader-bda-store-one-lookup (PR 5) | 2026-12-11 09:55 | 4075260 | clean | after #22944 |
