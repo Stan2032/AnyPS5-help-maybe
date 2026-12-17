@@ -20,6 +20,12 @@ Treat every line as a dated snapshot; re-check live before acting. Results and h
 - **#13538**: Stan posted NIR vs ACO memory + nir-pass-rss patch (7416017778); waiting on Tamalero.
 
 ## Next (replaces TODO.md since 5 Dec; re-rank when an item finishes)
+
+**17 Dec reset (Stan: do large-scale work, stop just re-checking quiet threads).** Active work, in order:
+1. **RE4/RE2 shape (#7345):** pixel shader, T# loaded per lane by buffer_load_dwordx4 at an offset from GetInterpolationParameter, made uniform by a ReadFirstLane waterfall. #21776's TryMakeLaneTableColumn needs idxen loads, a U32 key and an 8-dword handle. Probe (scratchpad re4/probe.cpp.inc): compute control vs pixel wave32/wave64 vs offen loads, through GetResourcePlan on #28866's branch. Then: extend the matcher if it rejects, with tests (compile + lavapipe execution).
+2. Full ^agc_ sweep of today's main on Mesa 26.0.8 and 26.2.6 (CI avx) for unfiled failures (running).
+3. Survey refreshed 17 Dec: 203 open issues (292 on 2 Dec); 34 new since 2 Dec; new ones in our area already have PRs (31028->31045, 30841->30992, 30953->30989).
+4. Later: #13538 giant-shader NIR memory at the source; #27015 f16 NaN repair size.
 How items are chosen: impact = open issues one fix resolves (a title that stops > wrong output > slow; all GPUs > one vendor); check what others are doing first; evidence before claims (name commits, main vs change, say where measured); Stan has the final say on anything posted upstream.
 1. **#28866 to merge:** done 6 Dec: branch on 21776 9c88547, verified, pushed. New Build run 47628317149 awaits approval; Conventions startup failure is repo-wide. Next: watch for approval/merge of #21776, then #28866.
 2. **After #28866 merges:** reopen #28235; open the roundedShift PR (page Waiting ticket; re-check open PRs on DepthConvert.comp and the d16 tests that day); then fork PR 9 (Watch Dogs nested join) as a follow-up, unless Pinos4uro reports first.
