@@ -58,6 +58,7 @@ How to check (cheap first):
 | main | 2026-12-12 12:40 | febf840 | 0 behind, 0 ahead | synced |
 | topic/shader-lane-table-observed-loads (= #28866) | 2026-12-12 11:30 | 15f6b4c | clean | on 21776 8f70747; fork CI green |
 | topic/shader-lane-table-nested-join (PR 9, WDL) | 2026-12-12 11:30 | c155765 | clean | on #28866 15f6b4c; WDL 2,006,282 words |
+| topic/shader-lane-table-wave64-halves (fork PR 11, RE4) | 2026-12-17 | 8dcce07 | clean | on #28866 7ee54d4; wave64 s_and_saveexec_b64 waterfall fix; fold into #28866 or follow-up |
 | fix/agc-depth-convert-sticky-bit (PR 7) | 2026-12-11 09:55 | ebc4d36 | clean | after #28866 |
 | fix/agc-flat-lds-bounds-run-on-lavapipe | 2026-12-11 09:55 | 6168d84 | clean | after #28866 |
 | topic/shader-bda-store-one-lookup (PR 5) | 2026-12-11 09:55 | 4075260 | clean | after #22944 |

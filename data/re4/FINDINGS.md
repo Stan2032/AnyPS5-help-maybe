@@ -17,3 +17,9 @@ Probe (data/re4/probe.patch; ShaderMemory --re4-probe) on #28866 7ee54d4 (= #217
 - Soundness: forcing either half of the wave64 mask to all lanes (s_mov_b32 s30/s31, -1 before s_and_saveexec_b64) is still refused.
 - ImpliedEqualities/FoldWaterfallDescriptors are #21776's code (1a948a7), not main's -> offer the fix to relativespace2K for #21776 (as with the bindless fix).
 - Open questions for RE4: (1) implicit-LOD image_sample with per-lane T# -> #21776 poisons the table (LaneModes) unless all keys select one image: RE4 would get past the abort but could lose those samples; (2) key-only-compare waterfalls over per-lane loaded T# still refused.
+
+## Pushed 17 Dec: fork branch topic/shader-lane-table-wave64-halves (8dcce07), draft fork PR 11 (base = #28866 branch)
+- One commit on #28866 7ee54d4: ResourceTracker.cpp (WaveHalfSelect, WordEqualities, ImpliedEqualities waveHalves) + agc_shader_lane_table_wave64_halves (positive + low/high negatives) + ImageTable.cpp RunPixelLaneTableTests (wave64 draw, explicit LOD, records V# stride 32 via new DrawPixelTable tableBufferOverride parameter).
+- Verified: with fix 4/4 (agc_shader_memory, agc_shader_lane_table_offset_carry, agc_shader_lane_table_wave64_halves, agc_driver_image_table) on 25.2.8 and 26.0.8, VVL 2 inserts, 0 VUID; without fix the two new tests fail; conventions pass; clean vs main; full ^agc_ 26.0.8 avx 2781/2782 (present_upscale also fails on main).
+- The lane-bit reasoning (laneBits/LaneBitWord) is from Stan's #28866 commit, not #21776, so this extends Stan's own PR; options: fold into #28866, or follow-up PR after it merges (like PR 9).
+- Next: (1) ask RE4 reporter to test this branch; (2) look at the implicit-LOD LaneModes poison (RE4 pixel shader likely uses implicit LOD); (3) key-only compare form.
