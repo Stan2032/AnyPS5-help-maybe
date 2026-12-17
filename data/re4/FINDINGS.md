@@ -23,3 +23,9 @@ Probe (data/re4/probe.patch; ShaderMemory --re4-probe) on #28866 7ee54d4 (= #217
 - Verified: with fix 4/4 (agc_shader_memory, agc_shader_lane_table_offset_carry, agc_shader_lane_table_wave64_halves, agc_driver_image_table) on 25.2.8 and 26.0.8, VVL 2 inserts, 0 VUID; without fix the two new tests fail; conventions pass; clean vs main; full ^agc_ 26.0.8 avx 2781/2782 (present_upscale also fails on main).
 - The lane-bit reasoning (laneBits/LaneBitWord) is from Stan's #28866 commit, not #21776, so this extends Stan's own PR; options: fold into #28866, or follow-up PR after it merges (like PR 9).
 - Next: (1) ask RE4 reporter to test this branch; (2) look at the implicit-LOD LaneModes poison (RE4 pixel shader likely uses implicit LOD); (3) key-only compare form.
+
+## Implicit LOD (LaneModes), 17 Dec experiment (local audit/re4-lod, not pushed)
+- #21776 poisons a lane table under implicit derivatives unless every key maps to ONE image record (ResourceMaterializer sharedMode loop compares record codes). Its commit says the intent is "mixed image modes under implicit derivatives"; the emitter switches on the record MODE, so mixed modes diverge.
+- Changed the loop to compare modes: wave64 pixel draws with implicit-LOD image_sample through a lane table of 3 same-mode, same-size textures render 0/2048 wrong pixels at LOD 0 and 1, with 4-px stripes (quad-uniform) and 1-px stripes (quads mix images), lavapipe 25.2.8 and 26.0.8, VVL 2 inserts, 0 VUID. Control (record compare) poisons the same draws (LaneModes).
+- But agc_shader_memory asserts the record-level fault on purpose: "different records of one mode under an LOD query did not fault" (ShaderMemory.cpp ~8143). So this is relativespace2K's design call; bring as a question with this evidence. Untested: same mode, different sizes in one quad.
+- RE4 relevance: if its waterfall samples with implicit LOD and quads/tables hold several textures, #21776 would fault that table (no abort; missing samples).
