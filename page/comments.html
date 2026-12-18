@@ -54,31 +54,9 @@ textarea{display:block;width:100%;border:0;margin:0;padding:18px 22px;font:13.5p
 <p class="lead">Nothing to post. The #28866 one-mode note is up (18 Dec). Last checked: 18 Dec.</p>
 
 <section class="now" id="now">
-<h2 class="gh">Do now (1)</h2>
+<h2 class="gh">Do now (0)</h2>
 <div class="queue">
-<section class="ticket" id="c29281refuse">
- <div class="head"><div class="num">1</div><div>
-  <span class="stamp">Ready 18 Dec</span>
-  <h2>#29281: refuse-instead-of-throw fix for the branch range (optional)</h2>
-  <p class="who"><b>Who you&#x27;re answering:</b> MarcZX10&#x27;s blocking review and oneandonlydean&#x27;s request (both 6 Dec) that out-of-range merged branches refuse rather than throw. Follows your own test comment from today.</p>
-  <p class="who"><b>Where it goes:</b> a comment on #29281. Remi-Bon hasn&#x27;t answered the reviews yet, so it&#x27;s an offer he or a maintainer can take.</p>
- </div></div>
- <ol class="steps"><li>Press <b>Copy comment</b>.</li><li>Press <b>Open #29281</b>, scroll to the bottom, paste, press <b>Comment</b>.</li><li>Tell me it&#x27;s up.</li></ol>
- <div class="actions"><button class="btn" data-copy="tc29281refuse">Copy comment</button> <a class="btn ghost" href="https://github.com/boykopovar/AnyPS5/pull/29281" target="_blank" rel="noopener">Open #29281</a> <span class="copied"></span></div>
- <textarea id="tc29281refuse" readonly>Follow-up on the branch range: commit b93c174 on the same branch makes `MergeTableCalls` refuse instead of throw when a generated branch leaves the 16-bit range, as MarcZX10 and oneandonlydean asked. The shader then takes the unmerged path it takes on `main`.
-
-- The five merge branches go through one range check; the first out-of-range one becomes the refusal reason (`the merged branch from dword 17 to dword 33033 lands out of the 16-bit branch range`), and nothing is thrown.
-- `agc_split_table_call`: a two-loop caller padded with 0x8000 `s_nop` between its loops is refused with that reason, with and without the whole-program guard.
-- New driver case `--two-sites-far` (the two-site caller with 33,000 `s_nop` after the second site) now ends where `main` ends for that shader, in the linker&#x27;s own range error, and never reaches the merge&#x27;s throw.
-
-Ran on `main` 20ef3cb + this PR + the two commits, lavapipe from Mesa 25.2.8 and 26.0.8, `GALLIUM_OVERRIDE_CPU_CAPS=avx`: `split_table_call|table_call|request_serializer` 28 of 28 pass on both, validation layer loaded with no `VUID-` lines, `tools/check_conventions.py` passes. With the fix taken out, the three `agc_split_table_call` variants and the new driver case fail on the throw.
-
-Both commits sit on top of this PR&#x27;s 124fdc2 and are yours to take: https://github.com/Stan2032/anyps5-help-maybe/commits/test/two-site-table-call-dispatch
-
-The SCC point is still open; I haven&#x27;t touched it.
-
-AI-assisted: yes.</textarea>
-</section>
+<p class="empty">Nothing to post or do right now.</p>
 </div>
 </section>
 <details class="group" id="waiting">
@@ -161,6 +139,14 @@ Every log of this change shows `Insert instance layer &quot;VK_LAYER_KHRONOS_val
  </ul>
 </section>
 <div class="queue">
+<section class="ticket done" id="c29281refuse">
+ <div class="head"><div class="num">✓</div><div>
+  <span class="stamp">Posted 18 Dec</span>
+  <h2>#29281: refuse-instead-of-throw fix for the branch range</h2>
+  <p class="where">Up.</p>
+  <p class="clinks"><a href="https://github.com/boykopovar/AnyPS5/pull/29281#issuecomment-7847994746" target="_blank" rel="noopener">Your comment</a></p>
+ </div></div>
+</section>
 <section class="ticket done" id="c29281test">
  <div class="head"><div class="num">✓</div><div>
   <span class="stamp">Posted 18 Dec</span>
