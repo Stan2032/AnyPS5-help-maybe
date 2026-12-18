@@ -398,11 +398,11 @@ Comment on https://github.com/boykopovar/AnyPS5/issues/28515. Short: what fails,
 ## 47. Issue #30095 flat_apertures since #28861 — POSTED 10 Dec by Stan (no real duplicate found; GitHub's similar-issues hint only). Was READY 10 Dec (page ticket iflatap; text data/ci-2608/i-flatapertures.md)
 ## 48. #21776 lavapipe re-run of 0d71c78 — POSTED 11 Dec by Stan. Was READY 11 Dec (page ticket c21776rerun; text data/ci-2608/c21776bindlessrerun.md)
 ## 49. #28866 update note (fb4b562) — POSTED 11 Dec by Stan. Was READY 11 Dec, after #48 (page ticket c28866upd3; text data/ci-2608/c28866upd3.md)
-## 50. #30095 follow-up: #30107's skip no longer needed (a121297) — POSTED 11 Dec by Stan. Was READY 11 Dec ~12:40 UTC, optional (page ticket c30095skip; text data/ci-2608/c30095skip.md)
+## 50. #30095 follow-up: #30107's skip no longer needed (a121297) — POSTED 11 Dec by Stan (issuecomment-7626108210). Was READY 11 Dec ~12:40 UTC, optional (page ticket c30095skip; text data/ci-2608/c30095skip.md)
 ## 51. #28866 update note (8f666b2 = merge of 21776 c0afc14) — POSTED 11 Dec by Stan. Was READY 11 Dec ~16:25 UTC (page ticket c28866upd4; text data/ci-2608/c28866upd4.md)
-## 52. #29543 reply to oneandonlydean's 'any update?' (7694083015): Mesa MR 45970 still open; nothing left on AnyPS5 side — POSTED 15 Dec by Stan. Was READY 14 Dec ~12:20 UTC (page ticket c29543upd; text data/ci-2608/c29543upd.md)
+## 52. #29543 reply to oneandonlydean's 'any update?' (7694083015): Mesa MR 45970 still open; nothing left on AnyPS5 side — POSTED 15 Dec by Stan (issuecomment-7710697353). Was READY 14 Dec ~12:20 UTC (page ticket c29543upd; text data/ci-2608/c29543upd.md)
 ## 53. #28866 reply to cmsierrave-coder's changes-requested review (rebase done 14 Dec) — MERGED into ticket 55 (17 Dec). Was READY 17 Dec ~09:30 UTC, optional (page ticket c28866rebase; text data/ci-2608/c28866rebase.md)
-## 54. #7345 RE4 branch-test ask (wave64 fix, fork PR 11) — POSTED 17 Dec by Stan. Was READY 17 Dec (page ticket c7345branch; text data/re4/c7345branch.md)
-## 55. #28866 note: rebase done + wave64 commit 8dcce07 (RE4 fix) — POSTED 17 Dec by Stan. Was READY 17 Dec (page ticket c28866wave64; text data/re4/c28866wave64.md); post before 54
-## 56. #21776 question: LaneModes per mode instead of per record (evidence: pixel-exact implicit LOD incl. mixed sizes) — POSTED 17 Dec by Stan. Was READY 17 Dec, after 55 and 54 (page ticket c21776lanemodes; text data/re4/c21776lanemodes.md)
-## 57. #28866 note: one-mode commit 2bca4de (relativespace2K's follow-up) + thanks to B-Howell — POSTED 18 Dec by Stan. Was READY 18 Dec (page ticket c28866onemode; text data/re4/c28866onemode.md)
+## 54. #7345 RE4 branch-test ask (wave64 fix, fork PR 11) — POSTED 17 Dec by Stan (issuecomment-7818346998). Was READY 17 Dec (page ticket c7345branch; text data/re4/c7345branch.md)
+## 55. #28866 note: rebase done + wave64 commit 8dcce07 (RE4 fix) — POSTED 17 Dec by Stan (issuecomment-7818333891). Was READY 17 Dec (page ticket c28866wave64; text data/re4/c28866wave64.md); post before 54
+## 56. #21776 question: LaneModes per mode instead of per record (evidence: pixel-exact implicit LOD incl. mixed sizes) — POSTED 17 Dec by Stan (issuecomment-7818369312). Was READY 17 Dec, after 55 and 54 (page ticket c21776lanemodes; text data/re4/c21776lanemodes.md)
+## 57. #28866 note: one-mode commit 2bca4de (relativespace2K's follow-up) + thanks to B-Howell — POSTED 18 Dec by Stan (issuecomment-7839474357). Was READY 18 Dec (page ticket c28866onemode; text data/re4/c28866onemode.md)
