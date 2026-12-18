@@ -13,8 +13,8 @@ How to check (cheap first):
 
 | Item | What we care about | Last checked | State at last check | Waiting on / next |
 |---|---|---|---|---|
-| #28866 (Stan) | our 28515 fix + RE4 wave64 fix | 2026-12-17 15:40 | open, head 8dcce07 (wave64 commit folded in 17 Dec), clean vs main 91f3554 | ticket 55 note (post first), ticket 54 RE4 ask; CI approval; 21776 merge |
-| #21776 (relativespace2K) | base of #28866 | 2026-12-12 11:30 | open, head 8f70747 (merged main); Plyxen re-approved at 8f70747 (credits Stan for the bindless report; merge-order note vs #28780 field count) | merge |
+| #28866 (Stan) | 28515 fix + RE4 wave64 fix + one-mode LOD rule | 2026-12-18 | open, head 2bca4de (one-mode commit folded in 18 Dec), clean vs main 20ef3cb; B-Howell confirmed wave64 + mode comparison on RTX 4080 SUPER and RDNA2 iGPU | ticket 57 note; CI approval; 21776 merge |
+| #21776 (relativespace2K) | base of #28866 | 2026-12-18 | open, head 7093dff; replied 18 Dec (7831513319): agrees on the mode switch, prefers a follow-up for the one-mode relaxation -> done in #28866 2bca4de | merge |
 | #22944 (Ketz7) | PR 5 goes after it | 2026-12-11 17:30 | open, head 7c5aa48, clean vs main | merge |
 | #30107 (oneandonlydean) | fixes #30095 | 2026-12-11 11:48 | MERGED 11 Dec 10:51 (8e82753); skips flat_apertures 2/4/5 on llvmpipe < 26.2 only | see main-health row: 40 more #28861 victims |
 | #19821 (c1b3r-p3d1a) | covers fork PR 3 (draw key) | 2026-12-11 09:55 | open, head 36ae33a, CONFLICT vs main | none for us |
@@ -56,7 +56,7 @@ How to check (cheap first):
 | Branch | Last checked | Head | vs main | Note |
 |---|---|---|---|---|
 | main | 2026-12-12 12:40 | febf840 | 0 behind, 0 ahead | synced |
-| topic/shader-lane-table-observed-loads (= #28866) | 2026-12-17 15:40 | 8dcce07 | clean | 7ee54d4 + wave64 fix (fork PR 11 folded in, closed as merged) |
+| topic/shader-lane-table-observed-loads (= #28866) | 2026-12-18 | 2bca4de | clean | 8dcce07 + one-mode (49/49 x2 Mesas, wf 8/8, control fails, full 2782/2783) |
 | topic/shader-lane-table-nested-join (PR 9, WDL) | 2026-12-17 15:40 | 80bd650 | clean | on #28866 8dcce07; 50/50, wf 8/8, WDL 2,018,338, 28515 1,071,962 |
 | fix/agc-depth-convert-sticky-bit (PR 7) | 2026-12-11 09:55 | ebc4d36 | clean | after #28866 |
 | fix/agc-flat-lds-bounds-run-on-lavapipe | 2026-12-11 09:55 | 6168d84 | clean | after #28866 |

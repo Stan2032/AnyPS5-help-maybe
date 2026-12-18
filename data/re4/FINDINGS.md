@@ -33,3 +33,8 @@ Probe (data/re4/probe.patch; ShaderMemory --re4-probe) on #28866 7ee54d4 (= #217
 - 17 Dec 15:40: wave64 fix folded into #28866 (fast-forward to 8dcce07, Stan agreed); PR 9 re-verified and pushed as 80bd650.
 - Mixed sizes: 64x64 + 32x32 same-mode textures, 4-px and 1-px stripes, LOD 1 and 2: 0/2048 wrong on both Mesas, VVL 0 VUID (mode-level check). Question drafted for relativespace2K (ticket 56).
 - LLVM-style waterfall (v_cmp_eq_u64_e64 on descriptor pairs + s_and_b64 + s_and_saveexec_b64, wave64 pixel): LANE TABLE with the fix (probe).
+
+## 18 Dec: one-mode LOD rule folded into #28866 (2bca4de)
+- relativespace2K (21776, 7831513319): "You are right about the switch"; "I cannot point to a case your draws miss"; the record check came from CodeRabbit, not a measured failure; prefers a follow-up, not a change to his approved PR.
+- B-Howell (28866, 7821648624): wave64 fix works on RTX 4080 SUPER and RDNA2 iGPU (control fails without); mode comparison 0/4096 wrong on both GPUs.
+- 2bca4de: ResourceMaterializer compares modes; LaneModes message "one image mode"; ShaderMemory same-mode records no longer fault (float vs integer still do); ImageTable.cpp RunPixelLaneTableImplicitTests (4-px/1-px stripes, same sizes LOD 0-1, 64+32 sizes LOD 1-2). Verified 49/49 on 25.2.8 and 26.0.8 VVL 0 VUID, wf 8/8, control fails both, conventions, full 2782/2783.
