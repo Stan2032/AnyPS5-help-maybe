@@ -54,33 +54,9 @@ textarea{display:block;width:100%;border:0;margin:0;padding:18px 22px;font:13.5p
 <p class="lead">Nothing to post. The #28866 one-mode note is up (18 Dec). Last checked: 18 Dec.</p>
 
 <section class="now" id="now">
-<h2 class="gh">Do now (1)</h2>
+<h2 class="gh">Do now (0)</h2>
 <div class="queue">
-<section class="ticket" id="c29281test">
- <div class="head"><div class="num">1</div><div>
-  <span class="stamp">Ready 18 Dec</span>
-  <h2>#29281: lavapipe test of the merged path (optional)</h2>
-  <p class="who"><b>Who you&#x27;re answering:</b> Remi-Bon&#x27;s PR (GT7&#x27;s two table call sites), and the reviewers. maxcurzi&#x27;s 11 Dec run and the PR&#x27;s own description both say no test ran a merged program; MarcZX10 and oneandonlydean asked about out-of-range branches.</p>
-  <p class="who"><b>Where it goes:</b> a comment on #29281. The last review there was 13 Dec and the author hasnNobody has replied there since 13 Dec, and the author hasn&#x27;t answered the reviews#x27;t answered the reviews yet, so this helps reviewers but isn&#x27;t urgent.</p>
- </div></div>
- <ol class="steps"><li>Press <b>Copy comment</b>.</li><li>Press <b>Open #29281</b>, scroll to the bottom, paste, press <b>Comment</b>.</li><li>Tell me it&#x27;s up.</li></ol>
- <div class="actions"><button class="btn" data-copy="tc29281test">Copy comment</button> <a class="btn ghost" href="https://github.com/boykopovar/AnyPS5/pull/29281" target="_blank" rel="noopener">Open #29281</a> <span class="copied"></span></div>
- <textarea id="tc29281test" readonly>Lavapipe run of the merged path, which maxcurzi&#x27;s run noted it never reached (`table call sites merged into one` did not appear).
-
-I added a driver case with two `s_swappc_b64` sites reading one call table (`--two-sites` in `SplitTableCallDriver.cpp`, two ctest entries) and ran it on `main` 20ef3cb + this PR (124fdc2), lavapipe from Mesa 25.2.8 and 26.0.8, `GALLIUM_OVERRIDE_CPU_CAPS=avx`:
-- The driver logs `2 table call sites merged into one at pc 0x94, selecting the site in s23, the whole program after its first two instructions continued`, and every invocation holds both callees&#x27; results in order, with GPU and CPU rounds. Validation layer loaded, no `VUID-` lines.
-- With the PR&#x27;s code put back to `main`, the same shader still computes the right values but without merging, so both new cases fail: their pass expression requires the merge line. They test the merge itself.
-- `split_table_call|table_call|request_serializer`: 27 of 27 pass on both Mesas, the two new cases included. `tools/check_conventions.py` passes.
-- With an `s_barrier` between the two sites, the merged call neither splits nor continues (the PR&#x27;s own refusal names the barrier) and the shader still runs with the right values.
-
-On the branch range (MarcZX10&#x27;s and oneandonlydean&#x27;s point): padding the same caller with 33,000 `s_nop` after the second site makes this PR fail the dispatch with `continuation branch from dword 17 to dword 33033 is out of range`, the `logic_error` from `MergeTableCalls`. `main` fails that shader too, in the linker (`the table callees of the call at program counter 0x00000044 lands out of the 16-bit branch range`), so nothing that ran before breaks here; a `refuse()` in the merge would hand such shaders back to `main`&#x27;s path, as asked.
-
-The test is one commit on top of this PR, free to take: https://github.com/Stan2032/anyps5-help-maybe/commit/f5225c91bef9f5412d89b5e642d40418a9975eda
-
-Not tested: SCC read after a call site, GT7, real GPUs.
-
-AI-assisted: yes.</textarea>
-</section>
+<p class="empty">Nothing to post or do right now.</p>
 </div>
 </section>
 <details class="group" id="waiting">
@@ -163,6 +139,14 @@ Every log of this change shows `Insert instance layer &quot;VK_LAYER_KHRONOS_val
  </ul>
 </section>
 <div class="queue">
+<section class="ticket done" id="c29281test">
+ <div class="head"><div class="num">✓</div><div>
+  <span class="stamp">Posted 18 Dec</span>
+  <h2>#29281: lavapipe test of the merged path</h2>
+  <p class="where">Up.</p>
+  <p class="clinks"><a href="https://github.com/boykopovar/AnyPS5/pull/29281#issuecomment-7846558932" target="_blank" rel="noopener">Your comment</a></p>
+ </div></div>
+</section>
 <section class="ticket done" id="c28866onemode">
  <div class="head"><div class="num">✓</div><div>
   <span class="stamp">Posted 18 Dec</span>

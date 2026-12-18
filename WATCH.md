@@ -22,6 +22,7 @@ How to check (cheap first):
 | #28476 (17bryen) | Stan's RADV figures | 2026-12-11 11:48 | MERGED 11 Dec (oneandonlydean); no Dec 10-11 comment to Stan found (web reader, partial page) | none |
 | #28780 (GiannisG1) | cache format collisions (Plyxen note) | 2026-12-11 09:55 | open, head 0e081f3, clean | none |
 | #29015 / #29025 (brajankw) | overlap with lane-table code | 2026-12-18 12:35 | open, heads 87937fb (new: keep T# loads feeding a branch/selector) / 5db3211; both clean vs main; #29015 conflicts in ResourceTracker.cpp with #21776 itself (so also #28866), not from our commits | re-check captures if they merge |
+| #29281 (Remi-Bon, GT7 table-call merge) | Stan posted lavapipe test (7846558932); test commit f5225c9 on fork branch test/two-site-table-call-dispatch | 2026-12-18 16:30 | open, head 124fdc2, c=5; MarcZX10 changes requested (branch range); oneandonlydean asked SCC/fallback/GT7 | reply from Remi-Bon or reviewers |
 | #29017 (brajankw) | overlap | 2026-12-11 09:55 | MERGED 7 Dec | none |
 | #28316, #28861, #28875, #29202, #29676 | | 2026-12-11 09:55 | all MERGED (8, 9, 9, 6, 8 Dec) | none |
 
