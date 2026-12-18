@@ -54,9 +54,29 @@ textarea{display:block;width:100%;border:0;margin:0;padding:18px 22px;font:13.5p
 <p class="lead">Nothing to post. The #28866 one-mode note is up (18 Dec). Last checked: 18 Dec.</p>
 
 <section class="now" id="now">
-<h2 class="gh">Do now (0)</h2>
+<h2 class="gh">Do now (1)</h2>
 <div class="queue">
-<p class="empty">Nothing to post or do right now.</p>
+<section class="ticket" id="c29281scc">
+ <div class="head"><div class="num">1</div><div>
+  <span class="stamp">Ready 18 Dec</span>
+  <h2>#29281: SCC refusal fix (optional)</h2>
+  <p class="who"><b>Who you&#x27;re answering:</b> CodeRabbit&#x27;s and oneandonlydean&#x27;s SCC concern (6 Dec). Follows your two comments from today.</p>
+  <p class="who"><b>Where it goes:</b> a comment on #29281. Nothing new there since your last comment.</p>
+ </div></div>
+ <ol class="steps"><li>Press <b>Copy comment</b>.</li><li>Press <b>Open #29281</b>, scroll to the bottom, paste, press <b>Comment</b>.</li><li>Tell me it&#x27;s up.</li></ol>
+ <div class="actions"><button class="btn" data-copy="tc29281scc">Copy comment</button> <a class="btn ghost" href="https://github.com/boykopovar/AnyPS5/pull/29281" target="_blank" rel="noopener">Open #29281</a> <span class="copied"></span></div>
+ <textarea id="tc29281scc" readonly>And the SCC point (CodeRabbit&#x27;s and oneandonlydean&#x27;s): commit a814598 on the same branch makes `MergeTableCalls` refuse when SCC is live after any call site, since the merged return compares overwrite the SCC a callee leaves.
+
+- It reuses the existing after-call liveness (`calleeRegisterReadAfterCall`) with SCC as the only clobbered register, so a read anywhere on a path before the next SCC write counts, not just the next instruction. The reason names the site: `SCC is read after the table call at program counter 0x… before it is written, and the merged return compares overwrite it`.
+- `agc_split_table_call`: two loops with an `s_cbranch_scc1` between them are refused; with an `s_cmp_eq_u32` before that branch they merge again.
+- New driver case `--two-sites-scc` (an `s_cbranch_scc1` right after the first `s_swappc_b64`) runs unmerged with the right values.
+
+Ran on `main` a23e707 + this PR + the three commits, lavapipe from Mesa 25.2.8 and 26.0.8, `GALLIUM_OVERRIDE_CPU_CAPS=avx`: `split_table_call|table_call|request_serializer` 29 of 29 pass on both, validation layer loaded with no `VUID-` lines, `tools/check_conventions.py` passes. With only the SCC check taken out, the three `agc_split_table_call` variants and `--two-sites-scc` fail.
+
+That covers the review points I can test here; the GT7 run still needs someone with the game. Branch: https://github.com/Stan2032/anyps5-help-maybe/commits/test/two-site-table-call-dispatch
+
+AI-assisted: yes.</textarea>
+</section>
 </div>
 </section>
 <details class="group" id="waiting">
