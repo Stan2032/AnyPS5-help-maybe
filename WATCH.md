@@ -22,7 +22,7 @@ How to check (cheap first):
 | #28476 (17bryen) | Stan's RADV figures | 2026-12-11 11:48 | MERGED 11 Dec (oneandonlydean); no Dec 10-11 comment to Stan found (web reader, partial page) | none |
 | #28780 (GiannisG1) | cache format collisions (Plyxen note) | 2026-12-11 09:55 | open, head 0e081f3, clean | none |
 | #29015 / #29025 (brajankw) | overlap with lane-table code | 2026-12-18 12:35 | open, heads 87937fb (new: keep T# loads feeding a branch/selector) / 5db3211; both clean vs main; #29015 conflicts in ResourceTracker.cpp with #21776 itself (so also #28866), not from our commits | re-check captures if they merge |
-| #29281 (Remi-Bon, GT7 table-call merge) | Stan posted lavapipe test (7846558932) refuse fix (7847994746) and SCC fix (7858875957); commits f5225c9 + b93c174 + a814598 on fork branch test/two-site-table-call-dispatch | 2026-12-19 02:05 | open, head 124fdc2, c=7; MarcZX10 changes requested (branch range); oneandonlydean asked SCC/fallback/GT7 | reply from Remi-Bon or reviewers |
+| #29281 (Remi-Bon, GT7 table-call merge) | Stan posted lavapipe test (7846558932) refuse fix (7847994746) SCC fix (7858875957) and site check (7864434753); commits f5225c9 + b93c174 + a814598 + 3ffc8b6 on fork branch test/two-site-table-call-dispatch | 2026-12-19 09:15 | open, head 124fdc2, c=8; all testable review points answered with commits, GT7 run open; MarcZX10 changes requested (branch range); oneandonlydean asked SCC/fallback/GT7 | reply from Remi-Bon or reviewers |
 | #29017 (brajankw) | overlap | 2026-12-11 09:55 | MERGED 7 Dec | none |
 | #28316, #28861, #28875, #29202, #29676 | | 2026-12-11 09:55 | all MERGED (8, 9, 9, 6, 8 Dec) | none |
 
