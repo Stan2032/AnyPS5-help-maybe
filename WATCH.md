@@ -13,8 +13,8 @@ How to check (cheap first):
 
 | Item | What we care about | Last checked | State at last check | Waiting on / next |
 |---|---|---|---|---|
-| #28866 (Stan) | 28515 fix + RE4 wave64 fix + one-mode LOD rule | 2026-12-18 12:35 | open, head 2bca4de (one-mode commit folded in 18 Dec), clean vs main 20ef3cb; B-Howell confirmed wave64 + mode comparison on RTX 4080 SUPER and RDNA2 iGPU | ticket 57 note; CI approval; 21776 merge |
-| #21776 (relativespace2K) | base of #28866 | 2026-12-18 12:35 | open, head 7093dff; replied 18 Dec (7831513319): agrees on the mode switch, prefers a follow-up for the one-mode relaxation -> done in #28866 2bca4de | merge |
+| #28866 (Stan) | 28515 fix + RE4 wave64 fix + one-mode LOD rule | 2026-12-19 10:40 | open, head 2a203ee (merged 21776 747bc94; "needs rebase" cleared), c=25; B-Howell retest 31/31 of 2bca4de | ticket 57 note; CI approval; 21776 merge |
+| #21776 (relativespace2K) | base of #28866 | 2026-12-19 10:40 | open, head 747bc94 (main merged, cache format past 125), clean vs main | merge |
 | #22944 (Ketz7) | PR 5 goes after it | 2026-12-11 17:30 | open, head 7c5aa48, clean vs main | merge |
 | #30107 (oneandonlydean) | fixes #30095 | 2026-12-11 11:48 | MERGED 11 Dec 10:51 (8e82753); skips flat_apertures 2/4/5 on llvmpipe < 26.2 only | see main-health row: 40 more #28861 victims |
 | #19821 (c1b3r-p3d1a) | covers fork PR 3 (draw key) | 2026-12-11 09:55 | open, head 36ae33a, CONFLICT vs main | none for us |

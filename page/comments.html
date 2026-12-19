@@ -54,9 +54,28 @@ textarea{display:block;width:100%;border:0;margin:0;padding:18px 22px;font:13.5p
 <p class="lead">Nothing to post. The #28866 one-mode note is up (18 Dec). Last checked: 18 Dec.</p>
 
 <section class="now" id="now">
-<h2 class="gh">Do now (0)</h2>
+<h2 class="gh">Do now (1)</h2>
 <div class="queue">
-<p class="empty">Nothing to post or do right now.</p>
+<section class="ticket" id="c28866rebase19">
+ <div class="head"><div class="num">1</div><div>
+  <span class="stamp">Ready 19 Dec</span>
+  <h2>#28866: conflict cleared + thanks to B-Howell</h2>
+  <p class="who"><b>Who you&#x27;re answering:</b> the bot&#x27;s &ldquo;needs rebase&rdquo; label (18 Dec) and B-Howell&#x27;s retest of your one-mode commit (31 of 31 on both GPUs).</p>
+  <p class="who"><b>Where it goes:</b> a comment on your PR #28866. The label should drop off by itself once the bot rechecks; the comment tells reviewers it&#x27;s been handled.</p>
+ </div></div>
+ <ol class="steps"><li>Press <b>Copy comment</b>.</li><li>Press <b>Open #28866</b>, scroll to the bottom, paste, press <b>Comment</b>.</li><li>Tell me it&#x27;s up.</li></ol>
+ <div class="actions"><button class="btn" data-copy="tc28866rebase19">Copy comment</button> <a class="btn ghost" href="https://github.com/boykopovar/AnyPS5/pull/28866" target="_blank" rel="noopener">Open #28866</a> <span class="copied"></span></div>
+ <textarea id="tc28866rebase19" readonly>Merged #21776&#x27;s new head (747bc94, which moves the cache format past `main`&#x27;s 125) into this branch, so the &quot;needs rebase&quot; conflict in `ShaderDiskCache.cpp`/`.hpp` is gone: head is now 2a203ee, and it merges cleanly with `main` a31d4f3. The diff from #21776 is still only this PR&#x27;s files.
+
+Re-run on Linux with llvmpipe from Mesa 25.2.8 and 26.0.8, validation layer loaded, no `VUID-` lines:
+- the 50 tests whose names start with `agc_shader_memory`, `agc_shader_disk_cache`, `agc_driver_waterfall_images`, `agc_shader_lane_table` or `agc_driver_image_table`: all pass on both, with the usual llvmpipe skips (bindless tests, and the waterfall test at its 32-lane gate);
+- the waterfall test with that gate lowered: 8 of 8 runs pass, bindless on and off, 256- and 512-bit vectors;
+- the #28515 shader still compiles; `tools/check_conventions.py` passes.
+
+@B-Howell, thank you for retesting 2bca4de on both GPUs; 31 of 31 with the control failing is exactly the check this needed.
+
+AI-assisted: yes.</textarea>
+</section>
 </div>
 </section>
 <details class="group" id="waiting">

@@ -410,3 +410,4 @@ Comment on https://github.com/boykopovar/AnyPS5/issues/28515. Short: what fails,
 ## 59. #29281 refuse-instead-of-throw fix b93c174 (fork branch test/two-site-table-call-dispatch) — POSTED 18 Dec by Stan (issuecomment-7847994746). Was READY 18 Dec (page ticket c29281refuse; text data/29281/c29281refuse.md). Optional.
 ## 60. #29281 SCC refusal fix a814598 (fork branch test/two-site-table-call-dispatch) — POSTED 19 Dec by Stan (issuecomment-7858875957). Was READY 18 Dec (page ticket c29281scc; text data/29281/c29281scc.md). Optional.
 ## 61. #29281 call-site check before table read, 3ffc8b6 (fork branch test/two-site-table-call-dispatch) — POSTED 19 Dec by Stan (issuecomment-7864434753). Was READY 19 Dec (page ticket c29281sites; text data/29281/c29281sites.md). Optional.
+## 62. #28866 conflict cleared (merged 21776 747bc94 -> 2a203ee) + thanks to B-Howell — READY 19 Dec (page ticket c28866rebase19; text data/re4/c28866rebase19.md).
