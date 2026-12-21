@@ -54,9 +54,26 @@ textarea{display:block;width:100%;border:0;margin:0;padding:18px 22px;font:13.5p
 <p class="lead">Nothing to post. The #28866 one-mode note is up (18 Dec). Last checked: 18 Dec.</p>
 
 <section class="now" id="now">
-<h2 class="gh">Do now (0)</h2>
+<h2 class="gh">Do now (1)</h2>
 <div class="queue">
-<p class="empty">Nothing to post or do right now.</p>
+<section class="ticket" id="c28866fv">
+ <div class="head"><div class="num">1</div><div>
+  <span class="stamp">Ready 21 Dec</span>
+  <h2>#28866: reply to oneandonlydean&#x27;s blocker (cache format 126)</h2>
+  <p class="who"><b>Who you&#x27;re answering:</b> oneandonlydean&#x27;s review (20 Dec): &ldquo;Blocker: FormatVersion 126 collides with main&rdquo;, plus the stale doc line.</p>
+  <p class="who"><b>Where it goes:</b> a reply on your PR #28866. Both points are fixed in the new head 8865b87.</p>
+ </div></div>
+ <ol class="steps"><li>Press <b>Copy comment</b>.</li><li>Press <b>Open #28866</b>, scroll to the bottom, paste, press <b>Comment</b>.</li><li>Tell me it&#x27;s up.</li></ol>
+ <div class="actions"><button class="btn" data-copy="tc28866fv">Copy comment</button> <a class="btn ghost" href="https://github.com/boykopovar/AnyPS5/pull/28866#issuecomment-7895315704" target="_blank" rel="noopener">Open #28866</a> <span class="copied"></span></div>
+ <textarea id="tc28866fv" readonly>@oneandonlydean thanks, you&#x27;re right: both sides set 126, so the merge was clean but wrong, and my merge check missed it. Fixed in 8865b87:
+
+- Merged #21776&#x27;s current head (c6ad05f), which merges `main` and sets `FormatVersion` 129; `main` is at 126. This PR&#x27;s own commits don&#x27;t touch `ShaderDiskCache`, so the encoding change is #21776&#x27;s and so is the bump.
+- `docs/dev/debt/changes/waterfall-lane-image-tables.md` now says an implicit-derivative or LOD-query table faults when its keys map to records of different image modes.
+
+Re-run on Linux with llvmpipe from Mesa 25.2.8 and 26.0.8, validation layer loaded, no `VUID-` lines: the 50 tests whose names start with `agc_shader_memory`, `agc_shader_disk_cache`, `agc_driver_waterfall_images`, `agc_shader_lane_table` or `agc_driver_image_table` pass on both (usual llvmpipe skips), the waterfall test with its lane gate lowered passes 8 of 8 runs, the #28515 shader still compiles, `tools/check_conventions.py` passes, and the branch merges cleanly with `main` f8eb506. From now on I compare the cache format number with `main`&#x27;s on every merge.
+
+AI-assisted: yes.</textarea>
+</section>
 </div>
 </section>
 <details class="group" id="waiting">
