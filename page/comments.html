@@ -56,21 +56,22 @@ textarea{display:block;width:100%;border:0;margin:0;padding:18px 22px;font:13.5p
 <section class="now" id="now">
 <h2 class="gh">Do now (1)</h2>
 <div class="queue">
-<section class="ticket" id="c28866fv">
+<section class="ticket" id="c29281callee">
  <div class="head"><div class="num">1</div><div>
   <span class="stamp">Ready 21 Dec</span>
-  <h2>#28866: reply to oneandonlydean&#x27;s blocker (cache format 126)</h2>
-  <p class="who"><b>Who you&#x27;re answering:</b> oneandonlydean&#x27;s review (20 Dec): &ldquo;Blocker: FormatVersion 126 collides with main&rdquo;, plus the stale doc line.</p>
-  <p class="who"><b>Where it goes:</b> a reply on your PR #28866. Both points are fixed in the new head 8865b87.</p>
+  <h2>#29281: fix for CodeRabbit&#x27;s callee-SCC finding</h2>
+  <p class="who"><b>Who you&#x27;re answering:</b> Remi-Bon, who took your four commits into #29281 on 19 Dec, and CodeRabbit&#x27;s new &ldquo;Major&rdquo; review point that followed (&ldquo;Include subsequent callee reads in SCC liveness&rdquo;).</p>
+  <p class="who"><b>Where it goes:</b> a comment on #29281.</p>
  </div></div>
- <ol class="steps"><li>Press <b>Copy comment</b>.</li><li>Press <b>Open #28866</b>, scroll to the bottom, paste, press <b>Comment</b>.</li><li>Tell me it&#x27;s up.</li></ol>
- <div class="actions"><button class="btn" data-copy="tc28866fv">Copy comment</button> <a class="btn ghost" href="https://github.com/boykopovar/AnyPS5/pull/28866#issuecomment-7895315704" target="_blank" rel="noopener">Open #28866</a> <span class="copied"></span></div>
- <textarea id="tc28866fv" readonly>@oneandonlydean thanks, you&#x27;re right: both sides set 126, so the merge was clean but wrong, and my merge check missed it. Fixed in 8865b87:
+ <ol class="steps"><li>Press <b>Copy comment</b>.</li><li>Press <b>Open #29281</b>, scroll to the bottom, paste, press <b>Comment</b>.</li><li>Tell me it&#x27;s up.</li></ol>
+ <div class="actions"><button class="btn" data-copy="tc29281callee">Copy comment</button> <a class="btn ghost" href="https://github.com/boykopovar/AnyPS5/pull/29281" target="_blank" rel="noopener">Open #29281</a> <span class="copied"></span></div>
+ <textarea id="tc29281callee" readonly>@Remi-Bon thanks for taking the four commits. CodeRabbit&#x27;s newest SCC point holds, and here is a fix on top of your head c3aace9: commit 237fa22 on https://github.com/Stan2032/anyps5-help-maybe/commits/test/table-call-merge-callee-scc
 
-- Merged #21776&#x27;s current head (c6ad05f), which merges `main` and sets `FormatVersion` 129; `main` is at 126. This PR&#x27;s own commits don&#x27;t touch `ShaderDiskCache`, so the encoding change is #21776&#x27;s and so is the bump.
-- `docs/dev/debt/changes/waterfall-lane-image-tables.md` now says an implicit-derivative or LOD-query table faults when its keys map to records of different image modes.
+- The SCC check followed liveness through the caller only. A callee that reads SCC before writing it also reads the SCC the previous call left behind, which the merged return compares now overwrite. `MergeTableCalls` now decodes each callee and, if any reads SCC on entry, treats every table call site as an SCC read and refuses when SCC reaches one unwritten from a call&#x27;s return. The liveness pass is factored out as `splitLiveIn`; `calleeRegisterReadAfterCall` uses it unchanged.
+- When this can happen: a call that indexes its table through a register needs the `s_lshl_b32` that `FindTableCalls` requires in the call&#x27;s block, and that writes SCC before every call. So only calls that read a fixed table entry (no per-lane shift) can pass SCC from one callee to the next.
+- `agc_split_table_call`: with a callee starting with `s_cselect_b32`, the usual two-loop caller still merges (each loop&#x27;s shift writes SCC first); two loops that read a fixed entry are refused; the same loops with callees that write SCC first still merge. With the new check disabled, the refusal case merges and the test fails.
 
-Re-run on Linux with llvmpipe from Mesa 25.2.8 and 26.0.8, validation layer loaded, no `VUID-` lines: the 50 tests whose names start with `agc_shader_memory`, `agc_shader_disk_cache`, `agc_driver_waterfall_images`, `agc_shader_lane_table` or `agc_driver_image_table` pass on both (usual llvmpipe skips), the waterfall test with its lane gate lowered passes 8 of 8 runs, the #28515 shader still compiles, `tools/check_conventions.py` passes, and the branch merges cleanly with `main` f8eb506. From now on I compare the cache format number with `main`&#x27;s on every merge.
+Ran on `main` f8eb506 + c3aace9 + this commit, lavapipe from Mesa 25.2.8 and 26.0.8, `GALLIUM_OVERRIDE_CPU_CAPS=avx`: `split_table_call|table_call|request_serializer` 29 of 29 pass on both, validation layer loaded with no `VUID-` lines, `tools/check_conventions.py` passes.
 
 AI-assisted: yes.</textarea>
 </section>
@@ -156,6 +157,14 @@ Every log of this change shows `Insert instance layer &quot;VK_LAYER_KHRONOS_val
  </ul>
 </section>
 <div class="queue">
+<section class="ticket done" id="c28866fv">
+ <div class="head"><div class="num">✓</div><div>
+  <span class="stamp">Posted 21 Dec</span>
+  <h2>#28866: reply to oneandonlydean&#x27;s cache-format blocker</h2>
+  <p class="where">Up.</p>
+  <p class="clinks"><a href="https://github.com/boykopovar/AnyPS5/pull/28866#issuecomment-7911490030" target="_blank" rel="noopener">Your comment</a></p>
+ </div></div>
+</section>
 <section class="ticket done" id="c28866rebase19">
  <div class="head"><div class="num">✓</div><div>
   <span class="stamp">Posted 19 Dec</span>
