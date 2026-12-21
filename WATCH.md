@@ -13,16 +13,16 @@ How to check (cheap first):
 
 | Item | What we care about | Last checked | State at last check | Waiting on / next |
 |---|---|---|---|---|
-| #28866 (Stan) | 28515 fix + RE4 wave64 fix + one-mode LOD rule | 2026-12-19 10:40 | open, head 2a203ee (merged 21776 747bc94; "needs rebase" label removed by bot), c=26 (Stan 7865813979); B-Howell retest 31/31 of 2bca4de | ticket 57 note; CI approval; 21776 merge |
-| #21776 (relativespace2K) | base of #28866 | 2026-12-19 10:40 | open, head 747bc94 (main merged, cache format past 125), clean vs main | merge |
-| #22944 (Ketz7) | PR 5 goes after it | 2026-12-11 17:30 | open, head 7c5aa48, clean vs main | merge |
+| #28866 (Stan) | 28515 fix + RE4 wave64 fix + one-mode LOD rule | 2026-12-21 13:40 | open, head 8865b87 (21776 c6ad05f, FV 129 > main 126; debt doc fixed); Stan replied 7911490030 to oneandonlydean blocker 7895315704 | ticket 57 note; CI approval; 21776 merge |
+| #21776 (relativespace2K) | base of #28866 | 2026-12-21 13:40 | open, head c6ad05f (main merged, FV 129), clean vs main, label review queue | merge |
+| #22944 (Ketz7) | PR 5 goes after it | 2026-12-21 13:40 | MERGED 20 Dec (squash 80612d9). PR 5 rebuilt on main: fork branch topic/shader-bda-store-one-lookup-on-main 1541f0d (64/64 BDA both Mesas AVX, VVL 0, control fails "2 write lookups and 1 byte-loop calls") | merge |
 | #30107 (oneandonlydean) | fixes #30095 | 2026-12-11 11:48 | MERGED 11 Dec 10:51 (8e82753); skips flat_apertures 2/4/5 on llvmpipe < 26.2 only | see main-health row: 40 more #28861 victims |
 | #19821 (c1b3r-p3d1a) | covers fork PR 3 (draw key) | 2026-12-11 09:55 | open, head 36ae33a, CONFLICT vs main | none for us |
 | #28469 (17bryen) | swizzle question answered | 2026-12-11 09:55 | MERGED 11 Dec 02:27 | none |
 | #28476 (17bryen) | Stan's RADV figures | 2026-12-11 11:48 | MERGED 11 Dec (oneandonlydean); no Dec 10-11 comment to Stan found (web reader, partial page) | none |
 | #28780 (GiannisG1) | cache format collisions (Plyxen note) | 2026-12-11 09:55 | open, head 0e081f3, clean | none |
 | #29015 / #29025 (brajankw) | overlap with lane-table code | 2026-12-18 12:35 | open, heads 87937fb (new: keep T# loads feeding a branch/selector) / 5db3211; both clean vs main; #29015 conflicts in ResourceTracker.cpp with #21776 itself (so also #28866), not from our commits | re-check captures if they merge |
-| #29281 (Remi-Bon, GT7 table-call merge) | Stan posted lavapipe test (7846558932) refuse fix (7847994746) SCC fix (7858875957) and site check (7864434753); commits f5225c9 + b93c174 + a814598 + 3ffc8b6 on fork branch test/two-site-table-call-dispatch | 2026-12-19 09:15 | open, head 124fdc2, c=8; all testable review points answered with commits, GT7 run open; MarcZX10 changes requested (branch range); oneandonlydean asked SCC/fallback/GT7 | reply from Remi-Bon or reviewers |
+| #29281 (Remi-Bon, GT7 table-call merge) | Stan posted lavapipe test (7846558932) refuse fix (7847994746) SCC fix (7858875957) and site check (7864434753); commits f5225c9 + b93c174 + a814598 + 3ffc8b6 on fork branch test/two-site-table-call-dispatch | 2026-12-21 13:40 | open, head c3aace9 = Remi-Bon took our 4 commits (19 Dec, 7865084502); CodeRabbit Major (callee SCC at entry) -> our fix 237fa22 on fork branch test/table-call-merge-callee-scc, ticket 64; GT7 still unrun | reply from Remi-Bon or reviewers |
 | #29017 (brajankw) | overlap | 2026-12-11 09:55 | MERGED 7 Dec | none |
 | #28316, #28861, #28875, #29202, #29676 | | 2026-12-11 09:55 | all MERGED (8, 9, 9, 6, 8 Dec) | none |
 

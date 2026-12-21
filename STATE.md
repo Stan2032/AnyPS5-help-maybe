@@ -64,3 +64,6 @@ Fork PR bodies 3-5 had bare upstream #N, and those did show on upstream pages (#
 ## Session limits
 - Scheduled wake-ups into this session fail (ACCESS_DENIED) since ~1 Dec; all self-reminders disabled. Fresh-session scheduled task offered to Stan, no answer yet.
 - No upstream posting from here (needs push access). Upstream REST and attachments blocked; git fetch, search API and web-fetch work.
+
+## Ready for Stan's PR slot (21 Dec)
+One open PR allowed until one merges (#28866 is open). Queue, each verified on main and pushed to the fork: 1) PR 5 BDA one write lookup -> topic/shader-bda-store-one-lookup-on-main 1541f0d (#22944 merged 20 Dec); 2) PR 7 roundedShift d16 fix (page ticket p28761); 3) flat-lds skip removal; 4) PR 9 Watch Dogs nested join (after #28866 merges).
