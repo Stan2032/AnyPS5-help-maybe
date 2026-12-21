@@ -1,6 +1,6 @@
 Title: AGC test: agc_driver_f64_div_scale_third_value fails on lavapipe from Mesa 26.1 on (±DBL_MIN rows flushed to ±0)
 
-`agc_driver_f64_div_scale_third_value`, added in #30890 (14 Dec), fails on lavapipe from Mesa 26.1 on, the same way the tests in #28761 did. It passes on the Mesa CI runs today (26.0.8).
+`agc_driver_f64_div_scale_third_value`, added in #30890 (14 Dec), fails on lavapipe from Mesa 26.1 on, the same way the tests in #28761 did. CI doesn't show it yet: the Linux job's runner had Mesa 26.0.8 when I last checked its logs, where it passes, and the Windows job, which uses lavapipe 26.2.6, only builds the three execution tests in `ANYPS5_AGC_EXECUTION_TESTS`.
 
 On `main` f8eb506, `GALLIUM_OVERRIDE_CPU_CAPS=avx`, `ANYPS5_REQUIRE_VULKAN=1`:
 
@@ -26,8 +26,8 @@ const bool flushedToZero = (expected & 0x7fffffffffffffffull) == 0x0010000000000
 const bool denormalRow = IsF64Denormal(Triples[tid][0]) || IsF64Denormal(Triples[tid][1]) || IsF64Denormal(Triples[tid][2]) || IsF64Denormal(expected) || flushedToZero;
 ```
 
-With that change, 25.2.8 and 26.0.8 still pass with 0 rows skipped, and 26.2.6 and Mesa main pass with 36 rows skipped: the 28 denormal rows the test already skipped plus 8 new ones, all ±DBL_MIN that came back ±0 (both operands, IEEE 0 and 1, under FLOAT_MODE 0xb0 and 0xf0).
+With that change, 25.2.8 and 26.0.8 still pass with 0 rows skipped, and 26.2.6 and Mesa main pass with 36 rows skipped: the 28 rows the existing rule already skips plus 8 new ones, all ±DBL_MIN that came back ±0 (both operands, IEEE 0 and 1, under FLOAT_MODE 0xb0 and 0xf0).
 
-Nothing changes for CI on 26.0.8; this matters once its Mesa reaches 26.1.
+Nothing changes for CI as it runs today; this matters once the Linux runner's Mesa reaches 26.1, or if the Windows job starts building this test.
 
 AI-assisted: yes.

@@ -60,13 +60,13 @@ textarea{display:block;width:100%;border:0;margin:0;padding:18px 22px;font:13.5p
  <div class="head"><div class="num">1</div><div>
   <span class="stamp">Ready 21 Dec</span>
   <h2>New issue: f64 div_scale test fails on lavapipe Mesa 26.1+</h2>
-  <p class="who"><b>Who it&#x27;s for:</b> the maintainers. Same kind of report as your #28761: a test added on 14 Dec (#30890) fails on newer lavapipe, CI doesn&#x27;t see it yet. Nobody has reported it.</p>
+  <p class="who"><b>Who it&#x27;s for:</b> the maintainers. Same kind of report as your #28761: a test added on 14 Dec (#30890) fails on lavapipe 26.1+. Linux CI (26.0.8 when last checked) passes it; Windows CI has 26.2.6 but doesn&#x27;t build this test. Nobody has reported it.</p>
   <p class="who"><b>Where it goes:</b> a new issue on boykopovar/AnyPS5.</p>
  </div></div>
  <ol class="steps"><li>Press <b>Open new issue</b>.</li><li>Press <b>Copy title</b>, paste it into the title box.</li><li>Press <b>Copy body</b>, paste it into the body, press <b>Create</b>.</li><li>Tell me it&#x27;s up.</li></ol>
  <div class="actions"><button class="btn" data-copy="tidivscaletitle">Copy title</button> <button class="btn" data-copy="tidivscale">Copy body</button> <a class="btn ghost" href="https://github.com/boykopovar/AnyPS5/issues/new" target="_blank" rel="noopener">Open new issue</a> <span class="copied"></span></div>
  <textarea id="tidivscaletitle" readonly>AGC test: agc_driver_f64_div_scale_third_value fails on lavapipe from Mesa 26.1 on (±DBL_MIN rows flushed to ±0)</textarea>
- <textarea id="tidivscale" readonly>`agc_driver_f64_div_scale_third_value`, added in #30890 (14 Dec), fails on lavapipe from Mesa 26.1 on, the same way the tests in #28761 did. It passes on the Mesa CI runs today (26.0.8).
+ <textarea id="tidivscale" readonly>`agc_driver_f64_div_scale_third_value`, added in #30890 (14 Dec), fails on lavapipe from Mesa 26.1 on, the same way the tests in #28761 did. CI doesn&#x27;t show it yet: the Linux job&#x27;s runner had Mesa 26.0.8 when I last checked its logs, where it passes, and the Windows job, which uses lavapipe 26.2.6, only builds the three execution tests in `ANYPS5_AGC_EXECUTION_TESTS`.
 
 On `main` f8eb506, `GALLIUM_OVERRIDE_CPU_CAPS=avx`, `ANYPS5_REQUIRE_VULKAN=1`:
 
@@ -92,9 +92,9 @@ const bool flushedToZero = (expected &amp; 0x7fffffffffffffffull) == 0x001000000
 const bool denormalRow = IsF64Denormal(Triples[tid][0]) || IsF64Denormal(Triples[tid][1]) || IsF64Denormal(Triples[tid][2]) || IsF64Denormal(expected) || flushedToZero;
 ```
 
-With that change, 25.2.8 and 26.0.8 still pass with 0 rows skipped, and 26.2.6 and Mesa main pass with 36 rows skipped: the 28 denormal rows the test already skipped plus 8 new ones, all ±DBL_MIN that came back ±0 (both operands, IEEE 0 and 1, under FLOAT_MODE 0xb0 and 0xf0).
+With that change, 25.2.8 and 26.0.8 still pass with 0 rows skipped, and 26.2.6 and Mesa main pass with 36 rows skipped: the 28 rows the existing rule already skips plus 8 new ones, all ±DBL_MIN that came back ±0 (both operands, IEEE 0 and 1, under FLOAT_MODE 0xb0 and 0xf0).
 
-Nothing changes for CI on 26.0.8; this matters once its Mesa reaches 26.1.
+Nothing changes for CI as it runs today; this matters once the Linux runner&#x27;s Mesa reaches 26.1, or if the Windows job starts building this test.
 
 AI-assisted: yes.</textarea>
 </section>
