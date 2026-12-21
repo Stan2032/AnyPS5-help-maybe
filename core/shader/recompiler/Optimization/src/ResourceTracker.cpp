@@ -130,6 +130,9 @@ bool isBitScanValue(const IrValue* value, std::uint32_t depth) {
             return value->ArgumentCount() >= 1u && isBitScanValue(value->Argument(0), depth - 1u);
         case IrOpcode::SelectU32:
             return value->ArgumentCount() == 3u && (isBitScanValue(value->Argument(1), depth - 1u) || isBitScanValue(value->Argument(2), depth - 1u));
+        case IrOpcode::UMax32:
+        case IrOpcode::BitwiseOr32:
+            return value->ArgumentCount() == 2u && (isBitScanValue(value->Argument(0), depth - 1u) || isBitScanValue(value->Argument(1), depth - 1u));
         case IrOpcode::Phi:
             for (std::uint32_t index = 0; index < value->ArgumentCount(); ++index) {
                 if (isBitScanValue(value->Argument(index), depth - 1u)) return true;
