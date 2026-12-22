@@ -144,8 +144,11 @@ U32UpperBound possibleU32UpperBoundDepth(const IrValue* value, std::uint32_t dep
     switch (value->Opcode()) {
         case IrOpcode::BitwiseAnd32:
             return value->ArgumentCount() == 2u ? minUpper(value->Argument(0), value->Argument(1)) : U32UpperBound{std::numeric_limits<std::uint32_t>::max(), false};
-        case IrOpcode::BitwiseOr32:
-            return {add(possibleU32UpperBoundDepth(value->Argument(0), depth - 1u).value, possibleU32UpperBoundDepth(value->Argument(1), depth - 1u).value), false};
+        case IrOpcode::BitwiseOr32: {
+            const auto left = possibleU32UpperBoundDepth(value->Argument(0), depth - 1u);
+            const auto right = possibleU32UpperBoundDepth(value->Argument(1), depth - 1u);
+            return {add(left.value, right.value), left.sentinel || right.sentinel};
+        }
         case IrOpcode::ShiftLeftLogical32: {
             const IrValue* shift = value->Argument(1)->Resolve();
             if (!shift->HasImmediate() || shift->Type() != IrType::U32) return {std::numeric_limits<std::uint32_t>::max(), false};
