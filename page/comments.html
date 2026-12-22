@@ -54,11 +54,11 @@ textarea{display:block;width:100%;border:0;margin:0;padding:18px 22px;font:13.5p
 <p class="lead">Nothing to post. The #28866 one-mode note is up (18 Dec). Last checked: 18 Dec.</p>
 
 <section class="now" id="now">
-<h2 class="gh">Do now (2)</h2>
+<h2 class="gh">Do now (1)</h2>
 <div class="queue">
 <section class="ticket" id="idivscale">
  <div class="head"><div class="num">1</div><div>
-  <span class="stamp">Ready 21 Dec</span>
+  <span class="stamp">Rechecking on today&#x27;s main, don&#x27;t post yet</span>
   <h2>New issue: f64 div_scale test fails on lavapipe Mesa 26.1+</h2>
   <p class="who"><b>Who it&#x27;s for:</b> the maintainers. Same kind of report as your #28761: a test added on 14 Dec (#30890) fails on lavapipe 26.1+. Linux CI (26.0.8 when last checked) passes it; Windows CI has 26.2.6 but doesn&#x27;t build this test. Nobody has reported it.</p>
   <p class="who"><b>Where it goes:</b> a new issue on boykopovar/AnyPS5.</p>
@@ -95,25 +95,6 @@ const bool denormalRow = IsF64Denormal(Triples[tid][0]) || IsF64Denormal(Triples
 With that change, 25.2.8 and 26.0.8 still pass with 0 rows skipped, and 26.2.6 and Mesa main pass with 36 rows skipped: the 28 rows the existing rule already skips plus 8 new ones, all ±DBL_MIN that came back ±0 (both operands, IEEE 0 and 1, under FLOAT_MODE 0xb0 and 0xf0).
 
 Nothing changes for CI as it runs today; this matters once the Linux runner&#x27;s Mesa reaches 26.1, or if the Windows job starts building this test.
-
-AI-assisted: yes.</textarea>
-</section>
-<section class="ticket" id="c31669">
- <div class="head"><div class="num">2</div><div>
-  <span class="stamp">Ready 21 Dec</span>
-  <h2>#31669: confirm CodeRabbit&#x27;s BitwiseOr32 point, with a fix</h2>
-  <p class="who"><b>Who you&#x27;re answering:</b> Vemast&#x27;s PR on image-table key bounds after bit scans. He reworked it overnight (687a8a1), which fixed the UMax case; CodeRabbit then flagged BitwiseOr32 as unverified. This confirms it with a test and offers a one-line fix on his new head.</p>
-  <p class="who"><b>Where it goes:</b> a comment on #31669.</p>
- </div></div>
- <ol class="steps"><li>Press <b>Copy comment</b>.</li><li>Press <b>Open #31669</b>, scroll to the bottom, paste, press <b>Comment</b>.</li><li>Tell me it&#x27;s up.</li></ol>
- <div class="actions"><button class="btn" data-copy="tc31669">Copy comment</button> <a class="btn ghost" href="https://github.com/boykopovar/AnyPS5/pull/31669" target="_blank" rel="noopener">Open #31669</a> <span class="copied"></span></div>
- <textarea id="tc31669" readonly>@Vemast CodeRabbit&#x27;s `BitwiseOr32` point on 687a8a1 holds. `BitwiseOr32` returns all ones when either operand is all ones, so the sentinel survives it, but its bound is returned with `sentinel` false.
-
-`v_ffbl_b32 v0, v0`, then `v_or_b32 v0, 1, v0`, then `v_and_b32 v0, 63, v0` (`wholeWith({0x7e007500u, 0x38000081u, 0x360000bfu})` in `verifyImageTableKeyBounds`): the column&#x27;s `maxKey` is 32 on 687a8a1, but a lane whose input is 0 reaches key 63. The same shape through `UMax32` (`0x28000085u`) already gives 63 on 687a8a1.
-
-A fix on top of 687a8a1: the `BitwiseOr32` bound carries either operand&#x27;s `sentinel`, plus a test that requires `maxKey == 63` and key 63&#x27;s record captured: https://github.com/Stan2032/anyps5-help-maybe/commit/4d6cec4a662c1d78936f1ce412757c81a9887d85 (branch `prep/31669-sentinel-or`). With the PR&#x27;s `BitwiseOr32` line put back, the new test fails.
-
-On `main` 1e45e70 + 687a8a1 + that commit, lavapipe from Mesa 25.2.8 and 26.0.8 with the validation layer loaded: the 50 tests matching `agc_shader_memory|agc_shader_lane_table|agc_shader_bindless|agc_shader_disk_cache|agc_driver_image_table|agc_driver_waterfall_images` pass on both, no `VUID-` lines, and `tools/check_conventions.py` passes.
 
 AI-assisted: yes.</textarea>
 </section>
