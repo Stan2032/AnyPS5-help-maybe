@@ -13,7 +13,7 @@ How to check (cheap first):
 
 | Item | What we care about | Last checked | State at last check | Waiting on / next |
 |---|---|---|---|---|
-| #28866 (Stan) | 28515 fix + RE4 wave64 fix + one-mode LOD rule | 2026-12-23 16:05 | open, head ad100e9, clean vs main 2ad54a5; latest comment is Stan's own (21 Dec), nothing asked; our proofs cost 0.65 ms (28515) / 19 ms (WDL) once per shader 23 Dec 16:05: needs rebase (one block vs merged #31953, resolution in LOG); waiting for relativespace2K. | ticket 57 note; CI approval; 21776 merge |
+| #28866 (Stan) | 28515 fix + RE4 wave64 fix + one-mode LOD rule | 2026-12-23 17:14 | open, head bbbed53 (merge of 21776 02054a6, pushed 17:10), clean vs main c75c7a7; 71 pass 5 skip 0 fail x2 Mesas, waterfall 8/8, 28515 1,065,893; "needs rebase" label still shown 17:14, bot pass pending; latest comment is Stan's own (21 Dec), nothing asked; our proofs cost 0.65 ms (28515) / 19 ms (WDL) once per shader 23 Dec 16:05: needs rebase (one block vs merged #31953, resolution in LOG); waiting for relativespace2K. | ticket 57 note; CI approval; 21776 merge |
 | #21776 (relativespace2K) | base of #28866 | 2026-12-23 17:05 | open, head 02054a6 (main merged 23 Dec 13:34 author time; #31953 conflict resolved as we tested), clean vs main c75c7a7; Plyxen approved affefa7 before it, review queue. THEMANnt 7989828911 (verbatim, confirmed 23 Dec): our chain check covers the gap, a follow-up is fine, "I wasn't asking to block this PR". NO REPLY NEEDED. After merge: offer 3b0a175 as a small test-only follow-up if relativespace2K has not taken it 23 Dec 16:05: needs rebase (one block vs merged #31953, resolution in LOG); waiting for relativespace2K. | merge |
 | #22944 (Ketz7) | PR 5 goes after it | 2026-12-23 10:15 | MERGED 20 Dec - done | merge |
 | #30107 (oneandonlydean) | fixes #30095 | 2026-12-23 10:15 | MERGED 11 Dec - done | see main-health row: 40 more #28861 victims |
@@ -69,8 +69,8 @@ How to check (cheap first):
 |---|---|---|---|---|
 | main | 2026-12-12 12:40 | febf840 | 0 behind, 0 ahead | synced |
 | topic/shader-table-store-shared-texel (fork PR 12) | 2026-12-23 17:00 | 7675f2a | clean vs c75c7a7; conflicts with 19096 | 488 related: 464 pass, 23 skip, 1 known main failure; 4 Mesas; SPIRV-Tools build 63 pass 4 skip |
-| topic/shader-lane-table-observed-loads (= #28866) | 2026-12-18 | 2bca4de | clean | 8dcce07 + one-mode (49/49 x2 Mesas, wf 8/8, control fails, full 2782/2783) |
-| topic/shader-lane-table-nested-join (PR 9, WDL) | 2026-12-17 15:40 | 80bd650 | clean | on #28866 8dcce07; 50/50, wf 8/8, WDL 2,018,338, 28515 1,071,962 |
+| topic/shader-lane-table-observed-loads (= #28866) | 2026-12-23 17:14 | bbbed53 | clean | on 21776 02054a6; 71 pass 5 skip 0 fail x2 Mesas, wf 8/8, 28515 1,065,893 |
+| topic/shader-lane-table-nested-join (PR 9, WDL) | 2026-12-23 17:14 | d6d371c | clean | on #28866 bbbed53; 71 pass 5 skip 0 fail x2 Mesas, wf 8/8, 28515 1,065,893, WDL 1,987,670 |
 | fix/agc-depth-convert-sticky-bit (PR 7) | 2026-12-11 09:55 | ebc4d36 | clean | after #28866 |
 | fix/agc-flat-lds-bounds-run-on-lavapipe | 2026-12-11 09:55 | 6168d84 | clean | after #28866 |
 | topic/shader-bda-store-one-lookup (PR 5) | 2026-12-11 09:55 | 4075260 | clean | after #22944 |

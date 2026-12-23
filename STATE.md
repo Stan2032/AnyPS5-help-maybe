@@ -47,7 +47,7 @@ The Windows GTX 1050 session (session_0125gxvd74UvPFHQeoXg7xKv) has no environme
 | 12 | topic/shader-table-store-shared-texel (7675f2a8cce, on main c75c7a7) | table image_store converts its texel once per format, not per format and shape. 28 stores on RADV: 2.7-3.4 s / 226 MiB -> 0.6-0.8 s / 84 MiB (synthetic). Bytes identical to main. data/12089/. Waits for PR slot |
 | 11 | fix/agc-flat-lds-bounds-run-on-lavapipe (6168d84a30b, on main 46ee784) | drop the 4-line skip in FlatApertureLdsBounds.cpp (left after #28316 merged). Passes 3/3 on lavapipe 25.2.8/26.0.8/26.2.6/main with VVL, 0 VUID; with #28316's fix reverted it fails. Open as PR when the 1-open-PR limit allows (after #28866). |
 | 10 | topic/lane-table-span-bound (ef185a790d5, base base/pr21776-a18f8b8) | relativespace2K (6 Dec, 7462947881): agrees, not in #21776; he will open a follow-up with the reach bound + verifyLaneImageTable check after #21776 merges. Keep the branch; cherry-picks clean onto 9c88547 |
-| 8 | topic/shader-lane-table-observed-loads (5116eeb64e6, Dean merged main twice on 10 Dec) | = upstream PR #28866; don't push over a maintainer's head |
+| 8 | topic/shader-lane-table-observed-loads (bbbed53f324, Dean merged main twice on 10 Dec) | = upstream PR #28866; don't push over a maintainer's head |
 
 Fork PR bodies 3-5 had bare upstream #N, and those did show on upstream pages (#28235 lists fork #2 and #3). Rewritten without # on 4 Dec; upstream-ready originals in data/fork-pr-bodies/. Existing cross-reference events stay.
 
