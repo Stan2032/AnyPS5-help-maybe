@@ -27,7 +27,7 @@ How to check (cheap first):
 | #31845 / #31847 / #31863 (BDA written-page pool > 8192 ranges throws; regression from #22944) | PR 5 touches the same store path | 2026-12-23 09:35 | #31863 MERGED 23 Dec 08:21, #31845 closed, #31847 closed; re-verify PR 5 on main | if one merges, re-run PR 5 on main |
 | #30841 / #30992 (GT7 split parts miss cube-face-limit specialization) | #29281 area | 2026-12-23 09:35 | #30992 MERGED 22 Dec, #30841 closed | none from us |
 | #31125 cryst4lpepsi (wave64 v_readfirstlane sum on 32-lane hosts) | touches readfirstlane emission our wave64 waterfall uses | 2026-12-23 09:35 | MERGED 22 Dec; not yet in #28866 branch; combination check pending | re-check if it merges |
-| #31953 DannyOppenheimer (nested table key budget, fixes #31946) | touches ResourceMaterializer like #21776/#28866 | 2026-12-23 10:15 | open, head 6d3f947, no human review; conflicts with #21776/#28866 (one block + a CopyRecords call git does not flag); lavapipe test running |
+| #31953 DannyOppenheimer (nested table key budget, fixes #31946) | touches ResourceMaterializer like #21776/#28866 | 2026-12-23 10:25 | open, head 6d3f947, no human review; tested on lavapipe (9/9 nested, control fails 3), combined with #28866: no failures; ticket 70 ready |
 | #19821 c1b3r-p3d1a (point sprite inputs; replaced our PR 3) | — | 2026-12-21 17:30 | needs rebase (DrawRegisterKey.cpp); oneandonlydean found nothing to change, asked for a GPU run, Linux job did not run | could lavapipe-test after its rebase |
 | #28316, #28861, #28875, #29202, #29676 | | 2026-12-11 09:55 | all MERGED (8, 9, 9, 6, 8 Dec) | none |
 
