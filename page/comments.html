@@ -54,29 +54,9 @@ textarea{display:block;width:100%;border:0;margin:0;padding:18px 22px;font:13.5p
 <p class="lead">Nothing to post. The #28866 one-mode note is up (18 Dec). Last checked: 18 Dec.</p>
 
 <section class="now" id="now">
-<h2 class="gh">Do now (1)</h2>
+<h2 class="gh">Do now (0)</h2>
 <div class="queue">
-<section class="ticket" id="c21776nonuniform">
- <div class="head"><div class="num">1</div><div>
-  <span class="stamp">Ready 23 Dec</span>
-  <h2>#21776: the NonUniform chain check THEMANnt asked for (test-only)</h2>
-  <p class="who"><b>Who you&#x27;re answering:</b> THEMANnt&#x27;s review (22 Dec) asking for a SPIR-V check that fails if NonUniform lands on an unrelated ID; and relativespace2K, whose PR it is. Nobody has replied there yet. #21776 is approved and in the review queue, so the comment offers it as a follow-up too.</p>
-  <p class="who"><b>Where it goes:</b> a comment on #21776.</p>
- </div></div>
- <ol class="steps"><li>Press <b>Copy comment</b>.</li><li>Press <b>Open #21776</b>, scroll to the bottom, paste, press <b>Comment</b>.</li><li>Tell me it&#x27;s up.</li></ol>
- <div class="actions"><button class="btn" data-copy="tc21776nonuniform">Copy comment</button> <a class="btn ghost" href="https://github.com/boykopovar/AnyPS5/pull/21776" target="_blank" rel="noopener">Open #21776</a> <span class="copied"></span></div>
- <textarea id="tc21776nonuniform" readonly>@THEMANnt @relativespace2K a version of that check, on top of affefa7: https://github.com/Stan2032/anyps5-help-maybe/commit/3b0a175cf58a9bea2785dc7509536db13e661eb1 (branch `prep/21776-nonuniform-chain`, test files only).
-
-- New `tests/SpirvNonUniformChain.hpp`: `ScanNonUniformChains` follows each image instruction&#x27;s image operand back through `OpSampledImage` (both operands), `OpImage`, `OpLoad` and `OpCopyObject` to an `OpAccessChain`, and counts the table accesses whose every link is decorated `NonUniform`.
-- `DecoratesNonUniform` in `WaterfallImages.cpp` and the lane image table check in `ShaderMemory.cpp` now require at least one such access.
-- The lane image table check also moves every `NonUniform` decoration of its module to the `OpTypeVoid` ID: the old `ScanTableSpirv` still reports `nonUniform`, the new scan finds no decorated chain.
-
-Checked on `main` 91ea4e5 + affefa7 + that commit, lavapipe from Mesa 25.2.8 and 26.0.8 with the validation layer loaded: the 52 tests matching `agc_shader_memory|agc_shader_lane_table|agc_shader_bindless|agc_shader_disk_cache|agc_driver_image_table|agc_driver_waterfall_images` pass on both, no `VUID-` lines, and `tools/check_conventions.py` passes. As a mutation, I removed the four `DecorateTableNonUniform(state, pointer)` calls in `SpirvDescriptors.cpp` (the loaded images keep theirs): `agc_shader_memory` and `agc_driver_waterfall_images` (with its lane gate lowered to run on llvmpipe) both still pass with the current checks and both fail with this one.
-
-It changes test files only. If you&#x27;d rather not move the approved head, it works as a follow-up after merge just as well.
-
-AI-assisted: yes.</textarea>
-</section>
+<p class="empty">Nothing to post or do right now.</p>
 </div>
 </section>
 <details class="group" id="waiting">
@@ -159,6 +139,14 @@ Every log of this change shows `Insert instance layer &quot;VK_LAYER_KHRONOS_val
  </ul>
 </section>
 <div class="queue">
+<section class="ticket done" id="c21776nonuniform">
+ <div class="head"><div class="num">✓</div><div>
+  <span class="stamp">Posted 23 Dec</span>
+  <h2>#21776: the NonUniform chain check THEMANnt asked for</h2>
+  <p class="where">Up.</p>
+  <p class="clinks"><a href="https://github.com/boykopovar/AnyPS5/pull/21776#issuecomment-7987192524" target="_blank" rel="noopener">Your comment</a></p>
+ </div></div>
+</section>
 <section class="ticket done" id="idivscale">
  <div class="head"><div class="num">✓</div><div>
   <span class="stamp">Posted 23 Dec</span>
