@@ -2,7 +2,7 @@ Title: AGC test: agc_driver_f64_div_scale_third_value fails on lavapipe from Mes
 
 `agc_driver_f64_div_scale_third_value`, added in #30890 (14 Dec), fails on lavapipe from Mesa 26.1 on, the same way the tests in #28761 did. CI doesn't show it yet: the Linux job's runner had Mesa 26.0.8 when I last checked its logs, where it passes, and the Windows job, which uses lavapipe 26.2.6, only builds the three execution tests in `ANYPS5_AGC_EXECUTION_TESTS`.
 
-On `main` 1e45e70 (and f8eb506 before it, same results), `GALLIUM_OVERRIDE_CPU_CAPS=avx`, `ANYPS5_REQUIRE_VULKAN=1`:
+On `main` 2f5f0e4 (and 1e45e70 and f8eb506 before it, same results; the test and `Float64Instructions.cpp` are unchanged through 91ea4e5), `GALLIUM_OVERRIDE_CPU_CAPS=avx`, `ANYPS5_REQUIRE_VULKAN=1`:
 
 | lavapipe | result |
 |---|---|

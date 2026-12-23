@@ -58,7 +58,7 @@ textarea{display:block;width:100%;border:0;margin:0;padding:18px 22px;font:13.5p
 <div class="queue">
 <section class="ticket" id="idivscale">
  <div class="head"><div class="num">1</div><div>
-  <span class="stamp">Rechecking on today&#x27;s main, don&#x27;t post yet</span>
+  <span class="stamp">Ready 23 Dec (rechecked on three mains)</span>
   <h2>New issue: f64 div_scale test fails on lavapipe Mesa 26.1+</h2>
   <p class="who"><b>Who it&#x27;s for:</b> the maintainers. Same kind of report as your #28761: a test added on 14 Dec (#30890) fails on lavapipe 26.1+. Linux CI (26.0.8 when last checked) passes it; Windows CI has 26.2.6 but doesn&#x27;t build this test. Nobody has reported it.</p>
   <p class="who"><b>Where it goes:</b> a new issue on boykopovar/AnyPS5.</p>
@@ -68,7 +68,7 @@ textarea{display:block;width:100%;border:0;margin:0;padding:18px 22px;font:13.5p
  <textarea id="tidivscaletitle" readonly>AGC test: agc_driver_f64_div_scale_third_value fails on lavapipe from Mesa 26.1 on (±DBL_MIN rows flushed to ±0)</textarea>
  <textarea id="tidivscale" readonly>`agc_driver_f64_div_scale_third_value`, added in #30890 (14 Dec), fails on lavapipe from Mesa 26.1 on, the same way the tests in #28761 did. CI doesn&#x27;t show it yet: the Linux job&#x27;s runner had Mesa 26.0.8 when I last checked its logs, where it passes, and the Windows job, which uses lavapipe 26.2.6, only builds the three execution tests in `ANYPS5_AGC_EXECUTION_TESTS`.
 
-On `main` 1e45e70 (and f8eb506 before it, same results), `GALLIUM_OVERRIDE_CPU_CAPS=avx`, `ANYPS5_REQUIRE_VULKAN=1`:
+On `main` 2f5f0e4 (and 1e45e70 and f8eb506 before it, same results; the test and `Float64Instructions.cpp` are unchanged through 91ea4e5), `GALLIUM_OVERRIDE_CPU_CAPS=avx`, `ANYPS5_REQUIRE_VULKAN=1`:
 
 | lavapipe | result |
 |---|---|
