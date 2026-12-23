@@ -1,6 +1,7 @@
 #include "prx/libSceAgcDriver/Graphics/include/Draw.hpp"
 #include "Recompiler.hpp"
 #include "VulkanTestDevice.hpp"
+#include "../SpirvNonUniformChain.hpp"
 #include <spirv/unified1/spirv.hpp>
 #include <algorithm>
 #include <array>
@@ -166,13 +167,7 @@ std::uint32_t TextureOf(std::uint32_t iteration, std::uint32_t key) {
 }
 
 bool DecoratesNonUniform(std::span<const std::uint32_t> words) {
-    for (std::size_t index = 5u; index < words.size();) {
-        const auto count = words[index] >> 16u;
-        if (count == 0u) return false;
-        if ((words[index] & 0xffffu) == spv::OpDecorate && count >= 3u && index + 2u < words.size() && words[index + 2u] == spv::DecorationNonUniform) return true;
-        index += count;
-    }
-    return false;
+    return AgcDriver::Graphics::TestSupport::ScanNonUniformChains(words).decoratedTableImages != 0u;
 }
 
 RecompileRequest Request(const AgcDriver::VulkanDevice& device, std::span<const std::uint32_t> code, std::uint32_t wave, std::uint32_t lanes, std::span<const std::uint32_t> userData, const std::array<MemoryRegion, 1>& regions) {

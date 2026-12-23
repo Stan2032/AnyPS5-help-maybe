@@ -7,6 +7,7 @@
 #include "ControlFlow/RequestSerializer.hpp"
 #include "Optimization/DescriptorBindingBuilder.hpp"
 #include "Optimization/ResourceTracker.hpp"
+#include "SpirvNonUniformChain.hpp"
 #include "Optimization/RequestMemoryView.hpp"
 #include "Optimization/ResourceMaterializer.hpp"
 #include "RdnaDecoder/RdnaDescriptorFormat.hpp"
@@ -8489,6 +8490,19 @@ void verifyLaneImageTable() {
     require(map[Abi::TableHeader(0) + Abi::TableRecordCount] == records.size() && fault(compiled) == Abi::PoisonReason::Count, "lane image table: the map does not hold the V#'s record count");
     require(codes.size() == Abi::MaxKeys && codes[0] != Abi::NullCode && (codes[0] & Abi::PoisonFlag) == 0u && codes[2] == Abi::NullCode, "lane image table: the map codes are wrong");
     require(ScanTableSpirv(compiled.result->spirv.Words()).nonUniform, "lane image table: the slot is not decorated NonUniform");
+    {
+        const auto spirv = compiled.result->spirv.Words();
+        require(AgcDriver::Graphics::TestSupport::ScanNonUniformChains(spirv).decoratedTableImages != 0u, "lane image table: no image access through the table carries NonUniform on its whole chain");
+        std::vector<std::uint32_t> moved(spirv.begin(), spirv.end());
+        std::uint32_t unrelated = 0u;
+        for (std::size_t at = 5u; at < moved.size() && unrelated == 0u; at += moved[at] >> 16u) {
+            if ((moved[at] & 0xffffu) == spv::OpTypeVoid) unrelated = moved[at + 1u];
+        }
+        for (std::size_t at = 5u; at < moved.size(); at += moved[at] >> 16u) {
+            if ((moved[at] & 0xffffu) == spv::OpDecorate && moved[at + 2u] == spv::DecorationNonUniform) moved[at + 1u] = unrelated;
+        }
+        require(unrelated != 0u && ScanTableSpirv(moved).nonUniform && AgcDriver::Graphics::TestSupport::ScanNonUniformChains(moved).decoratedTableImages == 0u, "lane image table: NonUniform moved to an unrelated ID still passed the chain check");
+    }
 
     auto swizzled = request(TableWaterfallCode, 4u);
     userData[1] |= 1u << 31u;
