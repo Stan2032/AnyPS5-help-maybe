@@ -13,8 +13,8 @@ How to check (cheap first):
 
 | Item | What we care about | Last checked | State at last check | Waiting on / next |
 |---|---|---|---|---|
-| #28866 (Stan) | 28515 fix + RE4 wave64 fix + one-mode LOD rule | 2026-12-23 14:30 | open, head ad100e9, clean vs main 2ad54a5; latest comment is Stan's own (21 Dec), nothing asked; our proofs cost 0.65 ms (28515) / 19 ms (WDL) once per shader | ticket 57 note; CI approval; 21776 merge |
-| #21776 (relativespace2K) | base of #28866 | 2026-12-23 14:30 | open, head affefa7, approved, review queue. THEMANnt 7989828911 (verbatim, confirmed 23 Dec): our chain check covers the gap, a follow-up is fine, "I wasn't asking to block this PR". NO REPLY NEEDED. After merge: offer 3b0a175 as a small test-only follow-up if relativespace2K has not taken it | merge |
+| #28866 (Stan) | 28515 fix + RE4 wave64 fix + one-mode LOD rule | 2026-12-23 16:25 | open, head ad100e9, clean vs main 2ad54a5; latest comment is Stan's own (21 Dec), nothing asked; our proofs cost 0.65 ms (28515) / 19 ms (WDL) once per shader 23 Dec 16:25: needs rebase (one block vs merged #31953, resolution in LOG); waiting for relativespace2K. | ticket 57 note; CI approval; 21776 merge |
+| #21776 (relativespace2K) | base of #28866 | 2026-12-23 16:25 | open, head affefa7, approved, review queue. THEMANnt 7989828911 (verbatim, confirmed 23 Dec): our chain check covers the gap, a follow-up is fine, "I wasn't asking to block this PR". NO REPLY NEEDED. After merge: offer 3b0a175 as a small test-only follow-up if relativespace2K has not taken it 23 Dec 16:25: needs rebase (one block vs merged #31953, resolution in LOG); waiting for relativespace2K. | merge |
 | #22944 (Ketz7) | PR 5 goes after it | 2026-12-23 10:15 | MERGED 20 Dec - done | merge |
 | #30107 (oneandonlydean) | fixes #30095 | 2026-12-23 10:15 | MERGED 11 Dec - done | see main-health row: 40 more #28861 victims |
 | #19821 (c1b3r-p3d1a) | covers fork PR 3 (draw key) | 2026-12-11 09:55 | open, head 36ae33a, CONFLICT vs main | none for us |
@@ -27,7 +27,7 @@ How to check (cheap first):
 | #31845 / #31847 / #31863 (BDA written-page pool > 8192 ranges throws; regression from #22944) | PR 5 touches the same store path | 2026-12-23 09:35 | #31863 MERGED 23 Dec 08:21, #31845 closed, #31847 closed; re-verify PR 5 on main | if one merges, re-run PR 5 on main |
 | #30841 / #30992 (GT7 split parts miss cube-face-limit specialization) | #29281 area | 2026-12-23 09:35 | #30992 MERGED 22 Dec, #30841 closed | none from us |
 | #31125 cryst4lpepsi (wave64 v_readfirstlane sum on 32-lane hosts) | touches readfirstlane emission our wave64 waterfall uses | 2026-12-23 09:35 | MERGED 22 Dec; not yet in #28866 branch; combination check pending | re-check if it merges |
-| #31953 DannyOppenheimer (nested table key budget, fixes #31946) | touches ResourceMaterializer like #21776/#28866 | 2026-12-23 11:10 | open, head 6d3f947; Stan comment 7990221495 posted 23 Dec, no reply yet; nothing more to say unless asked |
+| #31953 DannyOppenheimer (nested table key budget, fixes #31946) | touches ResourceMaterializer like #21776/#28866 | 2026-12-23 16:25 | MERGED 14:57 UTC; caused the conflict on #21776/#28866; Stan comment 7990221495, nothing asked |
 | #19821 c1b3r-p3d1a (point sprite inputs; replaced our PR 3) | — | 2026-12-21 17:30 | needs rebase (DrawRegisterKey.cpp); oneandonlydean found nothing to change, asked for a GPU run, Linux job did not run | could lavapipe-test after its rebase |
 | #28316, #28861, #28875, #29202, #29676 | | 2026-12-11 09:55 | all MERGED (8, 9, 9, 6, 8 Dec) | none |
 
@@ -41,7 +41,7 @@ How to check (cheap first):
 | #32241 (LeandroLP23) | embedded vertex fetch keeps a plan after a write to V# words 1-3 | 2026-12-23 13:00 | open; author offers the PR themselves, leave it |
 | #32245 (kratagit) | Layer behind a mesh shader stale on AMD Windows driver | 2026-12-23 13:00 | open; needs an AMD card on Windows, not testable here |
 | #32146 (maxcurzi) | tests that need /dev/udmabuf imports: buffer_whole_window_store, recorder and others skip or leave out one check | 2026-12-23 15:35 | open, head f9fb009; explains 2 of our 3 new sweep failures, same messages |
-| #32148 (maxcurzi) | readfirstlane exchange across narrow subgroups in fault-reporting programs | 2026-12-23 16:10 | open, head 0bb5ebf; explains global_atomics; tested with #28866 + #32146 on main f32c7f8: no clash, nothing to say |
+| #32148 (maxcurzi) | readfirstlane exchange across narrow subgroups in fault-reporting programs | 2026-12-23 16:10 | open, head 0bb5ebf; explains global_atomics; tested with #28866 + #32146 on main 2ad54a5: no clash, nothing to say |
 | #28761 (Stan) | 2026-12-11 09:55 | closed via #29202; d16 test still needs fork PR 7 (Stan's note 7466548653) | PR slot |
 | #28515 (PPSA01859) | 2026-12-11 09:55 | open, 13 comments, last upd 3 Dec | #28866 merge |
 | #7345 (RE4) | 2026-12-11 09:55 | open, last upd 4 Dec; reporter silent | reporter's shader |
