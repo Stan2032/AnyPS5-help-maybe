@@ -22,7 +22,7 @@ How to check (cheap first):
 | #28476 (17bryen) | Stan's RADV figures | 2026-12-23 10:15 | MERGED 11 Dec - done | none |
 | #28780 (GiannisG1) | cache format collisions (Plyxen note) | 2026-12-23 10:15 | MERGED 13 Dec - done | none |
 | #29015 / #29025 (brajankw) | overlap with lane-table code | 2026-12-23 10:15 | open, heads 982cc31 / fd02684, both clean vs main; bot label updates only | re-check captures if they merge |
-| #29281 (Remi-Bon, GT7 table-call merge) | Stan posted lavapipe test (7846558932) refuse fix (7847994746) SCC fix (7858875957) and site check (7864434753); commits f5225c9 + b93c174 + a814598 + 3ffc8b6 on fork branch test/two-site-table-call-dispatch | 2026-12-23 09:35 | open, head c3aace9; our 237fa22 offered 21 Dec (7913427362), no reply yet; MarcZX10 changes-requested still shown | reply from Remi-Bon or reviewers |
+| #29281 (Remi-Bon, GT7 table-call merge) | Stan posted lavapipe test (7846558932) refuse fix (7847994746) SCC fix (7858875957) and site check (7864434753); commits f5225c9 + b93c174 + a814598 + 3ffc8b6 on fork branch test/two-site-table-call-dispatch | 2026-12-23 13:00 | open, head c3aace9, NEEDS REBASE (one-line conflict in ShaderRegistry.cpp with #31763). oneandonlydean 7988826996 (23 Dec): branch-range met; SCC point open, asks REMI-BON to take 237fa22 or equivalent. No question to Stan. We found our own per-dispatch cost: fix b274971 on test/table-call-merge-once; ticket 71 HELD for a second look (24 Dec or later) | reply from Remi-Bon or reviewers |
 | #29017 (brajankw) | overlap | 2026-12-11 09:55 | MERGED 7 Dec | none |
 | #31845 / #31847 / #31863 (BDA written-page pool > 8192 ranges throws; regression from #22944) | PR 5 touches the same store path | 2026-12-23 09:35 | #31863 MERGED 23 Dec 08:21, #31845 closed, #31847 closed; re-verify PR 5 on main | if one merges, re-run PR 5 on main |
 | #30841 / #30992 (GT7 split parts miss cube-face-limit specialization) | #29281 area | 2026-12-23 09:35 | #30992 MERGED 22 Dec, #30841 closed | none from us |
@@ -38,6 +38,8 @@ How to check (cheap first):
 | #30095 (Stan, flat_apertures since #28861) | 2026-12-11 11:48 | CLOSED by oneandonlydean (7618401555): fixed by #30107; "If the segfault still shows on a build with that commit, please reopen." | full-suite A/B on main with 30107 (main-health row) |
 | #29543 (Stan, bindless lavapipe segfault) | 2026-12-11 09:55 | open, 7 comments; cause Mesa MR 45970; #29676 skips on lavapipe | Mesa MR 45970 |
 | #32136 (Stan: f64 div_scale test fails on lavapipe 26.1+) | test from #30890; one-line skip fix in the issue | 2026-12-23 10:15 | open; fix PR #32147 (maxcurzi) head 70b3060; Stan confirmation 7988314042 posted 23 Dec; no approval yet | reply from SchmashinPrunes (#30890 author) or maintainers; re-test if the test changes |
+| #32241 (LeandroLP23) | embedded vertex fetch keeps a plan after a write to V# words 1-3 | 2026-12-23 13:00 | open; author offers the PR themselves, leave it |
+| #32245 (kratagit) | Layer behind a mesh shader stale on AMD Windows driver | 2026-12-23 13:00 | open; needs an AMD card on Windows, not testable here |
 | #28761 (Stan) | 2026-12-11 09:55 | closed via #29202; d16 test still needs fork PR 7 (Stan's note 7466548653) | PR slot |
 | #28515 (PPSA01859) | 2026-12-11 09:55 | open, 13 comments, last upd 3 Dec | #28866 merge |
 | #7345 (RE4) | 2026-12-11 09:55 | open, last upd 4 Dec; reporter silent | reporter's shader |
