@@ -13,4 +13,12 @@ Stan's copy-ready comment queue (private page): https://claude.ai/artifact/5dwtg
 
 Watch list: WATCH.md (read it before every update check).
 
+Before a comment reaches Stan's "Do now" list (Stan, 23 Dec: slower, more checks before deciding what to say):
+1. **Need.** Name who is waiting for it and what changes if we stay silent. If nothing changes, don't draft it.
+2. **Exact words.** Quote the line it answers and label it: question, suggestion, request or blocker. If only a page summary is available, ask Stan to paste the text.
+3. **Evidence.** Each claim maps to a log line. Give passed and skipped separately, confirm the test that matters ran, and say what a control covered.
+4. **Attack it.** Try to break our own suggestion with inputs it should reject, before suggesting it.
+5. **Second look later.** Re-check everything in a later session or the next day, never in the turn that drafted it. Exceptions: correcting our own wrong statement, or someone blocked on our answer.
+6. **One comment per thread per day.** Bundle; don't send a series.
+
 Rules this work follows (from Stan): never post upstream, open upstream PRs or merge; fork-side work (topic branches, fork PRs, fast-forwarding fork `main`) needs no per-item OK since 4 Dec, but only empirically ready work is pushed, and anything destructive (deleting, force-pushing, closing) is asked first. Never write `#N` in a commit message on the fork: GitHub links it to the upstream issue under Stan's name. Mesa (gitlab.freedesktop.org) forbids AI-written comments, MRs and code comments, so give Stan facts and let him write those himself. A read-only freedesktop token is saved on the AnyPS5Work environment. Measurement tools are on the `bench/compute-shader-cost` branch.

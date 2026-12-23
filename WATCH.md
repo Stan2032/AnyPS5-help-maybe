@@ -14,7 +14,7 @@ How to check (cheap first):
 | Item | What we care about | Last checked | State at last check | Waiting on / next |
 |---|---|---|---|---|
 | #28866 (Stan) | 28515 fix + RE4 wave64 fix + one-mode LOD rule | 2026-12-23 10:15 | open, head ad100e9, clean vs main 4076ef2; tested with main incl. 31125 (wave64 path not executable on lavapipe) | ticket 57 note; CI approval; 21776 merge |
-| #21776 (relativespace2K) | base of #28866 | 2026-12-23 10:15 | open, head affefa7, Plyxen approved, review queue; Stan comment 7987192524 edited 23 Dec (47 pass, 5 skip); no reply yet; c=68 | merge |
+| #21776 (relativespace2K) | base of #28866 | 2026-12-23 11:10 | open, head affefa7, approved, review queue. THEMANnt 7989828911 (two page summaries agree): our chain check covers the gap, a follow-up is fine, "I wasn't asking to block this PR". NO REPLY NEEDED. After merge: offer 3b0a175 as a small test-only follow-up if relativespace2K has not taken it | merge |
 | #22944 (Ketz7) | PR 5 goes after it | 2026-12-23 10:15 | MERGED 20 Dec - done | merge |
 | #30107 (oneandonlydean) | fixes #30095 | 2026-12-23 10:15 | MERGED 11 Dec - done | see main-health row: 40 more #28861 victims |
 | #19821 (c1b3r-p3d1a) | covers fork PR 3 (draw key) | 2026-12-11 09:55 | open, head 36ae33a, CONFLICT vs main | none for us |
@@ -27,7 +27,7 @@ How to check (cheap first):
 | #31845 / #31847 / #31863 (BDA written-page pool > 8192 ranges throws; regression from #22944) | PR 5 touches the same store path | 2026-12-23 09:35 | #31863 MERGED 23 Dec 08:21, #31845 closed, #31847 closed; re-verify PR 5 on main | if one merges, re-run PR 5 on main |
 | #30841 / #30992 (GT7 split parts miss cube-face-limit specialization) | #29281 area | 2026-12-23 09:35 | #30992 MERGED 22 Dec, #30841 closed | none from us |
 | #31125 cryst4lpepsi (wave64 v_readfirstlane sum on 32-lane hosts) | touches readfirstlane emission our wave64 waterfall uses | 2026-12-23 09:35 | MERGED 22 Dec; not yet in #28866 branch; combination check pending | re-check if it merges |
-| #31953 DannyOppenheimer (nested table key budget, fixes #31946) | touches ResourceMaterializer like #21776/#28866 | 2026-12-23 10:25 | open, head 6d3f947, no human review; tested on lavapipe (9/9 nested, control fails 3), combined with #28866: no failures; ticket 70 ready |
+| #31953 DannyOppenheimer (nested table key budget, fixes #31946) | touches ResourceMaterializer like #21776/#28866 | 2026-12-23 11:10 | open, head 6d3f947; Stan comment 7990221495 posted 23 Dec, no reply yet; nothing more to say unless asked |
 | #19821 c1b3r-p3d1a (point sprite inputs; replaced our PR 3) | — | 2026-12-21 17:30 | needs rebase (DrawRegisterKey.cpp); oneandonlydean found nothing to change, asked for a GPU run, Linux job did not run | could lavapipe-test after its rebase |
 | #28316, #28861, #28875, #29202, #29676 | | 2026-12-11 09:55 | all MERGED (8, 9, 9, 6, 8 Dec) | none |
 
