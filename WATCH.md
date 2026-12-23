@@ -68,7 +68,7 @@ How to check (cheap first):
 | Branch | Last checked | Head | vs main | Note |
 |---|---|---|---|---|
 | main | 2026-12-12 12:40 | febf840 | 0 behind, 0 ahead | synced |
-| topic/shader-table-store-shared-texel (fork PR 12) | 2026-12-23 17:15 | 7675f2a | clean vs c75c7a7; conflicts with 19096 | 488 related: 464 pass, 23 skip, 1 known main failure; 4 Mesas; SPIRV-Tools build 63 pass 4 skip |
+| topic/shader-table-store-shared-texel (fork PR 12) | 2026-12-23 17:00 | 7675f2a | clean vs c75c7a7; conflicts with 19096 | 488 related: 464 pass, 23 skip, 1 known main failure; 4 Mesas; SPIRV-Tools build 63 pass 4 skip |
 | topic/shader-lane-table-observed-loads (= #28866) | 2026-12-18 | 2bca4de | clean | 8dcce07 + one-mode (49/49 x2 Mesas, wf 8/8, control fails, full 2782/2783) |
 | topic/shader-lane-table-nested-join (PR 9, WDL) | 2026-12-17 15:40 | 80bd650 | clean | on #28866 8dcce07; 50/50, wf 8/8, WDL 2,018,338, 28515 1,071,962 |
 | fix/agc-depth-convert-sticky-bit (PR 7) | 2026-12-11 09:55 | ebc4d36 | clean | after #28866 |
