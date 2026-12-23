@@ -36,6 +36,7 @@ How to check (cheap first):
 |---|---|---|---|
 | #30095 (Stan, flat_apertures since #28861) | 2026-12-11 11:48 | CLOSED by oneandonlydean (7618401555): fixed by #30107; "If the segfault still shows on a build with that commit, please reopen." | full-suite A/B on main with 30107 (main-health row) |
 | #29543 (Stan, bindless lavapipe segfault) | 2026-12-11 09:55 | open, 7 comments; cause Mesa MR 45970; #29676 skips on lavapipe | Mesa MR 45970 |
+| #32136 (Stan: f64 div_scale test fails on lavapipe 26.1+) | test from #30890; one-line skip fix in the issue | 2026-12-23 01:05 | open, 0 comments, no labels | reply from SchmashinPrunes (#30890 author) or maintainers; re-test if the test changes |
 | #28761 (Stan) | 2026-12-11 09:55 | closed via #29202; d16 test still needs fork PR 7 (Stan's note 7466548653) | PR slot |
 | #28515 (PPSA01859) | 2026-12-11 09:55 | open, 13 comments, last upd 3 Dec | #28866 merge |
 | #7345 (RE4) | 2026-12-11 09:55 | open, last upd 4 Dec; reporter silent | reporter's shader |

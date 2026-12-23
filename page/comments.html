@@ -54,50 +54,9 @@ textarea{display:block;width:100%;border:0;margin:0;padding:18px 22px;font:13.5p
 <p class="lead">Nothing to post. The #28866 one-mode note is up (18 Dec). Last checked: 18 Dec.</p>
 
 <section class="now" id="now">
-<h2 class="gh">Do now (1)</h2>
+<h2 class="gh">Do now (0)</h2>
 <div class="queue">
-<section class="ticket" id="idivscale">
- <div class="head"><div class="num">1</div><div>
-  <span class="stamp">Ready 23 Dec (rechecked on three mains)</span>
-  <h2>New issue: f64 div_scale test fails on lavapipe Mesa 26.1+</h2>
-  <p class="who"><b>Who it&#x27;s for:</b> the maintainers. Same kind of report as your #28761: a test added on 14 Dec (#30890) fails on lavapipe 26.1+. Linux CI (26.0.8 when last checked) passes it; Windows CI has 26.2.6 but doesn&#x27;t build this test. Nobody has reported it.</p>
-  <p class="who"><b>Where it goes:</b> a new issue on boykopovar/AnyPS5.</p>
- </div></div>
- <ol class="steps"><li>Press <b>Open new issue</b>.</li><li>Press <b>Copy title</b>, paste it into the title box.</li><li>Press <b>Copy body</b>, paste it into the body, press <b>Create</b>.</li><li>Tell me it&#x27;s up.</li></ol>
- <div class="actions"><button class="btn" data-copy="tidivscaletitle">Copy title</button> <button class="btn" data-copy="tidivscale">Copy body</button> <a class="btn ghost" href="https://github.com/boykopovar/AnyPS5/issues/new" target="_blank" rel="noopener">Open new issue</a> <span class="copied"></span></div>
- <textarea id="tidivscaletitle" readonly>AGC test: agc_driver_f64_div_scale_third_value fails on lavapipe from Mesa 26.1 on (±DBL_MIN rows flushed to ±0)</textarea>
- <textarea id="tidivscale" readonly>`agc_driver_f64_div_scale_third_value`, added in #30890 (14 Dec), fails on lavapipe from Mesa 26.1 on, the same way the tests in #28761 did. CI doesn&#x27;t show it yet: the Linux job&#x27;s runner had Mesa 26.0.8 when I last checked its logs, where it passes, and the Windows job, which uses lavapipe 26.2.6, only builds the three execution tests in `ANYPS5_AGC_EXECUTION_TESTS`.
-
-On `main` 2f5f0e4 (and 1e45e70 and f8eb506 before it, same results; the test and `Float64Instructions.cpp` are unchanged through 91ea4e5), `GALLIUM_OVERRIDE_CPU_CAPS=avx`, `ANYPS5_REQUIRE_VULKAN=1`:
-
-| lavapipe | result |
-|---|---|
-| Mesa 25.2.8 | passes, 0 rows skipped |
-| Mesa 26.0.8 | passes, 0 rows skipped |
-| Mesa 26.2.6 | fails (in the full `^agc_` run and 3 of 3 runs alone) |
-| Mesa main | fails |
-
-The failure:
-
-```
-v_div_scale_f64 FLOAT_MODE 0x00000000000000b0, IEEE=0 of 0x080fffffffffffff, 0x7fd0000000000000, 0x7000000000000000 is 0x0000000000000000, expected 0x0010000000000000
-```
-
-This row depends on denormals, but the test&#x27;s skip rule doesn&#x27;t see it. Scaling `0x080fffffffffffff` by 2^-128 gives (2 − 2^-52) × 2^-1023, just below DBL_MIN; round to nearest takes it up to `0x0010000000000000`. A device without `shaderDenormPreserveFloat64` flushes the tiny result to zero first. The rule in `Check` only counts a row as denormal when an operand or the expected value is denormal, and here all four are normal. The mirror row `0x880fffffffffffff` (expected `0x8010000000000000`) fails the same way; the test stops at the first one.
-
-Treating &quot;expected ±DBL_MIN, got ±0&quot; as a denormal row fixes it:
-
-```cpp
-const bool flushedToZero = (expected &amp; 0x7fffffffffffffffull) == 0x0010000000000000ull &amp;&amp; (actual &amp; 0x7fffffffffffffffull) == 0u;
-const bool denormalRow = IsF64Denormal(Triples[tid][0]) || IsF64Denormal(Triples[tid][1]) || IsF64Denormal(Triples[tid][2]) || IsF64Denormal(expected) || flushedToZero;
-```
-
-With that change, 25.2.8 and 26.0.8 still pass with 0 rows skipped, and 26.2.6 and Mesa main pass with 36 rows skipped: the 28 rows the existing rule already skips plus 8 new ones, all ±DBL_MIN that came back ±0 (both operands, IEEE 0 and 1, under FLOAT_MODE 0xb0 and 0xf0).
-
-Nothing changes for CI as it runs today; this matters once the Linux runner&#x27;s Mesa reaches 26.1, or if the Windows job starts building this test.
-
-AI-assisted: yes.</textarea>
-</section>
+<p class="empty">Nothing to post or do right now.</p>
 </div>
 </section>
 <details class="group" id="waiting">
@@ -180,6 +139,14 @@ Every log of this change shows `Insert instance layer &quot;VK_LAYER_KHRONOS_val
  </ul>
 </section>
 <div class="queue">
+<section class="ticket done" id="idivscale">
+ <div class="head"><div class="num">✓</div><div>
+  <span class="stamp">Posted 23 Dec</span>
+  <h2>New issue #32136: f64 div_scale test fails on lavapipe Mesa 26.1+</h2>
+  <p class="where">Up.</p>
+  <p class="clinks"><a href="https://github.com/boykopovar/AnyPS5/issues/32136" target="_blank" rel="noopener">Your issue</a></p>
+ </div></div>
+</section>
 <section class="ticket done" id="c29281callee">
  <div class="head"><div class="num">✓</div><div>
   <span class="stamp">Posted 21 Dec</span>
