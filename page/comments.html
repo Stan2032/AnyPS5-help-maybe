@@ -54,9 +54,38 @@ textarea{display:block;width:100%;border:0;margin:0;padding:18px 22px;font:13.5p
 <p class="lead">Nothing to post. The #28866 one-mode note is up (18 Dec). Last checked: 18 Dec.</p>
 
 <section class="now" id="now">
-<h2 class="gh">Do now (0)</h2>
+<h2 class="gh">Do now (1)</h2>
 <div class="queue">
-<p class="empty">Nothing to post or do right now.</p>
+<section class="ticket" id="c32147">
+ <div class="head"><div class="num">1</div><div>
+  <span class="stamp">Ready 23 Dec</span>
+  <h2>#32147: confirm the fix for your issue #32136 on four lavapipe versions</h2>
+  <p class="who"><b>Who you&#x27;re answering:</b> maxcurzi, who opened the fix for your issue and credits you. He lists older lavapipe and the validation layer as not tested; both are covered here. It also agrees with MarrasFederico and oneandonlydean that the rule you suggested was too wide.</p>
+  <p class="who"><b>Where it goes:</b> a comment on #32147.</p>
+ </div></div>
+ <ol class="steps"><li>Press <b>Copy comment</b>.</li><li>Press <b>Open #32147</b>, scroll to the bottom, paste, press <b>Comment</b>.</li><li>Tell me it&#x27;s up.</li></ol>
+ <div class="actions"><button class="btn" data-copy="tc32147">Copy comment</button> <a class="btn ghost" href="https://github.com/boykopovar/AnyPS5/pull/32147" target="_blank" rel="noopener">Open #32147</a> <span class="copied"></span></div>
+ <textarea id="tc32147" readonly>@maxcurzi thanks for picking this up. @MarrasFederico and @oneandonlydean are right about the exact row: the rule I suggested in #32136 would have skipped a wrong zero for `0x0810000000000000`, where no denormal is involved. The version in 70b3060 is the one to take.
+
+I ran 70b3060 merged with `main` 54f5bf7 on the older lavapipes you list as untested, with the Khronos validation layer (1.4.363) loaded and `GALLIUM_OVERRIDE_CPU_CAPS=avx`:
+
+| lavapipe | result |
+|---|---|
+| Mesa 25.2.8 | passes, 0 rows skipped |
+| Mesa 26.0.8 | passes, 0 rows skipped |
+| Mesa 26.2.6 | reported as skipped: 36 rows, 8 of them ±DBL_MIN flushed to ±0 |
+| Mesa 27.0.0-devel (git-2f052e90bf) | reported as skipped: 36 rows, 8 of them ±DBL_MIN flushed to ±0 |
+
+No `VUID-` lines on any of them. I also repeated both mutations, and each fails on all four:
+- `0x0810000000000000` forced to 0 fails as a wrong result;
+- `0x080fffffffffffff` forced to -0 where +DBL_MIN is expected fails in FLOAT_MODE 0xb0.
+
+One correction to #32136: I wrote that the fixed test &quot;passes&quot; on 26.2.6 and Mesa main. It exits with the skip code there, as it does for any run with skipped rows.
+
+`tools/check_conventions.py` passes.
+
+AI-assisted: yes.</textarea>
+</section>
 </div>
 </section>
 <details class="group" id="waiting">
