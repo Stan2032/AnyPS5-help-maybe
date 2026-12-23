@@ -1,0 +1,42 @@
+Table-image image_store: compute the stored texel once, write per image shape (23 Dec, cloud container)
+
+Base: upstream main 34f02ab2d73 (contains PR 28469). Prototype: local branch topic/shader-table-store-shared-texel (not pushed when this was written).
+Program: verifyImageTableRegistration's image_store, repeated N times (bench/compute-shader-cost/table-image/apply_store_bench.py; its anchor is stale on this main, attach the hook to main()'s first try block).
+RADV: Mesa main 2f052e90, navi21, amdgpu drm-shim, compile only, MESA_SHADER_CACHE_DISABLE=true, three runs each. 4 cores, time is noisy, memory is not.
+
+SPIR-V words        main     prototype   "drop" (no converted store case at all = lower bound, wrong results)
+1 store             48,701   12,274      4,029
+8 stores            57,307   20,880      12,635
+28 stores           81,903   45,476      37,235
+
+RADV create_ms      main                    prototype            drop
+1                   50.3 / 55.2 / 61.4      17.1 / 18.4 / 19.1   6.3 - 7.0
+8                   478 / 613 / 658         136 / 126 / 145      41 - 57
+28                  3463 / 3003 / 2851      536 / 619 / 599      227 - 292
+RADV peak MiB 28    226.5                   83.5                 42.3
+
+RADV shaderstats, 28 stores: main 287,020 B code, 52,913 instructions, 8,103 branches; prototype 90,716 B, 15,597, 1,110. No spills in either.
+spirv-val --target-env vulkan1.3: prototype 1 and 28 stores valid.
+
+Bytes: 27 formats x 5 swizzles x dmask f/5 x 32-/16-bit data = 540 rows through a table: main and prototype identical (md5 3bc0fb4f...) on lavapipe 25.2.8 and 26.0.8, 16 of the rows fault the same way in both.
+26 of the formats: table store == bound-image store, 520 of 520, both Mesas, validation on, no VUID.
+Control: 10_11_11 Float converted as 11_11_10 Float in the shared switch: test fails on format 43.
+Not a finding: RGBA8 UNORM (native) stores NaN as 0xff through a table and 0 through a bound image on lavapipe, on main too; PR 22604 states that image table stores are not quantized.
+
+Different data per store (8 vdata registers in rotation), same machine, three runs each:
+8 stores   main 57,307 words, 586/642/706 ms, 77.5 MiB   prototype 20,880, 132/141/110 ms, 35.6 MiB
+28 stores  main 81,903 words, 3372/2864/2704 ms, 226.5   prototype 45,476, 684/766/615 ms, 83.5
+AnyPS5's own recompile of the 28 stores: 201 ms -> 40 ms (one run). spirv-val ok.
+
+Suite on main 34f02ab + prototype: 488 image/store/table/storage/nested/spirv agc tests, GALLIUM_OVERRIDE_CPU_CAPS=avx, validation on:
+25.2.8 and 26.0.8: 464 pass, 23 skip, 1 fail (agc_driver_buffer_whole_window_store "the guest pages are not tracked", known on main, PR 32148 fixes it), 0 VUID.
+Skips include the four bindless image table tests; a table store never takes the bindless path (BindlessCandidate wants a sampled image).
+Checked-in test (trimmed): every format twice, 2D identity dmask f + 1D/2D-array rotated swizzle dmask 5; 52 stores per data width, ~4 s, passes on 25.2.8, 26.0.8, 26.2.6 and 27.0-devel, 0 VUID.
+A 2D store into a 3D T# is refused on main too (class interface), so 3D is not covered.
+
+Merge: clean against 17623, 32163, 24523, 30422; adds no conflict to 28866/21776; CONFLICTS with 19096 (angrysandhill, store DST_SEL rule; both edit StoreTexel).
+Not measured: a real title. The captures here (28515, Watch Dogs Legion) have no table image_store.
+
+Final commit 7675f2a8cce on main c75c7a79828, branch topic/shader-table-store-shared-texel, fork PR 12 (draft, fork only). Conventions pass.
+Controls on that base: main's emitter -> agc_shader_memory fails the new write-count check, byte test still passes; 10_11_11 Float converted as 11_11_10 Float -> byte test fails at format 43.
+SPIRV-Tools build (as CI): 67 table tests, 63 pass, 4 skip, 0 fail on 25.2.8 and 26.0.8, 0 VUID. First run of it showed 34 crashes: only two of the eight programs had been rebuilt, the other six were from 15 Dec. LESSON: build every program a ctest regex needs (targets_spvt.txt) before reading failures.

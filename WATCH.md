@@ -45,6 +45,7 @@ How to check (cheap first):
 | #28761 (Stan) | 2026-12-11 09:55 | closed via #29202; d16 test still needs fork PR 7 (Stan's note 7466548653) | PR slot |
 | #28515 (PPSA01859) | 2026-12-11 09:55 | open, 13 comments, last upd 3 Dec | #28866 merge |
 | #7345 (RE4) | 2026-12-11 09:55 | open, last upd 4 Dec; reporter silent | reporter's shader |
+| #12089 (table image_store compile time, Mafia family) | 2026-12-23 16:30 | open; slow numbers are from 27 Oct, before 28469; oneandonlydean asked BunnyFl for a retest on 8 and 14 Dec, no answer; socket1001 (17 Dec, RADV) saw no stall | a retest on current main; our fix is on the fork, unposted |
 | #13538 (Tamalero) | 2026-12-11 09:55 | open, 38 comments, last 9 Dec (NIR >20 GB on real program) | none asked of Stan |
 | Discussion #21176 (Watch Dogs) | 2026-12-11 09:55 | last comment Stan 4 Dec; Pinos4uro silent since 16 Nov | Pinos4uro |
 | #28913 (brajankw tracking) | 2026-12-11 09:55 | open, upd 10 Dec | none |
@@ -67,6 +68,7 @@ How to check (cheap first):
 | Branch | Last checked | Head | vs main | Note |
 |---|---|---|---|---|
 | main | 2026-12-12 12:40 | febf840 | 0 behind, 0 ahead | synced |
+| topic/shader-table-store-shared-texel (fork PR 12) | 2026-12-23 17:15 | 7675f2a | clean vs c75c7a7; conflicts with 19096 | 488 related: 464 pass, 23 skip, 1 known main failure; 4 Mesas; SPIRV-Tools build 63 pass 4 skip |
 | topic/shader-lane-table-observed-loads (= #28866) | 2026-12-18 | 2bca4de | clean | 8dcce07 + one-mode (49/49 x2 Mesas, wf 8/8, control fails, full 2782/2783) |
 | topic/shader-lane-table-nested-join (PR 9, WDL) | 2026-12-17 15:40 | 80bd650 | clean | on #28866 8dcce07; 50/50, wf 8/8, WDL 2,018,338, 28515 1,071,962 |
 | fix/agc-depth-convert-sticky-bit (PR 7) | 2026-12-11 09:55 | ebc4d36 | clean | after #28866 |

@@ -44,6 +44,7 @@ The Windows GTX 1050 session (session_0125gxvd74UvPFHQeoXg7xKv) has no environme
 | 6 | topic/shader-spirv-opt-inline | After #5 (opt-in mode) |
 | 7 | fix/agc-depth-convert-sticky-bit (ebc4d36d2a8) | roundedShift PR; page Waiting ticket 2; after the 28515 PR |
 | 9 | topic/shader-lane-table-nested-join (8c744e8bd35, on #28866 5116eeb; diff vs it = 2 files) | Watch Dogs e001c80100 (nested join), based on #28866's branch; follow-up PR after #28866, or folded in if maintainers prefer |
+| 12 | topic/shader-table-store-shared-texel (7675f2a8cce, on main c75c7a7) | table image_store converts its texel once per format, not per format and shape. 28 stores on RADV: 2.7-3.4 s / 226 MiB -> 0.6-0.8 s / 84 MiB (synthetic). Bytes identical to main. data/12089/. Waits for PR slot |
 | 11 | fix/agc-flat-lds-bounds-run-on-lavapipe (6168d84a30b, on main 46ee784) | drop the 4-line skip in FlatApertureLdsBounds.cpp (left after #28316 merged). Passes 3/3 on lavapipe 25.2.8/26.0.8/26.2.6/main with VVL, 0 VUID; with #28316's fix reverted it fails. Open as PR when the 1-open-PR limit allows (after #28866). |
 | 10 | topic/lane-table-span-bound (ef185a790d5, base base/pr21776-a18f8b8) | relativespace2K (6 Dec, 7462947881): agrees, not in #21776; he will open a follow-up with the reach bound + verifyLaneImageTable check after #21776 merges. Keep the branch; cherry-picks clean onto 9c88547 |
 | 8 | topic/shader-lane-table-observed-loads (5116eeb64e6, Dean merged main twice on 10 Dec) | = upstream PR #28866; don't push over a maintainer's head |
@@ -66,4 +67,4 @@ Fork PR bodies 3-5 had bare upstream #N, and those did show on upstream pages (#
 - No upstream posting from here (needs push access). Upstream REST and attachments blocked; git fetch, search API and web-fetch work.
 
 ## Ready for Stan's PR slot (21 Dec)
-One open PR allowed until one merges (#28866 is open). Queue, each verified on main and pushed to the fork: 1) PR 5 BDA one write lookup -> topic/shader-bda-store-one-lookup-on-main 1541f0d (#22944 merged 20 Dec); 2) PR 7 roundedShift d16 fix (page ticket p28761); 3) flat-lds skip removal; 4) PR 9 Watch Dogs nested join (after #28866 merges).
+One open PR allowed until one merges (#28866 is open). Queue, each verified on main and pushed to the fork: 1) PR 5 BDA one write lookup -> topic/shader-bda-store-one-lookup-on-main 1541f0d (#22944 merged 20 Dec); 2) PR 7 roundedShift d16 fix (page ticket p28761); 3) flat-lds skip removal; 4) PR 9 Watch Dogs nested join (after #28866 merges). 5) table image_store shared texel (23 Dec) -> topic/shader-table-store-shared-texel 7675f2a8cce, fork PR 12; conflicts with 19096 if that merges first; not measured on a title.
