@@ -1,0 +1,35 @@
+[exited with code 0]
+without two-sites  rc=0 site_checks=12 merges=2 passed=1
+without two-sites-scc  rc=0 site_checks=10 merges=0 passed=1
+without two-sites FORCE_REFUSE=1 rc=0 site_checks=10 merges=10 passed=1
+with two-sites  rc=0 site_checks=3 merges=2 passed=1
+with two-sites-scc  rc=0 site_checks=1 merges=0 passed=1
+with two-sites FORCE_REFUSE=1 rc=0 site_checks=1 merges=1 passed=1
+control valid: 12 checks without the fix
+done
+
+[exited with code 0]
+head 2525977df65 perf(shader): check table call sites once per shader, not per dispat
+== table calls, PR head + main + fix
+  25.2.8: 100% tests passed, 0 tests failed out of 29 SKIPPED=0 VUID=0 layer=75
+  26.0.8: 100% tests passed, 0 tests failed out of 29 SKIPPED=0 VUID=0 layer=75
+  25.2.8 passed=29 notrun=0
+  26.0.8 passed=29 notrun=0
+True
+run 1 instructions=37 sites=2 site_check_ms=0.078
+run 1 instructions=1037 sites=2 site_check_ms=1.823
+run 1 instructions=4037 sites=2 site_check_ms=6.823
+run 1 instructions=12037 sites=2 site_check_ms=21.519
+run 2 instructions=37 sites=2 site_check_ms=0.083
+run 2 instructions=1037 sites=2 site_check_ms=2.294
+run 2 instructions=4037 sites=2 site_check_ms=9.035
+run 2 instructions=12037 sites=2 site_check_ms=23.160
+run 3 instructions=37 sites=2 site_check_ms=0.087
+run 3 instructions=1037 sites=2 site_check_ms=1.731
+run 3 instructions=4037 sites=2 site_check_ms=7.067
+run 3 instructions=12037 sites=2 site_check_ms=23.670
+with-fix two_sites: site checks=3 merges=2 Passed
+with-fix two_sites_scc: site checks=1 merges=0 Passed
+without-fix two_sites: site checks=3 merges=2 Passed
+without-fix two_sites_scc: site checks=1 merges=0 Passed
+done

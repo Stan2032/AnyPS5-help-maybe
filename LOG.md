@@ -3,6 +3,10 @@
 Newest first. One entry per decision or result. Keep each short.
 
 ## 2026-12-11
+- **23 Dec 20:40, re-checks finished:**
+  - **Ticket 71 (29281), re-measured on 9ee0a50 + main ce1c566 + b274971 (cherry-pick clean):** 29/29 on 25.2.8 and 26.0.8, 0 skipped, VVL 0; check 1.7-2.3 ms at 1,037 instr, 6.8-9.0 ms at 4,037, 21.5-23.7 ms at 12,037; over 10 dispatches 12 -> 3 checks (two-sites), 10 -> 1 (scc), forced refusal 10 -> 1 merges, all runs pass. Draft text updated. Still HELD: re-read the thread and head on 24 Dec or later, then "Do now". Evidence data/29281/recount-2026-12-23.txt, scripts data/scripts/{second,count10}.sh.
+  - **Invalid control caught:** the first recount gave equal counts with and without the fix because the driver test sends one dispatch; the 10x repeat patch was missing. count10.sh now refuses to report unless the "without" side shows the repeats.
+  - **PR 12 7675f2a + main 95eb0ad:** 76 table tests, 72 pass, 4 skip (bindless), 0 fail on both Mesas, VVL 0; both store-format tests pass, so main's new 1D T# rules do not affect it.
 - **23 Dec 20:25, "anything to reconsider?" review:**
   - **Fetch trap:** a quiet `git fetch` of several refs under `timeout 60` was cut off and printed nothing, so stale heads looked current (29281 c3aace9, main +0). Always print the fetch exit code, or compare with `git ls-remote`, before saying a head has not moved.
   - **PR 12 vs #19096 is more than a text conflict:** #19096 gives bound-image stores a new DST_SEL channel rule and leaves table stores on the old one (its SpirvImageEmitter returns 0 / `shared=false` when access.image.table != NoTable). PR 12's --store-formats tests compare table store with bound store under rotated swizzles, so they would fail once #19096 lands. Then compare against recorded main bytes, or use identity swizzle for the bound reference. #19096 is held by oneandonlydean (22 Dec: two atomics64 tests fail).
