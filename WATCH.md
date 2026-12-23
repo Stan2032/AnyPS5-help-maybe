@@ -13,8 +13,8 @@ How to check (cheap first):
 
 | Item | What we care about | Last checked | State at last check | Waiting on / next |
 |---|---|---|---|---|
-| #28866 (Stan) | 28515 fix + RE4 wave64 fix + one-mode LOD rule | 2026-12-23 10:15 | open, head ad100e9, clean vs main 4076ef2; tested with main incl. 31125 (wave64 path not executable on lavapipe) | ticket 57 note; CI approval; 21776 merge |
-| #21776 (relativespace2K) | base of #28866 | 2026-12-23 11:10 | open, head affefa7, approved, review queue. THEMANnt 7989828911 (two page summaries agree): our chain check covers the gap, a follow-up is fine, "I wasn't asking to block this PR". NO REPLY NEEDED. After merge: offer 3b0a175 as a small test-only follow-up if relativespace2K has not taken it | merge |
+| #28866 (Stan) | 28515 fix + RE4 wave64 fix + one-mode LOD rule | 2026-12-23 14:30 | open, head ad100e9, clean vs main 2ad54a5; latest comment is Stan's own (21 Dec), nothing asked; our proofs cost 0.65 ms (28515) / 19 ms (WDL) once per shader | ticket 57 note; CI approval; 21776 merge |
+| #21776 (relativespace2K) | base of #28866 | 2026-12-23 14:30 | open, head affefa7, approved, review queue. THEMANnt 7989828911 (verbatim, confirmed 23 Dec): our chain check covers the gap, a follow-up is fine, "I wasn't asking to block this PR". NO REPLY NEEDED. After merge: offer 3b0a175 as a small test-only follow-up if relativespace2K has not taken it | merge |
 | #22944 (Ketz7) | PR 5 goes after it | 2026-12-23 10:15 | MERGED 20 Dec - done | merge |
 | #30107 (oneandonlydean) | fixes #30095 | 2026-12-23 10:15 | MERGED 11 Dec - done | see main-health row: 40 more #28861 victims |
 | #19821 (c1b3r-p3d1a) | covers fork PR 3 (draw key) | 2026-12-11 09:55 | open, head 36ae33a, CONFLICT vs main | none for us |
