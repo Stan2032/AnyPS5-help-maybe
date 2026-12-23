@@ -1412,6 +1412,7 @@ std::shared_ptr<SplitTableCallParts> SplitTableCallPartsFor(const ShaderRecompil
         ShaderRecompiler::RdnaProgram program;
         std::optional<ShaderRecompiler::TableCall> call;
         std::vector<ShaderRecompiler::TableCall> calls;
+        bool mergeable = false;
     };
     static std::mutex sitesMutex;
     static std::map<std::array<std::uint64_t, 5>, std::shared_ptr<const Site>> sites;
@@ -1428,14 +1429,15 @@ std::shared_ptr<SplitTableCallParts> SplitTableCallPartsFor(const ShaderRecompil
             auto tableCalls = ShaderRecompiler::FindTableCalls(decoded->program, swappc);
             if (tableCalls.size() == 1u) decoded->call = tableCalls[0];
             decoded->calls = std::move(tableCalls);
+            std::string siteRefusal;
+            decoded->mergeable = decoded->calls.size() >= 2u && ShaderRecompiler::TableCallSitesMergeable(decoded->program, decoded->calls, siteRefusal);
         }
         std::lock_guard lock(sitesMutex);
         if (sites.size() >= 1024u) sites.clear();
         site = sites.emplace(siteKey, std::move(decoded)).first->second;
     }
-    const bool multiple = !site->call.has_value() && site->calls.size() >= 2u;
+    const bool multiple = site->mergeable;
     if (!site->call.has_value() && !multiple) return nullptr;
-    if (std::string siteRefusal; multiple && !ShaderRecompiler::TableCallSitesMergeable(site->program, site->calls, siteRefusal)) return nullptr;
     const auto& readCall = multiple ? site->calls.front() : *site->call;
 #ifdef __APPLE__
     if (readCall.constantPointer && DriverDetail::RetargetPs5DriverMemory(*readCall.constantPointer) != *readCall.constantPointer) return nullptr;
@@ -1461,7 +1463,7 @@ std::shared_ptr<SplitTableCallParts> SplitTableCallPartsFor(const ShaderRecompil
         std::lock_guard lock(mutex);
         if (const auto found = known.find(key); found != known.end()) return found->second;
         for (const auto& [built, builtParts] : known) {
-            if (built.size() < key.size() || !std::equal(key.begin(), key.begin() + 4, built.begin())) continue;
+            if (builtParts == nullptr || built.size() < key.size() || !std::equal(key.begin(), key.begin() + 4, built.begin())) continue;
             std::set<std::pair<std::uint64_t, std::uint64_t>> held;
             for (std::size_t index = 4; index + 1 < built.size(); index += 2) held.emplace(built[index], built[index + 1]);
             bool covered = true;
@@ -1476,7 +1478,12 @@ std::shared_ptr<SplitTableCallParts> SplitTableCallPartsFor(const ShaderRecompil
         for (const bool whole : {false, true}) {
             std::string mergeRefusal;
             auto merged = ShaderRecompiler::MergeTableCalls(site->program, site->calls, callees, whole, mergeRefusal);
-            if (!merged) return nullptr;
+            if (!merged) {
+                std::lock_guard lock(mutex);
+                if (known.size() >= 256u) known.clear();
+                known.emplace(std::move(key), nullptr);
+                return nullptr;
+            }
             auto decodedMerged = ShaderRecompiler::RdnaInstructionDecoder{}.Decode(merged->code);
             std::string continuationRefusal;
             if (!whole && !ShaderRecompiler::ContinueTableCall(decodedMerged, merged->call, callees, vectorCount, continuationRefusal)) continue;

@@ -2715,21 +2715,20 @@ std::optional<MergedTableCalls> MergeTableCalls(const RdnaProgram& program, std:
         return std::nullopt;
     };
     if (!TableCallSitesMergeable(program, calls, refusal)) return std::nullopt;
-    const bool calleeReadsScc = std::any_of(callees.begin(), callees.end(), [](const TableCallee& callee) {
+    std::vector<std::uint32_t> callIndices;
+    for (const auto& call : calls) callIndices.push_back(instructionIndexOfProgramCounter(program, call.programCounter));
+    const auto live = splitLiveIn(program, 64u, callIndices);
+    const auto passesScc = std::find_if(callIndices.begin(), callIndices.end(), [&](std::uint32_t index) { return index + 1u < live.size() && live[index + 1u][SplitScc]; });
+    const auto readsSccOnEntry = [](const TableCallee& callee) {
         RdnaProgram calleeProgram{callee.code, {}};
         for (std::uint32_t word = 0; word < callee.code.size();) {
             calleeProgram.instructions.push_back(DecodeRdnaInstruction(word * 4u, callee.code, word));
             word += std::max(calleeProgram.instructions.back().wordCount, 1u);
         }
         return !calleeProgram.instructions.empty() && splitLiveIn(calleeProgram, 64u)[0][SplitScc];
-    });
-    if (calleeReadsScc) {
-        std::vector<std::uint32_t> callIndices;
-        for (const auto& call : calls) callIndices.push_back(instructionIndexOfProgramCounter(program, call.programCounter));
-        const auto live = splitLiveIn(program, 64u, callIndices);
-        for (std::size_t site = 0; site < calls.size(); ++site) {
-            if (callIndices[site] + 1u < live.size() && live[callIndices[site] + 1u][SplitScc]) return refuse("a callee reads SCC on entry and SCC reaches a table call unwritten from the return of the call at program counter " + toHexString(calls[site].programCounter) + ", but the merged return compares overwrite it");
-        }
+    };
+    if (passesScc != callIndices.end() && std::any_of(callees.begin(), callees.end(), readsSccOnEntry)) {
+        return refuse("a callee reads SCC on entry and SCC reaches a table call unwritten from the return of the call at program counter " + toHexString(program.instructions[*passesScc].programCounter) + ", but the merged return compares overwrite it");
     }
     const auto end = instructionEndProgramCounter(program.instructions.back()) / 4u;
     std::vector<std::uint32_t> sites;
