@@ -6224,6 +6224,7 @@ bool LabelTrapsEnabled() {
     static const bool enabled = [] {
         if (std::getenv("APS5_NO_LABEL_READ_TRAP") != nullptr || !GuestWriteWatch::GuestWriteWatchSetReadTrapResolver_nid_postfix(&ResolveLabelTrap)) return false;
         GuestWriteWatch::GuestWriteWatchSetReadTrapBypass_nid_postfix(&LabelTrapBypassed);
+        GuestWriteWatch::GuestWriteWatchSetReadTrapLock_nid_postfix(+[] { GuestMemory::GpuMutex().lock(); }, +[] { GuestMemory::GpuMutex().unlock(); });
         return true;
     }();
     return enabled;
@@ -7071,6 +7072,9 @@ void StorageTexture::StoreReadbackBeforeLabel(const char* reason, VkDevice devic
         }
         std::erase_if(imported, [](const std::shared_ptr<StorageTexture>& texture) { return !ReadTrappableHostImportCovers(texture->context, texture->descriptor.baseAddress, static_cast<std::size_t>(texture->guestBytes), TrapPage()); });
         std::sort(imported.begin(), imported.end(), [](const std::shared_ptr<StorageTexture>& left, const std::shared_ptr<StorageTexture>& right) { return std::less<const StorageTexture*>{}(left.get(), right.get()); });
+#ifdef _WIN32
+        std::erase_if(imported, [](const std::shared_ptr<StorageTexture>& texture) { return !SettleOwnImports(texture->context, texture->descriptor.baseAddress, static_cast<std::size_t>(texture->guestBytes)); });
+#endif
     }
     const auto storesOverImport = [&](const StorageTexture* texture) {
         const auto found = std::lower_bound(imported.begin(), imported.end(), texture, [](const std::shared_ptr<StorageTexture>& stored, const StorageTexture* wanted) { return std::less<const StorageTexture*>{}(stored.get(), wanted); });
@@ -7196,7 +7200,7 @@ std::size_t StorageTexture::StoreDrawnLinear(const char* reason) {
 #if defined(__APPLE__)
         if (HostImportCovers(texture->context, texture->descriptor.baseAddress, static_cast<std::size_t>(texture->guestBytes))) return false;
 #else
-        if (ReadTrappableHostImportCovers(texture->context, texture->descriptor.baseAddress, static_cast<std::size_t>(texture->guestBytes), TrapPage())) return false;
+        if (ReadTrappableHostImportCovers(texture->context, texture->descriptor.baseAddress, static_cast<std::size_t>(texture->guestBytes), TrapPage()) && SettleOwnImports(texture->context, texture->descriptor.baseAddress, static_cast<std::size_t>(texture->guestBytes))) return false;
 #endif
         ranges.emplace_back(texture->descriptor.baseAddress, static_cast<std::size_t>(texture->guestBytes));
         return true;
