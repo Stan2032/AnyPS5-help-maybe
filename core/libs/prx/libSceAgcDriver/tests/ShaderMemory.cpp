@@ -7529,6 +7529,9 @@ void verifyImageTableRegistration() {
     const auto userData = TableUserData(guest);
     const std::vector<std::uint32_t> storeCode{0xf4080100u, 0xfa000000u, 0xf4080700u, 0xfa000030u, 0x7e200500u, 0x8f108510u, 0xf42c0502u, 0x20000000u, 0xf0200f08u, 0x00050200u, 0xbf810000u};
     const auto store = CompileTable(TableRequest(storeCode, userData));
+    std::size_t storeWrites = 0;
+    for (std::size_t cursor = 5; cursor < store.result->spirv.size(); cursor += store.result->spirv[cursor] >> 16u) storeWrites += (store.result->spirv[cursor] & 0xffffu) == spv::OpImageWrite;
+    require(storeWrites != 0u && storeWrites <= 6u, "image table registration: an image_store through a table T# writes the image in more places than one per image shape and storage class");
     const auto& storePlan = *store.capture->plan;
     require(storePlan.info.images.size() == 1u && storePlan.info.images[0].table == 0u && storePlan.info.images[0].tableOperation == TableOperation::Supported, "image table registration: a table T# feeding image_store was not a supported table operation");
     const auto& storeMap = TableMap(*store.result);
