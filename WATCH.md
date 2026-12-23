@@ -41,7 +41,7 @@ How to check (cheap first):
 | #32241 (LeandroLP23) | embedded vertex fetch keeps a plan after a write to V# words 1-3 | 2026-12-23 13:00 | open; author offers the PR themselves, leave it |
 | #32245 (kratagit) | Layer behind a mesh shader stale on AMD Windows driver | 2026-12-23 13:00 | open; needs an AMD card on Windows, not testable here |
 | #32146 (maxcurzi) | tests that need /dev/udmabuf imports: buffer_whole_window_store, recorder and others skip or leave out one check | 2026-12-23 15:35 | open, head f9fb009; explains 2 of our 3 new sweep failures, same messages |
-| #32148 (maxcurzi) | readfirstlane exchange across narrow subgroups in fault-reporting programs | 2026-12-23 15:35 | open, head 0bb5ebf; explains global_atomics; merges cleanly with 21776/28866/PR 9/PR 5; combined run with 28866 in progress |
+| #32148 (maxcurzi) | readfirstlane exchange across narrow subgroups in fault-reporting programs | 2026-12-23 16:10 | open, head 0bb5ebf; explains global_atomics; tested with #28866 + #32146 on main f32c7f8: no clash, nothing to say |
 | #28761 (Stan) | 2026-12-11 09:55 | closed via #29202; d16 test still needs fork PR 7 (Stan's note 7466548653) | PR slot |
 | #28515 (PPSA01859) | 2026-12-11 09:55 | open, 13 comments, last upd 3 Dec | #28866 merge |
 | #7345 (RE4) | 2026-12-11 09:55 | open, last upd 4 Dec; reporter silent | reporter's shader |
