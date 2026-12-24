@@ -1,0 +1,198 @@
+Skipping submodule '3rdparty/quickjs/test262'
+built fix 16:27
+fixed 25.2.8 avx: 2564: flat aperture LDS bound tests passed
+2564: flat aperture LDS bound tests passed
+2564: flat aperture LDS bound tests passed
+2786: layered array color draw tests passed
+2786: layered array color draw tests passed
+2786: layered array color draw tests passed
+3563: flat aperture tests passed
+3562: flat aperture tests passed
+3560: flat aperture tests passed
+3563: flat aperture tests passed
+3562: flat aperture tests passed
+3560: flat aperture tests passed
+3563: flat aperture tests passed
+3562: flat aperture tests passed
+3560: flat aperture tests passed
+The following tests passed:
+88% tests passed, 1 tests failed out of 8 skip=0 segv=0 VUID=0
+fixed 25.2.8 native: 2786: layered array color draw tests passed
+2786: layered array color draw tests passed
+2786: layered array color draw tests passed
+2564: flat aperture LDS bound tests passed
+2564: flat aperture LDS bound tests passed
+3562: flat aperture tests passed
+2564: flat aperture LDS bound tests passed
+3563: flat aperture tests passed
+3560: flat aperture tests passed
+3562: flat aperture tests passed
+3563: flat aperture tests passed
+3560: flat aperture tests passed
+3562: flat aperture tests passed
+3563: flat aperture tests passed
+3560: flat aperture tests passed
+The following tests passed:
+88% tests passed, 1 tests failed out of 8 skip=0 segv=0 VUID=0
+fixed 26.0.8 avx: 2786: layered array color draw tests passed
+2786: layered array color draw tests passed
+2786: layered array color draw tests passed
+2708: image resinfo dimension tests passed
+2564: flat aperture LDS bound tests passed
+2564: flat aperture LDS bound tests passed
+2564: flat aperture LDS bound tests passed
+3562: flat aperture tests passed
+3560: flat aperture tests passed
+2708: image resinfo dimension tests passed
+2708: image resinfo dimension tests passed
+3562: flat aperture tests passed
+3560: flat aperture tests passed
+3563: flat aperture tests passed
+3562: flat aperture tests passed
+3560: flat aperture tests passed
+3563: flat aperture tests passed
+3563: flat aperture tests passed
+The following tests passed:
+100% tests passed, 0 tests failed out of 8 skip=0 segv=0 VUID=0
+fixed 26.0.8 native: 2786: layered array color draw tests passed
+2564: flat aperture LDS bound tests passed
+2786: layered array color draw tests passed
+2786: layered array color draw tests passed
+2564: flat aperture LDS bound tests passed
+2564: flat aperture LDS bound tests passed
+2708: image resinfo dimension tests passed
+3560: flat aperture tests passed
+2708: image resinfo dimension tests passed
+3562: flat aperture tests passed
+3563: flat aperture tests passed
+2708: image resinfo dimension tests passed
+3560: flat aperture tests passed
+3562: flat aperture tests passed
+3563: flat aperture tests passed
+3560: flat aperture tests passed
+3562: flat aperture tests passed
+3563: flat aperture tests passed
+The following tests passed:
+100% tests passed, 0 tests failed out of 8 skip=0 segv=0 VUID=0
+fixed 26.2.6 avx: 2786: layered array color draw tests passed
+2564: flat aperture LDS bound tests passed
+2786: layered array color draw tests passed
+2786: layered array color draw tests passed
+2564: flat aperture LDS bound tests passed
+2564: flat aperture LDS bound tests passed
+3562: flat aperture tests passed
+2708: image resinfo dimension tests passed
+3563: flat aperture tests passed
+2708: image resinfo dimension tests passed
+3560: flat aperture tests passed
+3562: flat aperture tests passed
+2708: image resinfo dimension tests passed
+3563: flat aperture tests passed
+3560: flat aperture tests passed
+3562: flat aperture tests passed
+3563: flat aperture tests passed
+3560: flat aperture tests passed
+The following tests passed:
+100% tests passed, 0 tests failed out of 8 skip=0 segv=0 VUID=0
+fixed 26.2.6 native: 2564: flat aperture LDS bound tests passed
+2564: flat aperture LDS bound tests passed
+2786: layered array color draw tests passed
+2564: flat aperture LDS bound tests passed
+2786: layered array color draw tests passed
+2786: layered array color draw tests passed
+3562: flat aperture tests passed
+2708: image resinfo dimension tests passed
+3560: flat aperture tests passed
+2708: image resinfo dimension tests passed
+3563: flat aperture tests passed
+3562: flat aperture tests passed
+2708: image resinfo dimension tests passed
+3560: flat aperture tests passed
+3563: flat aperture tests passed
+3562: flat aperture tests passed
+3560: flat aperture tests passed
+3563: flat aperture tests passed
+The following tests passed:
+100% tests passed, 0 tests failed out of 8 skip=0 segv=0 VUID=0
+fixed main avx: 2564: flat aperture LDS bound tests passed
+2708: image resinfo dimension tests passed
+2564: flat aperture LDS bound tests passed
+2564: flat aperture LDS bound tests passed
+2786: layered array color draw tests passed
+2786: layered array color draw tests passed
+2786: layered array color draw tests passed
+3563: flat aperture tests passed
+2708: image resinfo dimension tests passed
+3560: flat aperture tests passed
+2708: image resinfo dimension tests passed
+3562: flat aperture tests passed
+3563: flat aperture tests passed
+3560: flat aperture tests passed
+3562: flat aperture tests passed
+3563: flat aperture tests passed
+3560: flat aperture tests passed
+3562: flat aperture tests passed
+The following tests passed:
+100% tests passed, 0 tests failed out of 8 skip=0 segv=0 VUID=0
+fixed main native: 2786: layered array color draw tests passed
+2564: flat aperture LDS bound tests passed
+2786: layered array color draw tests passed
+2564: flat aperture LDS bound tests passed
+2786: layered array color draw tests passed
+2564: flat aperture LDS bound tests passed
+3562: flat aperture tests passed
+3563: flat aperture tests passed
+2708: image resinfo dimension tests passed
+3563: flat aperture tests passed
+3562: flat aperture tests passed
+3560: flat aperture tests passed
+2708: image resinfo dimension tests passed
+3563: flat aperture tests passed
+2708: image resinfo dimension tests passed
+3562: flat aperture tests passed
+3560: flat aperture tests passed
+3560: flat aperture tests passed
+The following tests passed:
+100% tests passed, 0 tests failed out of 8 skip=0 segv=0 VUID=0
+load, with switch, agc_driver_storage_read_during_idle_store_tests lvp2608: 0 bad of 60
+load, with switch, agc_driver_storage_read_during_idle_store_tests lvp2626: 0 bad of 60
+load, with switch, agc_driver_copy_surface_bytes_tests lvp2608: 0 bad of 60
+load, with switch, agc_driver_copy_surface_bytes_tests lvp2626: 0 bad of 60
+built delay 16:32
+200 ms, with switch agc_driver_storage_read_during_idle_store_tests lvp2608: pass=5 skip=0 bad=0 
+200 ms, with switch agc_driver_storage_read_during_idle_store_tests lvp2626: pass=5 skip=0 bad=0 
+200 ms, with switch agc_driver_copy_surface_bytes_tests lvp2608: pass=5 skip=0 bad=0 
+200 ms, with switch agc_driver_copy_surface_bytes_tests lvp2626: pass=5 skip=0 bad=0 
+switch lines left: 0 0
+built delaynoswitch 16:33
+200 ms, without switch agc_driver_storage_read_during_idle_store_tests lvp2608: pass=0 skip=0 bad=5 | AGC graphics: idle store read: the GPU producer left no pending image
+200 ms, without switch agc_driver_storage_read_during_idle_store_tests lvp2626: pass=0 skip=0 bad=5 | AGC graphics: idle store read: the GPU producer left no pending image
+200 ms, without switch agc_driver_copy_surface_bytes_tests lvp2608: pass=0 skip=0 bad=5 | AGC graphics: surface byte copy: producer left no pending image
+200 ms, without switch agc_driver_copy_surface_bytes_tests lvp2626: pass=0 skip=0 bad=5 | AGC graphics: surface byte copy: producer left no pending image
+built nounroll 16:34
+nounroll 25.2.8 avx: 0% tests passed, 3 tests failed out of 3 skip=0 segv=3 VUID=0
+nounroll 25.2.8 native: 0% tests passed, 3 tests failed out of 3 skip=0 segv=3 VUID=0
+nounroll 26.0.8 avx: 0% tests passed, 3 tests failed out of 3 skip=0 segv=3 VUID=0
+nounroll 26.0.8 native: 0% tests passed, 3 tests failed out of 3 skip=0 segv=3 VUID=0
+nounroll 26.2.6 avx: 3560: flat aperture tests passed
+3562: flat aperture tests passed
+3563: flat aperture tests passed
+The following tests passed:
+100% tests passed, 0 tests failed out of 3 skip=0 segv=0 VUID=0
+nounroll 26.2.6 native: 3562: flat aperture tests passed
+3563: flat aperture tests passed
+3560: flat aperture tests passed
+The following tests passed:
+100% tests passed, 0 tests failed out of 3 skip=0 segv=0 VUID=0
+nounroll main avx: 3563: flat aperture tests passed
+3562: flat aperture tests passed
+3560: flat aperture tests passed
+The following tests passed:
+100% tests passed, 0 tests failed out of 3 skip=0 segv=0 VUID=0
+nounroll main native: 3562: flat aperture tests passed
+3563: flat aperture tests passed
+3560: flat aperture tests passed
+The following tests passed:
+100% tests passed, 0 tests failed out of 3 skip=0 segv=0 VUID=0
+1 findings, 1 errors; GitHub shows at most 10 error annotations, the job summary lists all
+finished
