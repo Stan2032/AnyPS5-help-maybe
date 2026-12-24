@@ -16,6 +16,7 @@
 #include <iostream>
 #include <iterator>
 #include <map>
+#include <memory>
 #include <mutex>
 #include <sstream>
 #include <stdexcept>
@@ -330,6 +331,32 @@ void FinishWhileProviderBlockedTest() {
     starter.join();
     Require(returned, "Finish blocked while the game metadata lock was held");
     Require(Contains(Read(collector.ReportPath()), "\"kind\": \"assert\""), "the report of the assertion was not written");
+}
+
+void StartDoesNotWaitForGameTest() {
+    Directory executable, user;
+    std::promise<void> loaded;
+    const auto calls = std::make_shared<std::atomic<int>>(0);
+    auto settings = SettingsFor(executable.path, user.path, IdA);
+    settings.game = [calls, ready = loaded.get_future().share()] {
+        RunReport::GameInfo game;
+        if (++*calls == 1) {
+            ready.wait();
+        } else {
+            game.titleId = "PPSA12345";
+        }
+        return game;
+    };
+    RunReport::Collector collector(std::move(settings));
+    const auto begin = std::chrono::steady_clock::now();
+    const bool started = collector.Start();
+    collector.NoteGame();
+    const auto elapsed = std::chrono::steady_clock::now() - begin;
+    loaded.set_value();
+    collector.Finish(RunReport::Exit::Abort, {RunReport::Kind::Assert, RunReport::Reason::Crash, std::nullopt}, std::nullopt);
+    Require(started, "the collector did not start");
+    Require(elapsed < std::chrono::milliseconds(900), "loading waited for a game provider that cannot answer yet");
+    Require(*calls == 2 && Contains(Read(collector.ReportPath()), "\"titleId\": \"PPSA12345\""), "a registration during a read did not read the game again");
 }
 
 void CleanFinishReadsGameOnceTest() {
@@ -1618,14 +1645,22 @@ void ChildMissingFunctionTest() {
     }
 }
 
-void ChildUncaughtMissingFunctionTest() {
+void UncaughtMissingFunctionTest(const std::string& mode) {
     Directory directory;
-    const int status = RunChild(CopySelf(directory), directory.path, "uncaught-missing-function");
-    Require((WIFSIGNALED(status) && WTERMSIG(status) == SIGABRT) || (WIFEXITED(status) && WEXITSTATUS(status) == 128 + SIGABRT), "the run that left an unimplemented function uncaught did not end through abort");
+    const int status = RunChild(CopySelf(directory), directory.path, mode);
+    Require((WIFSIGNALED(status) && WTERMSIG(status) == SIGABRT) || (WIFEXITED(status) && WEXITSTATUS(status) == 128 + SIGABRT), "the " + mode + " run did not end through abort");
     const auto text = Report(directory);
     for (const char* part : {"\"exit\": \"abort\"", "\"reason\": \"runtime-stop\"", "\"kind\": \"missing-function\"", "\"message\": \"Called sceNpUncaught, which is not implemented.\"", "\"name\": \"sceNpUncaught\"", "\"calls\": 1"}) {
-        Require(Contains(text, part), std::string("the report of the run that ended in std::terminate lacks ") + part + ": " + text);
+        Require(Contains(text, part), "the report of the " + mode + " run that ended in std::terminate lacks " + part + ": " + text);
     }
+}
+
+void ChildUncaughtMissingFunctionTest() {
+    UncaughtMissingFunctionTest("uncaught-missing-function");
+}
+
+void ChildRestoredTerminateHandlerTest() {
+    UncaughtMissingFunctionTest("restored-terminate-handler");
 }
 
 void ChildTerminateHandlerExitTest() {
@@ -1808,6 +1843,13 @@ int main(int argc, char** argv) {
                 pthread_join(thread, nullptr);
                 return 0;
             }
+            if (mode == "restored-terminate-handler") {
+                _ZSt13set_terminatePFvvE_nid_postfix(_ZSt13set_terminatePFvvE_nid_postfix([] { LibcExit_nid_no_patch(3); }));
+                pthread_t thread;
+                pthread_create(&thread, nullptr, [](void*) -> void* { NotImplemented_nid_no_patch("sceNpUncaught"); return nullptr; }, nullptr);
+                pthread_join(thread, nullptr);
+                return 0;
+            }
             if (mode == "terminate-handler-exits") {
                 _ZSt13set_terminatePFvvE_nid_postfix([] { LibcExit_nid_no_patch(3); });
                 pthread_t thread;
@@ -1836,6 +1878,7 @@ int main(int argc, char** argv) {
         Run("canary", CanaryTests);
         Run("flag-from-temporary", FlagFromTemporaryTest);
         Run("finish-while-provider-blocked", FinishWhileProviderBlockedTest);
+        Run("start-does-not-wait-for-game", StartDoesNotWaitForGameTest);
         Run("clean-finish-reads-game-once", CleanFinishReadsGameOnceTest);
         Run("parent-link", ParentLinkTest);
         Run("privacy-isolated", PrivacyIsolatedTest);
@@ -1898,6 +1941,7 @@ int main(int argc, char** argv) {
         Run("child-guest-root-not-fixed-at-load", GuestRootIsNotFixedAtLoadTest);
         Run("child-missing-function", ChildMissingFunctionTest);
         Run("child-uncaught-missing-function", ChildUncaughtMissingFunctionTest);
+        Run("child-restored-terminate-handler", ChildRestoredTerminateHandlerTest);
         Run("child-terminate-handler-exits", ChildTerminateHandlerExitTest);
 #endif
         std::printf("run report tests: %d passed, %d failed, %d not run\n", passed, failed, notRun);
