@@ -15,43 +15,50 @@ How to check (cheap first):
 |---|---|---|---|---|
 | #28866 (Stan) | 28515 fix + RE4 wave64 fix + one-mode LOD rule | 2026-12-24 15:20 | open, head 2f9ca42 (21776 165e284 + main b858c65, pushed ~14:00 after 29066 conflicted), clean vs main 2c78026; 74 pass 13 skip 0 fail x2 Mesas, waterfall 8/8, 28515 906,194 words; 14:12 "needs rebase" removed: labels now "fix error, unblocks title" | CI approval, 21776 merge |
 | #32219 (DannyOppenheimer, merged) | 2026-12-24 15:20 | merged 24 Dec 14:43 | its test agc_driver_image_resinfo_dimension fails on lavapipe 26.0.8 (one MIN_LOD row) and 25.2.8 (old Mesa bug), passes 26.2.6; unreported | held note data/resinfo/held_note.md | second look 25 Dec |
-| #21776 (relativespace2K) | base of #28866 | 2026-12-24 09:40 | open, head 165e284 (Dean merged main), clean vs main 07e1aab, "unblocks title"; no question to Stan | merge; then offer 3b0a175 as a follow-up only if wanted |
-| #22944 (Ketz7) | PR 5 goes after it | 2026-12-23 10:15 | MERGED 20 Dec - done | merge |
-| #30107 (oneandonlydean) | fixes #30095 | 2026-12-23 10:15 | MERGED 11 Dec - done | see main-health row: 40 more #28861 victims |
-| #19821 (c1b3r-p3d1a) | covers fork PR 3 (draw key) | 2026-12-24 09:40 | open, head moved to 80dd0ce | none for us |
-| #28469 (17bryen) | swizzle question answered | 2026-12-23 10:15 | MERGED 11 Dec - done | none |
-| #28476 (17bryen) | Stan's RADV figures | 2026-12-23 10:15 | MERGED 11 Dec - done | none |
-| #28780 (GiannisG1) | cache format collisions (Plyxen note) | 2026-12-23 10:15 | MERGED 13 Dec - done | none |
-| #29015 / #29025 (brajankw) | overlap with lane-table code | 2026-12-24 09:40 | open, heads 5ae2194 / e89663d (moved) | re-check captures if they merge |
-| #29281 (Remi-Bon, GT7 table-call merge) | Stan posted lavapipe test (7846558932) refuse fix (7847994746) SCC fix (7858875957) and site check (7864434753); commits f5225c9 + b93c174 + a814598 + 3ffc8b6 on fork branch test/two-site-table-call-dispatch | 2026-12-24 09:40 | MERGED 24 Dec 07:21. ee76fc3 checks mergeability once per cached site, so our held correction (71) is not needed; GT7 still not run | none |
-| #29017 (brajankw) | overlap | 2026-12-11 09:55 | MERGED 7 Dec | none |
-| #31845 / #31847 / #31863 (BDA written-page pool > 8192 ranges throws; regression from #22944) | PR 5 touches the same store path | 2026-12-23 09:35 | #31863 MERGED 23 Dec 08:21, #31845 closed, #31847 closed; re-verify PR 5 on main | if one merges, re-run PR 5 on main |
-| #30841 / #30992 (GT7 split parts miss cube-face-limit specialization) | #29281 area | 2026-12-23 09:35 | #30992 MERGED 22 Dec, #30841 closed | none from us |
-| #31125 cryst4lpepsi (wave64 v_readfirstlane sum on 32-lane hosts) | touches readfirstlane emission our wave64 waterfall uses | 2026-12-23 09:35 | MERGED 22 Dec; not yet in #28866 branch; combination check pending | re-check if it merges |
-| #31953 DannyOppenheimer (nested table key budget, fixes #31946) | touches ResourceMaterializer like #21776/#28866 | 2026-12-23 16:05 | MERGED 14:57 UTC; caused the conflict on #21776/#28866; Stan comment 7990221495, nothing asked. Second look done 23 Dec 20:25: counts match LOG; #21776 02054a6 uses exactly the CopyRecords(records, false) line we gave |
-| #19821 c1b3r-p3d1a (point sprite inputs; replaced our PR 3) | — | 2026-12-24 09:40 | open, head moved to 80dd0ce | could lavapipe-test, needs a GPU run |
-| #28316, #28861, #28875, #29202, #29676 | | 2026-12-11 09:55 | all MERGED (8, 9, 9, 6, 8 Dec) | none |
+| #21776 (relativespace2K) | base of #28866 | 2026-12-24 15:28 | open, head 165e284 (Dean merged main), clean vs main 07e1aab, "unblocks title"; no question to Stan | merge; then offer 3b0a175 as a follow-up only if wanted |
+| #19821 (c1b3r-p3d1a) | covers fork PR 3 (draw key) | 2026-12-24 15:28 | open, head moved to 80dd0ce | none for us |
+| #29015 / #29025 (brajankw) | overlap with lane-table code | 2026-12-24 15:28 | both open; last activity 24 Dec 12:56 / 09:51 | re-check captures if they merge |
+| #21669 | fork branch fix/agc-tests-idle-store-race waits for it | 2026-12-24 15:28 | open, last activity 24 Dec 09:47 | offer the StorageFileWrite half once it lands |
+| #19096 | conflicts with PR 12 | 2026-12-24 15:28 | open, "review queue" | if it lands first, PR 12 test needs changing |
+| #24523 | overlaps PR 12 (packed table images) | 2026-12-24 15:28 | open, "needs rebase" | none yet |
+| #32445 | fixes two agc_formatted_buffer_once tests that fail on main | 2026-12-24 15:28 | open | expected failures in our sweep until it lands |
+| #32474 (MarcZX10, reused image tables) / #32472 (sampled array views) | same area as our table branches | 2026-12-24 15:28 | open; text merges clean with all nine branches; not tested together | test together if one lands |
+
+### Finished (no longer checked)
+
+- #22944 merged 20 Dec: PR 5 no longer waits for it (topic/shader-bda-store-one-lookup-on-main)
+- #30107 merged 11 Dec
+- #28469 merged 11 Dec
+- #28476 merged 11 Dec
+- #28780 merged 13 Dec
+- #29281 merged 24 Dec with five commits by Stan
+- #29017 merged 7 Dec
+- #31863 merged 23 Dec; #31845 and #31847 closed
+- #30992 merged 22 Dec; #30841 closed
+- #31125 merged 22 Dec; in the combined tree since 24 Dec, waterfall 8 of 8
+- #31953 merged 23 Dec
+- #28316, #28861, #28875, #29202, #29676 merged 6-9 Dec
 
 ## Issues / discussions
 
 | Item | Last checked | State at last check | Waiting on / next |
 |---|---|---|---|
 | #30095 (Stan, flat_apertures since #28861) | 2026-12-11 11:48 | CLOSED by oneandonlydean (7618401555): fixed by #30107; "If the segfault still shows on a build with that commit, please reopen." | full-suite A/B on main with 30107 (main-health row) |
-| #29543 (Stan, bindless lavapipe segfault) | 2026-12-11 09:55 | open, 7 comments; cause Mesa MR 45970; #29676 skips on lavapipe | Mesa MR 45970 |
-| #32136 (Stan: f64 div_scale test fails on lavapipe 26.1+) | test from #30890; one-line skip fix in the issue | 2026-12-24 09:40 | CLOSED 23 Dec by #32147 (merged 22:59) | none |
-| #32241 (LeandroLP23) | embedded vertex fetch keeps a plan after a write to V# words 1-3 | 2026-12-23 13:00 | open; author offers the PR themselves, leave it |
-| #32245 (kratagit) | Layer behind a mesh shader stale on AMD Windows driver | 2026-12-23 13:00 | open; needs an AMD card on Windows, not testable here |
+| #29543 (Stan, bindless lavapipe segfault) | 2026-12-24 15:28 | open, 11 comments, last 14 Dec; Mesa MR 45970 still open | Mesa MR 45970 |
+| #32136 (Stan: f64 div_scale test fails on lavapipe 26.1+) | test from #30890; one-line skip fix in the issue | 2026-12-24 15:28 | CLOSED 23 Dec by #32147 (merged 22:59) | none |
+| #32241 (LeandroLP23) | embedded vertex fetch keeps a plan after a write to V# words 1-3 | 2026-12-24 15:28 | open; author has PR #32371 |
+| #32245 (kratagit) | Layer behind a mesh shader stale on AMD Windows driver | 2026-12-24 15:28 | open; Ketz7 has PRs #32390 and #32464 |
 | #32146 (maxcurzi) | tests that need /dev/udmabuf imports: buffer_whole_window_store, recorder and others skip or leave out one check | 2026-12-23 15:35 | open, head f9fb009; explains 2 of our 3 new sweep failures, same messages |
 | #32148 (maxcurzi) | readfirstlane exchange across narrow subgroups in fault-reporting programs | 2026-12-24 09:40 | MERGED into main 07e1aab | none |
-| #28761 (Stan) | 2026-12-11 09:55 | closed via #29202; d16 test still needs fork PR 7 (Stan's note 7466548653) | PR slot |
-| #28515 (PPSA01859) | 2026-12-11 09:55 | open, 13 comments, last upd 3 Dec | #28866 merge |
-| #7345 (RE4) | 2026-12-11 09:55 | open, last upd 4 Dec; reporter silent | reporter's shader |
-| #12089 (table image_store compile time, Mafia family) | 2026-12-23 16:30 | open; slow numbers are from 27 Oct, before 28469; oneandonlydean asked BunnyFl for a retest on 8 and 14 Dec, no answer; socket1001 (17 Dec, RADV) saw no stall | a retest on current main; our fix is on the fork, unposted |
-| #13538 (Tamalero) | 2026-12-11 09:55 | open, 38 comments, last 9 Dec (NIR >20 GB on real program) | none asked of Stan |
+| #28761 (Stan) | 2026-12-24 15:28 | closed via #29202; d16 test still needs fork PR 7 (Stan's note 7466548653) | PR slot |
+| #28515 (PPSA01859) | 2026-12-24 15:28 | open, 13 comments, last 3 Dec; waits for #28866 | #28866 merge |
+| #7345 (RE4) | 2026-12-24 15:28 | open, 21 comments, last 17 Dec (Stan asked for a test of #28866); no tester yet | reporter's shader |
+| #12089 (table image_store compile time, Mafia family) | 2026-12-24 15:28 | open, 6 comments, last 17 Dec | a retest on current main; our fix is on the fork, unposted |
+| #13538 (Tamalero) | 2026-12-24 15:28 | open, 38 comments, last 9 Dec | none asked of Stan |
 | Discussion #21176 (Watch Dogs) | 2026-12-11 09:55 | last comment Stan 4 Dec; Pinos4uro silent since 16 Nov | Pinos4uro |
-| #28913 (brajankw tracking) | 2026-12-11 09:55 | open, upd 10 Dec | none |
-| #28700 (backlog proposal) | 2026-12-11 09:55 | open, last upd 3 Dec | none |
-| Mesa MR 45970 (gallivm empty exec) | 2026-12-11 09:55 | opened (not merged), target main | merge -> #29543 skips can go |
+| #28913 (brajankw tracking) | 2026-12-24 15:28 | open, 4 comments, last 22 Dec | none |
+| #28700 (backlog proposal) | 2026-12-24 15:28 | open, 4 comments, last 20 Dec | none |
+| Mesa MR 45970 (gallivm empty exec) | 2026-12-24 15:28 | opened, 3 notes, last touched 9 Dec, no milestone | merge -> #29543 skips can go |
 
 ## Main health (local lavapipe checks)
 
@@ -68,18 +75,18 @@ How to check (cheap first):
 
 | Branch | Last checked | Head | vs main | Note |
 |---|---|---|---|---|
-| main | 2026-12-12 12:40 | febf840 | 0 behind, 0 ahead | synced |
-| topic/shader-table-store-shared-texel (fork PR 12) | 2026-12-24 15:20 | ac0ac5f | clean vs 2c78026; conflicts with 19096 | main b858c65 merged 24 Dec: 241 pass 14 skip 0 fail x2 Mesas (255 tests), 52 store formats match, 0 VUID, conventions pass. The six signed formats of 17623 are refused for table images on main, so not added to the test | after #28866 |
-| topic/shader-lane-table-observed-loads (= #28866) | 2026-12-24 14:12 | 2f9ca42 | clean | on 21776 165e284 + main b858c65; 74 pass 13 skip 0 fail x2 Mesas, wf 8/8, 28515 906,194 |
-| topic/shader-lane-table-nested-join (PR 9, WDL) | 2026-12-24 14:12 | 3cf24e2 | clean | on #28866 2f9ca42; 74 pass 13 skip 0 fail x2 Mesas, wf 8/8, 28515 906,194, WDL 1,725,175 |
-| fix/agc-depth-convert-sticky-bit (PR 7) | 2026-12-11 09:55 | ebc4d36 | clean | after #28866 |
-| fix/agc-flat-lds-bounds-run-on-lavapipe | 2026-12-11 09:55 | 6168d84 | clean | after #28866 |
-| topic/shader-bda-store-one-lookup (PR 5) | 2026-12-11 09:55 | 4075260 | clean | after #22944 |
-| topic/shader-bda-store-one-lookup-on-22944 | 2026-12-11 17:30 | 49d610e (merge of 22944 7c5aa48) | clean vs main ff75730 | 64/64 BDA-related tests on 25.2.8/26.0.8 avx VVL 0 VUID; red arm fails "2 write lookups", green after; conventions pass |
-| topic/shader-spirv-opt-inline (PR 6) | 2026-12-24 15:20 | b979aa1 | clean vs 2c78026 (ENVIRONMENT.md conflict resolved) | SPIRV-Tools build: 6 pass 0 fail; conventions pass | low priority |
-| topic/agc-draw-snapshot-epoch-zero (PR 4) | 2026-12-11 09:55 | 4ff50c7 | clean | |
-| topic/agc-draw-key-point-registers (PR 3) | 2026-12-11 09:55 | 679b787 | CONFLICT | dropped (dup of #19821) |
-| topic/lane-table-span-bound (PR 10) | 2026-12-11 09:55 | ef185a7 | CONFLICT | relativespace2K follow-up |
-| prep/21776-lane-tables-off-bindless | 2026-12-11 09:55 | 83340a4 | CONFLICT | superseded by 21776 0d71c78 |
-| ccr-a0f6b9a2-wgezat (= closed #28235) | 2026-12-11 09:55 | dc4894d | clean | reopen after #28866 |
+| main | 2026-12-24 15:28 | 2c78026 | 0 behind, 0 ahead | synced |
+| topic/shader-table-store-shared-texel (fork PR 12) | 2026-12-24 15:28 | ac0ac5f | clean vs 2c78026; conflicts with 19096 | main b858c65 merged 24 Dec: 241 pass 14 skip 0 fail x2 Mesas (255 tests), 52 store formats match, 0 VUID, conventions pass. The six signed formats of 17623 are refused for table images on main, so not added to the test | after #28866 |
+| topic/shader-lane-table-observed-loads (= #28866) | 2026-12-24 15:28 | 2f9ca42 | clean | on 21776 165e284 + main b858c65; 74 pass 13 skip 0 fail x2 Mesas, wf 8/8, 28515 906,194 |
+| topic/shader-lane-table-nested-join (PR 9, WDL) | 2026-12-24 15:28 | 3cf24e2 | clean | on #28866 2f9ca42; 74 pass 13 skip 0 fail x2 Mesas, wf 8/8, 28515 906,194, WDL 1,725,175 |
+| topic/shader-spirv-opt-inline (PR 6) | 2026-12-24 15:28 | b979aa1 | clean vs 2c78026 (ENVIRONMENT.md conflict resolved) | SPIRV-Tools build: 6 pass 0 fail; conventions pass | low priority |
+| topic/shader-bda-store-one-lookup-on-main (PR 5, the current one) | 2026-12-24 15:28 | 43cc11f | clean vs 2c78026; in the combined tree of 24 Dec (0 failures from it) | first after #28866 |
+| fix/agc-depth-convert-sticky-bit (PR 7) | 2026-12-24 15:28 | 79d7a9b | clean vs 2c78026; in the combined tree of 24 Dec (0 failures from it) | after #28866 |
+| fix/agc-flat-lds-bounds-run-on-lavapipe | 2026-12-24 15:28 | e64dd58 | clean vs 2c78026; in the combined tree of 24 Dec (0 failures from it) | after #28866 |
+| topic/agc-draw-snapshot-epoch-zero (PR 4) | 2026-12-24 15:28 | 7630814 | clean vs 2c78026; in the combined tree of 24 Dec (0 failures from it) | |
+| fix/agc-tests-idle-store-race | 2026-12-24 15:28 | 59040e7 | clean vs 2c78026; in the combined tree of 24 Dec (0 failures from it) | after #21669 |
+| prep/21776-nonuniform-chain | 2026-12-24 15:28 | 3b0a175 | CONFLICT | redo after #21776 merges, offer only if not taken |
+| bench/compute-shader-cost | 2026-12-24 15:28 | 1cca01a | clean | measurement tools |
+| ccr-a0f6b9a2-wgezat (= closed #28235) | 2026-12-24 15:28 | 47a3184 | clean | reopen after #28866 |
+| superseded, kept: topic/shader-bda-store-one-lookup, ...-on-22944, topic/shader-lane-table-wave64-halves, topic/lane-table-span-bound (PR 10), topic/agc-draw-key-point-registers (PR 3), topic/shader-flat-lds-wave-order, base/pr21776-a18f8b8, prep/21776-lane-tables-off-bindless, prep/21776-merge-main-ff62088, prep/28866-pr9-on-main-ff62088, prep/31669-*, test/table-call-merge-*, test/two-site-table-call-dispatch | 2026-12-24 15:28 | - | CONFLICT | no longer needed; deleting them needs Stan's OK |
 - Note: after the 11 Dec worker restart this session can't reach upstream's GitHub API or pages (403 'not enabled'); search/issues and git fetch still work; thread text via the web-fetch reader.
