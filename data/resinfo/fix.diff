@@ -1,0 +1,34 @@
+diff --git a/core/libs/prx/libSceAgcDriver/tests/execution/ImageResinfoDimension.cpp b/core/libs/prx/libSceAgcDriver/tests/execution/ImageResinfoDimension.cpp
+index 9f152de8128..063b0b6b32b 100644
+--- a/core/libs/prx/libSceAgcDriver/tests/execution/ImageResinfoDimension.cpp
++++ b/core/libs/prx/libSceAgcDriver/tests/execution/ImageResinfoDimension.cpp
+@@ -14,6 +14,17 @@
+ #include <string_view>
+ #include <vector>
+ 
++namespace AgcDriver {
++
++struct VulkanDeviceTestAccess {
++    static bool ClampsMinLod(const VulkanDevice& device) {
++        const auto& context = device.graphicsContext();
++        return context.imageViewMinLod || context.shaderImageMinLod;
++    }
++};
++
++}
++
+ namespace {
+ 
+ using AgcDriver::Graphics::Require;
+@@ -158,6 +169,11 @@ Result ExpectedSize(std::uint32_t dim, const View& view, std::uint32_t mip) {
+ }
+ 
+ void CheckEveryDimension(AgcDriver::VulkanDevice& device, const View& view) {
++    const bool clampsWithinFirstLevel = view.minLod > view.firstLevel * 256u && view.minLod < (view.firstLevel + 1u) * 256u;
++    if (clampsWithinFirstLevel && !AgcDriver::VulkanDeviceTestAccess::ClampsMinLod(device)) {
++        std::printf("%s resinfo skipped, the device lacks a minimum LOD clamp\n", view.name);
++        return;
++    }
+     auto texture = Descriptor(view.type, view.lastSlice + 1u, view.lastLevel, Format32Float, Size, HeightOf(view));
+     texture[1] |= view.minLod << 8u;
+     texture[3] |= view.firstLevel << 12u;

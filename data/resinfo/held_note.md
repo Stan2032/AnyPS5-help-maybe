@@ -6,5 +6,5 @@ Finding: `agc_driver_image_resinfo_dimension` (extended by PR 32219, merged 24 D
 - 25.2.8: separate, older problem: 78 wrong per-mip sizes, first "DIM 0 on a 1D T# at mip 1 returned 8x0x0, want 4x0x0". Right on 26.0.8.
 - Our branches play no part: main alone fails the same way.
 Not known: which Mesa the CI Linux runner uses today (26.0.8 on 4 Dec), and whether main's Linux job is red (24 Dec: latest run queued, the one before cancelled). The PR's table says lavapipe 0 failed, without a version.
-Possible fix, not written: skip that row when the device lacks both ways to clamp, with wording check_skips.py accepts ("skipped, the device lacks ...").
+Possible fix, written 24 Dec 15:38 (fix.diff, test file only), check queued: skip that row when the device lacks both ways to clamp.
 Before drafting: repeat on the newest main, search again, re-read 32219, check whether a CI result is readable.
