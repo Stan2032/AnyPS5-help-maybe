@@ -1,0 +1,9 @@
+words shader_217207ec00 prep:   prepared: 830951 SPIR-V words
+words shader_217207ec00 frozen:   frozen+SpecializeSpirv: 432050 SPIR-V words
+words shader_e001c80100 prep:   prepared: 1686531 SPIR-V words
+words shader_e001c80100 frozen:   frozen+SpecializeSpirv: 854316 SPIR-V words
+decode shader_217207ec00 prep:   prepared: 773669 SPIR-V words
+decode shader_217207ec00 frozen:   frozen+SpecializeSpirv: 434168 SPIR-V words
+decode shader_e001c80100 prep:   prepared: 1574263 SPIR-V words
+decode shader_e001c80100 frozen:   frozen+SpecializeSpirv: 858980 SPIR-V words
+done

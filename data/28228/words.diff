@@ -1,0 +1,79 @@
+diff --git a/core/shader/recompiler/SpirvBackend/include/SpirvBackend/SpirvEmitterHelpers.hpp b/core/shader/recompiler/SpirvBackend/include/SpirvBackend/SpirvEmitterHelpers.hpp
+index 36b1f93bce2..6da856bb13c 100644
+--- a/core/shader/recompiler/SpirvBackend/include/SpirvBackend/SpirvEmitterHelpers.hpp
++++ b/core/shader/recompiler/SpirvBackend/include/SpirvBackend/SpirvEmitterHelpers.hpp
+@@ -117,6 +117,7 @@ std::uint32_t EmitSubgroupLaneActiveBool(SpirvEmitterState& state, std::uint32_t
+ std::uint32_t EmitBinaryU32(SpirvEmitterState& state, std::uint32_t opcode, std::uint32_t lhs, std::uint32_t rhs);
+ std::uint32_t EmitShaderDataDwordLoad(SpirvEmitterState& state, std::uint32_t dwordIndex);
+ void EmitMemoryOffsets(SpirvEmitterState& state);
++void EmitSampledImageWords(SpirvEmitterState& state);
+ std::uint32_t LdsDwordCount(const SpirvEmitterState& state);
+ bool LdsInDeviceMemory(const SpirvEmitterState& state);
+ std::uint32_t LdsMemorySemantics(const SpirvEmitterState& state);
+diff --git a/core/shader/recompiler/SpirvBackend/include/SpirvBackend/SpirvEmitterState.hpp b/core/shader/recompiler/SpirvBackend/include/SpirvBackend/SpirvEmitterState.hpp
+index fdcf79d2ec0..05476569069 100644
+--- a/core/shader/recompiler/SpirvBackend/include/SpirvBackend/SpirvEmitterState.hpp
++++ b/core/shader/recompiler/SpirvBackend/include/SpirvBackend/SpirvEmitterState.hpp
+@@ -228,6 +228,7 @@ struct SpirvEmitterState {
+     std::uint32_t storageBufferCoherentVariable = 0;
+     std::uint32_t storageBufferU8Variable = 0;
+     std::vector<std::uint32_t> memoryByteOffsets;
++    std::vector<std::uint32_t> sampledImageWords;
+     std::map<std::array<std::uint32_t, 6>, std::uint32_t> formattedBufferFunctions;
+     std::map<std::array<std::uint32_t, 6>, std::uint32_t> formattedGpuBufferFunctions;
+     struct FaultCheckEntry {
+diff --git a/core/shader/recompiler/SpirvBackend/src/SpirvImageEmitter.cpp b/core/shader/recompiler/SpirvBackend/src/SpirvImageEmitter.cpp
+index 5e6a0f6f33c..c1d78f24263 100644
+--- a/core/shader/recompiler/SpirvBackend/src/SpirvImageEmitter.cpp
++++ b/core/shader/recompiler/SpirvBackend/src/SpirvImageEmitter.cpp
+@@ -59,8 +59,7 @@ std::uint32_t RuntimeImageSwizzle(SpirvEmitterState& state, std::uint32_t resour
+     const bool table = state.program.Info().images.at(resource).table != NoTable;
+     const auto& layout = state.program.Metadata().bindings;
+     if (!table && layout.sampledImageStateCount != 0u) {
+-        const auto packed = EmitShaderDataDwordLoad(state, layout.SampledImageStateDword() + resource);
+-        return EmitAndConstant(state, Binary(state, spv::OpShiftRightLogical, TypeU32(state), packed, ConstantU32(state, component * 3u)), 7u);
++        return EmitAndConstant(state, Binary(state, spv::OpShiftRightLogical, TypeU32(state), state.sampledImageWords.at(resource), ConstantU32(state, component * 3u)), 7u);
+     }
+     if (!table && !state.registrationModules) return state.module.SpecializationConstant(TypeU32(state), PipelineSpecialization::ImageBase + resource * PipelineSpecialization::ImageWords + 1u + component, component + 4u);
+     if (table && !state.tableAccess.active) FailEmit("image table swizzle requested outside a table access");
+@@ -480,8 +479,7 @@ std::uint32_t ResultVector(SpirvValueEmitContext& ctx, const ImageEmitAccess& ac
+     if (mem.dataBits == 32u && !dref && !gather && access.inst.Opcode() == IrOpcode::ImageSampleRaw && access.image.table == NoTable) {
+         const auto& layout = state.program.Metadata().bindings;
+         if (layout.sampledImageStateCount != 0u) {
+-            const auto packed = EmitShaderDataDwordLoad(state, layout.SampledImageStateDword() + mem.resource);
+-            constantComponents = Binary(state, spv::OpShiftRightLogical, TypeU32(state), packed, ConstantU32(state, RuntimeAbi::SampledImageComponentShift));
++            constantComponents = Binary(state, spv::OpShiftRightLogical, TypeU32(state), state.sampledImageWords.at(mem.resource), ConstantU32(state, RuntimeAbi::SampledImageComponentShift));
+         } else {
+             constantComponents = state.module.SpecializationConstant(TypeU32(state), PipelineSpecialization::ImageComponentBase + mem.resource, 0u);
+         }
+diff --git a/core/shader/recompiler/SpirvBackend/src/SpirvMemory/SpirvBufferAccess.cpp b/core/shader/recompiler/SpirvBackend/src/SpirvMemory/SpirvBufferAccess.cpp
+index 30f89d315e3..efcd4aef961 100644
+--- a/core/shader/recompiler/SpirvBackend/src/SpirvMemory/SpirvBufferAccess.cpp
++++ b/core/shader/recompiler/SpirvBackend/src/SpirvMemory/SpirvBufferAccess.cpp
+@@ -60,6 +60,14 @@ void EmitMemoryOffsets(SpirvEmitterState& state) {
+     }
+ }
+ 
++void EmitSampledImageWords(SpirvEmitterState& state) {
++    const IrBindingLayout& layout = state.program.Metadata().bindings;
++    state.sampledImageWords.assign(layout.sampledImageStateCount, 0u);
++    for (std::uint32_t resource = 0; resource < layout.sampledImageStateCount; ++resource) {
++        if (state.program.Info().images.at(resource).table == NoTable) state.sampledImageWords[resource] = EmitShaderDataDwordLoad(state, layout.SampledImageStateDword() + resource);
++    }
++}
++
+ std::uint32_t LdsDwordCount(const SpirvEmitterState& state) {
+     const auto* workgroup = ShaderWorkgroupInput(state);
+     if (workgroup != nullptr) return workgroup->ldsSizeDwords;
+diff --git a/core/shader/recompiler/SpirvBackend/src/SpirvModuleEmitter.cpp b/core/shader/recompiler/SpirvBackend/src/SpirvModuleEmitter.cpp
+index 17c6b0b385a..0e92f29c62d 100644
+--- a/core/shader/recompiler/SpirvBackend/src/SpirvModuleEmitter.cpp
++++ b/core/shader/recompiler/SpirvBackend/src/SpirvModuleEmitter.cpp
+@@ -2246,6 +2246,7 @@ void EmitProgram(SpirvEmitterState& state) {
+         state.module.AddFunction(spv::OpBeginInvocationInterlockEXT);
+     }
+     EmitMemoryOffsets(state);
++    EmitSampledImageWords(state);
+     if (state.program.Resources().stage == IrShaderStage::Pixel && state.inputInfo.pixel != nullptr && state.inputInfo.pixel->QuadMasked()) {
+         const auto& pixel = *state.inputInfo.pixel;
+         const auto quad = EmitQuadPixel(state);
