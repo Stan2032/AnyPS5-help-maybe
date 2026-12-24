@@ -1,0 +1,15 @@
+lvp2608_icd 11:07: passed=2803 skipped=193 99% tests passed, 7 tests failed out of 3003
+  agc_driver_image_table (Timeout) | alone x3: PPP | NEW
+  agc_driver_present_upscale (Failed) | alone x3: FFF | known
+  agc_driver_image_table_packed_stores (Timeout) | alone x3: PPP | NEW
+  agc_driver_recorder (Timeout) | alone x3: PPP | known
+  agc_driver_cpu_label_wake (Failed) | alone x3: PPP | NEW
+  agc_formatted_buffer_once (Failed) | alone x3: FFF | NEW
+  agc_formatted_buffer_once_runtime_formatted_buffer_format (Failed) | alone x3: FFF | NEW
+  newly skipped: agc_driver_buffer_whole_window_store agc_driver_depth_plane_alias_control agc_driver_depth_plane_alias_control_prebind agc_driver_depth_plane_alias_control_split agc_driver_depth_plane_alias_cpu agc_driver_depth_plane_alias_cpu_prebind agc_driver_depth_plane_alias_cpu_split agc_driver_depth_plane_alias_dma agc_driver_depth_plane_alias_dma_prebind agc_driver_depth_plane_alias_dma_split agc_driver_mesh_image_table agc_driver_mesh_image_table_bindless agc_driver_waterfall_images 
+lvp2626_icd 11:22: passed=2804 skipped=196 99% tests passed, 3 tests failed out of 3003
+  agc_driver_pipelined_flush_read_order_plan_verify (Failed) | alone x3: PPP | NEW
+  agc_formatted_buffer_once (Failed) | alone x3: FFF | NEW
+  agc_formatted_buffer_once_runtime_formatted_buffer_format (Failed) | alone x3: FFF | NEW
+  newly skipped: agc_driver_buffer_whole_window_store agc_driver_depth_plane_alias_control agc_driver_depth_plane_alias_control_prebind agc_driver_depth_plane_alias_control_split agc_driver_depth_plane_alias_cpu agc_driver_depth_plane_alias_cpu_prebind agc_driver_depth_plane_alias_cpu_split agc_driver_depth_plane_alias_dma agc_driver_depth_plane_alias_dma_prebind agc_driver_depth_plane_alias_dma_split agc_driver_f64_div_scale_third_value agc_driver_mesh_image_table agc_driver_mesh_image_table_bindless agc_driver_waterfall_images 
+done
