@@ -13,16 +13,17 @@ How to check (cheap first):
 
 | Item | What we care about | Last checked | State at last check | Waiting on / next |
 |---|---|---|---|---|
-| #28866 (Stan) | 28515 fix + RE4 wave64 fix + one-mode LOD rule | 2026-12-24 15:20 | open, head 2f9ca42 (21776 165e284 + main b858c65, pushed ~14:00 after 29066 conflicted), clean vs main 2c78026; 74 pass 13 skip 0 fail x2 Mesas, waterfall 8/8, 28515 906,194 words; 14:12 "needs rebase" removed: labels now "fix error, unblocks title" | CI approval, 21776 merge |
+| #28866 (Stan) | 28515 fix + RE4 wave64 fix + one-mode LOD rule | 2026-12-24 17:55 | main a188dff: still clean, head 2f9ca42 unchanged; open, head 2f9ca42 (21776 165e284 + main b858c65, pushed ~14:00 after 29066 conflicted), clean vs main 2c78026; 74 pass 13 skip 0 fail x2 Mesas, waterfall 8/8, 28515 906,194 words; 14:12 "needs rebase" removed: labels now "fix error, unblocks title" | CI approval, 21776 merge |
 | #32219 (DannyOppenheimer, merged) | 2026-12-24 15:20 | merged 24 Dec 14:43 | its test agc_driver_image_resinfo_dimension fails on lavapipe 26.0.8 (one MIN_LOD row) and 25.2.8 (old Mesa bug), passes 26.2.6; unreported | held note data/resinfo/held_note.md | second look 25 Dec |
 | #21776 (relativespace2K) | base of #28866 | 2026-12-24 15:28 | open, head 165e284 (Dean merged main), clean vs main 07e1aab, "unblocks title"; no question to Stan | merge; then offer 3b0a175 as a follow-up only if wanted |
 | #19821 (c1b3r-p3d1a) | covers fork PR 3 (draw key) | 2026-12-24 15:28 | open, head moved to 80dd0ce | none for us |
 | #29015 / #29025 (brajankw) | overlap with lane-table code | 2026-12-24 15:28 | both open; last activity 24 Dec 12:56 / 09:51 | re-check captures if they merge |
-| #21669 | fork branch fix/agc-tests-idle-store-race waits for it | 2026-12-24 15:28 | open, last activity 24 Dec 09:47 | offer the StorageFileWrite half once it lands |
-| #19096 | conflicts with PR 12 | 2026-12-24 15:28 | open, "review queue" | if it lands first, PR 12 test needs changing |
+| #21669 | fork branch fix/agc-tests-idle-store-race waits for it | 2026-12-24 17:55 | open, last activity 24 Dec 09:47 | offer the StorageFileWrite half once it lands |
+| #19096 | conflicts with PR 12 | 2026-12-24 17:55 | open, "review queue" | if it lands first, PR 12 test needs changing |
 | #24523 | overlaps PR 12 (packed table images) | 2026-12-24 15:28 | open, "needs rebase" | none yet |
-| #32445 | fixes two agc_formatted_buffer_once tests that fail on main | 2026-12-24 15:28 | open | expected failures in our sweep until it lands |
+| #32445 | fixes two agc_formatted_buffer_once tests that fail on main | 2026-12-24 17:55 | open | expected failures in our sweep until it lands |
 | #32474 (MarcZX10, reused image tables) / #32472 (sampled array views) | same area as our table branches | 2026-12-24 15:28 | open; text merges clean with all nine branches; not tested together | test together if one lands |
+| #27779 / #27947 / #29025 / #28132 (adjusted S# tables, issue #32091) | same tracker file as #28866; a retail title aborts on it | 2026-12-24 17:55 | 27779 dd0f964, 27947 b04d2ba (both 'review queue', unblocks title), 29025 e89663d: clean with main and with #28866; 28132 conflicts with main. 29025 has its own copy of the rule, so it conflicts with 27779+27947 | nothing to add: tested by others on Windows, RADV, NVIDIA; re-run our branches if one merges |
 
 ### Finished (no longer checked)
 
