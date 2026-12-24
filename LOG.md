@@ -3,6 +3,7 @@
 Newest first. One entry per decision or result. Keep each short.
 
 ## 2026-12-11
+- **24 Dec 19:28 UTC, the graphics tests no sweep of ours had run:** on main 2f100d1 + 10 branches (04fc007) 59 of 59 pass, 0 skip, on 26.0.8 and 25.2.8. That is 44 of the 51 without the agc_ prefix plus 15 shader tests from other folders; the other 7 passed or skipped in PR 5's suite. Script: data/scripts/nonagc.sh, list nonagc_tests.txt.
 - **24 Dec 19:14 UTC, PR 5 (e3b9c8d) pushed after its wider suite:** 275 tests, 259 pass, 15 skip, 1 fail on both Mesas; the fail is guest_net_buffer_validation, no IPv6 in this container (strace: socket(AF_INET6) EAFNOSUPPORT), unrelated.
 - **24 Dec 19:25 UTC, issue 32091's fixes together with our 10 branches:** no interaction with 27779+27947 or 29025 (numbers in WATCH); without the PRs the new tests fail with the issue's message, so the runs do exercise the case. Nothing to post, others tested them.
 - **24 Dec 19:26 UTC, sweep coverage:** 3,106 tests are registered in the shader and agc folders, 51 without the agc_ prefix; 34 of those were in no sweep of ours. Run on main 2f100d1 + 10 branches started (scratch c4/).
