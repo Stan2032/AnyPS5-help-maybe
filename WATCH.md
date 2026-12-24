@@ -13,7 +13,8 @@ How to check (cheap first):
 
 | Item | What we care about | Last checked | State at last check | Waiting on / next |
 |---|---|---|---|---|
-| #28866 (Stan) | 28515 fix + RE4 wave64 fix + one-mode LOD rule | 2026-12-24 14:47 | open, head 2f9ca42 (21776 165e284 + main b858c65, pushed ~14:00 after 29066 conflicted), clean vs main 675b1dd; 74 pass 13 skip 0 fail x2 Mesas, waterfall 8/8, 28515 906,194 words; 14:12 "needs rebase" removed: labels now "fix error, unblocks title" | CI approval, 21776 merge |
+| #28866 (Stan) | 28515 fix + RE4 wave64 fix + one-mode LOD rule | 2026-12-24 15:20 | open, head 2f9ca42 (21776 165e284 + main b858c65, pushed ~14:00 after 29066 conflicted), clean vs main 2c78026; 74 pass 13 skip 0 fail x2 Mesas, waterfall 8/8, 28515 906,194 words; 14:12 "needs rebase" removed: labels now "fix error, unblocks title" | CI approval, 21776 merge |
+| #32219 (DannyOppenheimer, merged) | 2026-12-24 15:20 | merged 24 Dec 14:43 | its test agc_driver_image_resinfo_dimension fails on lavapipe 26.0.8 (one MIN_LOD row) and 25.2.8 (old Mesa bug), passes 26.2.6; unreported | held note data/resinfo/held_note.md | second look 25 Dec |
 | #21776 (relativespace2K) | base of #28866 | 2026-12-24 09:40 | open, head 165e284 (Dean merged main), clean vs main 07e1aab, "unblocks title"; no question to Stan | merge; then offer 3b0a175 as a follow-up only if wanted |
 | #22944 (Ketz7) | PR 5 goes after it | 2026-12-23 10:15 | MERGED 20 Dec - done | merge |
 | #30107 (oneandonlydean) | fixes #30095 | 2026-12-23 10:15 | MERGED 11 Dec - done | see main-health row: 40 more #28861 victims |
@@ -68,14 +69,14 @@ How to check (cheap first):
 | Branch | Last checked | Head | vs main | Note |
 |---|---|---|---|---|
 | main | 2026-12-12 12:40 | febf840 | 0 behind, 0 ahead | synced |
-| topic/shader-table-store-shared-texel (fork PR 12) | 2026-12-24 14:47 | ac0ac5f | clean vs d89ffa6; conflicts with 19096 | main b858c65 merged 24 Dec: 241 pass 14 skip 0 fail x2 Mesas (255 tests), 52 store formats match, 0 VUID, conventions pass. The six signed formats of 17623 are refused for table images on main, so not added to the test | after #28866 |
+| topic/shader-table-store-shared-texel (fork PR 12) | 2026-12-24 15:20 | ac0ac5f | clean vs 2c78026; conflicts with 19096 | main b858c65 merged 24 Dec: 241 pass 14 skip 0 fail x2 Mesas (255 tests), 52 store formats match, 0 VUID, conventions pass. The six signed formats of 17623 are refused for table images on main, so not added to the test | after #28866 |
 | topic/shader-lane-table-observed-loads (= #28866) | 2026-12-24 14:12 | 2f9ca42 | clean | on 21776 165e284 + main b858c65; 74 pass 13 skip 0 fail x2 Mesas, wf 8/8, 28515 906,194 |
 | topic/shader-lane-table-nested-join (PR 9, WDL) | 2026-12-24 14:12 | 3cf24e2 | clean | on #28866 2f9ca42; 74 pass 13 skip 0 fail x2 Mesas, wf 8/8, 28515 906,194, WDL 1,725,175 |
 | fix/agc-depth-convert-sticky-bit (PR 7) | 2026-12-11 09:55 | ebc4d36 | clean | after #28866 |
 | fix/agc-flat-lds-bounds-run-on-lavapipe | 2026-12-11 09:55 | 6168d84 | clean | after #28866 |
 | topic/shader-bda-store-one-lookup (PR 5) | 2026-12-11 09:55 | 4075260 | clean | after #22944 |
 | topic/shader-bda-store-one-lookup-on-22944 | 2026-12-11 17:30 | 49d610e (merge of 22944 7c5aa48) | clean vs main ff75730 | 64/64 BDA-related tests on 25.2.8/26.0.8 avx VVL 0 VUID; red arm fails "2 write lookups", green after; conventions pass |
-| topic/shader-spirv-opt-inline (PR 6) | 2026-12-24 14:47 | b979aa1 | clean vs d89ffa6 (ENVIRONMENT.md conflict resolved) | SPIRV-Tools build: 6 pass 0 fail; conventions pass | low priority |
+| topic/shader-spirv-opt-inline (PR 6) | 2026-12-24 15:20 | b979aa1 | clean vs 2c78026 (ENVIRONMENT.md conflict resolved) | SPIRV-Tools build: 6 pass 0 fail; conventions pass | low priority |
 | topic/agc-draw-snapshot-epoch-zero (PR 4) | 2026-12-11 09:55 | 4ff50c7 | clean | |
 | topic/agc-draw-key-point-registers (PR 3) | 2026-12-11 09:55 | 679b787 | CONFLICT | dropped (dup of #19821) |
 | topic/lane-table-span-bound (PR 10) | 2026-12-11 09:55 | ef185a7 | CONFLICT | relativespace2K follow-up |

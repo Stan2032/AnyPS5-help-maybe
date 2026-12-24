@@ -1,0 +1,31 @@
+diff --git a/core/libs/prx/libSceAgcDriver/tests/execution/ImageResinfoDimension.cpp b/core/libs/prx/libSceAgcDriver/tests/execution/ImageResinfoDimension.cpp
+index 9f152de8128..7b126ffd72c 100644
+--- a/core/libs/prx/libSceAgcDriver/tests/execution/ImageResinfoDimension.cpp
++++ b/core/libs/prx/libSceAgcDriver/tests/execution/ImageResinfoDimension.cpp
+@@ -7,6 +7,7 @@
+ #include <array>
+ #include <cstdint>
+ #include <cstdio>
++#include <cstdlib>
+ #include <iostream>
+ #include <span>
+ #include <stdexcept>
+@@ -158,6 +159,10 @@ Result ExpectedSize(std::uint32_t dim, const View& view, std::uint32_t mip) {
+ }
+ 
+ void CheckEveryDimension(AgcDriver::VulkanDevice& device, const View& view) {
++    if (view.minLod > view.firstLevel * 256u && std::getenv("PROBE_SKIP_MIN_LOD") != nullptr && (std::string(std::getenv("PROBE_SKIP_MIN_LOD")) == "all" || view.minLod < (view.firstLevel + 1u) * 256u)) {
++        std::printf("PROBE leaves out %s\n", view.name);
++        return;
++    }
+     auto texture = Descriptor(view.type, view.lastSlice + 1u, view.lastLevel, Format32Float, Size, HeightOf(view));
+     texture[1] |= view.minLod << 8u;
+     texture[3] |= view.firstLevel << 12u;
+@@ -173,6 +178,7 @@ void CheckEveryDimension(AgcDriver::VulkanDevice& device, const View& view) {
+         for (std::uint32_t mip = 0u; mip < Threads; ++mip) {
+             const Result actual{Output[mip * 4u], Output[mip * 4u + 1u], Output[mip * 4u + 2u], Output[mip * 4u + 3u]};
+             const auto expected = ExpectedSize(dim, view, mip);
++            if (std::getenv("PROBE_LIST") != nullptr) { if (actual != expected) std::printf("PROBE wrong: %s mip %u got %s want %s\n", what.c_str(), mip, Text(actual).c_str(), Text(expected).c_str()); continue; }
+             Require(actual == expected, what + " at mip " + std::to_string(mip) + " returned " + Text(actual) + ", RDNA 1 and RDNA 2 return " + Text(expected) + Words(texture));
+         }
+     }

@@ -1,0 +1,117 @@
+[src/HostCpu.cpp:220 operator()] host CPU Intel(R) Xeon(R) Processor @ 2.10GHz: has SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, POPCNT, LZCNT, BMI1, BMI2, MOVBE, CMPXCHG16B, LAHF/SAHF, AVX, AVX2, FMA, F16C, AES, PCLMULQDQ, RDRAND, RDSEED, ADX, SHA, CLFLUSHOPT, CLWB, RDPID, XSAVEOPT, XSAVEC, PREFETCHW, OS AVX state (XCR0); lacks SSE4A, CLZERO
+[src/VulkanDevice.cpp:1704 VulkanDevice] VulkanDevice constructor window=(nil)
+[src/VulkanDevice.cpp:1709 VulkanDevice] Vulkan loader loaded library=0x5625f4dc0140
+[src/VulkanDevice.cpp:325 HoldVulkanDriversResident] Vulkan drivers held resident instance=0x5625f4dc10f0
+[src/VulkanDevice.cpp:1754 VulkanDevice] Vulkan instance created instance=0x5625f4e383d0
+[src/VulkanDevice.cpp:1765 VulkanDevice] Physical device count=1
+[src/VulkanDevice.cpp:1805 VulkanDevice] Physical device candidate=0x5625f4e7bf10 name=llvmpipe (LLVM 20.1.2, 256 bits) api=0x40413e type=4
+[src/VulkanDevice.cpp:1869 VulkanDevice] Physical device selected physical=0x5625f4e7bf10 queueFamily=0
+[src/VulkanDevice.cpp:1891 VulkanDevice] Selected GPU name=llvmpipe (LLVM 20.1.2, 256 bits) vendor=0x10005 device=0x0 driverVersion=104865800 subgroup=8
+[src/VulkanDevice.cpp:1893 VulkanDevice] Memory heap 0 size=16087.1 MiB flags=0x1
+[src/VulkanDevice.cpp:1894 VulkanDevice] Memory type 0 heap=0 flags=0xf
+[src/VulkanDevice.cpp:1917 VulkanDevice] Pixel interpolation driver=13 hostInterpolationFirst=0
+[src/VulkanDevice.cpp:1919 VulkanDevice] Wave LDS barriers driver=13 version=0x06402008 subgroupControlBarriers=1
+[src/VulkanDevice.cpp:2003 VulkanDevice] Shader clock driver=13 narrowSubgroupClock=0
+[src/VulkanDevice.cpp:2217 VulkanDevice] Memory policy: class=other draw inputs in place=1 below=0 read traps over host pointer imports=0 written staging max=2048 KiB swept max=16384 KiB strided writes swept=0 staging pool in system memory=0 importable GDS=0
+[src/VulkanDevice.cpp:2473 VulkanDevice] Vulkan features tessellationAvailable=1 mesh=1 depthClip=1 depthRangeUnrestricted=1 pipelineLibrary=1
+[src/VulkanDevice.cpp:2789 VulkanDevice] single-wave wave64 compute spans full subgroups: 0, of any size: 0
+[src/VulkanDevice.cpp:3076 VulkanDevice] Vulkan device ready device=0x5625f4e83180 queue=0x5625f4e84830 family=0
+[write-watch] host imports resolve write protection: yes (0 of 4 scratch pages written after a GPU read, 4 after a GPU write, 0 after the import); imported ranges are compared
+[gpu] open /dev/udmabuf: No such file or directory; shared direct memory is copied instead of imported, and GPU stores through FLAT/GLOBAL addresses do not reach it
+[write-watch] dma-buf imports keep write protection: unknown (probe failed at open /dev/udmabuf, -1000072003); imported ranges are compared
+[detile] word groups: on (0 of 196608 probe bytes came out wrong through workgroup shared memory, 124 ms)
+[float-controls] f16 to f32 NaN results: emulated (no native conversion); f32 to f16 NaN results: emulated (no native conversion) (0 ms)
+[gpu] sampled texture cache budget 13874 MiB: device-local heap 0 has a VK_EXT_memory_budget budget of 16087 MiB and uses 951 MiB, 0 MiB of it sampled textures (0 MiB in the cache) and 0 MiB cached storage images; active storage image cache budget 8043 MiB; storage_limit_age_ms=0
+2-fragment 2D MSAA resinfo skipped, the device lacks 2-sample color attachments
+2-fragment 2D MSAA under DIM 2D resinfo skipped, the device lacks 2-sample color attachments
+8-fragment 2D MSAA resinfo skipped, the device lacks 8-sample color attachments
+8-fragment 2D MSAA under DIM 2D resinfo skipped, the device lacks 8-sample color attachments
+PROBE wrong: image_get_resinfo: DIM 0 on a 1D T# mip 1 got 8x0x0 levels 4 want 4x0x0 levels 4
+PROBE wrong: image_get_resinfo: DIM 0 on a 1D T# mip 2 got 8x0x0 levels 4 want 2x0x0 levels 4
+PROBE wrong: image_get_resinfo: DIM 0 on a 1D T# mip 3 got 8x0x0 levels 4 want 1x0x0 levels 4
+PROBE wrong: image_get_resinfo: DIM 4 on a 1D T# mip 1 got 8x1x0 levels 4 want 4x1x0 levels 4
+PROBE wrong: image_get_resinfo: DIM 4 on a 1D T# mip 2 got 8x1x0 levels 4 want 2x1x0 levels 4
+PROBE wrong: image_get_resinfo: DIM 4 on a 1D T# mip 3 got 8x1x0 levels 4 want 1x1x0 levels 4
+PROBE wrong: image_get_resinfo: DIM 0 on a 1D T# mip 1 got 4x0x0 levels 2 want 2x0x0 levels 2
+PROBE wrong: image_get_resinfo: DIM 4 on a 1D T# mip 1 got 4x1x0 levels 2 want 2x1x0 levels 2
+PROBE wrong: image_get_resinfo: DIM 0 on a 2D T# mip 1 got 8x4x0 levels 4 want 4x2x0 levels 4
+PROBE wrong: image_get_resinfo: DIM 0 on a 2D T# mip 2 got 8x4x0 levels 4 want 2x1x0 levels 4
+PROBE wrong: image_get_resinfo: DIM 0 on a 2D T# mip 3 got 8x4x0 levels 4 want 1x1x0 levels 4
+PROBE wrong: image_get_resinfo: DIM 1 on a 2D T# mip 1 got 8x4x0 levels 4 want 4x2x0 levels 4
+PROBE wrong: image_get_resinfo: DIM 1 on a 2D T# mip 2 got 8x4x0 levels 4 want 2x1x0 levels 4
+PROBE wrong: image_get_resinfo: DIM 1 on a 2D T# mip 3 got 8x4x0 levels 4 want 1x1x0 levels 4
+PROBE wrong: image_get_resinfo: DIM 2 on a 2D T# mip 1 got 8x4x1 levels 4 want 4x2x1 levels 4
+PROBE wrong: image_get_resinfo: DIM 2 on a 2D T# mip 2 got 8x4x1 levels 4 want 2x1x1 levels 4
+PROBE wrong: image_get_resinfo: DIM 2 on a 2D T# mip 3 got 8x4x1 levels 4 want 1x1x1 levels 4
+PROBE wrong: image_get_resinfo: DIM 3 on a 2D T# mip 1 got 8x4x1 levels 4 want 4x2x1 levels 4
+PROBE wrong: image_get_resinfo: DIM 3 on a 2D T# mip 2 got 8x4x1 levels 4 want 2x1x1 levels 4
+PROBE wrong: image_get_resinfo: DIM 3 on a 2D T# mip 3 got 8x4x1 levels 4 want 1x1x1 levels 4
+PROBE wrong: image_get_resinfo: DIM 5 on a 2D T# mip 1 got 8x4x1 levels 4 want 4x2x1 levels 4
+PROBE wrong: image_get_resinfo: DIM 5 on a 2D T# mip 2 got 8x4x1 levels 4 want 2x1x1 levels 4
+PROBE wrong: image_get_resinfo: DIM 5 on a 2D T# mip 3 got 8x4x1 levels 4 want 1x1x1 levels 4
+PROBE wrong: image_get_resinfo: DIM 0 on a 2D T# mip 1 got 4x2x0 levels 2 want 2x1x0 levels 2
+PROBE wrong: image_get_resinfo: DIM 1 on a 2D T# mip 1 got 4x2x0 levels 2 want 2x1x0 levels 2
+PROBE wrong: image_get_resinfo: DIM 2 on a 2D T# mip 1 got 4x2x1 levels 2 want 2x1x1 levels 2
+PROBE wrong: image_get_resinfo: DIM 3 on a 2D T# mip 1 got 4x2x1 levels 2 want 2x1x1 levels 2
+PROBE wrong: image_get_resinfo: DIM 5 on a 2D T# mip 1 got 4x2x1 levels 2 want 2x1x1 levels 2
+PROBE wrong: image_get_resinfo: DIM 0 on a 3D T# mip 1 got 8x4x5 levels 3 want 4x2x2 levels 3
+PROBE wrong: image_get_resinfo: DIM 0 on a 3D T# mip 2 got 8x4x5 levels 3 want 2x1x1 levels 3
+PROBE wrong: image_get_resinfo: DIM 2 on a 3D T# mip 1 got 8x4x5 levels 3 want 4x2x2 levels 3
+PROBE wrong: image_get_resinfo: DIM 2 on a 3D T# mip 2 got 8x4x5 levels 3 want 2x1x1 levels 3
+PROBE wrong: image_get_resinfo: DIM 0 on a 3D T# mip 1 got 4x2x2 levels 2 want 2x1x1 levels 2
+PROBE wrong: image_get_resinfo: DIM 2 on a 3D T# mip 1 got 4x2x2 levels 2 want 2x1x1 levels 2
+PROBE wrong: image_get_resinfo: DIM 0 on a cube T# mip 1 got 8x8x0 levels 3 want 4x4x0 levels 3
+PROBE wrong: image_get_resinfo: DIM 0 on a cube T# mip 2 got 8x8x0 levels 3 want 2x2x0 levels 3
+PROBE wrong: image_get_resinfo: DIM 1 on a cube T# mip 1 got 8x8x0 levels 3 want 4x4x0 levels 3
+PROBE wrong: image_get_resinfo: DIM 1 on a cube T# mip 2 got 8x8x0 levels 3 want 2x2x0 levels 3
+PROBE wrong: image_get_resinfo: DIM 3 on a cube T# mip 1 got 8x8x6 levels 3 want 4x4x6 levels 3
+PROBE wrong: image_get_resinfo: DIM 3 on a cube T# mip 2 got 8x8x6 levels [gpu] 1D read of the 1D array 0x5625ed825500 (8x1 format 22, slices 0..4) built from slice 0 alone; 1 such reads
+[gpu] 1D read of the 1D array 0x5625ed825500 (8x1 format 22, slices 2..4) built from slice 2 alone; 2 such reads
+[gpu] sampled array view 0x5625ed825500 (8x1 format 22, dimension 5, slices 2..2) served from its viewed slices at 0x5625ed825b00; 1 such views
+[gpu] sampled array view 0x5625ed825500 (8x1 format 22, dimension 5, slices 2..4) served from its viewed slices at 0x5625ed825b00; 2 such views
+[gpu] 2D read of the 2D array 0x5625ed825500 (8x4 format 22, slices 0..4) built from slice 0 alone; 3 such reads
+[gpu] sampled array view 0x5625ed825500 (8x4 format 22, dimension 2, slices 2..4) served from its viewed slices at 0x5625ed826300; 3 such views
+[gpu] 2D read of the 2D array 0x5625ed825500 (8x4 format 22, slices 2..4) built from slice 2 alone; 4 such reads
+[gpu] sampled array view 0x5625ed825500 (8x4 format 22, dimension 2, slices 2..2) served from its viewed slices at 0x5625ed826300; 4 such views
+[gpu] sampled array view 0x5625ed825500 (8x4 format 22, dimension 2, slices 2..4) served from its viewed slices at 0x5625ed826300; 5 such views
+3 want 2x2x6 levels 3
+PROBE wrong: image_get_resinfo: DIM 5 on a cube T# mip 1 got 8x8x6 levels 3 want 4x4x6 levels 3
+PROBE wrong: image_get_resinfo: DIM 5 on a cube T# mip 2 got 8x8x6 levels 3 want 2x2x6 levels 3
+PROBE wrong: image_get_resinfo: DIM 0 on a 3-face cube T# mip 1 got 8x8x0 levels 3 want 4x4x0 levels 3
+PROBE wrong: image_get_resinfo: DIM 0 on a 3-face cube T# mip 2 got 8x8x0 levels 3 want 2x2x0 levels 3
+PROBE wrong: image_get_resinfo: DIM 1 on a 3-face cube T# mip 1 got 8x8x0 levels 3 want 4x4x0 levels 3
+PROBE wrong: image_get_resinfo: DIM 1 on a 3-face cube T# mip 2 got 8x8x0 levels 3 want 2x2x0 levels 3
+PROBE wrong: image_get_resinfo: DIM 3 on a 3-face cube T# mip 1 got 8x8x3 levels 3 want 4x4x3 levels 3
+PROBE wrong: image_get_resinfo: DIM 3 on a 3-face cube T# mip 2 got 8x8x3 levels 3 want 2x2x3 levels 3
+PROBE wrong: image_get_resinfo: DIM 5 on a 3-face cube T# mip 1 got 8x8x3 levels 3 want 4x4x3 levels 3
+PROBE wrong: image_get_resinfo: DIM 5 on a 3-face cube T# mip 2 got 8x8x3 levels 3 want 2x2x3 levels 3
+PROBE wrong: image_get_resinfo: DIM 0 on a 1D array T# mip 1 got 8x0x0 levels 4 want 4x0x0 levels 4
+PROBE wrong: image_get_resinfo: DIM 0 on a 1D array T# mip 2 got 8x0x0 levels 4 want 2x0x0 levels 4
+PROBE wrong: image_get_resinfo: DIM 0 on a 1D array T# mip 3 got 8x0x0 levels 4 want 1x0x0 levels 4
+PROBE wrong: image_get_resinfo: DIM 4 on a 1D array T# mip 1 got 8x5x0 levels 4 want 4x5x0 levels 4
+PROBE wrong: image_get_resinfo: DIM 4 on a 1D array T# mip 2 got 8x5x0 levels 4 want 2x5x0 levels 4
+PROBE wrong: image_get_resinfo: DIM 4 on a 1D array T# mip 3 got 8x5x0 levels 4 want 1x5x0 levels 4
+PROBE wrong: image_get_resinfo: DIM 0 on a 1D array T# mip 1 got 4x0x0 levels 2 want 2x0x0 levels 2
+PROBE wrong: image_get_resinfo: DIM 4 on a 1D array T# mip 1 got 4x3x0 levels 2 want 2x3x0 levels 2
+PROBE wrong: image_get_resinfo: DIM 0 on a 2D array T# mip 1 got 8x4x0 levels 4 want 4x2x0 levels 4
+PROBE wrong: image_get_resinfo: DIM 0 on a 2D array T# mip 2 got 8x4x0 levels 4 want 2x1x0 levels 4
+PROBE wrong: image_get_resinfo: DIM 0 on a 2D array T# mip 3 got 8x4x0 levels 4 want 1x1x0 levels 4
+PROBE wrong: image_get_resinfo: DIM 1 on a 2D array T# mip 1 got 8x4x0 levels 4 want 4x2x0 levels 4
+PROBE wrong: image_get_resinfo: DIM 1 on a 2D array T# mip 2 got 8x4x0 levels 4 want 2x1x0 levels 4
+PROBE wrong: image_get_resinfo: DIM 1 on a 2D array T# mip 3 got 8x4x0 levels 4 want 1x1x0 levels 4
+PROBE wrong: image_get_resinfo: DIM 2 on a 2D array T# mip 1 got 8x4x5 levels 4 want 4x2x5 levels 4
+PROBE wrong: image_get_resinfo: DIM 2 on a 2D array T# mip 2 got 8x4x5 levels 4 want 2x1x5 levels 4
+PROBE wrong: image_get_resinfo: DIM 2 on a 2D array T# mip 3 got 8x4x5 levels 4 want 1x1x5 levels 4
+PROBE wrong: image_get_resinfo: DIM 3 on a 2D array T# mip 1 got 8x4x5 levels 4 want 4x2x5 levels 4
+PROBE wrong: image_get_resinfo: DIM 3 on a 2D array T# mip 2 got 8x4x5 levels 4 want 2x1x5 levels 4
+PROBE wrong: image_get_resinfo: DIM 3 on a 2D array T# mip 3 got 8x4x5 levels 4 want 1x1x5 levels 4
+PROBE wrong: image_get_resinfo: DIM 5 on a 2D array T# mip 1 got 8x4x5 levels 4 want 4x2x5 levels 4
+PROBE wrong: image_get_resinfo: DIM 5 on a 2D array T# mip 2 got 8x4x5 levels 4 want 2x1x5 levels 4
+PROBE wrong: image_get_resinfo: DIM 5 on a 2D array T# mip 3 got 8x4x5 levels 4 want 1x1x5 levels 4
+PROBE wrong: image_get_resinfo: DIM 0 on a 2D array T# mip 1 got 4x2x0 levels 2 want 2x1x0 levels 2
+PROBE wrong: image_get_resinfo: DIM 1 on a 2D array T# mip 1 got 4x2x0 levels 2 want 2x1x0 levels 2
+PROBE wrong: image_get_resinfo: DIM 2 on a 2D array T# mip 1 got 4x2x3 levels 2 want 2x1x3 levels 2
+PROBE wrong: image_get_resinfo: DIM 3 on a 2D array T# mip 1 got 4x2x3 levels 2 want 2x1x3 levels 2
+PROBE wrong: image_get_resinfo: DIM 5 on a 2D array T# mip 1 got 4x2x3 levels 2 want 2x1x3 levels 2
+PROBE leaves out 2D with MIN_LOD 0.99
+image resinfo dimension tests passed

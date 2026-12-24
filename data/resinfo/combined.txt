@@ -1,0 +1,19 @@
+133a72ebea3 Merge remote-tracking branch 'origin/fix/agc-tests-idle-store-race' into HEAD
+programs 112
+built 15:04
+shader_217207ec00   prepared: 906278 SPIR-V words
+shader_e001c80100   prepared: 1725175 SPIR-V words
+25.2.8: PASSED=213 SKIPPED=18 VUID=0 98% tests passed, 5 tests failed out of 236
+ 59/236 Test #2705: agc_driver_image_resinfo_dimension ............................***Failed    1.24 sec
+216/236 Test #2904: agc_driver_partial_wave_lane_read .............................***Not Run   0.00 sec
+220/236 Test #2988: agc_driver_read_lane_stale_loop_value .........................***Not Run   0.00 sec
+221/236 Test #3070: agc_driver_select_distinct_definitions ........................***Not Run   0.00 sec
+222/236 Test #3107: agc_driver_storage_eviction_guest_writes ......................***Not Run   0.00 sec
+26.0.8: PASSED=213 SKIPPED=18 VUID=0 98% tests passed, 5 tests failed out of 236
+  1/236 Test #2904: agc_driver_partial_wave_lane_read .............................***Not Run   0.00 sec
+  2/236 Test #2988: agc_driver_read_lane_stale_loop_value .........................***Not Run   0.00 sec
+  3/236 Test #3070: agc_driver_select_distinct_definitions ........................***Not Run   0.00 sec
+  4/236 Test #3107: agc_driver_storage_eviction_guest_writes ......................***Not Run   0.00 sec
+  5/236 Test #2705: agc_driver_image_resinfo_dimension ............................***Failed    3.51 sec
+waterfall, gate lowered: 8 of 8
+done

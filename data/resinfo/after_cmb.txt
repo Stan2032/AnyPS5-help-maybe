@@ -1,0 +1,16 @@
+combined 25.2.8: PASSED=4 SKIPPED=0 VUID=0
+1/5 Test #2705: agc_driver_image_resinfo_dimension .........***Failed    1.22 sec
+2705: AGC graphics: image_get_resinfo: DIM 0 on a 1D T# at mip 1 returned 8x0x0 levels 4, RDNA 1 and RDNA 2 return 4x0x0 levels 4 (T# 6c624d75 c1600055 00000001 80030fac 00000000 00000030 00000000 000
+combined 26.0.8: PASSED=4 SKIPPED=0 VUID=0
+1/5 Test #2705: agc_driver_image_resinfo_dimension .........***Failed    2.93 sec
+2705: image_get_resinfo: DIM 0 on a 2D with MIN_LOD 0.99 T# threw: AGC graphics: guest texture descriptor uses a minimum LOD clamp, which needs VK_EXT_image_view_min_lod, or shaderResourceMinLod witho
+combined 26.2.6: PASSED=5 SKIPPED=0 VUID=0
+d89ffa6b90e Merge pull request #32252 from Jirka135/fix/ajm-opus-packet-duration
+main 25.2.8: PASSED=4 SKIPPED=0 VUID=0
+1/5 Test #2705: agc_driver_image_resinfo_dimension .........***Failed    1.19 sec
+2705: AGC graphics: image_get_resinfo: DIM 0 on a 1D T# at mip 1 returned 8x0x0 levels 4, RDNA 1 and RDNA 2 return 4x0x0 levels 4 (T# 87b09775 c1600055 00000001 80030fac 00000000 00000030 00000000 000
+main 26.0.8: PASSED=4 SKIPPED=0 VUID=0
+1/5 Test #2705: agc_driver_image_resinfo_dimension .........***Failed    2.99 sec
+2705: image_get_resinfo: DIM 0 on a 2D with MIN_LOD 0.99 T# threw: AGC graphics: guest texture descriptor uses a minimum LOD clamp, which needs VK_EXT_image_view_min_lod, or shaderResourceMinLod witho
+main 26.2.6: PASSED=5 SKIPPED=0 VUID=0
+done
