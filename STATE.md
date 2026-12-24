@@ -22,7 +22,7 @@ Treat every line as a dated snapshot; re-check live before acting. Results and h
 ## Next (replaces TODO.md since 5 Dec; re-rank when an item finishes)
 
 **24 Dec state.** 28866 (Stan's one upstream PR) waits for 21776 and CI approval. 29281 merged with Stan's commits. RE4/RE2 (7345) waits for a game test. Queue once 28866 merges, one PR at a time: PR 5, PR 7, flat-lds skip removal (8f3899a), PR 9, PR 12, then fix/agc-tests-idle-store-race (test only; wait for 21669, which has half of it).
-1. Keep 28866 and PR 9 on 21776's head (data/scripts/updlane.sh).
+1. Keep 28866 and PR 9 on 21776's head (data/scripts/updlane.sh). Since 24 Dec: only when 28866 conflicts with main or needs a real fix; every push takes it out of the review queue for hours.
 2. PR 12: re-run on each new main; clashes with 19096 (held).
 3. Lavapipe sweep on each large main move: ^agc_ AND the 51 graphics tests without that prefix (scratch c4/run.sh; list in LOG 24 Dec), targets from data/scripts/agc_targets.py. Last: main a188dff + 10 branches, SPIRV_TOOLS=ON, 26.0.8 (24 Dec 18:48): only PR 5's own test, fixed since.
 4. After 21776 merges: redo 3b0a175 on main, offer it only if relativespace2K has not taken it.
