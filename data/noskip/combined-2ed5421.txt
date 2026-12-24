@@ -1,0 +1,10 @@
+064d07f6d88 Merge branch 'local/limits' into local/combined2
+programs 116
+built 16:49
+shader_217207ec00   prepared: 906278 SPIR-V words
+shader_e001c80100   prepared: 1725175 SPIR-V words
+25.2.8: PASSED=217 SKIPPED=18 VUID=0 99% tests passed, 1 tests failed out of 236
+  2/236 Test #2708: agc_driver_image_resinfo_dimension ............................***Failed    1.14 sec
+26.0.8: PASSED=218 SKIPPED=18 VUID=0 100% tests passed, 0 tests failed out of 236
+waterfall, gate lowered: 8 of 8
+finished
