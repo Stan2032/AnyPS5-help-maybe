@@ -1,0 +1,20 @@
+tree 13b0bf57772
+Skipping submodule '3rdparty/quickjs/test262'
+targets 1216 (morning list 1209)
+built 15:37
+lvp2608_icd 15:51: passed=2824 skipped=198 notrun=0 99% tests passed, 6 tests failed out of 3028
+  agc_driver_image_resinfo_dimension (Failed) | alone x3: FFF | NEW
+  agc_driver_layered_array_color_draw (Failed) | alone x3: FFF | NEW
+  agc_driver_present_upscale (Failed) | alone x3: FFF | known
+  agc_driver_cpu_label_wake (Failed) | alone x3: PPP | known
+  agc_formatted_buffer_once (Failed) | alone x3: FFF | known
+  agc_formatted_buffer_once_runtime_formatted_buffer_format (Failed) | alone x3: FFF | known
+  newly skipped: agc_driver_image_table_bindless_graphics agc_driver_image_table_bindless_pointers agc_driver_image_table_bindless_stores agc_driver_image_table_pointer_record_byte_reads agc_driver_split_table_call_run_bindless 
+lvp2626_icd 16:07: passed=2822 skipped=201 notrun=0 99% tests passed, 5 tests failed out of 3028
+  agc_driver_image_table (Timeout) | alone x3: PPP | NEW
+  agc_driver_layered_array_color_draw (Failed) | alone x3: FFF | NEW
+  agc_driver_storage_read_during_idle_store (Failed) | alone x3: PPP | NEW
+  agc_formatted_buffer_once (Failed) | alone x3: FFF | known
+  agc_formatted_buffer_once_runtime_formatted_buffer_format (Failed) | alone x3: FFF | known
+  newly skipped: agc_driver_image_table_bindless_graphics agc_driver_image_table_bindless_pointers agc_driver_image_table_bindless_stores agc_driver_image_table_pointer_record_byte_reads agc_driver_split_table_call_run_bindless 
+done
