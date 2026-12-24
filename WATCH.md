@@ -13,7 +13,7 @@ How to check (cheap first):
 
 | Item | What we care about | Last checked | State at last check | Waiting on / next |
 |---|---|---|---|---|
-| #28866 (Stan) | 28515 fix + RE4 wave64 fix + one-mode LOD rule | 2026-12-24 09:40 | open, upstream head still bbbed53, "needs rebase"; local merge 867fd96 of 21776 165e284 (one conflict, both sides added tests to ImageTable.cpp) clean vs main 07e1aab, being verified | push when green, CI approval, 21776 merge |
+| #28866 (Stan) | 28515 fix + RE4 wave64 fix + one-mode LOD rule | 2026-12-24 09:52 | open, head 867fd96 (21776 165e284 merged, pushed 09:51), clean vs main; 73 pass 9 skip 0 fail x2 Mesas, waterfall 8/8, 28515 737,743 words | CI approval, 21776 merge |
 | #21776 (relativespace2K) | base of #28866 | 2026-12-24 09:40 | open, head 165e284 (Dean merged main), clean vs main 07e1aab, "unblocks title"; no question to Stan | merge; then offer 3b0a175 as a follow-up only if wanted |
 | #22944 (Ketz7) | PR 5 goes after it | 2026-12-23 10:15 | MERGED 20 Dec - done | merge |
 | #30107 (oneandonlydean) | fixes #30095 | 2026-12-23 10:15 | MERGED 11 Dec - done | see main-health row: 40 more #28861 victims |
