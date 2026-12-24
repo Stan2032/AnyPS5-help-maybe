@@ -21,8 +21,11 @@ Treat every line as a dated snapshot; re-check live before acting. Results and h
 
 ## Next (replaces TODO.md since 5 Dec; re-rank when an item finishes)
 
-**18 Dec state.** RE4/RE2 (#7345): wave64 s_and_saveexec_b64 waterfall fix folded into #28866 (8dcce07; covers u32 and LLVM u64-pair compares, pixel and compute); RE4 test ask posted on #7345; implicit-LOD LaneModes question posted on #21776 (relativespace2K's call; local evidence audit/re4-lod). Main lavapipe sweep 17 Dec clean (26.0.8 present_upscale = my ICD lacks WSI). Other family titles and candidate issues all have owners.
-Now: testing others' PRs on lavapipe. #29281 (Remi-Bon, multi-site table-call merge, GT7): reviewers want SCC handling, unsplit fallback, a scene run; maxcurzi's RADV/llvmpipe run never exercised the merged path. Building a SplitTableCallDriver --two-sites case (two s_swappc sites, expected in+5+64) to execute the merged path on lavapipe, with main as control. Patch: scratchpad t29281/patch.py.
+**24 Dec state.** 28866 (Stan's one upstream PR) waits for 21776 and CI approval. 29281 merged with Stan's commits. RE4/RE2 (7345) waits for a game test. Queue once 28866 merges, one PR at a time: PR 5, PR 7, flat-lds skip removal, PR 9, PR 12.
+1. Keep 28866 and PR 9 on 21776's head (data/scripts/updlane.sh).
+2. PR 12: re-run on each new main; clashes with 19096 (held).
+3. Full ^agc_ lavapipe sweep on each large main move (scratch sweep23/run.sh); last on 2ad54a5.
+4. After 21776 merges: redo 3b0a175 on main, offer it only if relativespace2K has not taken it.
 
 ## Ideas (unverified; test before anything is posted)
 - **Explicit-LOD gather on any table image (CodeRabbit, 6 Dec) — CHECKED 6 Dec: real but already documented debt** (docs/dev/debt batch-28 entry: tables gather base level; #23666 keeps the gate). Lane-table image_gather4_l compiles to 8 OpImageGather, no Lod, no fetch. No issue needed. Original note: main's LOD-honouring gather path (SpirvImageEmitter ~L2127, #12790) requires `table == NoTable`, so a table-backed image_gather4_l may take plain OpImageGather and lose the LOD. Write a test on main (pointer or selected table + gather4_l at LOD 1, check texels come from mip 1). If it fails, it is a main bug independent of #21776: issue or small PR.

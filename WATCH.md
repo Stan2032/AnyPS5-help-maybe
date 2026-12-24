@@ -13,22 +13,22 @@ How to check (cheap first):
 
 | Item | What we care about | Last checked | State at last check | Waiting on / next |
 |---|---|---|---|---|
-| #28866 (Stan) | 28515 fix + RE4 wave64 fix + one-mode LOD rule | 2026-12-23 17:14 | open, head bbbed53 (merge of 21776 02054a6, pushed 17:10), clean vs main c75c7a7; 71 pass 5 skip 0 fail x2 Mesas, waterfall 8/8, 28515 1,065,893; "needs rebase" label still shown 17:14, bot pass pending; latest comment is Stan's own (21 Dec), nothing asked; our proofs cost 0.65 ms (28515) / 19 ms (WDL) once per shader 23 Dec 16:05: needs rebase (one block vs merged #31953, resolution in LOG); waiting for relativespace2K. | ticket 57 note; CI approval; 21776 merge |
-| #21776 (relativespace2K) | base of #28866 | 2026-12-23 17:05 | open, head 02054a6 (main merged 23 Dec 13:34 author time; #31953 conflict resolved as we tested), clean vs main c75c7a7; Plyxen approved affefa7 before it, review queue. THEMANnt 7989828911 (verbatim, confirmed 23 Dec): our chain check covers the gap, a follow-up is fine, "I wasn't asking to block this PR". NO REPLY NEEDED. After merge: offer 3b0a175 as a small test-only follow-up if relativespace2K has not taken it 23 Dec 16:05: needs rebase (one block vs merged #31953, resolution in LOG); waiting for relativespace2K. | merge |
+| #28866 (Stan) | 28515 fix + RE4 wave64 fix + one-mode LOD rule | 2026-12-24 09:40 | open, upstream head still bbbed53, "needs rebase"; local merge 867fd96 of 21776 165e284 (one conflict, both sides added tests to ImageTable.cpp) clean vs main 07e1aab, being verified | push when green, CI approval, 21776 merge |
+| #21776 (relativespace2K) | base of #28866 | 2026-12-24 09:40 | open, head 165e284 (Dean merged main), clean vs main 07e1aab, "unblocks title"; no question to Stan | merge; then offer 3b0a175 as a follow-up only if wanted |
 | #22944 (Ketz7) | PR 5 goes after it | 2026-12-23 10:15 | MERGED 20 Dec - done | merge |
 | #30107 (oneandonlydean) | fixes #30095 | 2026-12-23 10:15 | MERGED 11 Dec - done | see main-health row: 40 more #28861 victims |
-| #19821 (c1b3r-p3d1a) | covers fork PR 3 (draw key) | 2026-12-11 09:55 | open, head 36ae33a, CONFLICT vs main | none for us |
+| #19821 (c1b3r-p3d1a) | covers fork PR 3 (draw key) | 2026-12-24 09:40 | open, head moved to 80dd0ce | none for us |
 | #28469 (17bryen) | swizzle question answered | 2026-12-23 10:15 | MERGED 11 Dec - done | none |
 | #28476 (17bryen) | Stan's RADV figures | 2026-12-23 10:15 | MERGED 11 Dec - done | none |
 | #28780 (GiannisG1) | cache format collisions (Plyxen note) | 2026-12-23 10:15 | MERGED 13 Dec - done | none |
-| #29015 / #29025 (brajankw) | overlap with lane-table code | 2026-12-23 10:15 | open, heads 982cc31 / fd02684, both clean vs main; bot label updates only | re-check captures if they merge |
-| #29281 (Remi-Bon, GT7 table-call merge) | Stan posted lavapipe test (7846558932) refuse fix (7847994746) SCC fix (7858875957) and site check (7864434753); commits f5225c9 + b93c174 + a814598 + 3ffc8b6 on fork branch test/two-site-table-call-dispatch | 2026-12-23 20:25 | open, head 9ee0a50 (18:01: took our 237fa22 as ceaa3b7, same patch-id, and merged main; no longer needs rebase). Remi-Bon says the SCC case is covered (summary only). Nobody asks Stan anything. Ticket 71 (per-dispatch cost of our own check) still applies: ShaderRegistry.cpp:1530 unchanged; b274971 applies cleanly on 9ee0a50 | second look at ticket 71, 24 Dec or later |
+| #29015 / #29025 (brajankw) | overlap with lane-table code | 2026-12-24 09:40 | open, heads 5ae2194 / e89663d (moved) | re-check captures if they merge |
+| #29281 (Remi-Bon, GT7 table-call merge) | Stan posted lavapipe test (7846558932) refuse fix (7847994746) SCC fix (7858875957) and site check (7864434753); commits f5225c9 + b93c174 + a814598 + 3ffc8b6 on fork branch test/two-site-table-call-dispatch | 2026-12-24 09:40 | MERGED 24 Dec 07:21. ee76fc3 checks mergeability once per cached site, so our held correction (71) is not needed; GT7 still not run | none |
 | #29017 (brajankw) | overlap | 2026-12-11 09:55 | MERGED 7 Dec | none |
 | #31845 / #31847 / #31863 (BDA written-page pool > 8192 ranges throws; regression from #22944) | PR 5 touches the same store path | 2026-12-23 09:35 | #31863 MERGED 23 Dec 08:21, #31845 closed, #31847 closed; re-verify PR 5 on main | if one merges, re-run PR 5 on main |
 | #30841 / #30992 (GT7 split parts miss cube-face-limit specialization) | #29281 area | 2026-12-23 09:35 | #30992 MERGED 22 Dec, #30841 closed | none from us |
 | #31125 cryst4lpepsi (wave64 v_readfirstlane sum on 32-lane hosts) | touches readfirstlane emission our wave64 waterfall uses | 2026-12-23 09:35 | MERGED 22 Dec; not yet in #28866 branch; combination check pending | re-check if it merges |
 | #31953 DannyOppenheimer (nested table key budget, fixes #31946) | touches ResourceMaterializer like #21776/#28866 | 2026-12-23 16:05 | MERGED 14:57 UTC; caused the conflict on #21776/#28866; Stan comment 7990221495, nothing asked. Second look done 23 Dec 20:25: counts match LOG; #21776 02054a6 uses exactly the CopyRecords(records, false) line we gave |
-| #19821 c1b3r-p3d1a (point sprite inputs; replaced our PR 3) | — | 2026-12-21 17:30 | needs rebase (DrawRegisterKey.cpp); oneandonlydean found nothing to change, asked for a GPU run, Linux job did not run | could lavapipe-test after its rebase |
+| #19821 c1b3r-p3d1a (point sprite inputs; replaced our PR 3) | — | 2026-12-24 09:40 | open, head moved to 80dd0ce | could lavapipe-test, needs a GPU run |
 | #28316, #28861, #28875, #29202, #29676 | | 2026-12-11 09:55 | all MERGED (8, 9, 9, 6, 8 Dec) | none |
 
 ## Issues / discussions
@@ -37,11 +37,11 @@ How to check (cheap first):
 |---|---|---|---|
 | #30095 (Stan, flat_apertures since #28861) | 2026-12-11 11:48 | CLOSED by oneandonlydean (7618401555): fixed by #30107; "If the segfault still shows on a build with that commit, please reopen." | full-suite A/B on main with 30107 (main-health row) |
 | #29543 (Stan, bindless lavapipe segfault) | 2026-12-11 09:55 | open, 7 comments; cause Mesa MR 45970; #29676 skips on lavapipe | Mesa MR 45970 |
-| #32136 (Stan: f64 div_scale test fails on lavapipe 26.1+) | test from #30890; one-line skip fix in the issue | 2026-12-23 10:15 | open; fix PR #32147 (maxcurzi) head 70b3060; Stan confirmation 7988314042 posted 23 Dec; no approval yet | reply from SchmashinPrunes (#30890 author) or maintainers; re-test if the test changes |
+| #32136 (Stan: f64 div_scale test fails on lavapipe 26.1+) | test from #30890; one-line skip fix in the issue | 2026-12-24 09:40 | CLOSED 23 Dec by #32147 (merged 22:59) | none |
 | #32241 (LeandroLP23) | embedded vertex fetch keeps a plan after a write to V# words 1-3 | 2026-12-23 13:00 | open; author offers the PR themselves, leave it |
 | #32245 (kratagit) | Layer behind a mesh shader stale on AMD Windows driver | 2026-12-23 13:00 | open; needs an AMD card on Windows, not testable here |
 | #32146 (maxcurzi) | tests that need /dev/udmabuf imports: buffer_whole_window_store, recorder and others skip or leave out one check | 2026-12-23 15:35 | open, head f9fb009; explains 2 of our 3 new sweep failures, same messages |
-| #32148 (maxcurzi) | readfirstlane exchange across narrow subgroups in fault-reporting programs | 2026-12-23 15:55 | open, head 0bb5ebf; explains global_atomics; tested with #28866 + #32146 on main 2ad54a5: no clash, nothing to say |
+| #32148 (maxcurzi) | readfirstlane exchange across narrow subgroups in fault-reporting programs | 2026-12-24 09:40 | MERGED into main 07e1aab | none |
 | #28761 (Stan) | 2026-12-11 09:55 | closed via #29202; d16 test still needs fork PR 7 (Stan's note 7466548653) | PR slot |
 | #28515 (PPSA01859) | 2026-12-11 09:55 | open, 13 comments, last upd 3 Dec | #28866 merge |
 | #7345 (RE4) | 2026-12-11 09:55 | open, last upd 4 Dec; reporter silent | reporter's shader |
