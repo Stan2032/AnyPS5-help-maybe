@@ -13,7 +13,7 @@ How to check (cheap first):
 
 | Item | What we care about | Last checked | State at last check | Waiting on / next |
 |---|---|---|---|---|
-| #28866 (Stan) | 28515 fix + RE4 wave64 fix + one-mode LOD rule | 2026-12-24 17:55 | main a188dff: still clean, head 2f9ca42 unchanged; open, head 2f9ca42 (21776 165e284 + main b858c65, pushed ~14:00 after 29066 conflicted), clean vs main 2c78026; 74 pass 13 skip 0 fail x2 Mesas, waterfall 8/8, 28515 906,194 words; 14:12 "needs rebase" removed: labels now "fix error, unblocks title" | CI approval, 21776 merge |
+| #28866 (Stan) | 28515 fix + RE4 wave64 fix + one-mode LOD rule | 2026-12-24 19:26 | main 2f100d1: clean, head 2f9ca42 (21776 165e284). Label "review queue" missing: (1) cmsierrave-coder's changes-requested review of 12 Dec counts until re-requested (rebase done 14 Dec); page item asks Stan to press Re-request review, not known if GitHub offers it to them; (2) Build, Emscripten, Progress report "Action required", Conventions queued (Actions page, 24 Dec); 74 pass 13 skip 0 fail x2 Mesas, 28515 906,194 words | Stan's click; maintainer CI approval; 21776 merge |
 | #32219 (DannyOppenheimer, merged) | 2026-12-24 15:20 | merged 24 Dec 14:43 | its test agc_driver_image_resinfo_dimension fails on lavapipe 26.0.8 (one MIN_LOD row) and 25.2.8 (old Mesa bug), passes 26.2.6; unreported | held note data/resinfo/held_note.md | second look 25 Dec |
 | #21776 (relativespace2K) | base of #28866 | 2026-12-24 15:28 | open, head 165e284 (Dean merged main), clean vs main 07e1aab, "unblocks title"; no question to Stan | merge; then offer 3b0a175 as a follow-up only if wanted |
 | #19821 (c1b3r-p3d1a) | covers fork PR 3 (draw key) | 2026-12-24 15:28 | open, head moved to 80dd0ce | none for us |
@@ -23,7 +23,7 @@ How to check (cheap first):
 | #24523 | overlaps PR 12 (packed table images) | 2026-12-24 15:28 | open, "needs rebase" | none yet |
 | #32445 | fixes two agc_formatted_buffer_once tests that fail on main | 2026-12-24 17:55 | open | expected failures in our sweep until it lands |
 | #32474 (MarcZX10, reused image tables) / #32472 (sampled array views) | same area as our table branches | 2026-12-24 15:28 | open; text merges clean with all nine branches; not tested together | test together if one lands |
-| #27779 / #27947 / #29025 / #28132 (adjusted S# tables, issue #32091) | same tracker file as #28866; a retail title aborts on it | 2026-12-24 17:55 | 27779 dd0f964, 27947 b04d2ba (both 'review queue', unblocks title), 29025 e89663d: clean with main and with #28866; 28132 conflicts with main. 29025 has its own copy of the rule, so it conflicts with 27779+27947 | nothing to add: tested by others on Windows, RADV, NVIDIA; re-run our branches if one merges |
+| #27779 / #27947 / #29025 / #28132 (adjusted S# tables, issue #32091) | same tracker file as #28866; a retail title aborts on it | 2026-12-24 19:26 | heads unchanged. Our 10 branches + 27779+27947: 184 pass 11 skip 0 fail on 26.0.8, 183/11 on 25.2.8 (image_table hit its 30 s limit); our branches + 29025: 186/11/0 on both; 0 VUID, layer loaded. Control (our tracker without the PR) fails with "GetSamplerResource dword 0 is not a valid runtime value". 28132 conflicts with main; 29025 conflicts with 27779+27947 | nothing to add: tested by others on Windows, RADV, NVIDIA; re-run our branches if one merges |
 
 ### Finished (no longer checked)
 
@@ -81,7 +81,7 @@ How to check (cheap first):
 | topic/shader-lane-table-observed-loads (= #28866) | 2026-12-24 15:28 | 2f9ca42 | clean | on 21776 165e284 + main b858c65; 74 pass 13 skip 0 fail x2 Mesas, wf 8/8, 28515 906,194 |
 | topic/shader-lane-table-nested-join (PR 9, WDL) | 2026-12-24 15:28 | 3cf24e2 | clean | on #28866 2f9ca42; 74 pass 13 skip 0 fail x2 Mesas, wf 8/8, 28515 906,194, WDL 1,725,175 |
 | topic/shader-spirv-opt-inline (PR 6) | 2026-12-24 15:28 | b979aa1 | clean vs 2c78026 (ENVIRONMENT.md conflict resolved) | SPIRV-Tools build: 6 pass 0 fail; conventions pass | low priority |
-| topic/shader-bda-store-one-lookup-on-main (PR 5, the current one) | 2026-12-24 15:28 | 43cc11f | clean vs 2c78026; in the combined tree of 24 Dec (0 failures from it) | first after #28866 |
+| topic/shader-bda-store-one-lookup-on-main (PR 5, the current one) | 2026-12-24 19:26 | e3b9c8d (pushed) | clean vs 2f100d1; test fix for shader_memory_decoder_tolerance; 275 bda/buffer/flat/scalar/recompiler tests: 259 pass 15 skip 1 fail on 26.0.8 and 25.2.8, the fail is guest_net_buffer_validation (container has no IPv6: socket(AF_INET6) = EAFNOSUPPORT) | first after #28866 |
 | fix/agc-depth-convert-sticky-bit (PR 7) | 2026-12-24 15:28 | 79d7a9b | clean vs 2c78026; in the combined tree of 24 Dec (0 failures from it) | after #28866 |
 | fix/agc-flat-lds-bounds-run-on-lavapipe | 2026-12-24 16:40 | 8f3899a (on main 2ed5421) | also drops the out-of-date FlatApertures 2/4/5 skip; 4 Mesas pass, control crashes as expected | after #28866 |
 | topic/agc-draw-snapshot-epoch-zero (PR 4) | 2026-12-24 16:41 | 02a1365 (on main 2ed5421) | conflict resolved; 172 recorder tests, 0 fail; control fails only its own test | |
