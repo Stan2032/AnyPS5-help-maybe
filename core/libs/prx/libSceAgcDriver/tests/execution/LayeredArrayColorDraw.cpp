@@ -33,6 +33,7 @@
 #include <optional>
 #include <span>
 #include <string>
+#include <string_view>
 #include <vector>
 
 // Layered draws (a vertex shader exporting the render target index) into a color view of several
@@ -565,6 +566,10 @@ int main() {
             try {
                 RunMultisampleClaim(*device, array.Data(), vertices.Data(), path, std::string(name) + " whose later layers reuse a multisampled target's memory");
             } catch (const std::exception& error) {
+                if (std::string_view(error.what()) == "AGC graphics: the device cannot render color with the target's sample count") {
+                    std::printf("%s over a two-sample target skipped, the device lacks two-sample color attachments\n", name);
+                    continue;
+                }
                 failures += std::string(name) + ": " + error.what() + "\n";
             }
         }
