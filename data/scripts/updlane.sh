@@ -2,12 +2,13 @@
 # updates #28866's branch from #21776, then PR 9 from #28866; pushes each only if every check passes
 S=/tmp/claude-0/-home-user/85889a9d-9064-5b75-bd99-586aa48a3cfc/scratchpad; L=/opt/vvl/1.4.363.1/x86_64/share/vulkan/explicit_layer.d
 cd /home/user/proto-denorm || exit 1
-R='^(agc_shader_memory|agc_shader_disk_cache|agc_driver_waterfall_images|agc_shader_lane_table|agc_driver_image_table|agc_driver_nested|agc_shader_nested|agc_driver_sampler_table|agc_driver_pointer_.*table)'
+R='^(agc_shader_memory|agc_shader_disk_cache|agc_driver_waterfall_images|agc_shader_lane_table|agc_driver_image_table|agc_driver_mesh_image_table|agc_driver_read_first_lane|agc_driver_nested|agc_shader_nested|agc_driver_sampler_table|agc_driver_pointer_.*table)'
 export ANYPS5_REQUIRE_VULKAN=1 ANYPS5_NO_SHADER_CACHE=1 MESA_SHADER_CACHE_DISABLE=true VK_LAYER_PATH=$L VK_INSTANCE_LAYERS=VK_LAYER_KHRONOS_validation VK_LOADER_DEBUG=layer
 one(){ # branch, ref to merge, base ref for the diff, captures
   B=$1; echo "=== $B"; [ -z "$(git status --short | grep -v '^??')" ] || { echo DIRTY; return 1; }
+  if git merge-base --is-ancestor origin/$B $B && git merge-base --is-ancestor $2 $B; then git checkout -q $B || return 1; echo "using the local merge"; else
   git checkout -q -B $B origin/$B || return 1
-  git merge --no-edit -q $2 > $S/upd_merge.txt 2>&1 || { echo "MERGE CONFLICT"; git merge --abort; return 1; }
+  git merge --no-edit -q $2 > $S/upd_merge.txt 2>&1 || { echo "MERGE CONFLICT"; git merge --abort; return 1; }; fi
   echo "head $(git rev-parse --short=11 HEAD) includes $2 $(git rev-parse --short=11 $2)"; echo "diff vs it: $(git diff --name-only $2 HEAD | xargs -n1 basename | tr '\n' ' ')"
   git merge-tree --write-tree upstream/main HEAD >/dev/null 2>&1 && echo "main: clean" || { echo "main: CONFLICT"; return 1; }
   git -c protocol.file.allow=always submodule update --init --recursive -q 2>&1 | grep -i fatal | head -2
@@ -34,6 +35,6 @@ one(){ # branch, ref to merge, base ref for the diff, captures
   [ $fail = 0 ] || { echo "NOT PUSHED"; return 1; }
   timeout 900 git push -q origin HEAD:$B 2>&1 | grep -v '^remote' | tail -2; git fetch -q origin; echo "PUSHED $(git rev-parse --short=11 origin/$B)"
 }
-git fetch -q origin; git fetch -q upstream main pull/21776/head:refs/remotes/upstream-pr/21776
+git fetch -q origin; git fetch -q upstream main pull/21776/head:refs/remotes/upstream-pr/21776 || { echo 'FETCH FAILED'; exit 1; }
 one topic/shader-lane-table-observed-loads upstream-pr/21776 "" "" && one topic/shader-lane-table-nested-join origin/topic/shader-lane-table-observed-loads "" wdl
 git checkout -q topic/shader-table-store-shared-texel; echo done
