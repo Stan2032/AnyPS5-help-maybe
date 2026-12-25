@@ -23,6 +23,8 @@ Newest first. One entry per decision or result. Keep each short.
 - **Compile cost, synthetic compute (main / #32535 / PR 5):** inlined size 8_8_1 111,403 / 153,992 / 88,877; RADV peak 16_8_1 1,604 / 2,812 / 1,284 MiB; create time 16_8_1 63-69 / 101-121 / 44-47 s. Output hashes equal. 16_8_1 inlined size not available for #32535 (spirv-opt ID overflow).
 - Open: agc_driver_bda_device ran 300 s (32 s in the morning sweep) with #32535, both Mesas, with the layer loaded; guest_net_buffer_validation aborts at its line 66 (network test, not in the sweep list, not attributed). Controls + which part costs what: scratch v32535/run2.sh.
 - image_table alone on plain main cf49d75, no limit: 34.7, 34.7, 33.0 s (limit 30), while I ran other commands. So it is over its limit here without us.
+- **#28866 lengthened agc_driver_image_table past its 30 s limit.** Alone, no limit, 26.0.8 (3 runs each): main 33.0-34.7 s (28.2 s in the sweep's rerun), #28866 40.4-42.4 s, PR 12 29.0-29.7 s. Fix: our two pixel lane cases move to their own entries, agc_driver_image_table_pixel_lanes and ..._bindless_pixel_lanes (the split brajankw used in ed7a1d5d79d). Verify + push #28866, then PR 9: scratch split/run.sh.
+- u12/resolve.py assumed the conflict sides in merge-tree order; the real merge has ours first. It stopped by its own assert, nothing pushed; order-independent now.
 
 ## 2026-12-11
 - **24 Dec 20:52 UTC, 28866 and 21776 both carry "review queue".** The re-request was the last blocker for 28866, with its builds still unapproved, which confirms the correction below.
