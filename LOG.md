@@ -12,7 +12,7 @@ Newest first. One entry per decision or result. Keep each short.
 - **PR 6 pushed ~10:01:** 180b7c5295e; 33 of 33 on both Mesas, conventions pass.
 - **Second look done:** on 86495e9, 3 of 3 runs. layered_array fails on 25.2.8, 26.0.8, 26.2.6, Mesa main (3 two-sample cases; lavapipe has 1, 4, 8 samples); resinfo fails on 26.0.8 (one MIN_LOD row) and on 25.2.8 (older, separate). With the fix branch both pass on 26.0.8, 26.2.6, main. Draft issue HELD in data/lavapipe-limits/issue_draft.md, earliest handover 26 Dec, open points listed there.
 - **#32547 part 2, ceiling measured (data/hdr/result_2026-12-25.txt):** main 86495e9 with every BDA table-header check removed: inlined size -11% (16_8_1 223,057 to 198,993), RADV navi21 peak memory -7.5% (1,604 to 1,484 MiB, repeatable within 0.3 MiB), create time -9 to -15% in rounds 2 and 3 of 16_8_1 (round 1 was an outlier), lavapipe output hashes identical on 3 configs. A real change keeps one check per invocation and saves less; GPU run time not measured. Not pursued: modest, and the PR queue is long. Pick up only if a maintainer asks or PR 5 lands.
-- **10:20:** main cf49d759856 (19 more commits); all ten branches merge together (local/combined6 a39f264a72e); full sweep running (c6).
+- **10:18:** main cf49d759856 (19 more commits); all ten branches merge together (local/combined6 a39f264a72e); full sweep running (c6).
 
 ## 2026-12-11
 - **24 Dec 20:52 UTC, 28866 and 21776 both carry "review queue".** The re-request was the last blocker for 28866, with its builds still unapproved, which confirms the correction below.
