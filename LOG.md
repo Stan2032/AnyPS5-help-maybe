@@ -36,6 +36,10 @@ Newest first. One entry per decision or result. Keep each short.
 - **#28866 and PR 9 are still needed (13:33, main 08b8409, after 29015 merged; data/need28866/).** Replays of 28515 / WDL: main fail / fail, main + 21776 (743ceef) fail / fail, + #28866 895,435 words / fail, + PR 9 895,435 / 1,665,833 words. Both failures are "GetImageResource dword 0 is not a valid runtime value".
 - Replay pitfall: the old captures carry an older BDA ABI version and main refuses them ("the fault buffer needs the BDA fault ABI"). Apply data/scripts/replay_bda_patch.py to the replay tool first (never commit it). A capture taken by a current build does not need it.
 - All ten branches merge cleanly with 08b8409; fork main synced to it.
+- **Race branch pushed b54a095c1b3 on main 6abc879 (15:27).** 21669 merged and covers PipelinedFlushReadOrder; its StorageFileWrite change does not fix the race there. With a 200 ms pause on main's own tests (26.0.8): StorageFileWrite, StorageReadDuringIdleStore, CopySurfaceBytes fail 5 of 5 each, pass 5 of 5 each with APS5_NO_IDLE_STORE=1. The branch now touches those three files only; 10 of 10 each on 26.0.8 and 26.2.6; conventions pass. No longer blocked by 21669.
+- **When 28866 has merged, PR 12 conflicts with it** in agc_driver_image_table_tests.cmake (both add tests to one list). Keep both: data/scripts/resolve_imgtable.py.
+- 32535: thread re-read; the flat_apertures cause is already there (oneandonlydean, 24 Dec), so that part of our draft is gone.
+- Fork main synced to 6abc879. Full sweep of 6abc879 + ten branches started 15:29 (scratch c7).
 
 ## 2026-12-11
 - **24 Dec 20:52 UTC, 28866 and 21776 both carry "review queue".** The re-request was the last blocker for 28866, with its builds still unapproved, which confirms the correction below.

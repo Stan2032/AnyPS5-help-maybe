@@ -1,0 +1,19 @@
+pause RACE=on agc_driver_storage_file_write_tests lvp2608: pass=0 skip=0 fail=5 AGC graphics: file write: the GPU producer left no pending image
+pause RACE=on agc_driver_storage_read_during_idle_store_tests lvp2608: pass=0 skip=0 fail=5 AGC graphics: idle store read: the GPU producer left no pending image
+pause RACE=on agc_driver_copy_surface_bytes_tests lvp2608: pass=0 skip=0 fail=5 AGC graphics: surface byte copy: producer left no pending image
+pause APS5_NO_IDLE_STORE=1 agc_driver_copy_surface_bytes_tests lvp2608: pass=5 skip=0 fail=0 
+pause APS5_NO_IDLE_STORE=1 agc_driver_storage_file_write_tests lvp2608: pass=5 skip=0 fail=0 
+pause APS5_NO_IDLE_STORE=1 agc_driver_storage_read_during_idle_store_tests lvp2608: pass=5 skip=0 fail=0 
+fix RACE=on agc_driver_storage_read_during_idle_store_tests lvp2608: pass=10 skip=0 fail=0 
+fix RACE=on agc_driver_storage_file_write_tests lvp2608: pass=10 skip=0 fail=0 
+fix RACE=on agc_driver_copy_surface_bytes_tests lvp2608: pass=10 skip=0 fail=0 
+fix RACE=on agc_driver_storage_read_during_idle_store_tests lvp2626: pass=10 skip=0 fail=0 
+fix RACE=on agc_driver_storage_file_write_tests lvp2626: pass=10 skip=0 fail=0 
+fix RACE=on agc_driver_copy_surface_bytes_tests lvp2626: pass=10 skip=0 fail=0 
+conventions pass
+head b54a095c1b3 on main 6abc8797b08
+ core/libs/prx/libSceAgcDriver/tests/execution/CopySurfaceBytes.cpp  | 5 +++++
+ core/libs/prx/libSceAgcDriver/tests/execution/StorageFileWrite.cpp  | 6 ++++++
+ .../libSceAgcDriver/tests/execution/StorageReadDuringIdleStore.cpp  | 6 ++++++
+ 3 files changed, 17 insertions(+)
+RACE4 FINISHED 15:23
