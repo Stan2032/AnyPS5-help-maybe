@@ -40,6 +40,8 @@ Newest first. One entry per decision or result. Keep each short.
 - **When 28866 has merged, PR 12 conflicts with it** in agc_driver_image_table_tests.cmake (both add tests to one list). Keep both: data/scripts/resolve_imgtable.py.
 - 32535: thread re-read; the flat_apertures cause is already there (oneandonlydean, 24 Dec), so that part of our draft is gone.
 - Fork main synced to 6abc879. Full sweep of 6abc879 + ten branches started 15:24 (scratch c7).
+- **Full sweep of main 6abc879 + all ten branches (a53a87df0ef), SPIRV_TOOLS on, 26.0.8, done 16:02: 3,061 pass, 199 skip, 3 fail (3,263 tests).** None from our branches: present_upscale (no surface here, fails on plain main too), image_table (30 s limit under load; alone 3 of 3), store_pending_identity (once under load; alone 3 of 3 on ours and on main). image_table_pixel_lanes passed.
+- store_pending_identity is a fifth test with the idle-store race: "the wait ignored its own pending image", it unlocks the GPU mutex and expects its image to stay pending. Now checking every test on main at once: 114 forced pauses in 36 files, 297 tests, race on vs APS5_NO_IDLE_STORE=1 (scratch race5).
 
 ## 2026-12-11
 - **24 Dec 20:52 UTC, 28866 and 21776 both carry "review queue".** The re-request was the last blocker for 28866, with its builds still unapproved, which confirms the correction below.

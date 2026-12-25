@@ -1,0 +1,10 @@
+ours a53a87df0ef built 15:45, programs 1300, steps left 0
+sweep done 16:02: pass=3061 skip=199 fail=3
+  ours agc_driver_image_table: ok ok ok | 100% tests passed, 0 tests failed out of 1~Total Test time (real) =  28.70 sec~
+  ours agc_driver_present_upscale: FAIL FAIL FAIL | [src/VulkanDevice.cpp:1810 VulkanDevice] VulkanDevice constructor window=0x7ffe51d89d40~[src/VulkanDevice.cpp:1815 VulkanDevice] Vulkan loader loaded library=0x55a3db7bd4c0~
+  ours agc_driver_store_pending_identity: ok ok ok | 100% tests passed, 0 tests failed out of 1~Total Test time (real) =   0.78 sec~
+main 6abc8797b08 built 16:06, programs 3, steps left 0
+  main agc_driver_image_table: ok ok ok | 100% tests passed, 0 tests failed out of 1~Total Test time (real) =  25.41 sec~
+  main agc_driver_present_upscale: FAIL FAIL FAIL | [src/VulkanDevice.cpp:1810 VulkanDevice] VulkanDevice constructor window=0x7ffe6dd85ce0~[src/VulkanDevice.cpp:1815 VulkanDevice] Vulkan loader loaded library=0x55e2159934c0~
+  main agc_driver_store_pending_identity: ok ok ok | 100% tests passed, 0 tests failed out of 1~Total Test time (real) =   0.71 sec~
+C7 FINISHED 16:07

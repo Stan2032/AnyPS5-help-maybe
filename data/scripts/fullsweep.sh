@@ -1,6 +1,6 @@
 #!/bin/bash
-# full graphics sweep (agc_ and the rest) on main 582f286 + 10 branches, SPIRV_TOOLS=ON, 26.0.8; failures alone x3, then on plain main
-S=/tmp/claude-0/-home-user/85889a9d-9064-5b75-bd99-586aa48a3cfc/scratchpad; cd /home/user/proto-denorm || exit 1; B=build-spvt; O=$S/c5
+# full graphics sweep (agc_ and the rest) on main cf49d75 + 10 branches, SPIRV_TOOLS=ON, 26.0.8; failures alone x3, then on plain main
+S=/tmp/claude-0/-home-user/85889a9d-9064-5b75-bd99-586aa48a3cfc/scratchpad; cd /home/user/proto-denorm || exit 1; B=build-spvt; O=$S/c7
 export GALLIUM_OVERRIDE_CPU_CAPS=avx MESA_SHADER_CACHE_DISABLE=true ANYPS5_REQUIRE_VULKAN=1 ANYPS5_NO_SHADER_CACHE=1 VK_ICD_FILENAMES=$S/lvp2608_icd.json
 RX="^(agc_.*|$(tr '\n' '|' < $S/pr5/uncovered.txt | sed 's/|$//')|shader_[a-z0-9_]*|ir_[a-z_]*|spirv_[a-z_]*|descriptor_layout_limits|scalar_[a-z0-9_]*|(buffer|global)_atomic_csub_translation)\$"
 b(){ git -c protocol.file.allow=always submodule update --init --recursive -q 2>/dev/null; cmake -S . -B $B > $O/cmake.log 2>&1 || { echo "STOP cmake"; tail -3 $O/cmake.log; exit 1; }; T=$(python3 $S/agc_targets.py $B "$1" 2>/dev/null); nice ninja -j4 -C $B $T > $O/b_$2.log 2>&1 || { echo "STOP build $2"; grep -A3 -E '^FAILED| error:' $O/b_$2.log | head; exit 1; }; nice ninja -C $B $T > $O/b2.log 2>&1; echo "$2 $(git rev-parse --short=11 HEAD) built $(date -u +%H:%M), programs $(echo $T | wc -w), steps left $(grep -cE 'Building|Linking' $O/b2.log)"; }
@@ -9,5 +9,5 @@ solo(){ for t in $(cat $O/failed); do r=""; for i in 1 2 3; do ctest --test-dir 
 b "$RX" ours
 ctest --test-dir $B -R "$RX" -j5 --timeout 300 --output-on-failure > $O/run.log 2>&1
 echo "sweep done $(date -u +%H:%M): pass=$(grep -cE ' Passed ' $O/run.log) skip=$(grep -cE '\*\*\*Skipped' $O/run.log) fail=$(fl $O/run.log | wc -l)"; fl $O/run.log > $O/failed
-[ -s $O/failed ] && { solo ours; git checkout -q --detach upstream/main; b "^($(tr '\n' '|' < $O/failed | sed 's/|$//'))\$" main; solo main; git checkout -q local/combined5; }
-echo "C5 FINISHED $(date -u +%H:%M)"
+[ -s $O/failed ] && { solo ours; git checkout -q --detach upstream/main; b "^($(tr '\n' '|' < $O/failed | sed 's/|$//'))\$" main; solo main; git checkout -q local/combined7; }
+echo "C7 FINISHED $(date -u +%H:%M)"
