@@ -1,0 +1,17 @@
+built 16:10
+RACE=on: pass=266 skip=25 fail=6
+APS5_NO_IDLE_STORE=1: pass=266 skip=25 fail=6
+fail with the race on only:
+agc_driver_copy_surface_bytes
+agc_driver_copy_surface_bytes_no_alias
+agc_driver_storage_file_write
+agc_driver_storage_read_during_idle_store
+agc_driver_store_pending_identity
+fail with the switch:
+agc_driver_idle_store_over_unmap (Failed)
+agc_driver_idle_store_over_unmap_pipelined_dispatch (Failed)
+agc_driver_store_idle_results (Failed)
+agc_driver_store_idle_results_pipelined_dispatch (Failed)
+agc_driver_store_idle_results_wake (Failed)
+agc_driver_store_idle_results_wake_during_store (Timeout)
+RACE5 FINISHED 16:13

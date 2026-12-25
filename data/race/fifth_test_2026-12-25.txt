@@ -1,0 +1,6 @@
+paused lvp2608 x3: 100% tests passed, 0 tests failed out of 5 skipped=0
+normal lvp2608 x10: 100% tests passed, 0 tests failed out of 5 skipped=0
+normal lvp2626 x10: 100% tests passed, 0 tests failed out of 5 skipped=0
+ .../tests/cmake/agc_driver_store_over_untracked_tests.cmake             | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+FIX5 FINISHED 16:15
