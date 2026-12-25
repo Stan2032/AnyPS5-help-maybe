@@ -19,6 +19,10 @@ Newest first. One entry per decision or result. Keep each short.
 - Main 09db373 (11:06): PR 12 conflicts; the other nine merge cleanly.
 - **The other overlaps, read:** #32644 (wave LDS order on 64-lane hosts) vs #21776 is one additive line each (`tableIndexNonUniform` line and the new `hostSubgroupSize` argument); keep both. #32618 is a one-line early return near PR 6's code. #32555 lets CCP/simplification run on shaders with storage-only narrow types, in the function PR 6 changes: re-measure PR 6 if it lands.
 - PR 12 vs main 09db373: main added DirectImageModeSelector where PR 12 added EmitSharedStoreTexels; keep both. Merge + tests + push-if-green queued (scratch u12/run.sh).
+- **#32535 (e0f1c2036ab) on main cf49d75, first run (done 11:59).** flat_apertures: 11 of 14 fail on 25.2.8 and 26.0.8 (all 14 passed in the morning sweep without it), no VUID. Cause read from code: the tests require ProgramStoresThroughAddresses == false for clamped stores; SpirvStoreReach::addressLookup only accepts ConvertUToPtr(lookup call [+ constant]), and the new byte fast path stores through (merged probe value + byte offset). So the driver calls the shader a possible guest writer: lost optimisation, not a wrong result.
+- **Compile cost, synthetic compute (main / #32535 / PR 5):** inlined size 8_8_1 111,403 / 153,992 / 88,877; RADV peak 16_8_1 1,604 / 2,812 / 1,284 MiB; create time 16_8_1 63-69 / 101-121 / 44-47 s. Output hashes equal. 16_8_1 inlined size not available for #32535 (spirv-opt ID overflow).
+- Open: agc_driver_bda_device ran 300 s (32 s in the morning sweep) with #32535, both Mesas, with the layer loaded; guest_net_buffer_validation aborts at its line 66 (network test, not in the sweep list, not attributed). Controls + which part costs what: scratch v32535/run2.sh.
+- image_table alone on plain main cf49d75, no limit: 34.7, 34.7, 33.0 s (limit 30), while I ran other commands. So it is over its limit here without us.
 
 ## 2026-12-11
 - **24 Dec 20:52 UTC, 28866 and 21776 both carry "review queue".** The re-request was the last blocker for 28866, with its builds still unapproved, which confirms the correction below.
