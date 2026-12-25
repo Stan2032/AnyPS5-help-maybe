@@ -1,4 +1,4 @@
-HELD DRAFT, written 25 Dec ~10:05 UTC. Not on the page. Hand over 26 Dec at the earliest, after: rerun on newest main, search again, re-read 32026 and 32219, check for a finished CI run.
+HELD DRAFT, written 25 Dec ~10:01 UTC. Not on the page. Hand over 26 Dec at the earliest, after: rerun on newest main, search again, re-read 32026 and 32219, check for a finished CI run.
 Gate: need = main's Linux CI job runs ctest on lavapipe; a run that finishes would show failures unrelated to the PR being tested. If nobody could be affected any more (fixed, or tests changed), do not post.
 
 TITLE: test(agc): layered_array_color_draw and image_resinfo_dimension fail on lavapipe
@@ -23,4 +23,4 @@ Mesa 25.2.8 has a separate, older problem in the resinfo test (wrong sizes at mi
 AI-assisted: yes.
 
 --- evidence map
-versions/runs: second_look_2026-12-25.txt. sample counts: vulkaninfo 26.0.8 and 26.2.6 = 1,4,8 (Mesa main too, read 25 Dec 10:05). 26.0.8 lacks the extension: held_note.md 24 Dec. "the other cases still run": check the case count before and after before handover. Validation layer: VUID=0 but the 25 Dec logs do NOT prove it was loaded (no loader debug); second.sh now prints layer=N, so the claim needs the rerun. Which tests 32026 added vs. older cases: confirm with git blame.
+versions/runs: second_look_2026-12-25.txt. sample counts: vulkaninfo 26.0.8 and 26.2.6 = 1,4,8 (Mesa main too, read 25 Dec ~10:01). 26.0.8 lacks the extension: held_note.md 24 Dec. "the other cases still run": check the case count before and after before handover. Validation layer: VUID=0 but the 25 Dec logs do NOT prove it was loaded (no loader debug); second.sh now prints layer=N, so the claim needs the rerun. Which tests 32026 added vs. older cases: confirm with git blame.
