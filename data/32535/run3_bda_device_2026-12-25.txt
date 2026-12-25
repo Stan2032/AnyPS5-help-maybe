@@ -1,0 +1,9 @@
+cache off: 269.7s rc=0 limit=None
+BDA report-only fault slot tests passed
+Vulkan BDA allocation and execution tests passed
+batches over 15 s: 6
+fresh cache dir, run 1: 55.7s rc=0 limit=None
+Vulkan BDA allocation and execution tests passed
+fresh cache dir, run 2: 9.8s rc=0 limit=None
+Vulkan BDA allocation and execution tests passed
+RUN3 FINISHED 13:16

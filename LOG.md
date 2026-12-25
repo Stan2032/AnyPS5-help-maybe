@@ -30,6 +30,8 @@ Newest first. One entry per decision or result. Keep each short.
 - **PR 9 pushed 8fff9a2f063 (12:26), PR 12 pushed cb77818cbe6 on main 09db373 (12:39).** PR 9: 63 pass, 14 skip, 0 fail on both Mesas. PR 12: 102 pass + image_table timeout under load (alone 28.6 s, passes) and 13 skip on 26.0.8; 103 pass, 13 skip on 25.2.8; 0 VUID with the layer loaded; conventions pass for both.
 - **#32535 controls (done 13:10, data/32535/).** flat_apertures on 26.0.8: main 11 pass + 3 skip, PR 11 fail + 3 skip, PR without the byte-write probe 11 pass + 3 skip. (The "14 passed" of the morning sweep included our skip-removal branch.) RADV 16_8_1, medians: main 1604 MiB / 52 s, PR 2812 / 80, no probe 2310 / 56, main's EmitBdaMarkWritten 1918 / 64. Inlined size 8_8_1: 111,403 / 153,992 / 129,160 / 127,467.
 - bda_device: main 23.6 s (28.2 s with the layer), PR over 150 s on both Mesas without the layer, also without the probe. Not a hang so far: batches finish after 10-20 s each; its new test builds a pipeline per case. Untimed run in progress (run3.sh). Draft held in data/32535/draft.md.
+- **bda_device with #32535 passes, no hang (13:16).** 269.7 s with the driver cache off (my scripts' setting), 55.7 s with an empty cache on, 9.8 s on the second run. The time is lavapipe compiling a pipeline per case. The 300 s timeouts were my setup; not in the draft.
+- Main e795ca6: #32618 merged, PR 6 conflicts in tests/SpirvOptimizer.cpp (both test calls stay); queued u6/run.sh.
 
 ## 2026-12-11
 - **24 Dec 20:52 UTC, 28866 and 21776 both carry "review queue".** The re-request was the last blocker for 28866, with its builds still unapproved, which confirms the correction below.

@@ -1,7 +1,7 @@
 HELD. Not before 26 Dec, after a fresh read of the thread and head (tested head: e0f1c2036ab).
 Need: oneandonlydean reported flat_apertures failing and located the path; the reason is not on the thread as far as the page summary shows. The compile cost is not on the thread at all, and it decides whether giant shaders (issue 13538) get worse.
 Label: suggestion + measurement, not a blocker (we are not maintainers).
-Before handover: ask Stan to paste oneandonlydean's comment word for word if only a summary is readable; check bda_device result (run 3).
+Before handover: ask Stan to paste oneandonlydean's comment word for word if only a summary is readable; bda_device passes, leave it out.
 
 ---
 Two results for e0f1c2036ab merged with main cf49d759856, on lavapipe 26.0.8 and 25.2.8.

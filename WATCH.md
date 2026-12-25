@@ -21,9 +21,9 @@ How to check (cheap first):
 | #21669 | fork branch fix/agc-tests-idle-store-race waits for it | 2026-12-24 17:55 | open, last activity 24 Dec 09:47 | offer the StorageFileWrite half once it lands |
 | #19096 | conflicts with PR 12 | 2026-12-24 17:55 | open, "review queue" | if it lands first, PR 12 test needs changing |
 | #24523 | overlaps PR 12 (packed table images) | 2026-12-24 15:28 | open, "needs rebase" | none yet |
-| #32535 (Vemast, BDA writes) | conflicts with PR 5; lavapipe run and compile-cost check queued | 2026-12-25 10:40 | open, "perf numbers missing", flat_apertures failure reported | results, then decide |
+| #32535 (Vemast, BDA writes) | flat_apertures cause found; compile cost measured; draft held in data/32535 | 2026-12-25 13:16 | open, head e0f1c2036ab, "perf numbers missing" | second look 26 Dec: re-read thread and head, then decide |
 | #32644 (Nawid3333, wave LDS order) | additive one-line conflict with #21776 | 2026-12-25 11:07 | open | keep both lines when either merges |
-| #32555 (Vemast), #32618 (kirigayakazima) | conflict with PR 6 in SpirvOptimizer.cpp | 2026-12-25 11:07 | open | re-measure PR 6 if #32555 lands |
+| #32555 (Vemast) | conflicts with PR 6 in SpirvOptimizer.cpp (#32618 merged 25 Dec) | 2026-12-25 13:11 | open | re-measure PR 6 if it lands |
 | #32445 | fixes two agc_formatted_buffer_once tests that fail on main | 2026-12-24 17:55 | open | expected failures in our sweep until it lands |
 | #32474 (MarcZX10, reused image tables) / #32472 (sampled array views) | same area as our table branches | 2026-12-24 15:28 | open; text merges clean with all nine branches; not tested together | test together if one lands |
 | #27779 / #27947 / #29025 / #28132 (adjusted S# tables, issue #32091) | same tracker file as #28866; a retail title aborts on it | 2026-12-24 19:26 | heads unchanged. Our 10 branches + 27779+27947: 184 pass 11 skip 0 fail on 26.0.8, 183/11 on 25.2.8 (image_table hit its 30 s limit); our branches + 29025: 186/11/0 on both; 0 VUID, layer loaded. Control (our tracker without the PR) fails with "GetSamplerResource dword 0 is not a valid runtime value". 28132 conflicts with main; 29025 conflicts with 27779+27947 | nothing to add: tested by others on Windows, RADV, NVIDIA; re-run our branches if one merges |
