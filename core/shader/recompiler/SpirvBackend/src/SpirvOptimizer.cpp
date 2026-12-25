@@ -221,7 +221,12 @@ std::vector<std::uint32_t> ValidateAndOptimizeSpirvInline(std::span<const std::u
     const bool allowFolding = !HasLimitedUseTypes(spirv);
     const bool full = mode != nullptr && std::string(mode) == "full";
     const bool inlineHelpers = mode != nullptr && std::string(mode) == "inline";
-    if (inlineHelpers && !HasFunctionCalls(spirv)) return CollapseBlockBallots(spirv);
+    if (inlineHelpers && !HasFunctionCalls(spirv)) {
+        if (inputValidated && !tools.Validate(spirv.data(), spirv.size(), validatorOptions)) {
+            throw std::runtime_error("SPIR-V validation without inlining failed:\n" + diagnostics);
+        }
+        return collapseValidated();
+    }
     if (inlineHelpers) {
         optimizer.RegisterPass(spvtools::CreateWrapOpKillPass())
             .RegisterPass(spvtools::CreateMergeReturnPass())
