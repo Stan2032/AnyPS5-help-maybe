@@ -1,0 +1,34 @@
+Skipping submodule '3rdparty/quickjs/test262'
+main 86495e99002
+dropped
+base 4_8_2 RESULT callees=4 spirv_words=19363 recompile_ms=27.5
+base 4_8_1 RESULT callees=4 spirv_words=22312 recompile_ms=27.0
+base 8_8_1 RESULT callees=8 spirv_words=38649 recompile_ms=112.0
+base 16_8_1 RESULT callees=16 spirv_words=65664 recompile_ms=387.5
+nohdr 4_8_2 RESULT callees=4 spirv_words=18714 recompile_ms=28.2
+nohdr 4_8_1 RESULT callees=4 spirv_words=21663 recompile_ms=52.3
+nohdr 8_8_1 RESULT callees=8 spirv_words=38000 recompile_ms=112.2
+nohdr 16_8_1 RESULT callees=16 spirv_words=65015 recompile_ms=319.8
+size 4_8_2 base 42230 nohdr 37942
+size 4_8_1 base 55309 nohdr 49293
+size 8_8_1 base 111403 nohdr 99371
+size 16_8_1 base 223057 nohdr 198993
+cfg=1_8_1 label=base CHECK out=87b68faf block=85cde117 out0=d26bbe95 out31=433284d6
+cfg=1_8_1 label=nohdr CHECK out=87b68faf block=85cde117 out0=d26bbe95 out31=433284d6
+cfg=2_8_1 label=base CHECK out=95a9e8e8 block=9ecfa7b6 out0=d26bbe95 out31=3f6c0650
+cfg=2_8_1 label=nohdr CHECK out=95a9e8e8 block=9ecfa7b6 out0=d26bbe95 out31=3f6c0650
+cfg=4_8_2 label=base CHECK out=a4aac384 block=293cc6f9 out0=d26bbe95 out31=c4c8d730
+cfg=4_8_2 label=nohdr CHECK out=a4aac384 block=293cc6f9 out0=d26bbe95 out31=c4c8d730
+radv 8_8_1 base #1 create_ms=9113.0 rss_peak_mib=355.7 
+radv 8_8_1 nohdr #1 create_ms=9561.1 rss_peak_mib=329.0 
+radv 16_8_1 base #1 create_ms=65706.5 rss_peak_mib=1604.5 
+radv 16_8_1 nohdr #1 create_ms=45798.5 rss_peak_mib=1484.4 
+radv 8_8_1 base #2 create_ms=10592.7 rss_peak_mib=356.0 
+radv 8_8_1 nohdr #2 create_ms=7972.5 rss_peak_mib=328.9 
+radv 16_8_1 base #2 create_ms=45838.0 rss_peak_mib=1604.3 
+radv 16_8_1 nohdr #2 create_ms=40022.3 rss_peak_mib=1484.5 
+radv 8_8_1 base #3 create_ms=8991.3 rss_peak_mib=356.1 
+radv 8_8_1 nohdr #3 create_ms=7390.0 rss_peak_mib=329.1 
+radv 16_8_1 base #3 create_ms=44086.4 rss_peak_mib=1604.5 
+radv 16_8_1 nohdr #3 create_ms=39389.2 rss_peak_mib=1484.5 
+HDR FINISHED
