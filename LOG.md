@@ -32,6 +32,7 @@ Newest first. One entry per decision or result. Keep each short.
 - bda_device: main 23.6 s (28.2 s with the layer), PR over 150 s on both Mesas without the layer, also without the probe. Not a hang so far: batches finish after 10-20 s each; its new test builds a pipeline per case. Untimed run in progress (run3.sh). Draft held in data/32535/draft.md.
 - **bda_device with #32535 passes, no hang (13:16).** 269.7 s with the driver cache off (my scripts' setting), 55.7 s with an empty cache on, 9.8 s on the second run. The time is lavapipe compiling a pipeline per case. The 300 s timeouts were my setup; not in the draft.
 - Main e795ca6: #32618 merged, PR 6 conflicts in tests/SpirvOptimizer.cpp (both test calls stay); queued u6/run.sh.
+- **PR 6 pushed 07e46455dd7 on main e795ca6 (13:27).** The merge alone (6e6ea7ce12f) failed main's new testValidatedInputSkipsOnlyThePreCheck in inline mode: our early return for call-free modules skipped validation of trusted input and of a changed ballot collapse. Fixed in our code (main's test untouched). 54 pass, 0 skip, 0 fail on 26.0.8 and 25.2.8 (15 inline-mode tests); conventions pass. guest_net_oob_inline aborts here (IPv6 socket test, matched by name only; our diff does not touch it).
 
 ## 2026-12-11
 - **24 Dec 20:52 UTC, 28866 and 21776 both carry "review queue".** The re-request was the last blocker for 28866, with its builds still unapproved, which confirms the correction below.
