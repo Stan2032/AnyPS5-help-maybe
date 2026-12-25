@@ -2,6 +2,13 @@
 
 Newest first. One entry per decision or result. Keep each short.
 
+## 2026-12-25
+- **#28866 got "needs rebase" overnight.** Main moved 250 commits to 86495e99002 (#29015 merged and touches ResourceTracker.cpp). Dean merged main into #21776 (743ceef5dc7, 25 Dec), which settles ResourceTracker.cpp; one conflict was left, in tests/execution/ImageTable.cpp (both sides added DrawPixelTable arguments and a test call). Local merge 2e7e4fa7826: main's arguments first, ours last. FormatVersion: main 127, #21776 129. Checks running (updlane2.sh: fixed target selection plus the non-agc tests); it pushes only if all pass, then PR 9.
+- **PR 6:** docs-only conflict in ENVIRONMENT.md, local merge 180b7c5295e, tests queued, not pushed.
+- **Other branches:** merge cleanly with 86495e99002. Fork main synced.
+- **Issues:** none opened between 24 Dec 20:30 and 25 Dec 09:33 (three on all of 24 Dec). #32547 (Vemast): part 1, repeated SPIR-V validation, has #32612 and #32618. Part 2, repeated BDA table-header checks, is unclaimed; #32612 says it leaves part 2, #32618 does not touch it. Measuring the most it could save (data/hdr/run.sh: header checks removed, RADV and lavapipe) before considering anything.
+- **Second look at the two held findings:** queued (second.sh). Read-only part: no report found by search; neither test file changed on main; main's build runs are cancelled or queued, so no CI result; #32219's table says lavapipe "0 failed", without a Mesa version.
+
 ## 2026-12-11
 - **24 Dec 20:52 UTC, 28866 and 21776 both carry "review queue".** The re-request was the last blocker for 28866, with its builds still unapproved, which confirms the correction below.
 - **24 Dec 21:40 UTC, full graphics sweep, main 582f286 + 10 branches (3df2e60), SPIRV_TOOLS=ON, 26.0.8, agc_ and non-agc, current programs (0 steps left):** 3,128 tests: 2,928 pass, 197 skip, 3 fail, none from us: present_upscale (no VK_KHR_surface here, same on main), image_table (its own 30 s limit, passes 2 of 3 alone, same on main), alpha_to_coverage_sample_mask_export (30 s limit under load, 3 of 3 alone). Script: data/scripts/fullsweep.sh.
