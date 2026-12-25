@@ -15,16 +15,15 @@ How to check (cheap first):
 |---|---|---|---|---|
 | #28866 (Stan) | 28515 fix + RE4 wave64 fix + one-mode LOD rule | 2026-12-25 13:33 | head e6435c0 (21776 743ceef), clean vs main 08b8409. STILL NEEDED: both captures fail on main and on main + 21776, 28515 prepares with it. Label "needs rebase" is stale; no "review queue" at 13:11 | a maintainer; 21776 merge |
 | #32219 (DannyOppenheimer, merged) | 2026-12-24 15:20 | merged 24 Dec 14:43 | its test agc_driver_image_resinfo_dimension fails on lavapipe 26.0.8 (one MIN_LOD row) and 25.2.8 (old Mesa bug), passes 26.2.6; unreported | held note data/resinfo/held_note.md | second look 26 Dec |
-| #21776 (relativespace2K) | base of #28866 | 2026-12-24 15:28 | open, head 165e284 (Dean merged main), clean vs main 07e1aab, "unblocks title"; no question to Stan | merge; then offer 3b0a175 as a follow-up only if wanted |
+| #21776 (relativespace2K) | base of 28866 | 2026-12-25 15:15 | head 743ceef, clean vs 6abc879. Plyxen (25 Dec 14:46, seen as summary): tested 743ceef merged into main, works on both their GPUs. No "review queue" label | maintainer merge |
 | #19821 (c1b3r-p3d1a) | covers fork PR 3 (draw key) | 2026-12-24 15:28 | open, head moved to 80dd0ce | none for us |
 | #29015 / #29025 (brajankw) | overlap with lane-table code | 2026-12-25 13:33 | 29015 merged; captures re-checked on main 08b8409, it does not cover them. 29025 open | re-check captures if 29025 merges |
-| #21669 | fork branch fix/agc-tests-idle-store-race waits for it | 2026-12-24 17:55 | open, last activity 24 Dec 09:47 | offer the StorageFileWrite half once it lands |
+| #21669 / #32445 | idle-store fix / formatted_buffer_once | 2026-12-25 15:15 | both merged (in main 6abc879) | re-verify our race branch on it |
 | #19096 | conflicts with PR 12 | 2026-12-24 17:55 | open, "review queue" | if it lands first, PR 12 test needs changing |
 | #24523 | overlaps PR 12 (packed table images) | 2026-12-24 15:28 | open, "needs rebase" | none yet |
-| #32535 (Vemast, BDA writes) | flat_apertures cause found; compile cost measured; draft held in data/32535 | 2026-12-25 13:16 | open, head e0f1c2036ab, "perf numbers missing" | second look 26 Dec: re-read thread and head, then decide |
+| #32535 (Vemast, BDA writes) | flat_apertures already explained on the thread by oneandonlydean; only our compile cost is new; draft held in data/32535 | 2026-12-25 15:15 | open, head e0f1c2036ab, "perf numbers missing" | second look 26 Dec: is the cost worth a comment? |
 | #32644 (Nawid3333, wave LDS order) | additive one-line conflict with #21776 | 2026-12-25 11:07 | open | keep both lines when either merges |
 | #32555 (Vemast) | conflicts with PR 6 in SpirvOptimizer.cpp (#32618 merged 25 Dec) | 2026-12-25 13:11 | open | re-measure PR 6 if it lands |
-| #32445 | fixes two agc_formatted_buffer_once tests that fail on main | 2026-12-24 17:55 | open | expected failures in our sweep until it lands |
 | #32474 (MarcZX10, reused image tables) / #32472 (sampled array views) | same area as our table branches | 2026-12-24 15:28 | open; text merges clean with all nine branches; not tested together | test together if one lands |
 | #27779 / #27947 / #29025 / #28132 (adjusted S# tables, issue #32091) | same tracker file as #28866; a retail title aborts on it | 2026-12-24 19:26 | heads unchanged. Our 10 branches + 27779+27947: 184 pass 11 skip 0 fail on 26.0.8, 183/11 on 25.2.8 (image_table hit its 30 s limit); our branches + 29025: 186/11/0 on both; 0 VUID, layer loaded. Control (our tracker without the PR) fails with "GetSamplerResource dword 0 is not a valid runtime value". 28132 conflicts with main; 29025 conflicts with 27779+27947 | nothing to add: tested by others on Windows, RADV, NVIDIA; re-run our branches if one merges |
 
