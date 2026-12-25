@@ -87,7 +87,7 @@ How to check (cheap first):
 | fix/agc-depth-convert-sticky-bit (PR 7) | 2026-12-24 15:28 | 79d7a9b | clean vs 2c78026; in the combined tree of 24 Dec (0 failures from it) | after #28866 |
 | fix/agc-flat-lds-bounds-run-on-lavapipe | 2026-12-24 16:40 | 8f3899a (on main 2ed5421) | also drops the out-of-date FlatApertures 2/4/5 skip; 4 Mesas pass, control crashes as expected | after #28866 |
 | topic/agc-draw-snapshot-epoch-zero (PR 4) | 2026-12-24 16:41 | 02a1365 (on main 2ed5421) | conflict resolved; 172 recorder tests, 0 fail; control fails only its own test | |
-| fix/agc-tests-idle-store-race | 2026-12-25 15:27 | b54a095 (on main 6abc879) | three tests; race confirmed on that main | PR after the queue |
+| fix/agc-tests-idle-store-race | 2026-12-25 15:24 | b54a095 (on main 6abc879) | three tests; race confirmed on that main | PR after the queue |
 | fix/agc-tests-lavapipe-limits (NEW) | 2026-12-24 16:40 | 0fe8391 (on main 2ed5421) | skips the resinfo MIN_LOD row and the two-sample layered cases where the device cannot run them; both failures are on main and unreported | second look 26 Dec (data/lavapipe-limits), then decide: report or PR |
 | prep/21776-nonuniform-chain | 2026-12-24 15:28 | 3b0a175 | CONFLICT | redo after #21776 merges, offer only if not taken |
 | bench/compute-shader-cost | 2026-12-24 15:28 | 1cca01a | clean | measurement tools |
