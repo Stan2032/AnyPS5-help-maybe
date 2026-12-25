@@ -1,0 +1,77 @@
+main cf49d759856 + 32535 e0f1c2036ab = 0c857d7790c
+2608: pass=198 skip=12 fail=13 VUID=0 layer=334
+	3412 - agc_driver_bda_device (Timeout)
+	3624 - agc_driver_flat_apertures_0 (Failed)
+	3625 - agc_driver_flat_apertures_1 (Failed)
+	3627 - agc_driver_flat_apertures_3 (Failed)
+	3630 - agc_driver_flat_apertures_6 (Failed)
+	3631 - agc_driver_flat_apertures_7 (Failed)
+	3632 - agc_driver_flat_apertures_8 (Failed)
+	3633 - agc_driver_flat_apertures_9 (Failed)
+	3634 - agc_driver_flat_apertures_10 (Failed)
+	3635 - agc_driver_flat_apertures_11 (Failed)
+	3636 - agc_driver_flat_apertures_12 (Failed)
+	3637 - agc_driver_flat_apertures_13 (Failed)
+	7455 - guest_net_buffer_validation (Subprocess aborted)
+2528: pass=198 skip=12 fail=13 VUID=0 layer=334
+	3412 - agc_driver_bda_device (Timeout)
+	3624 - agc_driver_flat_apertures_0 (Failed)
+	3625 - agc_driver_flat_apertures_1 (Failed)
+	3627 - agc_driver_flat_apertures_3 (Failed)
+	3630 - agc_driver_flat_apertures_6 (Failed)
+	3631 - agc_driver_flat_apertures_7 (Failed)
+	3632 - agc_driver_flat_apertures_8 (Failed)
+	3633 - agc_driver_flat_apertures_9 (Failed)
+	3634 - agc_driver_flat_apertures_10 (Failed)
+	3635 - agc_driver_flat_apertures_11 (Failed)
+	3636 - agc_driver_flat_apertures_12 (Failed)
+	3637 - agc_driver_flat_apertures_13 (Failed)
+	7455 - guest_net_buffer_validation (Subprocess aborted)
+m2 4_8_2 RESULT callees=4 spirv_words=19363
+m2 4_8_1 RESULT callees=4 spirv_words=22312
+m2 8_8_1 RESULT callees=8 spirv_words=38649
+m2 16_8_1 RESULT callees=16 spirv_words=65664
+v32535 4_8_2 RESULT callees=4 spirv_words=20968
+v32535 4_8_1 RESULT callees=4 spirv_words=23917
+v32535 8_8_1 RESULT callees=8 spirv_words=40254
+v32535 16_8_1 RESULT callees=16 spirv_words=67269
+pr5 4_8_2 RESULT callees=4 spirv_words=18241
+pr5 4_8_1 RESULT callees=4 spirv_words=20006
+pr5 8_8_1 RESULT callees=8 spirv_words=33975
+pr5 16_8_1 RESULT callees=16 spirv_words=56254
+size 4_8_2 main 42230 v32535 52887 pr5 36597
+size 4_8_1 main 55309 v32535 76606 pr5 44046
+size 8_8_1 main 111403 v32535 153992 pr5 88877
+/tmp/claude-0/-home-user/85889a9d-9064-5b75-bd99-586aa48a3cfc/scratchpad/hdr/tools/inlined_size.sh: line 10: 15908 Segmentation fault      spirv-opt --set-spec-const-default-value "8239:${2:-0}" --freeze-spec-const -O "$tmp/ni.spv" -o "$tmp/o.spv"
+size 16_8_1 main 223057 v32535  pr5 178027
+cfg=1_8_1 label=m2 CHECK out=87b68faf block=85cde117 out0=d26bbe95 out31=433284d6
+cfg=1_8_1 label=v32535 CHECK out=87b68faf block=85cde117 out0=d26bbe95 out31=433284d6
+cfg=2_8_1 label=m2 CHECK out=95a9e8e8 block=9ecfa7b6 out0=d26bbe95 out31=3f6c0650
+cfg=2_8_1 label=v32535 CHECK out=95a9e8e8 block=9ecfa7b6 out0=d26bbe95 out31=3f6c0650
+cfg=4_8_2 label=m2 CHECK out=a4aac384 block=293cc6f9 out0=d26bbe95 out31=c4c8d730
+cfg=4_8_2 label=v32535 CHECK out=a4aac384 block=293cc6f9 out0=d26bbe95 out31=c4c8d730
+cfg=1_8_1 label=m2 CHECK out=87b68faf block=85cde117 out0=d26bbe95 out31=433284d6
+cfg=1_8_1 label=pr5 CHECK out=87b68faf block=85cde117 out0=d26bbe95 out31=433284d6
+cfg=2_8_1 label=m2 CHECK out=95a9e8e8 block=9ecfa7b6 out0=d26bbe95 out31=3f6c0650
+cfg=2_8_1 label=pr5 CHECK out=95a9e8e8 block=9ecfa7b6 out0=d26bbe95 out31=3f6c0650
+cfg=4_8_2 label=m2 CHECK out=a4aac384 block=293cc6f9 out0=d26bbe95 out31=c4c8d730
+cfg=4_8_2 label=pr5 CHECK out=a4aac384 block=293cc6f9 out0=d26bbe95 out31=c4c8d730
+radv 8_8_1 m2 #1 create_ms=16800.4 rss_peak_mib=356.2 
+radv 8_8_1 v32535 #1 create_ms=25473.4 rss_peak_mib=620.5 
+radv 8_8_1 pr5 #1 create_ms=11887.9 rss_peak_mib=278.0 
+radv 16_8_1 m2 #1 create_ms=63023.8 rss_peak_mib=1604.5 
+radv 16_8_1 v32535 #1 create_ms=101146.1 rss_peak_mib=2812.1 
+radv 16_8_1 pr5 #1 create_ms=43716.4 rss_peak_mib=1283.9 
+radv 8_8_1 m2 #2 create_ms=19412.6 rss_peak_mib=356.2 
+radv 8_8_1 v32535 #2 create_ms=31419.4 rss_peak_mib=620.3 
+radv 8_8_1 pr5 #2 create_ms=9483.1 rss_peak_mib=278.0 
+radv 16_8_1 m2 #2 create_ms=68507.5 rss_peak_mib=1604.4 
+radv 16_8_1 v32535 #2 create_ms=121124.1 rss_peak_mib=2812.2 
+radv 16_8_1 pr5 #2 create_ms=47008.1 rss_peak_mib=1283.8 
+radv 8_8_1 m2 #3 create_ms=18817.4 rss_peak_mib=356.2 
+radv 8_8_1 v32535 #3 create_ms=30695.1 rss_peak_mib=620.4 
+radv 8_8_1 pr5 #3 create_ms=12836.0 rss_peak_mib=277.9 
+radv 16_8_1 m2 #3 create_ms=69215.9 rss_peak_mib=1604.4 
+radv 16_8_1 v32535 #3 create_ms=121301.2 rss_peak_mib=2812.0 
+radv 16_8_1 pr5 #3 create_ms=46441.6 rss_peak_mib=1283.9 
+V32535 FINISHED 11:59

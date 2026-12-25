@@ -1,0 +1,43 @@
+main plain agc_driver_bda_device: 23.6s rc=0 limit=None | last: BDA store boundary tests passed~BDA report-only fault slot tests passed~
+main layer agc_driver_bda_device: 28.2s rc=0 limit=None | last: BDA store boundary tests passed~BDA report-only fault slot tests passed~
+main flat_apertures pass=11 skip=6 fail=0
+pr plain agc_driver_bda_device: TIMED OUT 150s | last: [gpu] command batch still running on the GPU after 15 s~[gpu] command batch still running on the GPU after 5 s~
+pr2528 plain agc_driver_bda_device: TIMED OUT 150s | last: [gpu] command batch still running on the GPU after 15 s~[gpu] command batch still running on the GPU after 20 s~
+pr flat_apertures pass=0 skip=6 fail=11
+noprobe:  1 file changed, 2 insertions(+), 2 deletions(-)
+noprobe plain agc_driver_bda_device: TIMED OUT 150s | last: [gpu] command batch still running on the GPU after 5 s~[gpu] command batch still running on the GPU after 10 s~
+noprobe flat_apertures pass=11 skip=6 fail=0
+noprobe 8_8_1 RESULT callees=8 spirv_words=40186
+noprobe 16_8_1 RESULT callees=16 spirv_words=67201
+size 8_8_1 noprobe 129160
+oldmark:  1 file changed, 18 insertions(+), 79 deletions(-)
+oldmark plain agc_driver_bda_device: 5.3s rc=1 limit=None | last: CPU Vulkan device: BDA read and multi-dword write execution not tested~AGC graphics: anchored write test shader is missing bda_anchor_range or bda_last_marked_bit~
+oldmark flat_apertures pass=0 skip=6 fail=11
+oldmark 8_8_1 RESULT callees=8 spirv_words=38810
+oldmark 16_8_1 RESULT callees=16 spirv_words=65825
+size 8_8_1 oldmark 127467
+radv 8_8_1 m2 #1 create_ms=12776.5 rss_peak_mib=356.1 
+radv 8_8_1 v32535 #1 create_ms=27171.8 rss_peak_mib=620.5 
+radv 8_8_1 noprobe #1 create_ms=17871.0 rss_peak_mib=462.2 
+radv 8_8_1 oldmark #1 create_ms=22203.3 rss_peak_mib=424.5 
+radv 16_8_1 m2 #1 create_ms=49221.2 rss_peak_mib=1604.4 
+radv 16_8_1 v32535 #1 create_ms=86866.7 rss_peak_mib=2812.2 
+radv 16_8_1 noprobe #1 create_ms=58573.2 rss_peak_mib=2309.8 
+radv 16_8_1 oldmark #1 create_ms=65409.4 rss_peak_mib=1918.6 
+radv 8_8_1 m2 #2 create_ms=9921.2 rss_peak_mib=356.1 
+radv 8_8_1 v32535 #2 create_ms=19965.9 rss_peak_mib=620.5 
+radv 8_8_1 noprobe #2 create_ms=14032.7 rss_peak_mib=462.1 
+radv 8_8_1 oldmark #2 create_ms=15993.8 rss_peak_mib=424.5 
+radv 16_8_1 m2 #2 create_ms=52615.5 rss_peak_mib=1604.4 
+radv 16_8_1 v32535 #2 create_ms=79738.7 rss_peak_mib=2812.1 
+radv 16_8_1 noprobe #2 create_ms=53777.2 rss_peak_mib=2309.8 
+radv 16_8_1 oldmark #2 create_ms=63624.3 rss_peak_mib=1918.5 
+radv 8_8_1 m2 #3 create_ms=10296.6 rss_peak_mib=356.1 
+radv 8_8_1 v32535 #3 create_ms=19786.3 rss_peak_mib=620.3 
+radv 8_8_1 noprobe #3 create_ms=14396.3 rss_peak_mib=462.0 
+radv 8_8_1 oldmark #3 create_ms=15977.9 rss_peak_mib=424.4 
+radv 16_8_1 m2 #3 create_ms=52451.0 rss_peak_mib=1604.4 
+radv 16_8_1 v32535 #3 create_ms=78502.7 rss_peak_mib=2811.9 
+radv 16_8_1 noprobe #3 create_ms=55697.6 rss_peak_mib=2309.8 
+radv 16_8_1 oldmark #3 create_ms=63035.1 rss_peak_mib=1918.4 
+RUN2 FINISHED 13:10
