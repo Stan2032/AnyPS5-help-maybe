@@ -27,6 +27,7 @@ Newest first. One entry per decision or result. Keep each short.
 - u12/resolve.py assumed the conflict sides in merge-tree order; the real merge has ours first. It stopped by its own assert, nothing pushed; order-independent now.
 - **#28866 split pushed: e6435c0300e (12:20).** 63 pass, 14 skip, 0 fail, 0 VUID on 26.0.8 and 25.2.8 with the layer loaded; conventions pass; fork PR 8's checks clean at 12:20. Untimed: agc_driver_image_table 26.4/27.0 s (26.0.8) and 24.7/28.2 s (25.2.8); agc_driver_image_table_pixel_lanes 3.2-3.5 s.
 - **Correction to the entry above:** our two cases cost about 3.5 s including start-up, not the 7-12 s the raw times suggested. The machine's speed varied between those runs (main itself 28.2 to 34.7 s). The split is still right: main's entry is within a few seconds of its limit.
+- **PR 9 pushed 8fff9a2f063 (12:26), PR 12 pushed cb77818cbe6 on main 09db373 (12:39).** PR 9: 63 pass, 14 skip, 0 fail on both Mesas. PR 12: 102 pass + image_table timeout under load (alone 28.6 s, passes) and 13 skip on 26.0.8; 103 pass, 13 skip on 25.2.8; 0 VUID with the layer loaded; conventions pass for both.
 
 ## 2026-12-11
 - **24 Dec 20:52 UTC, 28866 and 21776 both carry "review queue".** The re-request was the last blocker for 28866, with its builds still unapproved, which confirms the correction below.
