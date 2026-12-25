@@ -1,0 +1,27 @@
+main 86495e99002
+  main 2528 #1: image_resinfo_dimension=***Failed layered_array_color_draw=***Failed  VUID=0
+  main 2528 #2: image_resinfo_dimension=***Failed layered_array_color_draw=***Failed  VUID=0
+  main 2528 #3: image_resinfo_dimension=***Failed layered_array_color_draw=***Failed  VUID=0
+  main 2608 #1: image_resinfo_dimension=***Failed layered_array_color_draw=***Failed  VUID=0
+  main 2608 #2: image_resinfo_dimension=***Failed layered_array_color_draw=***Failed  VUID=0
+  main 2608 #3: image_resinfo_dimension=***Failed layered_array_color_draw=***Failed  VUID=0
+  main 2626 #1: image_resinfo_dimension=Passed layered_array_color_draw=***Failed  VUID=0
+  main 2626 #2: image_resinfo_dimension=Passed layered_array_color_draw=***Failed  VUID=0
+  main 2626 #3: image_resinfo_dimension=Passed layered_array_color_draw=***Failed  VUID=0
+  main main #1: image_resinfo_dimension=Passed layered_array_color_draw=***Failed  VUID=0
+  main main #2: image_resinfo_dimension=Passed layered_array_color_draw=***Failed  VUID=0
+  main main #3: image_resinfo_dimension=Passed layered_array_color_draw=***Failed  VUID=0
+fix fd79dc6f677
+  fix 2528 #1: image_resinfo_dimension=***Failed layered_array_color_draw=Passed  VUID=0
+  fix 2528 #2: image_resinfo_dimension=***Failed layered_array_color_draw=Passed  VUID=0
+  fix 2528 #3: image_resinfo_dimension=***Failed layered_array_color_draw=Passed  VUID=0
+  fix 2608 #1: image_resinfo_dimension=Passed layered_array_color_draw=Passed  VUID=0
+  fix 2608 #2: image_resinfo_dimension=Passed layered_array_color_draw=Passed  VUID=0
+  fix 2608 #3: image_resinfo_dimension=Passed layered_array_color_draw=Passed  VUID=0
+  fix 2626 #1: image_resinfo_dimension=Passed layered_array_color_draw=Passed  VUID=0
+  fix 2626 #2: image_resinfo_dimension=Passed layered_array_color_draw=Passed  VUID=0
+  fix 2626 #3: image_resinfo_dimension=Passed layered_array_color_draw=Passed  VUID=0
+  fix main #1: image_resinfo_dimension=Passed layered_array_color_draw=Passed  VUID=0
+  fix main #2: image_resinfo_dimension=Passed layered_array_color_draw=Passed  VUID=0
+  fix main #3: image_resinfo_dimension=Passed layered_array_color_draw=Passed  VUID=0
+SECOND FINISHED 09:58

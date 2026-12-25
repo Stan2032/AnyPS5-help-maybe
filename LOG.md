@@ -8,6 +8,9 @@ Newest first. One entry per decision or result. Keep each short.
 - **Other branches:** merge cleanly with 86495e99002. Fork main synced.
 - **Issues:** none opened between 24 Dec 20:30 and 25 Dec 09:33 (three on all of 24 Dec). #32547 (Vemast): part 1, repeated SPIR-V validation, has #32612 and #32618. Part 2, repeated BDA table-header checks, is unclaimed; #32612 says it leaves part 2, #32618 does not touch it. Measuring the most it could save (data/hdr/run.sh: header checks removed, RADV and lavapipe) before considering anything.
 - **Second look at the two held findings:** queued (second.sh). Read-only part: no report found by search; neither test file changed on main; main's build runs are cancelled or queued, so no CI result; #32219's table says lavapipe "0 failed", without a Mesa version.
+- **#28866 pushed 09:43:** 2e7e4fa7826. 150 related tests on 25.2.8 and 26.0.8: 137 pass, 13 skip, 0 fail, 0 VUID; #28515 894,063 words (1,061,541 on 23 Dec); waterfall 8/8. "review queue" dropped 09:46 (push restarts Conventions; "needs rebase" not yet cleared). **PR 9 pushed 09:47:** 0246f8d100d, same results, Watch Dogs 1,659,525 words.
+- **PR 6 pushed 10:05:** 180b7c5295e; 33 of 33 on both Mesas, conventions pass.
+- **Second look done:** on 86495e9, 3 of 3 runs. layered_array fails on 25.2.8, 26.0.8, 26.2.6, Mesa main (3 two-sample cases; lavapipe has 1, 4, 8 samples); resinfo fails on 26.0.8 (one MIN_LOD row) and on 25.2.8 (older, separate). With the fix branch both pass on 26.0.8, 26.2.6, main. Draft issue HELD in data/lavapipe-limits/issue_draft.md, earliest handover 26 Dec, open points listed there.
 
 ## 2026-12-11
 - **24 Dec 20:52 UTC, 28866 and 21776 both carry "review queue".** The re-request was the last blocker for 28866, with its builds still unapproved, which confirms the correction below.
