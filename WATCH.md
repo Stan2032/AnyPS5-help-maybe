@@ -13,11 +13,11 @@ How to check (cheap first):
 
 | Item | What we care about | Last checked | State at last check | Waiting on / next |
 |---|---|---|---|---|
-| #28866 (Stan) | 28515 fix + RE4 wave64 fix + one-mode LOD rule | 2026-12-24 21:41 | head 2f9ca42 (21776 165e284), clean vs 582f286. IN THE REVIEW QUEUE since 20:52 UTC, 12 min after Stan re-requested cmsierrave-coder. Conventions passed; Build/Emscripten/Progress report still wait for approval | a maintainer; 21776 merge (label back 20:52 too). DO NOT PUSH without need: a push restarts Conventions (4-7 h) and takes it out of the queue |
-| #32219 (DannyOppenheimer, merged) | 2026-12-24 15:20 | merged 24 Dec 14:43 | its test agc_driver_image_resinfo_dimension fails on lavapipe 26.0.8 (one MIN_LOD row) and 25.2.8 (old Mesa bug), passes 26.2.6; unreported | held note data/resinfo/held_note.md | second look 25 Dec |
+| #28866 (Stan) | 28515 fix + RE4 wave64 fix + one-mode LOD rule | 2026-12-25 13:33 | head e6435c0 (21776 743ceef), clean vs main 08b8409. STILL NEEDED: both captures fail on main and on main + 21776, 28515 prepares with it. Label "needs rebase" is stale; no "review queue" at 13:11 | a maintainer; 21776 merge |
+| #32219 (DannyOppenheimer, merged) | 2026-12-24 15:20 | merged 24 Dec 14:43 | its test agc_driver_image_resinfo_dimension fails on lavapipe 26.0.8 (one MIN_LOD row) and 25.2.8 (old Mesa bug), passes 26.2.6; unreported | held note data/resinfo/held_note.md | second look 26 Dec |
 | #21776 (relativespace2K) | base of #28866 | 2026-12-24 15:28 | open, head 165e284 (Dean merged main), clean vs main 07e1aab, "unblocks title"; no question to Stan | merge; then offer 3b0a175 as a follow-up only if wanted |
 | #19821 (c1b3r-p3d1a) | covers fork PR 3 (draw key) | 2026-12-24 15:28 | open, head moved to 80dd0ce | none for us |
-| #29015 / #29025 (brajankw) | overlap with lane-table code | 2026-12-24 15:28 | both open; last activity 24 Dec 12:56 / 09:51 | re-check captures if they merge |
+| #29015 / #29025 (brajankw) | overlap with lane-table code | 2026-12-25 13:33 | 29015 merged; captures re-checked on main 08b8409, it does not cover them. 29025 open | re-check captures if 29025 merges |
 | #21669 | fork branch fix/agc-tests-idle-store-race waits for it | 2026-12-24 17:55 | open, last activity 24 Dec 09:47 | offer the StorageFileWrite half once it lands |
 | #19096 | conflicts with PR 12 | 2026-12-24 17:55 | open, "review queue" | if it lands first, PR 12 test needs changing |
 | #24523 | overlaps PR 12 (packed table images) | 2026-12-24 15:28 | open, "needs rebase" | none yet |
@@ -80,16 +80,16 @@ How to check (cheap first):
 | Branch | Last checked | Head | vs main | Note |
 |---|---|---|---|---|
 | main | 2026-12-24 15:28 | 2c78026 | 0 behind, 0 ahead | synced |
-| topic/shader-table-store-shared-texel (fork PR 12) | 2026-12-24 15:28 | ac0ac5f | clean vs 2c78026; conflicts with 19096 | main b858c65 merged 24 Dec: 241 pass 14 skip 0 fail x2 Mesas (255 tests), 52 store formats match, 0 VUID, conventions pass. The six signed formats of 17623 are refused for table images on main, so not added to the test | after #28866 |
+| topic/shader-table-store-shared-texel (fork PR 12) | 2026-12-25 13:33 | cb77818 | clean vs 08b8409; conflicts with 19096 | main b858c65 merged 24 Dec: 241 pass 14 skip 0 fail x2 Mesas (255 tests), 52 store formats match, 0 VUID, conventions pass. The six signed formats of 17623 are refused for table images on main, so not added to the test | after #28866 |
 | topic/shader-lane-table-observed-loads (= #28866) | 2026-12-24 15:28 | 2f9ca42 | clean | on 21776 165e284 + main b858c65; 74 pass 13 skip 0 fail x2 Mesas, wf 8/8, 28515 906,194 |
-| topic/shader-lane-table-nested-join (PR 9, WDL) | 2026-12-24 15:28 | 3cf24e2 | clean | on #28866 2f9ca42; 74 pass 13 skip 0 fail x2 Mesas, wf 8/8, 28515 906,194, WDL 1,725,175 |
-| topic/shader-spirv-opt-inline (PR 6) | 2026-12-24 15:28 | b979aa1 | clean vs 2c78026 (ENVIRONMENT.md conflict resolved) | SPIRV-Tools build: 6 pass 0 fail; conventions pass | low priority |
+| topic/shader-lane-table-nested-join (PR 9, WDL) | 2026-12-25 13:33 | 8fff9a2 | clean vs 08b8409 | STILL NEEDED for WDL;  on #28866 2f9ca42; 74 pass 13 skip 0 fail x2 Mesas, wf 8/8, 28515 906,194, WDL 1,725,175 |
+| topic/shader-spirv-opt-inline (PR 6) | 2026-12-25 13:33 | 07e4645 | clean vs 08b8409, inline mode now validates call-free modules | SPIRV-Tools build: 6 pass 0 fail; conventions pass | low priority |
 | topic/shader-bda-store-one-lookup-on-main (PR 5, the current one) | 2026-12-24 19:26 | e3b9c8d (pushed) | clean vs 2f100d1; test fix for shader_memory_decoder_tolerance; 275 bda/buffer/flat/scalar/recompiler tests: 259 pass 15 skip 1 fail on 26.0.8 and 25.2.8, the fail is guest_net_buffer_validation (container has no IPv6: socket(AF_INET6) = EAFNOSUPPORT) | first after #28866 |
 | fix/agc-depth-convert-sticky-bit (PR 7) | 2026-12-24 15:28 | 79d7a9b | clean vs 2c78026; in the combined tree of 24 Dec (0 failures from it) | after #28866 |
 | fix/agc-flat-lds-bounds-run-on-lavapipe | 2026-12-24 16:40 | 8f3899a (on main 2ed5421) | also drops the out-of-date FlatApertures 2/4/5 skip; 4 Mesas pass, control crashes as expected | after #28866 |
 | topic/agc-draw-snapshot-epoch-zero (PR 4) | 2026-12-24 16:41 | 02a1365 (on main 2ed5421) | conflict resolved; 172 recorder tests, 0 fail; control fails only its own test | |
 | fix/agc-tests-idle-store-race | 2026-12-24 16:40 | 9699f29 (on main 2ed5421) | now four tests; #21669 covers only PipelinedFlushReadOrder | after #21669 |
-| fix/agc-tests-lavapipe-limits (NEW) | 2026-12-24 16:40 | 0fe8391 (on main 2ed5421) | skips the resinfo MIN_LOD row and the two-sample layered cases where the device cannot run them; both failures are on main and unreported | second look 25 Dec, then decide: report or PR |
+| fix/agc-tests-lavapipe-limits (NEW) | 2026-12-24 16:40 | 0fe8391 (on main 2ed5421) | skips the resinfo MIN_LOD row and the two-sample layered cases where the device cannot run them; both failures are on main and unreported | second look 26 Dec (data/lavapipe-limits), then decide: report or PR |
 | prep/21776-nonuniform-chain | 2026-12-24 15:28 | 3b0a175 | CONFLICT | redo after #21776 merges, offer only if not taken |
 | bench/compute-shader-cost | 2026-12-24 15:28 | 1cca01a | clean | measurement tools |
 | ccr-a0f6b9a2-wgezat (= closed #28235) | 2026-12-24 15:28 | 47a3184 | clean | reopen after #28866 |

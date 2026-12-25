@@ -1,0 +1,13 @@
+== main 08b8409ab1c (main 08b8409ab1c)
+shader_217207ec00 rc=1   resource analysis failed: GetImageResource dword 0 is not a valid runtime value; chain: ReadLane(SelectU32(LogicalAnd(LogicalAnd(LogicalAnd(INotEqual32(BitwiseAnd32(ShiftRightLogical32(BitwiseAnd32, BitwiseAnd32), Immediate), Immediate), LogicalAnd(INotEqual|
+shader_e001c80100 rc=1   resource analysis failed: GetImageResource dword 0 is not a valid runtime value; chain: ReadLane(SelectU32(INotEqual32(BitwiseAnd32(ShiftRightLogical32(BitwiseAnd32(BitwiseAnd32(BitwiseAnd32(BitwiseAnd32, CompositeExtractU32x4), CompositeExtractU32x4(Ballot,|
+== 21776 102482c5725 (main 08b8409ab1c + 743ceef5dc7)
+shader_217207ec00 rc=1   resource analysis failed: GetImageResource dword 0 is not a valid runtime value; chain: ReadLane(SelectU32(LogicalAnd(LogicalAnd(LogicalAnd(INotEqual32(BitwiseAnd32(ShiftRightLogical32(BitwiseAnd32, BitwiseAnd32), Immediate), Immediate), LogicalAnd(INotEqual|
+shader_e001c80100 rc=1   resource analysis failed: GetImageResource dword 0 is not a valid runtime value; chain: ReadLane(SelectU32(INotEqual32(BitwiseAnd32(ShiftRightLogical32(BitwiseAnd32(BitwiseAnd32(BitwiseAnd32(BitwiseAnd32, CompositeExtractU32x4), CompositeExtractU32x4(Ballot,|
+== 28866 a0bcbf9d45d (main 08b8409ab1c + e6435c0300e)
+shader_217207ec00 rc=1 
+shader_e001c80100 rc=1   resource analysis failed: GetImageResource dword 0 is not a valid runtime value; chain: ReadLane(SelectU32(INotEqual32(BitwiseAnd32(ShiftRightLogical32(BitwiseAnd32(BitwiseAnd32(BitwiseAnd32(BitwiseAnd32, CompositeExtractU32x4), CompositeExtractU32x4(Ballot,|
+== pr9 fb6f0d32d92 (main 08b8409ab1c + 8fff9a2f063)
+shader_217207ec00 rc=1 
+shader_e001c80100 rc=1 
+NEED FINISHED 13:31

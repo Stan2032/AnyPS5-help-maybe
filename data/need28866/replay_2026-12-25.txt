@@ -1,0 +1,9 @@
+main shader_217207ec00 rc=1   resource analysis failed: GetImageResource dword 0 is not a valid runtime value; chain: ReadLane(SelectU32(LogicalAnd(LogicalAnd
+main shader_e001c80100 rc=1   resource analysis failed: GetImageResource dword 0 is not a valid runtime value; chain: ReadLane(SelectU32(INotEqual32(BitwiseAn
+21776 shader_217207ec00 rc=1   resource analysis failed: GetImageResource dword 0 is not a valid runtime value; chain: ReadLane(SelectU32(LogicalAnd(LogicalAnd
+21776 shader_e001c80100 rc=1   resource analysis failed: GetImageResource dword 0 is not a valid runtime value; chain: ReadLane(SelectU32(INotEqual32(BitwiseAn
+28866 shader_217207ec00 rc=0   prepared: 895435 SPIR-V words
+28866 shader_e001c80100 rc=1   resource analysis failed: GetImageResource dword 0 is not a valid runtime value; chain: ReadLane(SelectU32(INotEqual32(BitwiseAn
+pr9 shader_217207ec00 rc=0   prepared: 895435 SPIR-V words
+pr9 shader_e001c80100 rc=0   prepared: 1665833 SPIR-V words
+NEED2 FINISHED 13:33

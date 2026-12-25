@@ -33,6 +33,9 @@ Newest first. One entry per decision or result. Keep each short.
 - **bda_device with #32535 passes, no hang (13:16).** 269.7 s with the driver cache off (my scripts' setting), 55.7 s with an empty cache on, 9.8 s on the second run. The time is lavapipe compiling a pipeline per case. The 300 s timeouts were my setup; not in the draft.
 - Main e795ca6: #32618 merged, PR 6 conflicts in tests/SpirvOptimizer.cpp (both test calls stay); queued u6/run.sh.
 - **PR 6 pushed 07e46455dd7 on main e795ca6 (13:27).** The merge alone (6e6ea7ce12f) failed main's new testValidatedInputSkipsOnlyThePreCheck in inline mode: our early return for call-free modules skipped validation of trusted input and of a changed ballot collapse. Fixed in our code (main's test untouched). 54 pass, 0 skip, 0 fail on 26.0.8 and 25.2.8 (15 inline-mode tests); conventions pass. guest_net_oob_inline aborts here (IPv6 socket test, matched by name only; our diff does not touch it).
+- **#28866 and PR 9 are still needed (13:33, main 08b8409, after 29015 merged; data/need28866/).** Replays of 28515 / WDL: main fail / fail, main + 21776 (743ceef) fail / fail, + #28866 895,435 words / fail, + PR 9 895,435 / 1,665,833 words. Both failures are "GetImageResource dword 0 is not a valid runtime value".
+- Replay pitfall: the old captures carry an older BDA ABI version and main refuses them ("the fault buffer needs the BDA fault ABI"). Apply data/scripts/replay_bda_patch.py to the replay tool first (never commit it). A capture taken by a current build does not need it.
+- All ten branches merge cleanly with 08b8409; fork main synced to it.
 
 ## 2026-12-11
 - **24 Dec 20:52 UTC, 28866 and 21776 both carry "review queue".** The re-request was the last blocker for 28866, with its builds still unapproved, which confirms the correction below.
