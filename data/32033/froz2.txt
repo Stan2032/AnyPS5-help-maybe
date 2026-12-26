@@ -1,0 +1,11 @@
+core/libs/prx/libSceAgcDriver/tools/ShaderReplay.cpp
+new shader_217207ec00 default:  prepared: 1038026 SPIR-V words; filled in (default): 431479 SPIR-V words, 3 point-sample constants;
+new shader_217207ec00 snap:  prepared: 1038026 SPIR-V words; filled in (snap): 445422 SPIR-V words, 3 point-sample constants;
+new shader_e001c80100 default:  prepared: 2260840 SPIR-V words; filled in (default): 858023 SPIR-V words, 6 point-sample constants;
+new shader_e001c80100 snap:  prepared: 2260840 SPIR-V words; filled in (snap): 901633 SPIR-V words, 6 point-sample constants;
+core/libs/prx/libSceAgcDriver/tools/ShaderReplay.cpp
+old shader_217207ec00 default:  prepared: 894063 SPIR-V words; filled in (default): 432542 SPIR-V words, 0 point-sample constants;
+old shader_217207ec00 snap:  prepared: 894063 SPIR-V words; filled in (snap): 432542 SPIR-V words, 0 point-sample constants;
+old shader_e001c80100 snap:  prepared: 1659525 SPIR-V words; filled in (snap): 854541 SPIR-V words, 0 point-sample constants;
+old shader_e001c80100 default:  prepared: 1659525 SPIR-V words; filled in (default): 854541 SPIR-V words, 0 point-sample constants;
+FROZ FINISHED 12:50
