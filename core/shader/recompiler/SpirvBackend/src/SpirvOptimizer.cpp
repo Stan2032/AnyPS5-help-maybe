@@ -29,6 +29,21 @@ constexpr std::uintptr_t InlineOptimizerStackBytes = 256 * 1024;
 
 std::atomic<std::uint64_t> optimizerHostThreads{0};
 
+bool HasFunctionCalls(std::span<const std::uint32_t> spirv) {
+    for (std::size_t at = 5; at < spirv.size() && (spirv[at] >> spv::WordCountShift) != 0u; at += spirv[at] >> spv::WordCountShift) {
+        if ((spirv[at] & spv::OpCodeMask) == spv::OpFunctionCall) return true;
+    }
+    return false;
+}
+
+std::vector<std::uint32_t> AllowInlining(std::span<const std::uint32_t> spirv) {
+    std::vector<std::uint32_t> words(spirv.begin(), spirv.end());
+    for (std::size_t at = 5; at < words.size() && (words[at] >> spv::WordCountShift) != 0u; at += words[at] >> spv::WordCountShift) {
+        if ((words[at] & spv::OpCodeMask) == spv::OpFunction) words[at + 3u] &= ~static_cast<std::uint32_t>(spv::FunctionControlDontInlineMask);
+    }
+    return words;
+}
+
 bool StackHoldsOptimizer() {
 #ifdef _WIN32
     ULONG_PTR low = 0;
@@ -205,7 +220,19 @@ std::vector<std::uint32_t> ValidateAndOptimizeSpirvInline(std::span<const std::u
     // APS5_SPIRV_OPT=full restores the SPIRV-Tools performance pipeline, =none skips optimization.
     const bool allowFolding = !HasLimitedUseTypes(spirv);
     const bool full = mode != nullptr && std::string(mode) == "full";
-    if (full && allowFolding) {
+    const bool inlineHelpers = mode != nullptr && std::string(mode) == "inline";
+    if (inlineHelpers && !HasFunctionCalls(spirv)) {
+        if (inputValidated && !tools.Validate(spirv.data(), spirv.size(), validatorOptions)) {
+            throw std::runtime_error("SPIR-V validation without inlining failed:\n" + diagnostics);
+        }
+        return collapseValidated();
+    }
+    if (inlineHelpers) {
+        optimizer.RegisterPass(spvtools::CreateWrapOpKillPass())
+            .RegisterPass(spvtools::CreateMergeReturnPass())
+            .RegisterPass(spvtools::CreateInlineExhaustivePass())
+            .RegisterPass(spvtools::CreateEliminateDeadFunctionsPass());
+    } else if (full && allowFolding) {
         optimizer.RegisterPerformancePasses(true);
     } else {
         optimizer.RegisterPass(spvtools::CreateWrapOpKillPass())
@@ -267,7 +294,10 @@ std::vector<std::uint32_t> ValidateAndOptimizeSpirvInline(std::span<const std::u
     options.set_validator_options(validatorOptions);
     std::vector<std::uint32_t> optimized;
     diagnostics.clear();
-    if (!optimizer.Run(spirv.data(), spirv.size(), &optimized, options)) {
+    std::vector<std::uint32_t> inlinable;
+    if (inlineHelpers) inlinable = AllowInlining(spirv);
+    const std::span<const std::uint32_t> input = inlineHelpers ? std::span<const std::uint32_t>(inlinable) : spirv;
+    if (!optimizer.Run(input.data(), input.size(), &optimized, options)) {
         throw std::runtime_error("SPIR-V optimization failed:\n" + diagnostics);
     }
     optimized = CollapseBlockBallots(optimized);
