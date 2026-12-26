@@ -1,0 +1,21 @@
+tests 30, targets 6, tests without a build target 0: 
+main 7a80591ba39  built 21:10
+  lvp_icd: pass=29 skip=0 fail: agc_driver_draw_allocations 
+  lvp2608_icd: pass=29 skip=0 fail: agc_driver_draw_allocations 
+  lvp2626_icd: pass=29 skip=0 fail: agc_driver_draw_allocations 
+  [recipe auto draw]: 44 allocations made on every draw
+  [recipe auto draw] per draw: 44.488 (8177.2 bytes)
+tests 30, targets 6, tests without a build target 0: 
+fixed 7a80591ba39  1 file changed, 1 insertion(+), 1 deletion(-) built 21:11
+  lvp_icd: pass=30 skip=0 fail: 
+  lvp2608_icd: pass=30 skip=0 fail: 
+  lvp2626_icd: pass=30 skip=0 fail: 
+  [compute dispatch]: 10 allocations made on every draw
+  [indexed draw, guest indices]: 42 allocations made on every draw
+  [indexed draw, image indices]: 42 allocations made on every draw
+  [recipe auto draw]: 40 allocations made on every draw
+  [recipe auto draw] per draw: 40.430 (8066.9 bytes)
+  [indexed draw, guest indices] per draw: 42.500 (8238.0 bytes)
+  [indexed draw, image indices] per draw: 42.734 (10441.0 bytes)
+  [compute dispatch] per draw: 10.613 (798.1 bytes)
+BOTH FINISHED 21:12

@@ -20,6 +20,8 @@ Treat every line as a dated snapshot; re-check live before acting. Results and h
 - **#13538**: Stan posted NIR vs ACO memory + nir-pass-rss patch (7416017778); waiting on Tamalero.
 
 ## Next (replaces TODO.md since 5 Dec; re-rank when an item finishes)
+- **27 Dec first:** second look at data/keptowners/issue_draft.md (draw_allocations regression from #27343, fix branch fix/agc-kept-owner-lookup). Joins the PR queue once a slot is free.
+- Last full sweep: main 760e7e2 + 9 branches, 26 Dec 20:36: 3,237 pass, 211 skip, 5 fail, none ours.
 
 **24 Dec state.** 28866 (Stan's one upstream PR) waits for 21776 and CI approval. 29281 merged with Stan's commits. RE4/RE2 (7345) waits for a game test. Queue once 28866 merges, one PR at a time: PR 5, PR 7, flat-lds skip removal (8f3899a), PR 9, PR 12, then fix/agc-tests-idle-store-race (test only, five tests; 21669 has merged).
 1. Keep 28866 and PR 9 on 21776's head (data/scripts/updlane.sh). Since 24 Dec: only when 28866 conflicts with main or needs a real fix; every push takes it out of the review queue for hours.

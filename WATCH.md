@@ -95,3 +95,4 @@ How to check (cheap first):
 | ccr-a0f6b9a2-wgezat (= closed #28235) | 2026-12-24 15:28 | 47a3184 | clean | reopen after #28866 |
 | superseded, kept: topic/shader-bda-store-one-lookup, ...-on-22944, topic/shader-lane-table-wave64-halves, topic/lane-table-span-bound (PR 10), topic/agc-draw-key-point-registers (PR 3), topic/shader-flat-lds-wave-order, base/pr21776-a18f8b8, prep/21776-lane-tables-off-bindless, prep/21776-merge-main-ff62088, prep/28866-pr9-on-main-ff62088, prep/31669-*, test/table-call-merge-*, test/two-site-table-call-dispatch | 2026-12-24 15:28 | - | CONFLICT | no longer needed; deleting them needs Stan's OK |
 - Note: after the 11 Dec worker restart this session can't reach upstream's GitHub API or pages (403 'not enabled'); search/issues and git fetch still work; thread text via the web-fetch reader.
+| fork fix/agc-kept-owner-lookup | draw_allocations regression from #27343; held draft | 26 Dec 21:14 | re-check main line and new PRs before use |

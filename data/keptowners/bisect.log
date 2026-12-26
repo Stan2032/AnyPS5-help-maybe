@@ -1,0 +1,16 @@
+# bad: [760e7e2d2c08e261cd5c5cae99561c17418a20d2] Merge pull request #32906 from xXPBSXx/docs/libscenet-resolver-create-get-error-1160
+# good: [c46a73ff7b76b2f6866adc8c06b6d830fad2b003] fix(agc): resolve samples that only guest memory holds (#32647)
+git bisect start '--first-parent' '760e7e2d2c0' 'c46a73f' '--' 'core/libs/prx/libSceAgcDriver' 'core/shader'
+# good: [a228c8b2798b36a842760f8c56b31bcdc7e2072b] Merge pull request #29091 from brajankw/fix/agc-bound-pipeline-inputs
+git bisect good a228c8b2798b36a842760f8c56b31bcdc7e2072b
+# good: [a243788eda84f3d3a30cda0a11fa7ff890791790] fix(agc): retire the direct imports a join's alias would demote, then join (#30341)
+git bisect good a243788eda84f3d3a30cda0a11fa7ff890791790
+# good: [d8c6a0e934d591f942c7fdc4e8fb1edc3fd792e7] perf(shader): validate the BDA page-table header once per invocation (#32760)
+git bisect good d8c6a0e934d591f942c7fdc4e8fb1edc3fd792e7
+# good: [d66624960a7abd89c6edf071e43d61ae3ae6b0de] fix(agc): keep a refusal over read traps across allocation changes elsewhere (#32830)
+git bisect good d66624960a7abd89c6edf071e43d61ae3ae6b0de
+# bad: [818ec14d0fcce190fde2765df20d432dc6942b15] Merge pull request #32132 from DannyOppenheimer/fix/volume-line-bias-offset
+git bisect bad 818ec14d0fcce190fde2765df20d432dc6942b15
+# bad: [56831c31efc5e334fc7c8e9a4f5a394ac43b304d] Merge pull request #27343 from GabbeHags/fix/cached-storage-kept-bytes
+git bisect bad 56831c31efc5e334fc7c8e9a4f5a394ac43b304d
+# first bad commit: [56831c31efc5e334fc7c8e9a4f5a394ac43b304d] Merge pull request #27343 from GabbeHags/fix/cached-storage-kept-bytes
