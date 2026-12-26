@@ -394,6 +394,7 @@ private:
         append(key, value.tessellationEvaluationSubgroups);
         append(key, value.pixelWave32Subgroups);
         append(key, value.float16DenormPreserve);
+        append(key, value.coupledF16F64Denorms);
         append(key, value.spannedWaves);
         append(key, value.spannedAnySubgroup);
         append(key, value.windowSelects);
@@ -427,6 +428,7 @@ private:
         if (value.runtimeBufferDescriptors) append(key, 0x72746276ull);
         append(key, value.allowBdaLookupUnroll);
         append(key, value.inlineNanRepairs);
+        append(key, value.sharedInt64Atomics);
     }
 };
 
