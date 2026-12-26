@@ -80,7 +80,7 @@ How to check (cheap first):
 | Branch | Last checked | Head | vs main | Note |
 |---|---|---|---|---|
 | main | 2026-12-24 15:28 | 2c78026 | 0 behind, 0 ahead | synced |
-| topic/shader-table-store-shared-texel (fork PR 12) | 2026-12-25 13:33 | cb77818 | clean vs 08b8409; conflicts with 19096 | main b858c65 merged 24 Dec: 241 pass 14 skip 0 fail x2 Mesas (255 tests), 52 store formats match, 0 VUID, conventions pass. The six signed formats of 17623 are refused for table images on main, so not added to the test | after #28866 |
+| topic/shader-table-store-shared-texel (fork PR 12) | 2026-12-25 13:33 | 931225c | clean vs 760e7e2; conflicts with 19096 | main b858c65 merged 24 Dec: 241 pass 14 skip 0 fail x2 Mesas (255 tests), 52 store formats match, 0 VUID, conventions pass. The six signed formats of 17623 are refused for table images on main, so not added to the test | after #28866 |
 | topic/shader-lane-table-observed-loads (= #28866) | 2026-12-24 15:28 | 2f9ca42 | clean | on 21776 165e284 + main b858c65; 74 pass 13 skip 0 fail x2 Mesas, wf 8/8, 28515 906,194 |
 | topic/shader-lane-table-nested-join (PR 9, WDL) | 2026-12-25 13:33 | 8fff9a2 | clean vs 08b8409 | STILL NEEDED for WDL;  on #28866 2f9ca42; 74 pass 13 skip 0 fail x2 Mesas, wf 8/8, 28515 906,194, WDL 1,725,175 |
 | topic/shader-spirv-opt-inline (PR 6) | 2026-12-25 13:33 | 07e4645 | clean vs 08b8409, inline mode now validates call-free modules | SPIRV-Tools build: 6 pass 0 fail; conventions pass | low priority |
