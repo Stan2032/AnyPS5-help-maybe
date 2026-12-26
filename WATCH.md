@@ -13,7 +13,8 @@ How to check (cheap first):
 
 | Item | What we care about | Last checked | State at last check | Waiting on / next |
 |---|---|---|---|---|
-| #28866 (Stan) | 28515 fix + RE4 wave64 fix + one-mode LOD rule | 2026-12-25 13:33 | head e6435c0 (21776 743ceef), clean vs main 08b8409. STILL NEEDED: both captures fail on main and on main + 21776, 28515 prepares with it. Label "needs rebase" is stale; no "review queue" at 13:11 | a maintainer; 21776 merge |
+| #32972 (Stan) | d16_depth_copy fix (fork PR 7), holds the one PR slot | 2026-12-26 12:40 | open, head 382153e, CodeRabbit clean | answer reviews; on merge reopen 28866 and open the next ones |
+| #28866 (Stan) | our 28515 fix, on 21776 | 2026-12-26 12:40 | CLOSED by Stan 12:18 for the slot; branch ace273e | reopen when 32972 or 21776 merges |
 | #32219 (DannyOppenheimer, merged) | 2026-12-24 15:20 | merged 24 Dec 14:43 | its test agc_driver_image_resinfo_dimension fails on lavapipe 26.0.8 (one MIN_LOD row) and 25.2.8 (old Mesa bug), passes 26.2.6; unreported | held note data/resinfo/held_note.md | second look 26 Dec |
 | #21776 (relativespace2K) | base of 28866 | 2026-12-25 15:15 | head 743ceef, clean vs 6abc879. Plyxen (25 Dec 14:46, seen as summary): tested 743ceef merged into main, works on both their GPUs. No "review queue" label | maintainer merge |
 | #19821 (c1b3r-p3d1a) | covers fork PR 3 (draw key) | 2026-12-24 15:28 | open, head moved to 80dd0ce | none for us |
