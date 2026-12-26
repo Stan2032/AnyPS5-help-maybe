@@ -1643,15 +1643,8 @@ SpirvBufferFormatInfo SintStorageFormat(const ImageResource& image) {
     return info;
 }
 
-std::uint32_t StoreTexel(SpirvValueEmitContext& ctx, const ImageEmitAccess& access, std::uint32_t data, bool integer) {
-    auto& state = ctx.state;
-    const auto& mem = access.mem;
-    const bool narrowUint = NarrowImageAtomicBits(access.image) != 0u && !NarrowImageAtomicSigned(access.image);
-    const auto sint = narrowUint ? GetImageFormatInfo(access.image.conversionFormat) : SintStorageFormat(access.image);
-    const auto storageFormat = GetImageFormatInfo(access.image.conversionFormat);
-    const auto float16 = access.image.resourceClass == ImageResourceClass::Storage && access.image.numericClass == IrTextureNumericClass::Uint &&
-        (access.image.conversionFormat == IrBufferFormat::Format16Float || access.image.conversionFormat == IrBufferFormat::Format16_16Float || access.image.conversionFormat == IrBufferFormat::Format16_16_16_16Float);
-    std::uint32_t values[4] = {};
+std::array<std::uint32_t, 4> StoreChannels(SpirvEmitterState& state, const MemoryInfo& mem, std::uint32_t data) {
+    std::array<std::uint32_t, 4> channels{};
     const auto dmask = EffectiveDmask(mem);
     for (std::uint32_t component = 0; component < 4u; component++) {
         auto raw = ConstantU32(state, 0);
@@ -1671,6 +1664,24 @@ std::uint32_t StoreTexel(SpirvValueEmitContext& ctx, const ImageEmitAccess& acce
             }
             raw = Select(state, TypeU32(state), Binary(state, spv::OpIEqual, TypeBool(state), RuntimeImageSwizzle(state, mem.resource, source), ConstantU32(state, component + 4u)), candidate, raw);
         }
+        channels[component] = raw;
+    }
+    return channels;
+}
+
+std::uint32_t StoreTexel(SpirvValueEmitContext& ctx, const ImageEmitAccess& access, std::uint32_t data, bool integer) {
+    auto& state = ctx.state;
+    const auto& mem = access.mem;
+    if (integer && state.tableAccess.storeTexel != 0u) return state.tableAccess.storeTexel;
+    const bool narrowUint = NarrowImageAtomicBits(access.image) != 0u && !NarrowImageAtomicSigned(access.image);
+    const auto sint = narrowUint ? GetImageFormatInfo(access.image.conversionFormat) : SintStorageFormat(access.image);
+    const auto storageFormat = GetImageFormatInfo(access.image.conversionFormat);
+    const auto float16 = access.image.resourceClass == ImageResourceClass::Storage && access.image.numericClass == IrTextureNumericClass::Uint &&
+        (access.image.conversionFormat == IrBufferFormat::Format16Float || access.image.conversionFormat == IrBufferFormat::Format16_16Float || access.image.conversionFormat == IrBufferFormat::Format16_16_16_16Float);
+    std::uint32_t values[4] = {};
+    const auto channels = state.tableAccess.storeChannels[0] != 0u ? state.tableAccess.storeChannels : StoreChannels(state, mem, data);
+    for (std::uint32_t component = 0; component < 4u; component++) {
+        const auto raw = channels[component];
         values[component] = integer ? raw : mem.dataBits == 16u ? EmitF16BitsToF32(state, raw) : Unary(state, spv::OpBitcast, TypeF32(state), raw);
         if (float16 && component < storageFormat.componentCount && mem.dataBits != 16u) {
             values[component] = EmitFormatStoreComponent(state, storageFormat, component, values[component]);
@@ -4792,6 +4803,27 @@ void EmitImageMode(SpirvValueEmitContext& ctx, const IrValue& inst, const ImageR
     }
 }
 
+IrBufferFormat WriteConversionFormat(const MemoryInfo& memory, const ImageResource& image) {
+    if (memory.dataBits != 16u && (image.conversionFormat == IrBufferFormat::Format32SInt || image.conversionFormat == IrBufferFormat::Format32_32SInt || image.conversionFormat == IrBufferFormat::Format32_32_32_32SInt)) {
+        return IrBufferFormat::Invalid;
+    }
+    return image.conversionFormat;
+}
+
+bool SharedStoreTexels(const IrValue& inst, const MemoryInfo& memory, const ImageResource& base) {
+    return inst.Opcode() == IrOpcode::ImageWrite && base.table != NoTable && !memory.imagePacked && memory.imageByElements == 0u && !base.atomic;
+}
+
+bool SameStoredImage(const ImageResource& a, const ImageResource& b) {
+    if (a.numericClass != IrTextureNumericClass::Uint || b.numericClass != IrTextureNumericClass::Uint) return false;
+    auto left = a;
+    auto right = b;
+    left.conversionFormat = IrBufferFormat::Invalid;
+    right.conversionFormat = IrBufferFormat::Invalid;
+    right.shaderSwizzle = left.shaderSwizzle;
+    return left == right;
+}
+
 bool SameImageModeForInstruction(const IrValue& inst, const MemoryInfo& memory, const ImageResource& a, const ImageResource& b) {
     if (a.resourceClass != b.resourceClass || a.dimension != b.dimension || a.numericClass != b.numericClass ||
         a.depthCompare != b.depthCompare || a.atomic != b.atomic || a.atomic64 != b.atomic64 || a.table != b.table || a.depthBits != b.depthBits) {
@@ -4825,15 +4857,58 @@ bool SameImageModeForInstruction(const IrValue& inst, const MemoryInfo& memory, 
         if (memory.imagePacked) {
             return a.packedFormat == b.packedFormat && (a.conversionFormat != IrBufferFormat::Invalid) == (b.conversionFormat != IrBufferFormat::Invalid);
         }
-        const auto formatForWrite = [&](const ImageResource& image) {
-            if (memory.dataBits != 16u && (image.conversionFormat == IrBufferFormat::Format32SInt || image.conversionFormat == IrBufferFormat::Format32_32SInt || image.conversionFormat == IrBufferFormat::Format32_32_32_32SInt)) {
-                return IrBufferFormat::Invalid;
-            }
-            return image.conversionFormat;
-        };
-        return formatForWrite(a) == formatForWrite(b);
+        return WriteConversionFormat(memory, a) == WriteConversionFormat(memory, b);
     }
     return false;
+}
+
+void EmitSharedStoreTexels(SpirvValueEmitContext& ctx, const IrValue& inst, const MemoryInfo& memory, std::span<const ImageResource> modes, std::uint32_t selector) {
+    auto& state = ctx.state;
+    const auto data = ctx.Arg(inst, 2);
+    state.tableAccess.storeChannels = StoreChannels(state, memory, data);
+    const auto texelOf = [&](const ImageResource& mode) {
+        return StoreTexel(ctx, ImageEmitAccess{inst, memory, mode, *ctx.ImageAddress(inst.Argument(1))}, data, true);
+    };
+    struct Conversion {
+        const ImageResource* mode = nullptr;
+        std::uint32_t label = 0;
+    };
+    std::vector<Conversion> conversions;
+    std::optional<ImageResource> plain;
+    const auto unconverted = state.module.AllocateId();
+    std::vector<std::uint32_t> words{spv::OpSwitch, selector, unconverted};
+    for (std::uint32_t index = 0u; index < modes.size(); ++index) {
+        const auto& mode = modes[index];
+        if (!TableModeEmitted(mode) || mode.numericClass != IrTextureNumericClass::Uint) continue;
+        if (!plain.has_value()) {
+            plain = mode;
+            plain->conversionFormat = IrBufferFormat::Invalid;
+        }
+        const auto format = WriteConversionFormat(memory, mode);
+        if (format == IrBufferFormat::Invalid) continue;
+        auto found = std::ranges::find_if(conversions, [&](const Conversion& entry) { return WriteConversionFormat(memory, *entry.mode) == format; });
+        if (found == conversions.end()) found = conversions.insert(conversions.end(), {&mode, state.module.AllocateId()});
+        words.insert(words.end(), {index, found->label});
+    }
+    if (conversions.empty()) return;
+    const auto merge = state.module.AllocateId();
+    std::vector<std::uint32_t> incoming;
+    state.module.AddFunction(spv::OpSelectionMerge, merge, spv::SelectionControlMaskNone);
+    state.module.AddFunction(words);
+    for (const auto& conversion : conversions) {
+        EmitLabel(state, conversion.label);
+        incoming.insert(incoming.end(), {texelOf(*conversion.mode), state.currentLabel});
+        state.module.AddFunction(spv::OpBranch, merge);
+    }
+    EmitLabel(state, unconverted);
+    incoming.insert(incoming.end(), {texelOf(*plain), state.currentLabel});
+    state.module.AddFunction(spv::OpBranch, merge);
+    EmitLabel(state, merge);
+    const auto texel = state.module.AllocateId();
+    std::vector<std::uint32_t> phi{spv::OpPhi, TypeU32Vector(state, 4), texel};
+    phi.insert(phi.end(), incoming.begin(), incoming.end());
+    state.module.AddFunction(phi);
+    state.tableAccess.storeTexel = texel;
 }
 
 std::uint32_t DirectImageModeSelector(SpirvEmitterState& state, std::uint32_t resource) {
@@ -4877,11 +4952,12 @@ void EmitImageVariants(SpirvValueEmitContext& ctx, const IrValue& inst, const Im
     std::vector<bool> emitLabel(modes.size(), false);
     std::vector<std::vector<std::uint32_t>> members(modes.size());
     std::vector<std::uint32_t> words{spv::OpSwitch, selector, invalid};
+    const bool sharedStore = SharedStoreTexels(inst, memory, base);
     for (std::uint32_t index = 0u; index < modes.size(); ++index) {
         if (base.table != NoTable && !TableModeEmitted(modes[index])) continue;
         std::uint32_t reused = 0u;
         const auto oneCase = [&](std::uint32_t prev) {
-            return SameImageModeForInstruction(inst, memory, modes[prev], modes[index]) || (tables && MergedConversionModes(inst, memory, modes[prev], modes[index]));
+            return SameImageModeForInstruction(inst, memory, modes[prev], modes[index]) || (tables && MergedConversionModes(inst, memory, modes[prev], modes[index])) || (sharedStore && SameStoredImage(modes[prev], modes[index]));
         };
         for (std::uint32_t prev = 0u; prev < index; ++prev) {
             if (emitLabel[prev] && oneCase(prev)) {
@@ -4900,6 +4976,7 @@ void EmitImageVariants(SpirvValueEmitContext& ctx, const IrValue& inst, const Im
         words.insert(words.end(), {index, labels[index]});
     }
     SpirvOutline outline(state);
+    if (sharedStore) EmitSharedStoreTexels(ctx, inst, memory, modes, selector);
     std::vector<std::uint32_t> incoming;
     if (undefined != 0u) {
         state.module.AddFunction(spv::OpUndef, TypeId(state, inst.Type()), undefined);
@@ -4912,7 +4989,7 @@ void EmitImageVariants(SpirvValueEmitContext& ctx, const IrValue& inst, const Im
         EmitLabel(state, labels[index]);
         state.tableAccess.conversionModes.clear();
         const bool converted = std::ranges::any_of(members[index], [&](std::uint32_t member) { return modes[member].conversionFormat != modes[index].conversionFormat; });
-        if (converted) {
+        if (converted && !sharedStore) {
             state.tableAccess.modeSelector = selector;
             for (const auto member : members[index]) state.tableAccess.conversionModes.emplace_back(member, &modes[member]);
         }

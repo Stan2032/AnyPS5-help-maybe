@@ -101,6 +101,8 @@ struct SpirvTableAccess {
     std::array<SpirvSwizzleSelector, 4> swizzle{};
     std::uint32_t modeSelector = 0;
     std::vector<std::pair<std::uint32_t, const ImageResource*>> conversionModes;
+    std::array<std::uint32_t, 4> storeChannels{};
+    std::uint32_t storeTexel = 0;
     std::uint32_t samplerElement = 0;
     std::uint32_t samplerHasIntegerBorder = 0;
     bool active = false;
