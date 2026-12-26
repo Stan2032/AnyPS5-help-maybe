@@ -2,6 +2,16 @@
 
 Newest first. One entry per decision or result. Keep each short.
 
+## 2026-12-26
+- **Second looks, both decided: do not post.** (1) lavapipe-limits issue: #32766 (Nawid3333, 25 Dec) fixes layered_array_color_draw (4 samples at half height); image_resinfo_dimension fails on 26.0.8 only and their GitHub-runner run (main d884a01, has #32219; 1 Linux failure, "on main too") does not list it. The run also had 38 of their other changes. (2) #32535 compile cost: nobody asked for it, PR is blocked by "perf numbers missing" and must still fix flat_apertures, so the head will change. Re-measure only if a new head is ready to merge.
+- **d16_depth_copy now fails on GitHub's runners** (two annotations "agc_driver_d16_depth_copy: on the base failed" in run 51812554383 of Nawid3333's fork). #32766 leaves it out and links Stan's branch (PR 7). oneandonlydean's 4 Dec reason for putting #28866 first was "while the lavapipe failure from #28761 is not failing CI yet" (issuecomment-7395674476).
+- **Why #28866 is not in the review queue: nothing on our side.** Conventions passed on e6435c0 (run 51784072385, 6.5 h wait), PR labels and conflict label passed; Build etc. "Action required" do not block. The hourly "PR review queue" job was cancelled each hour on 25 Dec (runs 1302-1305), 1306 pending: runner backlog. The 30 labels are stale. #21776 pushed 25 Dec, its conventions state not looked up.
+- **Merge rates, PRs opened 8-19 Dec, by title (as of 26 Dec):** test(agc) 24 of 26 merged, 73% within 3 days; fix(agc) 46 of 59, 16% within 3 days, 44% within 7; fix(shader) 31 of 41, 29% / 51%. Counter-example: Stan's #28235, test(agc), two approvals, open 5 days unmerged.
+- **Idea for Stan: swap #28866 for PR 7** until PR 7 merges (then 20 open PRs allowed), since #28866 cannot merge before #21776. Not proposed until PR 7 is re-verified on today's main.
+- #28235: DrawRecipeBuffers.cpp was changed on main by #29050 (6 Dec, "synchronize draw recipe lifetime checks"). Test whether the fix is still needed before ever reopening it.
+- #32765 (Nawid3333) = the same three registers as fork PR 3 and #19821. PR 3 stays closed to upstream.
+- Race branch overlaps #32766 in storage_read_during_idle_store (same change); local/race-trim drops that file.
+
 ## 2026-12-25
 - **#28866 got "needs rebase" overnight.** Main moved 250 commits to 86495e99002 (#29015 merged and touches ResourceTracker.cpp). Dean merged main into #21776 (743ceef5dc7, 25 Dec), which settles ResourceTracker.cpp; one conflict was left, in tests/execution/ImageTable.cpp (both sides added DrawPixelTable arguments and a test call). Local merge 2e7e4fa7826: main's arguments first, ours last. FormatVersion: main 127, #21776 129. Checks running (updlane2.sh: fixed target selection plus the non-agc tests); it pushes only if all pass, then PR 9.
 - **PR 6:** docs-only conflict in ENVIRONMENT.md, local merge 180b7c5295e, tests queued, not pushed.

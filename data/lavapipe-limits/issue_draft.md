@@ -1,3 +1,4 @@
+DECIDED 26 Dec: do not post. #32766 covers layered_array_color_draw; resinfo fails on 26.0.8 only and was not among the runner failures.
 HELD DRAFT, written 25 Dec ~10:01 UTC. Not on the page. Hand over 26 Dec at the earliest, after: rerun on newest main, search again, re-read 32026 and 32219, check for a finished CI run.
 Gate: need = main's Linux CI job runs ctest on lavapipe; a run that finishes would show failures unrelated to the PR being tested. If nobody could be affected any more (fixed, or tests changed), do not post.
 

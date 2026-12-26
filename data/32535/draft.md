@@ -1,3 +1,4 @@
+DECIDED 26 Dec: do not post (nobody asked; PR blocked and its head will change). Re-measure only on a head that is ready to merge.
 HELD. Not before 26 Dec, after a fresh read of the thread and head (tested head: e0f1c2036ab, main cf49d759856).
 25 Dec 15:15: flat_apertures part REMOVED: oneandonlydean's 24 Dec comment (seen as a summary) already gives the failing check, the cause in DefineBdaByteWriteFunctions / SpirvStoreReach and two fix options.
 What is left: compile cost, which nobody on the thread mentions. Author measured run time only (RTX 5060, up to 66x faster).
