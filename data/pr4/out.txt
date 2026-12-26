@@ -1,0 +1,9 @@
+tests 185, targets 1, tests without a build target 0: 
+built 19:41 716486ad2ca
+25.2.8: pass=165 skip=20 bad=0 VUID=6 layer=180
+26.0.8: pass=165 skip=20 bad=0 VUID=6 layer=180
+control (main's line) 25.2.8: agc_draw_snapshot_epoch Passed    0.06 sec;agc_draw_snapshot_epoch_no_collect_memo ***Failed    0.06 sec; [gpu] open /dev/udmabuf: No such file or directory; shared direct memory is copied instead of imported, and GPU stores through FLAT/GLOBAL addresses d
+control (main's line) 26.0.8: agc_draw_snapshot_epoch Passed    0.07 sec;agc_draw_snapshot_epoch_no_collect_memo ***Failed    0.07 sec; [gpu] open /dev/udmabuf: No such file or directory; shared direct memory is copied instead of imported, and GPU stores through FLAT/GLOBAL addresses d
+conventions: All conventions checks passed.
+NOT PUSHED
+P4 FINISHED 19:43

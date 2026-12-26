@@ -13,7 +13,7 @@ How to check (cheap first):
 
 | Item | What we care about | Last checked | State at last check | Waiting on / next |
 |---|---|---|---|---|
-| #32972 (Stan) | d16_depth_copy fix (fork PR 7), holds the one PR slot | 2026-12-26 12:37 | open, head 382153e, CodeRabbit clean | answer reviews; on merge reopen 28866 and open the next ones |
+| #32972 (Stan) | d16_depth_copy fix (fork PR 7), holds the one PR slot | 2026-12-26 19:28 | open, head 382153e, CodeRabbit clean, labels docs+agc | answer reviews; on merge reopen 28866 and open the next ones |
 | #28866 (Stan) | our 28515 fix, on 21776 | 2026-12-26 12:37 | CLOSED by Stan 12:18 for the slot; branch ace273e, PR 9 on it 1977f3a | reopen when 32972 or 21776 merges |
 | #32219 (DannyOppenheimer, merged) | 2026-12-24 15:20 | merged 24 Dec 14:43 | its test agc_driver_image_resinfo_dimension fails on lavapipe 26.0.8 (one MIN_LOD row) and 25.2.8 (old Mesa bug), passes 26.2.6; unreported | held note data/resinfo/held_note.md | second look 26 Dec |
 | #21776 (relativespace2K) | base of 28866 | 2026-12-25 15:15 | head 743ceef, clean vs 6abc879. Plyxen (25 Dec 14:46, seen as summary): tested 743ceef merged into main, works on both their GPUs. No "review queue" label | maintainer merge |
@@ -87,7 +87,7 @@ How to check (cheap first):
 | topic/shader-bda-store-one-lookup-on-main (PR 5, the current one) | 2026-12-24 19:26 | e3b9c8d (pushed) | clean vs 2f100d1; test fix for shader_memory_decoder_tolerance; 275 bda/buffer/flat/scalar/recompiler tests: 259 pass 15 skip 1 fail on 26.0.8 and 25.2.8, the fail is guest_net_buffer_validation (container has no IPv6: socket(AF_INET6) = EAFNOSUPPORT) | first after #28866 |
 | fix/agc-depth-convert-sticky-bit (PR 7) | 2026-12-24 15:28 | 79d7a9b | clean vs 2c78026; in the combined tree of 24 Dec (0 failures from it) | after #28866 |
 | fix/agc-flat-lds-bounds-run-on-lavapipe | 2026-12-24 16:40 | 8f3899a (on main 2ed5421) | also drops the out-of-date FlatApertures 2/4/5 skip; 4 Mesas pass, control crashes as expected | after #28866 |
-| topic/agc-draw-snapshot-epoch-zero (PR 4) | 2026-12-24 16:41 | 02a1365 (on main 2ed5421) | conflict resolved; 172 recorder tests, 0 fail; control fails only its own test | |
+| topic/agc-draw-snapshot-epoch-zero (PR 4) | 2026-12-24 16:41 | 716486a (on main 760e7e2) | conflict resolved; 172 recorder tests, 0 fail; control fails only its own test | |
 | fix/agc-tests-idle-store-race | 2026-12-25 16:15 | 98dd6a4acc0 (on main 6abc879) | five tests, the full list on that main | PR after the queue |
 | fix/agc-tests-lavapipe-limits (NEW) | 2026-12-24 16:40 | 0fe8391 (on main 2ed5421) | skips the resinfo MIN_LOD row and the two-sample layered cases where the device cannot run them; both failures are on main and unreported | second look 26 Dec (data/lavapipe-limits), then decide: report or PR |
 | prep/21776-nonuniform-chain | 2026-12-24 15:28 | 3b0a175 | CONFLICT | redo after #21776 merges, offer only if not taken |
