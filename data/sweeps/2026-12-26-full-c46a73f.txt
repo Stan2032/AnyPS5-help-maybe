@@ -1,0 +1,20 @@
+ours 0e464a4df55 built 00:56, programs 1315, steps left 0
+sweep done 01:12: pass=3203 skip=206 fail=2
+  ours lvp2608 agc_driver_d16_depth_copy: ok ok ok
+  ours lvp2608 agc_driver_image_resinfo_dimension: ok ok ok
+  ours lvp2608 agc_driver_layered_array_color_draw: ok ok ok
+  ours lvp2626 agc_driver_d16_depth_copy: ok ok ok
+  ours lvp2626 agc_driver_image_resinfo_dimension: ok ok ok
+  ours lvp2626 agc_driver_layered_array_color_draw: ok ok ok
+  ours agc_driver_image_table: ok ok ok | 100% tests passed, 0 tests failed out of 1~Total Test time (real) =  25.38 sec~
+  ours agc_driver_present_upscale: FAIL FAIL FAIL | [src/VulkanDevice.cpp:1824 VulkanDevice] VulkanDevice constructor window=0x7ffda7ff82e0~[src/VulkanDevice.cpp:1829 VulkanDevice] Vulkan loader loaded library=0x55d0ae0534e0~
+main c46a73ff7b7 built 01:19, programs 5, steps left 0
+  main lvp2608 agc_driver_d16_depth_copy: ok ok ok
+  main lvp2608 agc_driver_image_resinfo_dimension: FAIL FAIL FAIL
+  main lvp2608 agc_driver_layered_array_color_draw: FAIL FAIL FAIL
+  main lvp2626 agc_driver_d16_depth_copy: FAIL FAIL FAIL
+  main lvp2626 agc_driver_image_resinfo_dimension: ok ok ok
+  main lvp2626 agc_driver_layered_array_color_draw: FAIL FAIL FAIL
+  main agc_driver_image_table: ok ok ok | 100% tests passed, 0 tests failed out of 1~Total Test time (real) =  25.74 sec~
+  main agc_driver_present_upscale: FAIL FAIL FAIL | [src/VulkanDevice.cpp:1824 VulkanDevice] VulkanDevice constructor window=0x7fff28bd3750~[src/VulkanDevice.cpp:1829 VulkanDevice] Vulkan loader loaded library=0x55884f33a4e0~
+C8 FINISHED 01:21

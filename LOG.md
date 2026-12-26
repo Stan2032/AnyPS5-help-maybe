@@ -11,6 +11,11 @@ Newest first. One entry per decision or result. Keep each short.
 - #28235: DrawRecipeBuffers.cpp was changed on main by #29050 (6 Dec, "synchronize draw recipe lifetime checks"). Test whether the fix is still needed before ever reopening it.
 - #32765 (Nawid3333) = the same three registers as fork PR 3 and #19821. PR 3 stays closed to upstream.
 - Race branch overlaps #32766 in storage_read_during_idle_store (same change); local/race-trim drops that file.
+- **Full sweep, main c46a73f + all ten branches, SPIRV_TOOLS on, 26.0.8 (01:12): 3,203 pass, 206 skip, 2 fail:** present_upscale (no surface here, main too), image_table (30 s limit under load; alone 3 of 3).
+- **PR 7 alone on main fd67a54 (data/28761/pr7_2026-12-26.txt):** 238 depth/d16/htile/stencil tests on four Mesas, layer loaded, 0 VUID. main: d16_depth_copy fails on 26.2.6 and 27.0-devel. PR 7: none fail. Conventions and debt_fold pass. Branch pushed: 382153e55be.
+- **Race branch trimmed and pushed: 0766d635071** (four tests; storage_read_during_idle_store left to #32766). 10 of 10 each on 26.0.8 and 26.2.6.
+- **#28235 is no longer needed:** draw_recipe_buffers passes 30 of 30 under load on plain main fd67a54 (it was 17 of 30 failing); fixed by #29050. Do not reopen it.
+- **Swap offered to Stan** (page, "Waiting"): close #28866, open PR 7, reopen #28866 when PR 7 or #21776 merges. Maintainer words behind it: issuecomment-7384996297 "please open it yourself once #28235 is merged ... nothing is failing in CI from this yet, so the wait costs little" (read verbatim 26 Dec).
 
 ## 2026-12-25
 - **#28866 got "needs rebase" overnight.** Main moved 250 commits to 86495e99002 (#29015 merged and touches ResourceTracker.cpp). Dean merged main into #21776 (743ceef5dc7, 25 Dec), which settles ResourceTracker.cpp; one conflict was left, in tests/execution/ImageTable.cpp (both sides added DrawPixelTable arguments and a test call). Local merge 2e7e4fa7826: main's arguments first, ours last. FormatVersion: main 127, #21776 129. Checks running (updlane2.sh: fixed target selection plus the non-agc tests); it pushes only if all pass, then PR 9.

@@ -1,0 +1,18 @@
+pr7 382153e55be built 01:24
+  pr7 lvp2528: pass=221 skip=17 fail=0 layer=521 missing=0 VUID=0 
+  pr7 lvp2608: pass=221 skip=17 fail=0 layer=525 missing=0 VUID=0 
+  pr7 lvp2626: pass=221 skip=17 fail=0 layer=525 missing=0 VUID=0 
+  pr7 lvp_main: pass=221 skip=17 fail=0 layer=525 missing=0 VUID=0 
+  pr7 conventions pass
+  pr7 debt_fold pass
+main fd67a5410ea built 01:29
+  main lvp2528: pass=221 skip=17 fail=0 layer=521 missing=0 VUID=0 
+  main lvp2608: pass=221 skip=17 fail=0 layer=525 missing=0 VUID=0 
+  main lvp2626: pass=220 skip=17 fail=1 layer=527 missing=0 VUID=0 agc_driver_d16_depth_copy 
+  main lvp_main: pass=220 skip=17 fail=1 layer=527 missing=0 VUID=0 agc_driver_d16_depth_copy 
+  main_recipe_load lvp2608: pass=30 skip=0 fail=0 layer=60 missing=0 VUID=0 
+race 0766d635071 built 01:35
+  race lvp2608: pass=40 skip=0 fail=0 layer=120 missing=0 VUID=0 
+  race lvp2626: pass=40 skip=0 fail=0 layer=120 missing=0 VUID=0 
+  race conventions pass
+P7 FINISHED 01:35
