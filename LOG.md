@@ -2,6 +2,13 @@
 
 Newest first. One entry per decision or result. Keep each short.
 
+## 2026-12-27
+- **#32972 MERGED 12:00 UTC by oneandonlydean (5639404b361). Stan's first merged PR: the limit is now 20 open.** Nawid3333 confirmed it on Windows (Mesa 26.2.6: main fails x3, change passes x3). No review questions.
+- **Each branch alone on main af263de (+898 since last night), 0 VUID:** kept-owner fix 29/29 on 25.2.8, 26.0.8, 26.2.6 (main 28/29 on each); PR 4 34 pass 3 skip on two Mesas; #28866 and PR 9 49 pass 13 skip, plus image_table (30 s limit; plain main times out too; passes untimed in 43 s with PR 9). Captures: 28515 prepares on 28866 (854,739 words), WDL only on PR 9 (2,042,335). FormatVersion main 127, ours 129.
+- **Page:** two items: reopen #28866; open the kept-owner PR (data/keptowners/pr_body.md; checker passes; titled fix(agc), a regression, no speed claim).
+- PR 12 now conflicts with main in ImageTable.cpp.
+- git fetch of a big main move needs > 55 s; the cut-off fetch again showed stale "clean" results. Check the exit code.
+
 ## 2026-12-26
 - **Second looks, both decided: do not post.** (1) lavapipe-limits issue: #32766 (Nawid3333, 25 Dec) fixes layered_array_color_draw (4 samples at half height); image_resinfo_dimension fails on 26.0.8 only and their GitHub-runner run (main d884a01, has #32219; 1 Linux failure, "on main too") does not list it. The run also had 38 of their other changes. (2) #32535 compile cost: nobody asked for it, PR is blocked by "perf numbers missing" and must still fix flat_apertures, so the head will change. Re-measure only if a new head is ready to merge.
 - **d16_depth_copy now fails on GitHub's runners** (two annotations "agc_driver_d16_depth_copy: on the base failed" in run 51812554383 of Nawid3333's fork). #32766 leaves it out and links Stan's branch (PR 7). oneandonlydean's 4 Dec reason for putting #28866 first was "while the lavapipe failure from #28761 is not failing CI yet" (issuecomment-7395674476).

@@ -13,10 +13,10 @@ How to check (cheap first):
 
 | Item | What we care about | Last checked | State at last check | Waiting on / next |
 |---|---|---|---|---|
-| #32972 (Stan) | d16_depth_copy fix (fork PR 7), holds the one PR slot | 2026-12-26 19:28 | open, head 382153e, CodeRabbit clean, labels docs+agc | answer reviews; on merge reopen 28866 and open the next ones |
-| #28866 (Stan) | our 28515 fix, on 21776 | 2026-12-26 12:37 | CLOSED by Stan 12:18 for the slot; branch ace273e, PR 9 on it 1977f3a | reopen when 32972 or 21776 merges |
+| #32972 (Stan) | d16_depth_copy fix (fork PR 7) | 2026-12-27 12:15 | MERGED 27 Dec 12:00 by oneandonlydean | done |
+| #28866 (Stan) | our 28515 fix, on 21776 | 2026-12-27 12:44 | closed; branch ace273e clean on main af263de, tested | waiting for Stan to reopen it (page) |
 | #32219 (DannyOppenheimer, merged) | 2026-12-24 15:20 | merged 24 Dec 14:43 | its test agc_driver_image_resinfo_dimension fails on lavapipe 26.0.8 (one MIN_LOD row) and 25.2.8 (old Mesa bug), passes 26.2.6; unreported | held note data/resinfo/held_note.md | second look 26 Dec |
-| #21776 (relativespace2K) | base of 28866 | 2026-12-25 15:15 | head 743ceef, clean vs 6abc879. Plyxen (25 Dec 14:46, seen as summary): tested 743ceef merged into main, works on both their GPUs. No "review queue" label | maintainer merge |
+| #21776 (relativespace2K) | base of 28866 | 2026-12-27 12:15 | open, d51ad3d, in review queue, clean on main; Plyxen re-approves once the Windows job has run (summary only) | on merge: update 28866 |
 | #19821 (c1b3r-p3d1a) | covers fork PR 3 (draw key) | 2026-12-24 15:28 | open, head moved to 80dd0ce | none for us |
 | #29015 / #29025 (brajankw) | overlap with lane-table code | 2026-12-25 13:33 | 29015 merged; captures re-checked on main 08b8409, it does not cover them. 29025 open | re-check captures if 29025 merges |
 | #21669 / #32445 | idle-store fix / formatted_buffer_once | 2026-12-25 15:15 | both merged (in main 6abc879) | re-verify our race branch on it |
