@@ -51,40 +51,166 @@ textarea{display:block;width:100%;border:0;margin:0;padding:18px 22px;font:13.5p
 </style>
 <div class="band"><div class="wrap">
 <h1>Comments to post</h1>
-<p class="lead">Nothing to do right now. Three pull requests are tested and get a second read next. Last checked: 27 Dec, 17:10 UTC.</p>
+<p class="lead">Three pull requests are ready to open, in any order. Last checked: 27 Dec, 21:25 UTC.</p>
 
 <section class="now" id="now">
-<h2 class="gh">Do now (0)</h2>
-<p class="empty">Nothing to post or do right now.</p>
-</section>
-<details class="group" id="waiting">
-<summary>Waiting: not ready yet (3)</summary>
-<p class="gnote">Each one says what it&#x27;s waiting for. Don&#x27;t post these yet; I&#x27;ll move them to &ldquo;Do now&rdquo; when they&#x27;re ready.</p>
+<h2 class="gh">Do now (3)</h2>
 <div class="queue">
-<section class="ticket" id="wpr4">
- <div class="head"><div class="num">A</div><div>
-  <span class="stamp">Second read next</span>
+<section class="ticket own" id="ppr4">
+ <div class="head"><div class="num">1</div><div>
+  <span class="stamp">Ready</span>
   <h2>New PR: draws can reuse an old copy of game memory</h2>
-  <p class="who"><b>What it fixes:</b> when the driver has no way to tell that the game changed some memory, it could keep drawing with the copy from before.</p>
-  <p class="who"><b>Waiting for:</b> a second read of the text, and a fresh check that nobody else has opened the same fix.</p>
+  <p class="who"><b>What it fixes:</b> when the driver has no way to tell that the game changed some memory, it could keep drawing with the copy from before. One small change in the driver, plus a test that fails without it.</p>
  </div></div>
+ <ol class="steps"><li>Press <b>Open PR form</b>. Check that it says base <code>main</code> and head <code>topic/agc-draw-snapshot-epoch-zero</code>, then press <b>Create pull request</b>.</li><li>If the form is empty, copy the title and text from below.</li><li>Tell me, and I&#x27;ll watch it.</li></ol>
+ <div class="actions"><a class="btn" href="https://github.com/boykopovar/AnyPS5/compare/main...Stan2032:AnyPS5-help-maybe:topic/agc-draw-snapshot-epoch-zero?quick_pull=1&amp;title=fix%28agc%29%3A%20do%20not%20reuse%20a%20draw%20snapshot%20noted%20without%20a%20collect%20epoch&amp;body=%23%23%23%20What%0A%0A%60PrepareDrawBindings%60%20notes%20the%20copy%20it%20made%20of%20a%20read-only%20draw%20input%20under%20the%20stamp%20%60%7BTrackerGeneration%2C%20CollectEpoch%2C%20allocations%20generation%7D%60.%20Later%20draws%20reuse%20that%20copy%20while%20the%20stamp%20is%20the%20same.%20For%20small%20uploads%20the%20note%20is%20skipped%20when%20the%20collect%20epoch%20is%200%2C%20but%20a%20copy%20from%20%60ReusableDrawSnapshot%60%20or%20a%20new%20buffer%20%28%60%21uploaded%60%29%20is%20noted%20anyway.%0A%0A%60CollectEpoch%28%29%60%20is%200%20with%20%60APS5_NO_COLLECT_MEMO%3D1%60%2C%20and%20on%20a%20thread%20that%20has%20not%20bumped%20or%20adopted%20an%20epoch.%20The%20epoch%20is%20what%20separates%20a%20draw%20from%20later%20CPU%20stores%2C%20so%20without%20one%20the%20stamp%20stays%20the%20same%20after%20a%20store%2C%20and%20later%20draws%20read%20the%20copy%20from%20before%20it.%0A%0AThis%20notes%20a%20copy%20only%20when%20there%20is%20a%20collect%20epoch.%20Without%20one%2C%20draws%20go%20through%20%60ReusableDrawSnapshot%60%2C%20which%20checks%20the%20range%27s%20collect%20generation.%0A%0AThe%20new%20test%20%60agc_draw_snapshot_epoch_no_collect_memo%60%20runs%20the%20existing%20%60--draw-snapshot-epoch-only%60%20case%20with%20%60APS5_NO_COLLECT_MEMO%3D1%60.%20The%20two%20checks%20there%20that%20a%20second%20draw%20reuses%20the%20copy%20now%20apply%20only%20when%20there%20is%20a%20collect%20epoch.%20The%20checks%20on%20the%20drawn%20bytes%20are%20unchanged.%0A%0A%2315529%20edits%20the%20same%20condition%2C%20so%20whichever%20merges%20second%20needs%20a%20small%20conflict%20fix.%0A%0A%23%23%23%20Tested%0A%0ALinux%20%28Ubuntu%2024.04%29%2C%20this%20change%20merged%20onto%20%60main%60%208fdb3d2486a.%20The%20control%20is%20the%20same%20tree%20with%20%60main%60%27s%20condition%20put%20back%20in%20%60ShaderResources.cpp%60%2C%20so%20its%20driver%20is%20%60main%60%27s.%20Tests%3A%20%60%5Eagc_%28driver_recorder%7Cdraw_snapshot.%2A%7Cdraw_input.%2A%7Cowned_.%2A%7Cdraw_inputs_.%2A%7Cuntracked_forget%7Cidle_publish_wait%7Crecorder_.%2A%29%24%60%2C%20with%20%60ANYPS5_REQUIRE_VULKAN%3D1%60%2C%20%60ANYPS5_NO_SHADER_CACHE%3D1%60%20and%20%60GALLIUM_OVERRIDE_CPU_CAPS%3Davx%60%3A%0A%0A%7C%20lavapipe%20%7C%20control%20%7C%20this%20change%20%7C%0A%7C---%7C---%7C---%7C%0A%7C%2025.2.8%20%7C%2033%20pass%2C%203%20skip%2C%20the%20new%20test%20fails%20%7C%2034%20pass%2C%203%20skip%20%7C%0A%7C%2026.0.8%20%7C%2033%20pass%2C%203%20skip%2C%20the%20new%20test%20fails%20%7C%2034%20pass%2C%203%20skip%20%7C%0A%7C%2026.2.6%20%7C%2033%20pass%2C%203%20skip%2C%20the%20new%20test%20fails%20%7C%2034%20pass%2C%203%20skip%20%7C%0A%0AThe%20control%20fails%20with%20%60a%20draw%20snapshot%20does%20not%20hold%20the%20guest%20bytes%20of%20its%20draw%60.%20The%20new%20test%20and%20%60agc_draw_snapshot_epoch%60%20also%20passed%20three%20more%20runs%20on%20each%20version.%20The%20validation%20layer%20%281.4.363.1%29%20was%20inserted%20in%20all%20runs%2C%20with%20no%20%60VUID-%60%20message.%0A%0AOn%201%20December%20the%20driver%20change%20and%20the%20new%20test%20also%20passed%20on%20an%20NVIDIA%20GeForce%20GTX%201050%20%28driver%20582.67%2C%20Windows%2011%29%2C%20applied%20onto%20%60main%60%20483b81fb5a4.%20I%20have%20not%20repeated%20that%20on%20current%20%60main%60.%0A%0AI%20found%20this%20with%20the%20%60APS5_NO_COLLECT_MEMO%60%20switch%2C%20not%20in%20a%20title.%20I%20have%20not%20measured%20how%20often%20a%20title%27s%20draw%20threads%20run%20without%20an%20epoch%2C%20or%20the%20cost%20of%20the%20extra%20check%20there.%20%60python3%20tools%2Fcheck_conventions.py%60%20passes.%0A%0A%23%23%23%20Checklist%0A%3C%21--%20Rules%20behind%20each%20item%3A%20https%3A%2F%2Fgithub.com%2Fboykopovar%2FAnyPS5%2Fblob%2Fmain%2FCONTRIBUTING.md%20--%3E%0A-%20%5Bx%5D%20Based%20on%20current%20%60main%60%3B%20no%20other%20open%20PR%20implements%20the%20same%20functions%0A-%20%5Bx%5D%20One%20topic%20per%20PR%3B%20follow-ups%20go%20in%20a%20new%20PR%0A-%20%5Bx%5D%20No%20comments%20in%20code%20except%20%5Btechnical%20debt%5D%28https%3A%2F%2Fgithub.com%2Fboykopovar%2FAnyPS5%2Fblob%2Fmain%2Fdocs%2Fdev%2FCONVENTIONS.md%29%20and%20the%20licence%20notice%20of%20code%20adapted%20from%20upstream%20%28see%20AGENTS.md%29%0A-%20%5Bx%5D%20Unimplemented%20paths%20throw%20%28%60NotImplemented_nid_no_patch%60%29%3B%20silent%20stubs%20are%20listed%20under%20Silent%20stubs%20in%20their%20library%27s%20%5Btechnical%20debt%5D%28https%3A%2F%2Fgithub.com%2Fboykopovar%2FAnyPS5%2Ftree%2Fmain%2Fdocs%2Fdev%2Fdebt%29%20file%0A-%20%5Bx%5D%20No%20notes%2C%20investigation%20%60.md%60%20files%20or%20images%20added%20to%20the%20repository%20%28attach%20them%20to%20this%20PR%29%0A-%20%5Bx%5D%20New%20third-party%20code%20is%20a%20submodule%20built%20from%20source%0A-%20%5Bx%5D%20Generic%20behaviour%2C%20not%20specific%20to%20one%20title%0A-%20%5Bx%5D%20Depends%20on%3A%20none%0A-%20%5Bx%5D%20Fixes%3A%20none%0A-%20%5Bx%5D%20Unblocks%3A%20none%0A-%20%5Bx%5D%20GPUs%20tested%3A%20lavapipe%20%28Mesa%2025.2.8%2C%2026.0.8%20and%2026.2.6%29%20on%20Linux%3B%20NVIDIA%20GeForce%20GTX%201050%20%28driver%20582.67%2C%20Windows%2011%29%20on%201%20December%2C%20on%20an%20older%20%60main%60%0A-%20%5Bx%5D%20AI-assisted%3A%20yes" target="_blank" rel="noopener">Open PR form</a><button class="btn ghost" data-copy="ppr4t">Copy title</button><button class="btn ghost" data-copy="ppr4b">Copy text</button><span class="copied" role="status"></span></div>
+ <textarea id="ppr4t" readonly rows="2" aria-label="PR title">fix(agc): do not reuse a draw snapshot noted without a collect epoch</textarea>
+ <textarea id="ppr4b" readonly rows="18" aria-label="PR text">### What
+
+`PrepareDrawBindings` notes the copy it made of a read-only draw input under the stamp `{TrackerGeneration, CollectEpoch, allocations generation}`. Later draws reuse that copy while the stamp is the same. For small uploads the note is skipped when the collect epoch is 0, but a copy from `ReusableDrawSnapshot` or a new buffer (`!uploaded`) is noted anyway.
+
+`CollectEpoch()` is 0 with `APS5_NO_COLLECT_MEMO=1`, and on a thread that has not bumped or adopted an epoch. The epoch is what separates a draw from later CPU stores, so without one the stamp stays the same after a store, and later draws read the copy from before it.
+
+This notes a copy only when there is a collect epoch. Without one, draws go through `ReusableDrawSnapshot`, which checks the range&#x27;s collect generation.
+
+The new test `agc_draw_snapshot_epoch_no_collect_memo` runs the existing `--draw-snapshot-epoch-only` case with `APS5_NO_COLLECT_MEMO=1`. The two checks there that a second draw reuses the copy now apply only when there is a collect epoch. The checks on the drawn bytes are unchanged.
+
+#15529 edits the same condition, so whichever merges second needs a small conflict fix.
+
+### Tested
+
+Linux (Ubuntu 24.04), this change merged onto `main` 8fdb3d2486a. The control is the same tree with `main`&#x27;s condition put back in `ShaderResources.cpp`, so its driver is `main`&#x27;s. Tests: `^agc_(driver_recorder|draw_snapshot.*|draw_input.*|owned_.*|draw_inputs_.*|untracked_forget|idle_publish_wait|recorder_.*)$`, with `ANYPS5_REQUIRE_VULKAN=1`, `ANYPS5_NO_SHADER_CACHE=1` and `GALLIUM_OVERRIDE_CPU_CAPS=avx`:
+
+| lavapipe | control | this change |
+|---|---|---|
+| 25.2.8 | 33 pass, 3 skip, the new test fails | 34 pass, 3 skip |
+| 26.0.8 | 33 pass, 3 skip, the new test fails | 34 pass, 3 skip |
+| 26.2.6 | 33 pass, 3 skip, the new test fails | 34 pass, 3 skip |
+
+The control fails with `a draw snapshot does not hold the guest bytes of its draw`. The new test and `agc_draw_snapshot_epoch` also passed three more runs on each version. The validation layer (1.4.363.1) was inserted in all runs, with no `VUID-` message.
+
+On 1 December the driver change and the new test also passed on an NVIDIA GeForce GTX 1050 (driver 582.67, Windows 11), applied onto `main` 483b81fb5a4. I have not repeated that on current `main`.
+
+I found this with the `APS5_NO_COLLECT_MEMO` switch, not in a title. I have not measured how often a title&#x27;s draw threads run without an epoch, or the cost of the extra check there. `python3 tools/check_conventions.py` passes.
+
+### Checklist
+&lt;!-- Rules behind each item: https://github.com/boykopovar/AnyPS5/blob/main/CONTRIBUTING.md --&gt;
+- [x] Based on current `main`; no other open PR implements the same functions
+- [x] One topic per PR; follow-ups go in a new PR
+- [x] No comments in code except [technical debt](https://github.com/boykopovar/AnyPS5/blob/main/docs/dev/CONVENTIONS.md) and the licence notice of code adapted from upstream (see AGENTS.md)
+- [x] Unimplemented paths throw (`NotImplemented_nid_no_patch`); silent stubs are listed under Silent stubs in their library&#x27;s [technical debt](https://github.com/boykopovar/AnyPS5/tree/main/docs/dev/debt) file
+- [x] No notes, investigation `.md` files or images added to the repository (attach them to this PR)
+- [x] New third-party code is a submodule built from source
+- [x] Generic behaviour, not specific to one title
+- [x] Depends on: none
+- [x] Fixes: none
+- [x] Unblocks: none
+- [x] GPUs tested: lavapipe (Mesa 25.2.8, 26.0.8 and 26.2.6) on Linux; NVIDIA GeForce GTX 1050 (driver 582.67, Windows 11) on 1 December, on an older `main`
+- [x] AI-assisted: yes</textarea>
 </section>
-<section class="ticket" id="wrace">
- <div class="head"><div class="num">B</div><div>
-  <span class="stamp">Second read next</span>
+<section class="ticket own" id="prace">
+ <div class="head"><div class="num">2</div><div>
+  <span class="stamp">Ready</span>
   <h2>New PR: three tests that can fail on a busy machine</h2>
   <p class="who"><b>What it fixes:</b> a background worker sometimes finishes work the tests expect to find unfinished. Only test files change.</p>
-  <p class="who"><b>Waiting for:</b> the same two checks.</p>
  </div></div>
+ <ol class="steps"><li>Press <b>Open PR form</b>. Check that it says base <code>main</code> and head <code>fix/agc-tests-idle-store-race</code>, then press <b>Create pull request</b>.</li><li>If the form is empty, copy the title and text from below.</li><li>Tell me, and I&#x27;ll watch it.</li></ol>
+ <div class="actions"><a class="btn" href="https://github.com/boykopovar/AnyPS5/compare/main...Stan2032:AnyPS5-help-maybe:fix/agc-tests-idle-store-race?quick_pull=1&amp;title=test%28agc%29%3A%20keep%20the%20idle%20store%20out%20of%20three%20pending-image%20tests&amp;body=%23%23%23%20What%0A%0A%60agc_driver_storage_file_write%60%2C%20%60agc_driver_copy_surface_bytes%60%20and%20%60agc_driver_store_pending_identity%60%20write%20a%20storage%20image%20on%20the%20GPU%20and%20then%20require%20its%20result%20to%20be%20still%20pending.%20Queue%200%27s%20worker%20stores%20pending%20storage-image%20results%20after%20the%20queues%20have%20been%20idle%20for%2050%20ms%2C%20so%20on%20a%20busy%20machine%20the%20result%20can%20be%20gone%20before%20the%20check%20runs%2C%20and%20the%20test%20fails.%0A%0AThese%20tests%20now%20run%20with%20%60APS5_NO_IDLE_STORE%3D1%60%2C%20as%20%60HostWriteHook%60%2C%20%60QueuedIndexReadOrder%60%2C%20%60PipelinedFlushReadOrder%60%20and%20other%20tests%20already%20do.%20Only%20test%20files%20change.%0A%0A%23%23%23%20Tested%0A%0ALinux%20%28Ubuntu%2024.04%29%2C%20%60main%60%208fdb3d2486a%20and%20this%20change%20merged%20onto%20it%2C%20lavapipe%2026.0.8%20and%2026.2.6%2C%20with%20%60ANYPS5_REQUIRE_VULKAN%3D1%60%2C%20%60ANYPS5_NO_SHADER_CACHE%3D1%60%2C%20%60GALLIUM_OVERRIDE_CPU_CAPS%3Davx%60%20and%20the%20validation%20layer%20%281.4.363.1%29%2C%20which%20was%20inserted%20in%20all%20runs%20and%20reported%20no%20%60VUID-%60%20message.%20To%20force%20the%20race%20I%20put%20a%20200%20ms%20pause%20before%20each%20pending%20check%20%28not%20part%20of%20this%20PR%29.%20The%20counts%20are%20the%20same%20on%20both%20Mesa%20versions%3A%0A%0A%7C%20%7C%20main%20%7C%20this%20change%20%7C%0A%7C---%7C---%7C---%7C%0A%7C%20%60storage_file_write%60%2C%20with%20the%20pause%20%7C%200%20of%205%20pass%20%7C%205%20of%205%20pass%20%7C%0A%7C%20%60copy_surface_bytes%60%2C%20with%20the%20pause%20%7C%200%20of%205%20pass%20%7C%205%20of%205%20pass%20%7C%0A%7C%20%60copy_surface_bytes_no_alias%60%2C%20with%20the%20pause%20%7C%200%20of%205%20pass%20%7C%205%20of%205%20pass%20%7C%0A%7C%20%60store_pending_identity%60%2C%20with%20the%20pause%20%7C%201%20of%205%20pass%20%7C%205%20of%205%20pass%20%7C%0A%7C%20each%20of%20the%20four%2C%20without%20the%20pause%20%7C%2010%20of%2010%20pass%20%7C%2010%20of%2010%20pass%20%7C%0A%0ASo%20on%20an%20idle%20machine%20these%20tests%20pass%20on%20%60main%60%20too.%20%60agc_driver_store_pending_identity%60%20failed%20once%20without%20the%20pause%2C%20in%20a%20full%20parallel%20%60agc_%60%20run%20on%2025%20December%3A%20%60store%20over%20untracked%3A%20the%20wait%20ignored%20its%20own%20pending%20image%60.%20I%20have%20not%20seen%20the%20others%20fail%20without%20it.%0A%0AI%20looked%20for%20more%20of%20these%20on%20%60main%60%206abc8797b08%20by%20adding%20the%20pause%20at%20114%20such%20checks%20and%20running%20the%20297%20tests%20that%20use%20those%20files.%20Of%20the%20tests%20that%20failed%20only%20with%20the%20idle%20store%20on%2C%20these%20three%20and%20%60agc_driver_copy_surface_bytes_no_alias%60%2C%20which%20shares%20%60CopySurfaceBytes.cpp%60%2C%20are%20the%20ones%20this%20PR%20covers.%20%60agc_driver_storage_read_during_idle_store%60%20was%20the%20other%20one%2C%20and%20%2332766%20has%20changed%20it%20since.%0A%0A%60python3%20tools%2Fcheck_conventions.py%60%20passes.%20Not%20tested%3A%20hardware%20GPUs%2C%20Windows.%0A%0A%23%23%23%20Checklist%0A%3C%21--%20Rules%20behind%20each%20item%3A%20https%3A%2F%2Fgithub.com%2Fboykopovar%2FAnyPS5%2Fblob%2Fmain%2FCONTRIBUTING.md%20--%3E%0A-%20%5Bx%5D%20Based%20on%20current%20%60main%60%3B%20no%20other%20open%20PR%20implements%20the%20same%20functions%0A-%20%5Bx%5D%20One%20topic%20per%20PR%3B%20follow-ups%20go%20in%20a%20new%20PR%0A-%20%5Bx%5D%20No%20comments%20in%20code%20except%20%5Btechnical%20debt%5D%28https%3A%2F%2Fgithub.com%2Fboykopovar%2FAnyPS5%2Fblob%2Fmain%2Fdocs%2Fdev%2FCONVENTIONS.md%29%20and%20the%20licence%20notice%20of%20code%20adapted%20from%20upstream%20%28see%20AGENTS.md%29%0A-%20%5Bx%5D%20Unimplemented%20paths%20throw%20%28%60NotImplemented_nid_no_patch%60%29%3B%20silent%20stubs%20are%20listed%20under%20Silent%20stubs%20in%20their%20library%27s%20%5Btechnical%20debt%5D%28https%3A%2F%2Fgithub.com%2Fboykopovar%2FAnyPS5%2Ftree%2Fmain%2Fdocs%2Fdev%2Fdebt%29%20file%0A-%20%5Bx%5D%20No%20notes%2C%20investigation%20%60.md%60%20files%20or%20images%20added%20to%20the%20repository%20%28attach%20them%20to%20this%20PR%29%0A-%20%5Bx%5D%20New%20third-party%20code%20is%20a%20submodule%20built%20from%20source%0A-%20%5Bx%5D%20Generic%20behaviour%2C%20not%20specific%20to%20one%20title%0A-%20%5Bx%5D%20Depends%20on%3A%20none%0A-%20%5Bx%5D%20Fixes%3A%20none%0A-%20%5Bx%5D%20Unblocks%3A%20none%0A-%20%5Bx%5D%20GPUs%20tested%3A%20lavapipe%20only%20%28Mesa%2026.0.8%20and%2026.2.6%29%20on%20Linux%3B%20no%20hardware%20GPU%0A-%20%5Bx%5D%20AI-assisted%3A%20yes" target="_blank" rel="noopener">Open PR form</a><button class="btn ghost" data-copy="pracet">Copy title</button><button class="btn ghost" data-copy="praceb">Copy text</button><span class="copied" role="status"></span></div>
+ <textarea id="pracet" readonly rows="2" aria-label="PR title">test(agc): keep the idle store out of three pending-image tests</textarea>
+ <textarea id="praceb" readonly rows="18" aria-label="PR text">### What
+
+`agc_driver_storage_file_write`, `agc_driver_copy_surface_bytes` and `agc_driver_store_pending_identity` write a storage image on the GPU and then require its result to be still pending. Queue 0&#x27;s worker stores pending storage-image results after the queues have been idle for 50 ms, so on a busy machine the result can be gone before the check runs, and the test fails.
+
+These tests now run with `APS5_NO_IDLE_STORE=1`, as `HostWriteHook`, `QueuedIndexReadOrder`, `PipelinedFlushReadOrder` and other tests already do. Only test files change.
+
+### Tested
+
+Linux (Ubuntu 24.04), `main` 8fdb3d2486a and this change merged onto it, lavapipe 26.0.8 and 26.2.6, with `ANYPS5_REQUIRE_VULKAN=1`, `ANYPS5_NO_SHADER_CACHE=1`, `GALLIUM_OVERRIDE_CPU_CAPS=avx` and the validation layer (1.4.363.1), which was inserted in all runs and reported no `VUID-` message. To force the race I put a 200 ms pause before each pending check (not part of this PR). The counts are the same on both Mesa versions:
+
+| | main | this change |
+|---|---|---|
+| `storage_file_write`, with the pause | 0 of 5 pass | 5 of 5 pass |
+| `copy_surface_bytes`, with the pause | 0 of 5 pass | 5 of 5 pass |
+| `copy_surface_bytes_no_alias`, with the pause | 0 of 5 pass | 5 of 5 pass |
+| `store_pending_identity`, with the pause | 1 of 5 pass | 5 of 5 pass |
+| each of the four, without the pause | 10 of 10 pass | 10 of 10 pass |
+
+So on an idle machine these tests pass on `main` too. `agc_driver_store_pending_identity` failed once without the pause, in a full parallel `agc_` run on 25 December: `store over untracked: the wait ignored its own pending image`. I have not seen the others fail without it.
+
+I looked for more of these on `main` 6abc8797b08 by adding the pause at 114 such checks and running the 297 tests that use those files. Of the tests that failed only with the idle store on, these three and `agc_driver_copy_surface_bytes_no_alias`, which shares `CopySurfaceBytes.cpp`, are the ones this PR covers. `agc_driver_storage_read_during_idle_store` was the other one, and #32766 has changed it since.
+
+`python3 tools/check_conventions.py` passes. Not tested: hardware GPUs, Windows.
+
+### Checklist
+&lt;!-- Rules behind each item: https://github.com/boykopovar/AnyPS5/blob/main/CONTRIBUTING.md --&gt;
+- [x] Based on current `main`; no other open PR implements the same functions
+- [x] One topic per PR; follow-ups go in a new PR
+- [x] No comments in code except [technical debt](https://github.com/boykopovar/AnyPS5/blob/main/docs/dev/CONVENTIONS.md) and the licence notice of code adapted from upstream (see AGENTS.md)
+- [x] Unimplemented paths throw (`NotImplemented_nid_no_patch`); silent stubs are listed under Silent stubs in their library&#x27;s [technical debt](https://github.com/boykopovar/AnyPS5/tree/main/docs/dev/debt) file
+- [x] No notes, investigation `.md` files or images added to the repository (attach them to this PR)
+- [x] New third-party code is a submodule built from source
+- [x] Generic behaviour, not specific to one title
+- [x] Depends on: none
+- [x] Fixes: none
+- [x] Unblocks: none
+- [x] GPUs tested: lavapipe only (Mesa 26.0.8 and 26.2.6) on Linux; no hardware GPU
+- [x] AI-assisted: yes</textarea>
 </section>
-<section class="ticket" id="wflat">
- <div class="head"><div class="num">C</div><div>
-  <span class="stamp">Second read next</span>
+<section class="ticket own" id="pflat">
+ <div class="head"><div class="num">3</div><div>
+  <span class="stamp">Ready</span>
   <h2>New PR: stop skipping four tests that work again</h2>
   <p class="who"><b>What it does:</b> these tests are switched off on the software graphics driver because they used to fail there. They now pass on all three versions I tried.</p>
-  <p class="who"><b>Waiting for:</b> the same two checks.</p>
  </div></div>
+ <ol class="steps"><li>Press <b>Open PR form</b>. Check that it says base <code>main</code> and head <code>fix/agc-flat-lds-bounds-run-on-lavapipe</code>, then press <b>Create pull request</b>.</li><li>If the form is empty, copy the title and text from below.</li><li>Tell me, and I&#x27;ll watch it.</li></ol>
+ <div class="actions"><a class="btn" href="https://github.com/boykopovar/AnyPS5/compare/main...Stan2032:AnyPS5-help-maybe:fix/agc-flat-lds-bounds-run-on-lavapipe?quick_pull=1&amp;title=test%28agc%29%3A%20run%20the%20flat%20aperture%20tests%20that%20lavapipe%20no%20longer%20needs%20to%20skip&amp;body=%23%23%23%20What%0A%0ATwo%20test%20skips%20are%20no%20longer%20needed%20on%20lavapipe%3A%0A%0A-%20%60agc_driver_flat_apertures_2%60%2C%20%60_4%60%20and%20%60_5%60%20are%20skipped%20on%20llvmpipe%20before%20Mesa%2026.2%2C%20because%20they%20crashed%20there.%20Since%20a121297541b%20the%20driver%20lets%20llvmpipe%20unroll%20the%20BDA%20lookup%20loops%2C%20and%20they%20no%20longer%20crash.%0A-%20%60agc_driver_flat_aperture_lds_bounds%60%20is%20skipped%20when%20the%20subgroup%20has%20fewer%20than%2032%20lanes%2C%20so%20it%20never%20runs%20on%20lavapipe.%20It%20passes%20there%20since%20%2328316.%0A%0AThis%20removes%20both%20skips.%20Only%20test%20files%20change.%0A%0A%23%23%23%20Tested%0A%0ALinux%20%28Ubuntu%2024.04%29%2C%20%60main%60%208fdb3d2486a%20and%20this%20change%20merged%20onto%20it%2C%20with%20%60ANYPS5_REQUIRE_VULKAN%3D1%60%2C%20%60ANYPS5_NO_SHADER_CACHE%3D1%60%2C%20%60GALLIUM_OVERRIDE_CPU_CAPS%3Davx%60%20and%20the%20validation%20layer%20%281.4.363.1%29%2C%20which%20was%20inserted%20in%20all%20runs%20and%20reported%20no%20%60VUID-%60%20message.%20The%2016%20tests%20are%20%60agc_driver_flat_aperture%2A%60%3A%0A%0A%7C%20lavapipe%20%7C%20main%20%7C%20this%20change%20%7C%0A%7C---%7C---%7C---%7C%0A%7C%2025.2.8%20%7C%2012%20pass%2C%204%20skipped%20%7C%2016%20pass%20%7C%0A%7C%2026.0.8%20%7C%2012%20pass%2C%204%20skipped%20%7C%2016%20pass%20%7C%0A%7C%2026.2.6%20%7C%2015%20pass%2C%201%20skipped%20%7C%2016%20pass%20%7C%0A%0AAs%20a%20control%20I%20set%20%60allowBdaLookupUnroll%60%20to%20false%20in%20%60VulkanDevice.cpp%60%2C%20which%20is%20what%20llvmpipe%20had%20before%20a121297541b.%20On%2025.2.8%20and%2026.0.8%2C%20parts%202%2C%204%20and%205%20then%20segfault%2C%20and%20so%20do%20parts%207%20and%208.%20On%2026.2.6%20all%2016%20still%20pass.%0A%0AOn%2011%20December%2C%20on%20an%20older%20%60main%60%2C%20%60agc_driver_flat_aperture_lds_bounds%60%20without%20the%20skip%20failed%20with%20%2328316%20reverted%20%28%60flat_load_dword%20is%200x00000000%2C%20expected%200x65f51015%60%29%20and%20passed%20with%20it.%0A%0A%60python3%20tools%2Fcheck_conventions.py%60%20passes.%20Not%20tested%3A%20hardware%20GPUs%2C%20Windows.%0A%0A%23%23%23%20Checklist%0A%3C%21--%20Rules%20behind%20each%20item%3A%20https%3A%2F%2Fgithub.com%2Fboykopovar%2FAnyPS5%2Fblob%2Fmain%2FCONTRIBUTING.md%20--%3E%0A-%20%5Bx%5D%20Based%20on%20current%20%60main%60%3B%20no%20other%20open%20PR%20implements%20the%20same%20functions%0A-%20%5Bx%5D%20One%20topic%20per%20PR%3B%20follow-ups%20go%20in%20a%20new%20PR%0A-%20%5Bx%5D%20No%20comments%20in%20code%20except%20%5Btechnical%20debt%5D%28https%3A%2F%2Fgithub.com%2Fboykopovar%2FAnyPS5%2Fblob%2Fmain%2Fdocs%2Fdev%2FCONVENTIONS.md%29%20and%20the%20licence%20notice%20of%20code%20adapted%20from%20upstream%20%28see%20AGENTS.md%29%0A-%20%5Bx%5D%20Unimplemented%20paths%20throw%20%28%60NotImplemented_nid_no_patch%60%29%3B%20silent%20stubs%20are%20listed%20under%20Silent%20stubs%20in%20their%20library%27s%20%5Btechnical%20debt%5D%28https%3A%2F%2Fgithub.com%2Fboykopovar%2FAnyPS5%2Ftree%2Fmain%2Fdocs%2Fdev%2Fdebt%29%20file%0A-%20%5Bx%5D%20No%20notes%2C%20investigation%20%60.md%60%20files%20or%20images%20added%20to%20the%20repository%20%28attach%20them%20to%20this%20PR%29%0A-%20%5Bx%5D%20New%20third-party%20code%20is%20a%20submodule%20built%20from%20source%0A-%20%5Bx%5D%20Generic%20behaviour%2C%20not%20specific%20to%20one%20title%0A-%20%5Bx%5D%20Depends%20on%3A%20none%0A-%20%5Bx%5D%20Fixes%3A%20none%0A-%20%5Bx%5D%20Unblocks%3A%20none%0A-%20%5Bx%5D%20GPUs%20tested%3A%20lavapipe%20only%20%28Mesa%2025.2.8%2C%2026.0.8%20and%2026.2.6%29%20on%20Linux%3B%20no%20hardware%20GPU%0A-%20%5Bx%5D%20AI-assisted%3A%20yes" target="_blank" rel="noopener">Open PR form</a><button class="btn ghost" data-copy="pflatt">Copy title</button><button class="btn ghost" data-copy="pflatb">Copy text</button><span class="copied" role="status"></span></div>
+ <textarea id="pflatt" readonly rows="2" aria-label="PR title">test(agc): run the flat aperture tests that lavapipe no longer needs to skip</textarea>
+ <textarea id="pflatb" readonly rows="18" aria-label="PR text">### What
+
+Two test skips are no longer needed on lavapipe:
+
+- `agc_driver_flat_apertures_2`, `_4` and `_5` are skipped on llvmpipe before Mesa 26.2, because they crashed there. Since a121297541b the driver lets llvmpipe unroll the BDA lookup loops, and they no longer crash.
+- `agc_driver_flat_aperture_lds_bounds` is skipped when the subgroup has fewer than 32 lanes, so it never runs on lavapipe. It passes there since #28316.
+
+This removes both skips. Only test files change.
+
+### Tested
+
+Linux (Ubuntu 24.04), `main` 8fdb3d2486a and this change merged onto it, with `ANYPS5_REQUIRE_VULKAN=1`, `ANYPS5_NO_SHADER_CACHE=1`, `GALLIUM_OVERRIDE_CPU_CAPS=avx` and the validation layer (1.4.363.1), which was inserted in all runs and reported no `VUID-` message. The 16 tests are `agc_driver_flat_aperture*`:
+
+| lavapipe | main | this change |
+|---|---|---|
+| 25.2.8 | 12 pass, 4 skipped | 16 pass |
+| 26.0.8 | 12 pass, 4 skipped | 16 pass |
+| 26.2.6 | 15 pass, 1 skipped | 16 pass |
+
+As a control I set `allowBdaLookupUnroll` to false in `VulkanDevice.cpp`, which is what llvmpipe had before a121297541b. On 25.2.8 and 26.0.8, parts 2, 4 and 5 then segfault, and so do parts 7 and 8. On 26.2.6 all 16 still pass.
+
+On 11 December, on an older `main`, `agc_driver_flat_aperture_lds_bounds` without the skip failed with #28316 reverted (`flat_load_dword is 0x00000000, expected 0x65f51015`) and passed with it.
+
+`python3 tools/check_conventions.py` passes. Not tested: hardware GPUs, Windows.
+
+### Checklist
+&lt;!-- Rules behind each item: https://github.com/boykopovar/AnyPS5/blob/main/CONTRIBUTING.md --&gt;
+- [x] Based on current `main`; no other open PR implements the same functions
+- [x] One topic per PR; follow-ups go in a new PR
+- [x] No comments in code except [technical debt](https://github.com/boykopovar/AnyPS5/blob/main/docs/dev/CONVENTIONS.md) and the licence notice of code adapted from upstream (see AGENTS.md)
+- [x] Unimplemented paths throw (`NotImplemented_nid_no_patch`); silent stubs are listed under Silent stubs in their library&#x27;s [technical debt](https://github.com/boykopovar/AnyPS5/tree/main/docs/dev/debt) file
+- [x] No notes, investigation `.md` files or images added to the repository (attach them to this PR)
+- [x] New third-party code is a submodule built from source
+- [x] Generic behaviour, not specific to one title
+- [x] Depends on: none
+- [x] Fixes: none
+- [x] Unblocks: none
+- [x] GPUs tested: lavapipe only (Mesa 25.2.8, 26.0.8 and 26.2.6) on Linux; no hardware GPU
+- [x] AI-assisted: yes</textarea>
 </section>
+</div>
+</section>
+<details class="group" id="waiting">
+<summary>Waiting: not ready yet (0)</summary>
+<p class="gnote">Nothing is waiting here right now.</p>
+<div class="queue">
 
 </div>
 </details>

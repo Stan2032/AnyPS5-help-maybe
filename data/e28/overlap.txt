@@ -1,0 +1,30 @@
+32760 lines=12 files=+++ BdaContracts.cpp +++ SpirvBdaLookup.cpp 
+33557 lines=0 files=+++ ShaderResources.cpp 
+33537 lines=0 files=+++ ShaderResources.cpp +++ BdaContracts.cpp +++ SpirvBdaLookup.cpp 
+33508 lines=0 files=+++ StoreOverUntracked.cpp 
+33391 lines=0 files=+++ ShaderResources.cpp +++ Recorder.cpp 
+33178 lines=0 files=+++ ShaderResources.cpp 
+33058 lines=0 files=+++ ShaderResources.cpp 
+32963 lines=0 files=+++ Recorder.cpp +++ agc_driver_recorder_tests.cmake 
+32935 lines=0 files=+++ ShaderResources.cpp 
+32923 lines=0 files=+++ ShaderResources.cpp 
+32913 lines=0 files=+++ ShaderResources.cpp 
+32809 lines=0 files=+++ ShaderResources.cpp 
+32799 lines=0 files=+++ ShaderResources.cpp 
+32767 lines=0 files=+++ ShaderResources.cpp 
+32766 lines=0 files=+++ Recorder.cpp 
+32590 lines=0 files=+++ ShaderResources.cpp +++ Recorder.cpp 
+32589 lines=0 files=+++ ShaderResources.cpp 
+32535 lines=0 files=+++ BdaShader.cpp +++ SpirvBdaLookup.cpp 
+32474 lines=0 files=+++ ShaderResources.cpp 
+32472 lines=0 files=+++ ShaderResources.cpp 
+32460 lines=0 files=+++ Recorder.cpp 
+32442 lines=0 files=+++ ShaderResources.cpp 
+32435 lines=0 files=+++ Recorder.cpp 
+32419 lines=0 files=+++ ShaderResources.cpp 
+32416 lines=0 files=+++ Recorder.cpp 
+32414 lines=0 files=+++ ShaderResources.cpp 
+32404 lines=0 files=+++ Recorder.cpp 
+32369 lines=0 files=+++ Recorder.cpp +++ agc_driver_recorder_tests.cmake 
+32146 lines=0 files=+++ Recorder.cpp 
+OVERLAP FINISHED 20:54 of 1629

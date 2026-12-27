@@ -1,0 +1,21 @@
+main 8fdb3d2486a
+change built 21:04
+  change lvp_icd: pass=34 skip=3 VUID=0 fail: 
+  change lvp2608_icd: pass=34 skip=3 VUID=0 fail: 
+  change lvp2626_icd: pass=34 skip=3 VUID=0 fail: 
+  repeat1 lvp_icd: pass=2 skip=0 VUID=0 fail: 
+  repeat1 lvp2608_icd: pass=2 skip=0 VUID=0 fail: 
+  repeat1 lvp2626_icd: pass=2 skip=0 VUID=0 fail: 
+  repeat2 lvp_icd: pass=2 skip=0 VUID=0 fail: 
+  repeat2 lvp2608_icd: pass=2 skip=0 VUID=0 fail: 
+  repeat2 lvp2626_icd: pass=2 skip=0 VUID=0 fail: 
+  repeat3 lvp_icd: pass=2 skip=0 VUID=0 fail: 
+  repeat3 lvp2608_icd: pass=2 skip=0 VUID=0 fail: 
+  repeat3 lvp2626_icd: pass=2 skip=0 VUID=0 fail: 
+control diff vs main in the driver: 0 lines
+control built 21:06
+  control lvp_icd: pass=33 skip=3 VUID=0 fail: agc_draw_snapshot_epoch_no_collect_memo 
+  control lvp2608_icd: pass=33 skip=3 VUID=0 fail: agc_draw_snapshot_epoch_no_collect_memo 
+  control lvp2626_icd: pass=33 skip=3 VUID=0 fail: agc_draw_snapshot_epoch_no_collect_memo 
+      6 a draw snapshot does not hold the guest bytes of its draw
+PR4 FINISHED 21:07

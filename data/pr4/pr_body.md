@@ -12,7 +12,7 @@ The new test `agc_draw_snapshot_epoch_no_collect_memo` runs the existing `--draw
 
 ### Tested
 
-Linux (Ubuntu 24.04), this change merged onto `main` b89077b07ed. The control is the same tree with `main`'s condition put back in `ShaderResources.cpp`. Tests: `^agc_(driver_recorder|draw_snapshot.*|draw_input.*|owned_.*|draw_inputs_.*|untracked_forget|idle_publish_wait|recorder_.*)$`, with `ANYPS5_REQUIRE_VULKAN=1`, `ANYPS5_NO_SHADER_CACHE=1` and `GALLIUM_OVERRIDE_CPU_CAPS=avx`:
+Linux (Ubuntu 24.04), this change merged onto `main` 8fdb3d2486a. The control is the same tree with `main`'s condition put back in `ShaderResources.cpp`, so its driver is `main`'s. Tests: `^agc_(driver_recorder|draw_snapshot.*|draw_input.*|owned_.*|draw_inputs_.*|untracked_forget|idle_publish_wait|recorder_.*)$`, with `ANYPS5_REQUIRE_VULKAN=1`, `ANYPS5_NO_SHADER_CACHE=1` and `GALLIUM_OVERRIDE_CPU_CAPS=avx`:
 
 | lavapipe | control | this change |
 |---|---|---|
@@ -20,7 +20,7 @@ Linux (Ubuntu 24.04), this change merged onto `main` b89077b07ed. The control is
 | 26.0.8 | 33 pass, 3 skip, the new test fails | 34 pass, 3 skip |
 | 26.2.6 | 33 pass, 3 skip, the new test fails | 34 pass, 3 skip |
 
-The control fails with `a draw snapshot does not hold the guest bytes of its draw`. The new test and `agc_draw_snapshot_epoch` also passed three more runs on each version. The validation layer (1.4.363.1) was on in all runs, with no `VUID-` message.
+The control fails with `a draw snapshot does not hold the guest bytes of its draw`. The new test and `agc_draw_snapshot_epoch` also passed three more runs on each version. The validation layer (1.4.363.1) was inserted in all runs, with no `VUID-` message.
 
 On 1 December the driver change and the new test also passed on an NVIDIA GeForce GTX 1050 (driver 582.67, Windows 11), applied onto `main` 483b81fb5a4. I have not repeated that on current `main`.
 

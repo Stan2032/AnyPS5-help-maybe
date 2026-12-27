@@ -9,15 +9,15 @@ This removes both skips. Only test files change.
 
 ### Tested
 
-Linux (Ubuntu 24.04), this change merged onto `main` 02235529644, with `ANYPS5_REQUIRE_VULKAN=1`, `ANYPS5_NO_SHADER_CACHE=1`, `GALLIUM_OVERRIDE_CPU_CAPS=avx` and the validation layer (1.4.363.1), which reported no `VUID-` message. The 15 tests are `agc_driver_flat_aperture*`:
+Linux (Ubuntu 24.04), `main` 8fdb3d2486a and this change merged onto it, with `ANYPS5_REQUIRE_VULKAN=1`, `ANYPS5_NO_SHADER_CACHE=1`, `GALLIUM_OVERRIDE_CPU_CAPS=avx` and the validation layer (1.4.363.1), which was inserted in all runs and reported no `VUID-` message. The 16 tests are `agc_driver_flat_aperture*`:
 
-| lavapipe | this change |
-|---|---|
-| 25.2.8 | 15 pass, none skipped |
-| 26.0.8 | 15 pass, none skipped |
-| 26.2.6 | 15 pass, none skipped |
+| lavapipe | main | this change |
+|---|---|---|
+| 25.2.8 | 12 pass, 4 skipped | 16 pass |
+| 26.0.8 | 12 pass, 4 skipped | 16 pass |
+| 26.2.6 | 15 pass, 1 skipped | 16 pass |
 
-As a control I set `allowBdaLookupUnroll` to false in `VulkanDevice.cpp`, which is what llvmpipe had before a121297541b. On 25.2.8 and 26.0.8, parts 2, 4 and 5 then segfault, and so do parts 7 and 8.
+As a control I set `allowBdaLookupUnroll` to false in `VulkanDevice.cpp`, which is what llvmpipe had before a121297541b. On 25.2.8 and 26.0.8, parts 2, 4 and 5 then segfault, and so do parts 7 and 8. On 26.2.6 all 16 still pass.
 
 On 11 December, on an older `main`, `agc_driver_flat_aperture_lds_bounds` without the skip failed with #28316 reverted (`flat_load_dword is 0x00000000, expected 0x65f51015`) and passed with it.
 

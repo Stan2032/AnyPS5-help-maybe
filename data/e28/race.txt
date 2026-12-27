@@ -1,0 +1,13 @@
+  main-normal lvp2608_icd: storage_file_write 10/10 copy_surface_bytes 10/10 copy_surface_bytes_no_alias 10/10 store_pending_identity 10/10 VUID=0 layer=120 missing=0
+  main-normal lvp2626_icd: storage_file_write 10/10 copy_surface_bytes 10/10 copy_surface_bytes_no_alias 10/10 store_pending_identity 10/10 VUID=0 layer=120 missing=0
+paused: CopySurfaceBytes.cpp StorageFileWrite.cpp StoreOverUntracked.cpp 
+  main-paused lvp2608_icd: storage_file_write 0/5 copy_surface_bytes 0/5 copy_surface_bytes_no_alias 0/5 store_pending_identity 1/5 VUID=0 layer=117 missing=0
+  main-paused lvp2626_icd: storage_file_write 0/5 copy_surface_bytes 0/5 copy_surface_bytes_no_alias 0/5 store_pending_identity 1/5 VUID=0 layer=117 missing=0
+     60  producer left no pending image
+     16  the wait ignored its own pending image
+  fix-normal lvp2608_icd: storage_file_write 10/10 copy_surface_bytes 10/10 copy_surface_bytes_no_alias 10/10 store_pending_identity 10/10 VUID=0 layer=120 missing=0
+  fix-normal lvp2626_icd: storage_file_write 10/10 copy_surface_bytes 10/10 copy_surface_bytes_no_alias 10/10 store_pending_identity 10/10 VUID=0 layer=120 missing=0
+paused: CopySurfaceBytes.cpp StorageFileWrite.cpp StoreOverUntracked.cpp 
+  fix-paused lvp2608_icd: storage_file_write 5/5 copy_surface_bytes 5/5 copy_surface_bytes_no_alias 5/5 store_pending_identity 5/5 VUID=0 layer=60 missing=0
+  fix-paused lvp2626_icd: storage_file_write 5/5 copy_surface_bytes 5/5 copy_surface_bytes_no_alias 5/5 store_pending_identity 5/5 VUID=0 layer=60 missing=0
+RACE FINISHED 21:13
