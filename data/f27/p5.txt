@@ -1,0 +1,8 @@
+p5b 2993f609fc5 built 17:06
+  p5b lvp_icd: pass=17 skip=0 VUID=0 layer=27 fail: 
+  p5b lvp2608_icd: pass=17 skip=0 VUID=0 layer=27 fail: 
+p5bctl 2993f609fc5 built 17:07
+  p5bctl lvp_icd: pass=16 skip=0 VUID=0 layer=26 fail: agc_driver_bda_device 
+  p5bctl lvp2608_icd: pass=16 skip=0 VUID=0 layer=26 fail: agc_driver_bda_device 
+      4 a bound V# write of 32 bits has 2 write lookups and 1 byte-loop calls, not one write lookup in write_bda_bytes
+P5 FINISHED 17:08

@@ -15,7 +15,7 @@ How to check (cheap first):
 |---|---|---|---|---|
 | #32972 (Stan) | d16_depth_copy fix (fork PR 7) | 2026-12-27 12:15 | MERGED 27 Dec 12:00 by oneandonlydean | done |
 | #28866 (Stan) | our 28515 fix, on 21776 | 2026-12-27 16:02 | open (reopened 27 Dec), ace273e; conflicts with main bf55c82 in ShaderDiskCache.cpp only, through 21776 (field counts: BufferResource 17, ImageResource 58) | after 21776 takes main in: merge, verify, push |
-| #33522 (Stan) | kept-owner try_emplace | 2026-12-27 16:02 | CLOSED 27 Dec 15:39 by oneandonlydean as duplicate of 33465 (ciurlaro, opened 12:26, merged 15:50) | none; nothing to post |
+| #33522 (Stan) | kept-owner try_emplace | 2026-12-27 16:02 | CLOSED 27 Dec 15:39 by oneandonlydean as duplicate of 33465 (ciurlaro, opened 12:26, merged 15:50) | none; 8124038976 read, optional suggestion only, 33465 already merged |
 | #32219 (DannyOppenheimer, merged) | 2026-12-24 15:20 | merged 24 Dec 14:43 | its test agc_driver_image_resinfo_dimension fails on lavapipe 26.0.8 (one MIN_LOD row) and 25.2.8 (old Mesa bug), passes 26.2.6; unreported | held note data/resinfo/held_note.md | second look 26 Dec |
 | #21776 (relativespace2K) | base of 28866 | 2026-12-27 16:02 | open, d51ad3d; conflicts with main bf55c82 in ShaderDiskCache.cpp (two field counts) since 32758 merged | on update or merge: update 28866 |
 | #19821 (c1b3r-p3d1a) | covers fork PR 3 (draw key) | 2026-12-24 15:28 | open, head moved to 80dd0ce | none for us |

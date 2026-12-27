@@ -370,3 +370,11 @@ Newest first. One entry per decision or result. Keep each short.
 - PR 12: main b89077b merged, conflict in ImageTable.cpp resolved (both modes kept): 113 pass 16 skip 0 fail on 25.2.8 and 26.0.8, 0 VUID; pushed 8e11f8a038b.
 - Overlap scan of 1,017 PR heads (32500 up): nobody else changes PR 4's or the race fix's lines. 15529 (older) edits PR 4's line and conflicts.
 - All other branches clean with main bf55c82; fork main synced to it.
+- **27 Dec 17:10 UTC, waiting branches on main 02235529644 (data/f27/), VVL on, 0 VUID.** Nothing pushed.
+  - 28866 + main (counts BufferResource 17, ImageResource 58; resolver in data/f27/lane.sh): 59 pass 13 skip on 25.2.8 and 26.0.8, only image_table fails by its 30 s limit (passes untimed, 40.2 s); 28515 prepares (854,739 words). PR 9 the same, 34.8 s untimed, 28515 and WDL (2,043,016) prepare. Push once 21776 has taken main in.
+  - flat-lds branch: 15 of 15, no skips, on 25.2.8, 26.0.8, 26.2.6; control (allowBdaLookupUnroll false): parts 2, 4, 5, 7, 8 segfault. Text: data/flat/pr_body.md (passes the checker), needs a second read.
+  - PR 5: 107 pass 8 skip on 25.2.8 and 26.0.8; its own tests (agc_driver_bda.*, shader_memory_decoder_tolerance) 17 of 17; control: agc_driver_bda_device fails "2 write lookups". Lesson: these two are NOT matched by "contract" or by ^agc_; a control that matches 0 tests proves nothing.
+  - Recent PRs (32500 to 33535) on the same files: 32535 clashes with PR 5, 32555 with PR 6 (both known); nobody touches the flat test files.
+- 33522 comment (8124038976, oneandonlydean): "If you add them as a comment on #33465 they will not be lost" = optional. 33465 merged 11 minutes later with its own test evidence (same 44 to 40 counts, 5 of 5). Decision: no comment.
+- Issues since 26 Dec: 33019 (closed), 32926 NHL 27 read of 0x74, needs the game, no log from the crash itself.
+

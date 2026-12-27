@@ -1,0 +1,13 @@
+r28866 197f2793537 built 16:55
+  r28866 lvp_icd: pass=59 skip=13 VUID=0 layer=125 fail: agc_driver_image_table 
+  r28866 lvp2608_icd: pass=59 skip=13 VUID=0 layer=125 fail: agc_driver_image_table 
+40.2s rc=0 limit=30.0
+  shader_217207ec00_fa   prepared: 854739 SPIR-V words
+  shader_e001c80100.pr   resource analysis failed: GetImageResource dword 0 is not a valid runtime value; chain: ReadLane(SelectU32(I
+rpr9 e1c8f72b9f5 built 17:01
+  rpr9 lvp_icd: pass=59 skip=13 VUID=0 layer=125 fail: agc_driver_image_table 
+  rpr9 lvp2608_icd: pass=59 skip=13 VUID=0 layer=125 fail: agc_driver_image_table 
+34.8s rc=0 limit=30.0
+  shader_217207ec00_fa   prepared: 854739 SPIR-V words
+  shader_e001c80100.pr   prepared: 2043016 SPIR-V words
+LANE FINISHED 17:05

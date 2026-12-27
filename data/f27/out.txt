@@ -1,0 +1,21 @@
+Traceback (most recent call last):
+  File "<stdin>", line 5, in <module>
+AssertionError: ['<<<<<<< HEAD\nstatic_assert(fieldCount<BufferResource>() == 16, "BufferResource changed: update the info encoder");\nstatic_assert(fieldCount<ImageResource>() == 58, "ImageResource changed: update the info encoder");\n=======\nstatic_assert(fieldCount<BufferResource>() == 17, "BufferResource changed: update the info encoder");\nstatic_assert(fieldCount<ImageResource>() == 57, "ImageResource changed: update the info encoder");\n>>>>>>> 0223552964450a8e649c98b717b1b9a3258e7092\n']
+r28866 RESOLVE FAIL
+Traceback (most recent call last):
+  File "<stdin>", line 5, in <module>
+AssertionError: ['<<<<<<< HEAD\nstatic_assert(fieldCount<BufferResource>() == 16, "BufferResource changed: update the info encoder");\nstatic_assert(fieldCount<ImageResource>() == 58, "ImageResource changed: update the info encoder");\n=======\nstatic_assert(fieldCount<BufferResource>() == 17, "BufferResource changed: update the info encoder");\nstatic_assert(fieldCount<ImageResource>() == 57, "ImageResource changed: update the info encoder");\n>>>>>>> 0223552964450a8e649c98b717b1b9a3258e7092\n']
+rpr9 RESOLVE FAIL
+flat 5f9c21ae1e9 built 16:34
+  flat lvp_icd: pass=15 skip=0 VUID=0 layer=30 fail: 
+  flat lvp2608_icd: pass=15 skip=0 VUID=0 layer=30 fail: 
+  flat lvp2626_icd: pass=15 skip=0 VUID=0 layer=30 fail: 
+flatctl 5f9c21ae1e9 built 16:37
+  flatctl lvp_icd: pass=10 skip=0 VUID=0 layer=40 fail: agc_driver_flat_apertures_2 agc_driver_flat_apertures_4 agc_driver_flat_apertures_5 agc_driver_flat_apertures_7 agc_driver_flat_apertures_8 
+  flatctl lvp2608_icd: pass=10 skip=0 VUID=0 layer=40 fail: agc_driver_flat_apertures_2 agc_driver_flat_apertures_4 agc_driver_flat_apertures_5 agc_driver_flat_apertures_7 agc_driver_flat_apertures_8 
+pr5 b212ff81605 built 16:42
+  pr5 lvp_icd: pass=107 skip=8 VUID=0 layer=209 fail: 
+  pr5 lvp2608_icd: pass=107 skip=8 VUID=0 layer=209 fail: 
+pr5ctl b212ff81605 built 16:49
+  pr5ctl lvp2608_icd: pass=0 skip=0 VUID=0 layer=0 fail: 
+F27 FINISHED 16:49

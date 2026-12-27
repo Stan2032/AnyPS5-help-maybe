@@ -51,14 +51,14 @@ textarea{display:block;width:100%;border:0;margin:0;padding:18px 22px;font:13.5p
 </style>
 <div class="band"><div class="wrap">
 <h1>Comments to post</h1>
-<p class="lead">Nothing to do right now. Two pull requests are tested and get a second read next. Last checked: 27 Dec, 16:02 UTC.</p>
+<p class="lead">Nothing to do right now. Three pull requests are tested and get a second read next. Last checked: 27 Dec, 17:10 UTC.</p>
 
 <section class="now" id="now">
 <h2 class="gh">Do now (0)</h2>
 <p class="empty">Nothing to post or do right now.</p>
 </section>
 <details class="group" id="waiting">
-<summary>Waiting: not ready yet (2)</summary>
+<summary>Waiting: not ready yet (3)</summary>
 <p class="gnote">Each one says what it&#x27;s waiting for. Don&#x27;t post these yet; I&#x27;ll move them to &ldquo;Do now&rdquo; when they&#x27;re ready.</p>
 <div class="queue">
 <section class="ticket" id="wpr4">
@@ -74,6 +74,14 @@ textarea{display:block;width:100%;border:0;margin:0;padding:18px 22px;font:13.5p
   <span class="stamp">Second read next</span>
   <h2>New PR: three tests that can fail on a busy machine</h2>
   <p class="who"><b>What it fixes:</b> a background worker sometimes finishes work the tests expect to find unfinished. Only test files change.</p>
+  <p class="who"><b>Waiting for:</b> the same two checks.</p>
+ </div></div>
+</section>
+<section class="ticket" id="wflat">
+ <div class="head"><div class="num">C</div><div>
+  <span class="stamp">Second read next</span>
+  <h2>New PR: stop skipping four tests that work again</h2>
+  <p class="who"><b>What it does:</b> these tests are switched off on the software graphics driver because they used to fail there. They now pass on all three versions I tried.</p>
   <p class="who"><b>Waiting for:</b> the same two checks.</p>
  </div></div>
 </section>
