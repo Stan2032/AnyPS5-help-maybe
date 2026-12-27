@@ -1,0 +1,54 @@
+built base 22:55
+built hdr 22:56
+built p5 22:57
+built both 22:57
+base shader_217207ec00 words=398363 calls: record_bda_fault=78 read_bda_span_stop=37 read_bda_span_stop_coherent=14 probe_bda_pointer=11 get_bda_pointer=4 bda_table_count=2 load_bda_span=2 load_bda_span_coherent=2 read_bda_dword_bytes=1 read_bda_dword_bytes_coherent=1 read_bda_dword_bytes_stop=1 read_bda_dword_bytes_stop_coherent=1
+base shader_e001c80100 words=834476 calls: record_bda_fault=72
+both shader_217207ec00 words=398225 calls: record_bda_fault=78 read_bda_span_stop=37 read_bda_span_stop_coherent=14 probe_bda_pointer=11 get_bda_pointer=4 load_bda_span=2 load_bda_span_coherent=2 read_bda_dword_bytes=1 read_bda_dword_bytes_coherent=1 read_bda_dword_bytes_stop=1 read_bda_dword_bytes_stop_coherent=1
+both shader_e001c80100 words=834476 calls: record_bda_fault=72
+hdr shader_217207ec00 words=398225 calls: record_bda_fault=78 read_bda_span_stop=37 read_bda_span_stop_coherent=14 probe_bda_pointer=11 get_bda_pointer=4 load_bda_span=2 load_bda_span_coherent=2 read_bda_dword_bytes=1 read_bda_dword_bytes_coherent=1 read_bda_dword_bytes_stop=1 read_bda_dword_bytes_stop_coherent=1
+hdr shader_e001c80100 words=834476 calls: record_bda_fault=72
+p5 shader_217207ec00 words=398363 calls: record_bda_fault=78 read_bda_span_stop=37 read_bda_span_stop_coherent=14 probe_bda_pointer=11 get_bda_pointer=4 bda_table_count=2 load_bda_span=2 load_bda_span_coherent=2 read_bda_dword_bytes=1 read_bda_dword_bytes_coherent=1 read_bda_dword_bytes_stop=1 read_bda_dword_bytes_stop_coherent=1
+p5 shader_e001c80100 words=834476 calls: record_bda_fault=72
+MODULES DONE 22:57
+radv shader_217207ec00 base #1 create_ms=8275.2 rss_peak_mib=200.2 
+radv shader_217207ec00 hdr #1 create_ms=7693.5 rss_peak_mib=183.5 
+radv shader_217207ec00 p5 #1 create_ms=9826.6 rss_peak_mib=200.5 
+radv shader_217207ec00 both #1 create_ms=8884.8 rss_peak_mib=183.4 
+radv shader_e001c80100 base #1 create_ms=17041.4 rss_peak_mib=184.2 
+radv shader_e001c80100 hdr #1 create_ms=17377.1 rss_peak_mib=184.2 
+radv shader_e001c80100 p5 #1 create_ms=17441.8 rss_peak_mib=184.3 
+radv shader_e001c80100 both #1 create_ms=17010.8 rss_peak_mib=184.2 
+radv shader_217207ec00 both #2 create_ms=6305.6 rss_peak_mib=183.5 
+radv shader_217207ec00 p5 #2 create_ms=8132.8 rss_peak_mib=200.5 
+radv shader_217207ec00 hdr #2 create_ms=6008.4 rss_peak_mib=183.4 
+radv shader_217207ec00 base #2 create_ms=6522.4 rss_peak_mib=200.6 
+radv shader_e001c80100 both #2 create_ms=16114.9 rss_peak_mib=184.2 
+radv shader_e001c80100 p5 #2 create_ms=15714.4 rss_peak_mib=184.1 
+radv shader_e001c80100 hdr #2 create_ms=15809.5 rss_peak_mib=184.2 
+radv shader_e001c80100 base #2 create_ms=16871.6 rss_peak_mib=184.3 
+radv shader_217207ec00 base #3 create_ms=7348.9 rss_peak_mib=200.7 
+radv shader_217207ec00 hdr #3 create_ms=6139.0 rss_peak_mib=183.5 
+radv shader_217207ec00 p5 #3 create_ms=7044.2 rss_peak_mib=200.5 
+radv shader_217207ec00 both #3 create_ms=5936.2 rss_peak_mib=183.4 
+radv shader_e001c80100 base #3 create_ms=16752.7 rss_peak_mib=184.2 
+radv shader_e001c80100 hdr #3 create_ms=17195.0 rss_peak_mib=184.1 
+radv shader_e001c80100 p5 #3 create_ms=18809.6 rss_peak_mib=182.6 
+radv shader_e001c80100 both #3 create_ms=18191.4 rss_peak_mib=184.2 
+radv shader_217207ec00 both #4 create_ms=6820.4 rss_peak_mib=183.4 
+radv shader_217207ec00 p5 #4 create_ms=8260.0 rss_peak_mib=200.5 
+radv shader_217207ec00 hdr #4 create_ms=5972.9 rss_peak_mib=183.5 
+radv shader_217207ec00 base #4 create_ms=8689.1 rss_peak_mib=200.6 
+radv shader_e001c80100 both #4 create_ms=20270.6 rss_peak_mib=184.2 
+radv shader_e001c80100 p5 #4 create_ms=20671.8 rss_peak_mib=184.2 
+radv shader_e001c80100 hdr #4 create_ms=18511.1 rss_peak_mib=184.2 
+radv shader_e001c80100 base #4 create_ms=19194.3 rss_peak_mib=184.2 
+radv shader_217207ec00 base #5 create_ms=6557.4 rss_peak_mib=200.6 
+radv shader_217207ec00 hdr #5 create_ms=6021.6 rss_peak_mib=183.5 
+radv shader_217207ec00 p5 #5 create_ms=6660.9 rss_peak_mib=200.5 
+radv shader_217207ec00 both #5 create_ms=6920.0 rss_peak_mib=183.5 
+radv shader_e001c80100 base #5 create_ms=15234.7 rss_peak_mib=184.2 
+radv shader_e001c80100 hdr #5 create_ms=15926.6 rss_peak_mib=184.2 
+radv shader_e001c80100 p5 #5 create_ms=15261.2 rss_peak_mib=184.1 
+radv shader_e001c80100 both #5 create_ms=15681.6 rss_peak_mib=184.2 
+HREAL FINISHED 23:06

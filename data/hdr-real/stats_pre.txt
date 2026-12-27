@@ -1,0 +1,33 @@
+
+Compute Shader:
+*** SHADER STATS ***
+Driver pipeline hash: 1819857711122209143
+SGPRs: 108
+VGPRs: 160
+Spilled SGPRs: 175
+Spilled VGPRs: 0
+Code size: 552856
+LDS size: 5120
+Scratch size: 0
+Subgroups per SIMD: 6
+Combined inputs: 0
+Combined outputs: 0
+Hash: 3046836180
+Instructions: 102129
+Copies: 19809
+Branches: 5587
+Latency: 145201
+Inverse Throughput: 48400
+VMEM Clause: 1577
+SMEM Clause: 2426
+Pre-Sched SGPRs: 127
+Pre-Sched VGPRs: 162
+VALU: 42153
+SALU: 45106
+VMEM: 3780
+SMEM: 2648
+VOPD: 0
+********************
+
+
+PIPELINE device="AMD Radeon RX 6800 (RADV NAVI21)" words=398289 create_ms=6403.9 rss_before_mib=15.0 rss_peak_mib=266.2

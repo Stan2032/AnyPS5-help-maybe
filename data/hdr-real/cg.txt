@@ -1,0 +1,4 @@
+hdr PIPELINE device="AMD Radeon RX 6800 (RADV NAVI21)" words=398225 create_ms=73349.5 rss_before_mib=55.1 rss_peak_mib=305.2 ==14719== I refs:        23,134,399,990 
+pre PIPELINE device="AMD Radeon RX 6800 (RADV NAVI21)" words=398289 create_ms=73498.2 rss_before_mib=55.1 rss_peak_mib=307.7 ==14716== I refs:        23,418,470,330 
+base PIPELINE device="AMD Radeon RX 6800 (RADV NAVI21)" words=398363 create_ms=78834.7 rss_before_mib=55.1 rss_peak_mib=317.8 ==14720== I refs:        25,126,585,335 
+CG FINISHED
