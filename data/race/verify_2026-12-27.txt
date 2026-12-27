@@ -1,0 +1,11 @@
+paused: CopySurfaceBytes.cpp StorageFileWrite.cpp StoreOverUntracked.cpp 
+  main-paused lvp2608_icd: storage_file_write 0/5 copy_surface_bytes 0/5 store_pending_identity 0/5
+  main-paused lvp2626_icd: storage_file_write 0/5 copy_surface_bytes 0/5 store_pending_identity 0/5
+     20  producer left no pending image
+     10  the wait ignored its own pending image
+  fix-normal lvp2608_icd: storage_file_write 10/10 copy_surface_bytes 10/10 store_pending_identity 10/10
+  fix-normal lvp2626_icd: storage_file_write 10/10 copy_surface_bytes 10/10 store_pending_identity 10/10
+paused: CopySurfaceBytes.cpp StorageFileWrite.cpp StoreOverUntracked.cpp 
+  fix-paused lvp2608_icd: storage_file_write 5/5 copy_surface_bytes 5/5 store_pending_identity 5/5
+  fix-paused lvp2626_icd: storage_file_write 5/5 copy_surface_bytes 5/5 store_pending_identity 5/5
+RACE FINISHED 15:51

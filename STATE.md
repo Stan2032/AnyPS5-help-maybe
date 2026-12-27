@@ -20,7 +20,7 @@ Treat every line as a dated snapshot; re-check live before acting. Results and h
 - **#13538**: Stan posted NIR vs ACO memory + nir-pass-rss patch (7416017778); waiting on Tamalero.
 
 ## Next (replaces TODO.md since 5 Dec; re-rank when an item finishes)
-- **One PR merged (#32972, 27 Dec): 20 open slots.** Order: #28866 (reopen) and kept-owner fix (both on the page), then PR 4 (body needs fresh numbers: 13809 merged since), idle-store race, flat-lds, PR 5, PR 12 (conflict), PR 6. PR 9 after 28866. A few at a time, each with same-day results.
+- **One PR merged (#32972, 27 Dec): 20 open slots.** Open: #28866 (waits for 21776). 33522 closed as duplicate of 33465. NEXT: second read of data/pr4/pr_body.md and data/race/pr_body.md, rerun data/scripts/overlap.sh, then both to the page. After those: flat-lds skip removal, PR 5 (new body), PR 12, PR 6. PR 9 after 28866.
 - Last full sweep: main 760e7e2 + 9 branches, 26 Dec 20:36: 3,237 pass, 211 skip, 5 fail, none ours.
 
 **24 Dec state.** 28866 (Stan's one upstream PR) waits for 21776 and CI approval. 29281 merged with Stan's commits. RE4/RE2 (7345) waits for a game test. Queue once 28866 merges, one PR at a time: PR 5, PR 7, flat-lds skip removal (8f3899a), PR 9, PR 12, then fix/agc-tests-idle-store-race (test only, five tests; 21669 has merged).
