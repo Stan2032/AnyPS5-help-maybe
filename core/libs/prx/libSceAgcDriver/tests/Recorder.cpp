@@ -36,6 +36,7 @@
 #include "prx/libSceAgcDriver/Execution/include/GpuIndex.hpp"
 #include "prx/libSceAgcDriver/Execution/include/DisplayFormat.hpp"
 #include "prx/libSceAgcDriver/Execution/include/GuestMemory.hpp"
+#include "prx/libSceAgcDriver/Execution/include/PerformanceOverlay.hpp"
 #include "prx/libSceAgcDriver/Execution/include/PerformanceTrace.hpp"
 #include "prx/libSceAgcDriver/Execution/include/Pm4.hpp"
 #include "prx/libSceAgcDriver/Execution/include/Driver/Synchronization/WaitMemory.hpp"
@@ -579,7 +580,12 @@ public:
                 extensionsEnabled.push_back(VK_EXT_EXTERNAL_MEMORY_DMA_BUF_EXTENSION_NAME);
                 context.dmaBufImport = true;
             }
-            context.memoryPolicy.readTrapsOverHostPointerImports = AgcDriver::Graphics::ChooseMemoryPolicy({.driver = driverProperties.driverID, .hostPointerImport = true}).readTrapsOverHostPointerImports;
+#ifdef _WIN32
+            constexpr bool windows = true;
+#else
+            constexpr bool windows = false;
+#endif
+            context.memoryPolicy.readTrapsOverHostPointerImports = AgcDriver::Graphics::ChooseMemoryPolicy({.driver = driverProperties.driverID, .windows = windows, .hostPointerImport = true}).readTrapsOverHostPointerImports;
             VkPhysicalDeviceImageViewMinLodFeaturesEXT minLod{VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_IMAGE_VIEW_MIN_LOD_FEATURES_EXT};
             if (hasExtension(VK_EXT_IMAGE_VIEW_MIN_LOD_EXTENSION_NAME)) {
                 VkPhysicalDeviceFeatures2 features{VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FEATURES_2, &minLod};
@@ -667,17 +673,6 @@ public:
                 address.pNext = &robustness;
             }
             if (pushDescriptors) extensionsEnabled.push_back(VK_KHR_PUSH_DESCRIPTOR_EXTENSION_NAME);
-            VkPhysicalDeviceTimelineSemaphoreFeaturesKHR timelineFeatures{VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_TIMELINE_SEMAPHORE_FEATURES_KHR};
-            if (enableTimeline && hasExtension(VK_KHR_TIMELINE_SEMAPHORE_EXTENSION_NAME)) {
-                VkPhysicalDeviceFeatures2 features{VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FEATURES_2, &timelineFeatures};
-                function<PFN_vkGetPhysicalDeviceFeatures2>("vkGetPhysicalDeviceFeatures2")(context.physical, &features);
-                if (timelineFeatures.timelineSemaphore == VK_TRUE) {
-                    timelineFeatures.pNext = address.pNext;
-                    address.pNext = &timelineFeatures;
-                    extensionsEnabled.push_back(VK_KHR_TIMELINE_SEMAPHORE_EXTENSION_NAME);
-                    timelineEnabled = true;
-                }
-            }
             VkDeviceCreateInfo device{VK_STRUCTURE_TYPE_DEVICE_CREATE_INFO, &address};
             const std::array<VkDeviceQueueCreateInfo, 2> queueInfos{queue, settle};
             device.queueCreateInfoCount = settleFamily != noSettleFamily && settleFamily != family ? 2 : 1;
@@ -723,7 +718,6 @@ public:
     bool PushDescriptors() const { return pushDescriptors; }
     void UsePushDescriptors() { context.pushDescriptors = pushDescriptors; }
     const Context& GetContext() const { return context; }
-    bool TimelineEnabled() const { return timelineEnabled; }
     bool Graphics() const { return graphics; }
     bool TimelineSemaphores() const { return timelineSemaphores; }
     bool Timestamps() const {
@@ -790,7 +784,6 @@ private:
     bool nullDescriptors = false;
     bool memoryBudget = false;
     bool pushDescriptors = false;
-    bool timelineEnabled = false;
     bool timelineSemaphores = false;
 };
 
@@ -882,7 +875,7 @@ bool asyncTimelineReturnTests() {
         return false;
     }
     Device& device = *created;
-    if (!device.TimelineEnabled()) {
+    if (!device.TimelineSemaphores()) {
         std::puts("async timeline return test skipped: timeline semaphores are unavailable");
         return false;
     }
@@ -2555,6 +2548,89 @@ int gpuTimingCompletionTests(const Device& device, bool incomplete) {
         }
     }
     std::cout << "GPU timing batch completion checked, incomplete=" << incomplete << '\n';
+    return 0;
+}
+
+int gpuTimingReversedTests(const Device& device) {
+    Require(Recorder::TimestampTicks(100, 160) == 60 && Recorder::TimestampTicks(100, 100) == 0 && Recorder::TimestampTicks(160, 100) == 0 && Recorder::TimestampTicks(~0ull, 0) == 0, "a reversed timestamp pair wrapped");
+    if (!device.Timestamps()) {
+        std::cout << "skipped, queue timestamp queries unavailable\n";
+        return 77;
+    }
+    Require(Recorder::GpuTimingEnabled(), "reversed GPU timing test requires APS5_PROFILE_GPU");
+    enum class Stamps { Real, AllReversed, BatchReversed, RangeReversed };
+    static auto mode = Stamps::Real;
+    static PFN_vkGetQueryPoolResults realResults = nullptr;
+    static PFN_vkGetDeviceProcAddr realProc = nullptr;
+    const PFN_vkGetQueryPoolResults swappedResults = [](VkDevice vkDevice, VkQueryPool pool, std::uint32_t first, std::uint32_t count, std::size_t size, void* data, VkDeviceSize stride, VkQueryResultFlags flags) VKAPI_CALL -> VkResult {
+        const auto result = realResults(vkDevice, pool, first, count, size, data, stride, flags);
+        if (result != VK_SUCCESS || mode == Stamps::Real) return result;
+        auto* stamps = static_cast<std::uint64_t*>(data);
+        for (std::uint32_t query = 0; query + 1 < count; query += 2) {
+            const bool batchPair = first + query == 0;
+            const bool reversed = mode == Stamps::AllReversed || (mode == Stamps::BatchReversed) == batchPair;
+            const std::uint64_t low = batchPair ? 10'000'000 : 12'000'000;
+            const std::uint64_t high = batchPair ? 20'000'000 : 16'000'000;
+            stamps[query] = reversed ? high : low;
+            stamps[query + 1] = reversed ? low : high;
+        }
+        return result;
+    };
+    static PFN_vkGetQueryPoolResults swapped = nullptr;
+    swapped = swappedResults;
+    const auto& base = device.GetContext();
+    realProc = base.deviceProc;
+    realResults = base.Function<PFN_vkGetQueryPoolResults>("vkGetQueryPoolResults");
+    Context context = base;
+    context.deviceProc = [](VkDevice vkDevice, const char* name) VKAPI_CALL -> PFN_vkVoidFunction {
+        if (std::strcmp(name, "vkGetQueryPoolResults") == 0) return reinterpret_cast<PFN_vkVoidFunction>(swapped);
+        return realProc(vkDevice, name);
+    };
+    std::unique_lock gpu(GpuMutex());
+    Recorder recorder(context);
+    recorder.Activate();
+    const auto period = static_cast<double>(base.limits.timestampPeriod);
+    const auto matches = [](double value, double expected) { return std::abs(value - expected) < 1e-6; };
+    for (const auto stamps : {Stamps::Real, Stamps::AllReversed, Stamps::BatchReversed, Stamps::RangeReversed, Stamps::Real}) {
+        mode = stamps;
+        const auto before = AgcDriver::PerformanceCounters::GpuNanoseconds();
+        const auto totalsBefore = Recorder::GpuTimingTotalsForTest();
+        const auto range = recorder.BeginGpuTiming(Recorder::CommandClass::Copy);
+        Require(range != Recorder::NoTiming, "the GPU timing range was not allocated");
+        recorder.EndGpuTiming(range);
+        const auto serial = recorder.Submissions() + 1;
+        recorder.Submit();
+        recorder.Sync();
+        const auto added = AgcDriver::PerformanceCounters::GpuNanoseconds() - before;
+        const auto totals = Recorder::GpuTimingTotalsForTest();
+        const auto copyMs = totals.copyMs - totalsBefore.copyMs;
+        const auto classMs = totals.classMs - totalsBefore.classMs;
+        const auto coveredMs = totals.coveredMs - totalsBefore.coveredMs;
+        const auto batchMs = totals.batchMs - totalsBefore.batchMs;
+        std::size_t missing = 0;
+        const auto batches = recorder.CompletedBatches(serial - 1, serial, missing);
+        Require(missing == 0 && batches.size() == 1, "the timed batch has no completion record");
+        const auto& batch = batches.front();
+        Require(totals.copies == totalsBefore.copies + 1, "a timed copy range was not counted once");
+        if (stamps == Stamps::Real) {
+            Require(added < 1'000'000'000ull, "an ordered batch added a wrapped GPU time");
+            Require(batch.gpuStartNs > 0 && batch.gpuEndNs >= batch.gpuStartNs, "an ordered batch lost its GPU timings");
+            continue;
+        }
+        const bool batchReversed = stamps != Stamps::RangeReversed;
+        const auto expectedCopy = stamps == Stamps::BatchReversed ? 4.0 * period : 0.0;
+        const auto expectedBatch = batchReversed ? 0.0 : 10.0 * period;
+        Require(matches(copyMs, expectedCopy) && matches(classMs, expectedCopy), "a copy range with " + std::string(expectedCopy == 0.0 ? "reversed" : "ordered") + " stamps added " + std::to_string(copyMs) + " ms to its class and " + std::to_string(classMs) + " ms to the class sum");
+        Require(matches(batchMs, expectedBatch), "the batch span added " + std::to_string(batchMs) + " ms, expected " + std::to_string(expectedBatch));
+        Require(matches(coveredMs, 0.0), "a batch without an ordered range inside an ordered span added " + std::to_string(coveredMs) + " ms of covered time");
+        if (batchReversed) {
+            Require(added == 0, "a reversed batch added GPU time");
+            Require(batch.gpuStartNs == 0 && batch.gpuEndNs == 0, "a reversed batch published GPU timings");
+        } else {
+            Require(added == static_cast<std::uint64_t>(10'000'000.0 * period), "an ordered batch with a reversed range lost its GPU time");
+        }
+    }
+    std::cout << "reversed GPU timestamps checked\n";
     return 0;
 }
 
@@ -6223,7 +6299,7 @@ bool bdaStagingTests(const Device& device, Recorder& recorder) {
 void passShadowAliasTest(const Context& context, Recorder& recorder, std::uint64_t element, std::uint64_t alias, std::size_t bytes);
 #endif
 
-bool carriedShadowTests(const Device& device, Recorder& recorder) {
+bool carriedShadowTests(const Device& device, Recorder& recorder, bool deferred = false) {
     const auto& context = device.GetContext();
     if (context.hostImportAlignment == 0) {
         std::cout << "skipped, host imports unavailable: carried shadows not tested\n";
@@ -6280,11 +6356,13 @@ bool carriedShadowTests(const Device& device, Recorder& recorder) {
             context.Function<PFN_vkCmdCopyBuffer>("vkCmdCopyBuffer")(commands, view.buffer, readback->Handle(), 1u, &copy);
             RecordMemoryBarrier(context, commands, VK_PIPELINE_STAGE_TRANSFER_BIT, VK_PIPELINE_STAGE_HOST_BIT, VK_ACCESS_TRANSFER_WRITE_BIT, VK_ACCESS_HOST_READ_BIT);
         }
-        memory.RecordCopyBacks(target);
+        if (deferred) memory.MarkStagedWrites();
+        else memory.RecordCopyBacks(target);
         target.NotePendingWrites(memory.Writes());
         if (!reach.empty()) target.NotePendingWrites(reach);
-        memory.MarkDirectWrites(target);
-        memory.NoteCarriedShadows(target, reach);
+        memory.MarkDirectWrites(target, deferred);
+        memory.NoteCarriedShadows(target, reach, deferred);
+        if (deferred) memory.RecordCopyBacks(target);
     };
     const auto use = [&](Recorder& target, std::span<const std::pair<std::uint64_t, std::uint64_t>> reach = {}) { useAt(target, element, reach); };
     [[maybe_unused]] const auto writeWhite = [&](const std::shared_ptr<StorageTexture>& image) {
@@ -6310,6 +6388,30 @@ bool carriedShadowTests(const Device& device, Recorder& recorder) {
         kept.clear();
         return carried;
     };
+    const auto storeAfterCarry = [&](std::byte* written) {
+        ClearResidentRanges(context.device);
+        AgcDriver::GuestMemory::BumpCollectEpoch();
+        use(recorder);
+        use(recorder);
+        auto& carried = *kept.emplace_back(std::make_unique<GuestBufferMemory>(context));
+        carried.AllowDeviceStaging();
+        carried.AddWritable(element, elementBytes, false, true);
+        const auto before = GuestBufferMemory::CarriedShadowCopies();
+        carried.Upload(false);
+        Require(GuestBufferMemory::CarriedShadowCopies() == before + 1, "the race fixture did not take a carried shadow");
+        std::memset(written + 8192, 0x11, 4096);
+        AgcDriver::GuestMemory::BumpCollectEpoch();
+        AgcDriver::GuestMemory::CollectWritesUncached(reinterpret_cast<std::uint64_t>(written) + 8192, 4096);
+        carried.RecordCopyBacks(recorder);
+        recorder.NotePendingWrites(carried.Writes());
+        carried.MarkDirectWrites(recorder);
+        carried.NoteCarriedShadows(recorder, {});
+        const auto beforeRetry = GuestBufferMemory::CarriedShadowCopies();
+        use(recorder);
+        Require(GuestBufferMemory::CarriedShadowCopies() == beforeRetry, "publication hid a guest write made after carry acceptance");
+        recorder.Sync();
+        kept.clear();
+    };
     AgcDriver::GuestMemory::BumpCollectEpoch();
     static_cast<void>(AgcDriver::GuestMemory::CollectWrites(element, elementBytes));
     use(recorder);
@@ -6326,6 +6428,7 @@ bool carriedShadowTests(const Device& device, Recorder& recorder) {
     Require(GuestBufferMemory::CarriedShadowCopies() == beforeWrite, "a staged region the CPU wrote since its last use was copied in from that use's device shadow");
     recorder.Sync();
     kept.clear();
+    storeAfterCarry(reinterpret_cast<std::byte*>(element));
     if (void* view = AllocateWatched(elementBytes, 65536); view != nullptr) {
         if (GuestWriteWatch::GuestWriteWatchAlias_nid_postfix(reinterpret_cast<void*>(element), view, elementBytes)) {
             AgcDriver::GuestMemory::BumpCollectEpoch();
@@ -6439,29 +6542,7 @@ bool carriedShadowTests(const Device& device, Recorder& recorder) {
                 }
 
             }
-            {
-                AgcDriver::GuestMemory::BumpCollectEpoch();
-                use(recorder);
-                use(recorder);
-                auto& carried = *kept.emplace_back(std::make_unique<GuestBufferMemory>(context));
-                carried.AllowDeviceStaging();
-                carried.AddWritable(element, elementBytes, false, true);
-                const auto before = GuestBufferMemory::CarriedShadowCopies();
-                carried.Upload(false);
-                Require(GuestBufferMemory::CarriedShadowCopies() == before + 1, "the race fixture did not take a carried shadow");
-                std::memset(static_cast<std::byte*>(view) + 8192, 0x73, 4096);
-                AgcDriver::GuestMemory::BumpCollectEpoch();
-                AgcDriver::GuestMemory::CollectWritesUncached(viewAddress + 8192, 4096);
-                carried.RecordCopyBacks(recorder);
-                recorder.NotePendingWrites(carried.Writes());
-                carried.MarkDirectWrites(recorder);
-                carried.NoteCarriedShadows(recorder, {});
-                const auto beforeRetry = GuestBufferMemory::CarriedShadowCopies();
-                use(recorder);
-                Require(GuestBufferMemory::CarriedShadowCopies() == beforeRetry, "publication hid a guest write made after carry acceptance");
-                recorder.Sync();
-                kept.clear();
-            }
+            storeAfterCarry(static_cast<std::byte*>(view));
             if (void* third = AllocateWatched(elementBytes, 65536); third != nullptr) {
                 Require(GuestWriteWatch::GuestWriteWatchAlias_nid_postfix(view, third, elementBytes), "cannot link the third guest view to the second");
                 Require(carriedAfter([] {}), "a staged region with a chain of guest views was not carried with nothing written");
@@ -7370,6 +7451,25 @@ bool residentOnlyStagingTests(const Device& device, Recorder& recorder, Resident
     auto& staged = build(discrete);
     Require(!inPlace(staged), "a build over the resident range was bound in place");
     finish(staged);
+    const auto reuse = [&](bool skips, const std::string& what) {
+        const auto before = ResidentCounts();
+        Require(staged.StagingDecisionsCurrent(), what + ": the build holding the current resident range was not reusable");
+        staged.RecordStagingCopies(recorder);
+        finish(staged);
+        const auto after = ResidentCounts();
+        const auto skipped = grew(before.skipped, after.skipped);
+        const auto copied = grew(before.copied, after.copied);
+        Require(after.resident == 1 && skipped == (skips ? 1u : 0u) && copied == (skips ? 0u : 1u), what + ": reported " + std::to_string(after.resident) + " resident, " + std::to_string(skipped) + " skipped, " + std::to_string(copied) + " copied, expected 1 / " + (skips ? "1 / 0" : "0 / 1"));
+    };
+    reuse(true, "a cached build over unchanged guest memory");
+    constexpr std::uint64_t forgetSlotSpan = std::uint64_t{65536} * 65536u;
+    for (const auto& [offset, what] : {std::pair{forgetSlotSpan, "4 GiB above the resident range"}, std::pair{std::uint64_t{0}, "inside the resident range"}}) {
+        GuestAllocations::GuestAllocationsInvalidate_nid_postfix(static_cast<std::uintptr_t>(element + offset), 65536);
+        reuse(false, std::string("the first reuse after pages were forgotten ") + what);
+        reuse(true, std::string("the second reuse after pages were forgotten ") + what);
+        reuse(true, std::string("the third reuse after pages were forgotten ") + what);
+    }
+    Require(unchanged(), "reuses of a resident build after forgotten pages changed the guest bytes");
     Require(staged.StagingDecisionsCurrent(), "a build holding the current resident range was not reusable");
     ClearResidentRanges(context.device);
     Require(!staged.StagingDecisionsCurrent(), "a build holding a dropped resident range stayed reusable");
@@ -19154,6 +19254,73 @@ void metadataPassTests(const Device& device, Recorder& recorder) {
     Require(std::all_of(keys, keys + keyCount, [](std::uint8_t key) { return key == 0xff; }), "the keys after a clear behind a pending key store are not uncompressed");
 }
 
+void metadataPassRefusalTests(const Device& device) {
+    auto context = device.GetContext();
+    context.detiler = nullptr;
+    constexpr std::size_t surfaceBytes = 262144;
+    constexpr std::size_t bytes = 4 * surfaceBytes;
+#ifdef _WIN32
+    void* block = VirtualAlloc(nullptr, bytes, MEM_RESERVE | MEM_COMMIT, PAGE_READWRITE);
+#else
+    void* block = std::aligned_alloc(65536, bytes);
+#endif
+    Require(block != nullptr, "cannot allocate the refused metadata pass block");
+    {
+        GuestAllocations::Mutation mutation;
+        mutation.Add(block, bytes, true, true, true);
+    }
+    struct Unregister {
+        void* block;
+        ~Unregister() {
+            GuestAllocations::Mutation mutation;
+            mutation.Remove(block);
+        }
+    } unregister{block};
+    auto* texels = static_cast<std::uint8_t*>(block);
+    auto* keys = texels + 2 * surfaceBytes;
+    const auto target = [&](std::size_t index, std::uint32_t elementBytes) {
+        ColorTarget color{};
+        color.address = reinterpret_cast<std::uint64_t>(texels + index * surfaceBytes);
+        color.extent = elementBytes == 16u ? VkExtent2D{128, 128} : VkExtent2D{256, 256};
+        color.format = elementBytes == 16u ? VK_FORMAT_R32G32B32A32_SFLOAT : VK_FORMAT_R8G8B8A8_UNORM;
+        color.bytes = surfaceBytes;
+        color.componentMapping = 0xe4u;
+        color.tileMode = ColorTileMode::RenderTarget;
+        color.elementBytes = elementBytes;
+        color.dccAddress = reinterpret_cast<std::uint64_t>(keys + index * surfaceBytes);
+        color.dccPipeAligned = true;
+        color.clearWords = {0x80402010u, 0};
+        return color;
+    };
+    const auto first = target(0, 4u);
+    const auto prepare = [&](std::uint8_t secondKey) {
+        std::memset(texels, 0x55, 2 * surfaceBytes);
+        std::memset(keys, 0x20, surfaceBytes);
+        std::memset(keys + surfaceBytes, secondKey, surfaceBytes);
+    };
+    const auto refused = [&](const ColorTarget& second, const char* expected, const std::string& what) {
+        std::string error;
+        try {
+            RunColorMetadataPass(context, {ColorMetadataPass::Mode::EliminateFastClear, {first, second}});
+        } catch (const std::exception& exception) {
+            error = exception.what();
+        }
+        Require(error.find(expected) != std::string::npos, "a metadata pass over " + what + " was not refused: " + error);
+        Require(std::all_of(texels, texels + 2 * surfaceBytes, [](std::uint8_t byte) { return byte == 0x55; }), "a metadata pass refused for " + what + " had already written its first target");
+        Require(std::all_of(keys, keys + surfaceBytes, [](std::uint8_t key) { return key == 0x20; }), "a metadata pass refused for " + what + " had already rewritten the keys of its first target");
+    };
+    prepare(0x10);
+    refused(target(1, 4u), "comp-to-single", "comp-to-single keys");
+    prepare(0x20);
+    keys[surfaceBytes] = 0xff;
+    refused(target(1, 4u), "per-block metadata", "per-block keys");
+    prepare(0x20);
+    refused(target(1, 16u), "over 64 bits", "a register clear of a 128-bit texel");
+    prepare(0x20);
+    RunColorMetadataPass(context, {ColorMetadataPass::Mode::EliminateFastClear, {first, target(1, 4u)}});
+    for (std::size_t i = 0; i < 2 * surfaceBytes; i += 4) Require(texels[i] == 0x10 && texels[i + 1] == 0x20 && texels[i + 2] == 0x40 && texels[i + 3] == 0x80, "a metadata pass over two register clears did not store CB_COLOR_CLEAR_WORD in both targets");
+}
+
 // The data word positions of a dispatch-cache variant (Driver.cpp's data-only hits): leaves
 // located among the runs' words, aliased, unaligned, out-of-run and mismatched ones skipped.
 void dataWordPositionsTests() {
@@ -22903,6 +23070,7 @@ bool clearHandOverTests(const Device& device, Recorder& recorder, bool watched) 
         std::cout << "host imports unavailable: " << what << " not tested\n";
         return false;
     }
+    if (watched && SkipOnCpuVulkan(device, "a clear-key hand-over in watched memory, whose write watch reports the device's own image stores as CPU stores")) return false;
     constexpr std::size_t surfaceA = 256 * 256 * 4;
     constexpr std::size_t surfaceB = 128 * 128 * 8;
     constexpr std::size_t keyCount = surfaceB / 256;
@@ -24501,6 +24669,7 @@ int main(int argc, char** argv) {
         if (argc == 2 && (std::string_view(argv[1]) == "--gpu-timing-complete-only" || std::string_view(argv[1]) == "--gpu-timing-incomplete-only")) {
             return gpuTimingCompletionTests(device, std::string_view(argv[1]) == "--gpu-timing-incomplete-only");
         }
+        if (argc == 2 && std::string_view(argv[1]) == "--gpu-timing-reversed-only") return gpuTimingReversedTests(device);
         if (argc == 2 && std::string_view(argv[1]) == "--gpu-timing-sampled-only") return gpuTimingSampledTests(device);
         if (argc == 2 && std::string_view(argv[1]) == "--gpu-timing-period-invalid-only") return gpuTimingPeriodInvalidTests(device);
         if (argc == 2 && std::string_view(argv[1]) == "--import-watch-only") {
@@ -24768,7 +24937,7 @@ int main(int argc, char** argv) {
         if (argc == 2 && std::string_view(argv[1]) == "--clear-hand-over-only") {
             clearHandOverTests(device, recorder, false);
             if (!clearHandOverTests(device, recorder, true)) {
-                std::cout << "skipped, the device imports no watched host memory for the clear-key hand-over\n";
+                std::cout << "skipped, the clear-key hand-over was not tested in watched memory\n";
                 return 77;
             }
             return 0;
@@ -24851,6 +25020,11 @@ int main(int argc, char** argv) {
         if (argc == 2 && std::string_view(argv[1]) == "--imported-epoch-reuse-only") {
             if (!importedEpochReuseTests(device, recorder)) return 77;
             std::cout << "imported epoch reuse tests passed\n";
+            return 0;
+        }
+        if (argc == 2 && std::string_view(argv[1]) == "--carried-shadow-deferred-only") {
+            if (!carriedShadowTests(device, recorder, true)) return 77;
+            std::cout << "carried shadow tests with deferred copy-backs passed\n";
             return 0;
         }
         if (argc == 2 && std::string_view(argv[1]) == "--resident-pending-writer-only") {
@@ -25047,6 +25221,7 @@ int main(int argc, char** argv) {
         if (argc == 2 && std::string_view(argv[1]) == "--flush-wait-mip-chain-only") return flushWaitMipChainTests(device, recorder) ? 0 : 77;
         if (argc == 2 && std::string_view(argv[1]) == "--metadata-pass-only") {
             metadataPassTests(device, recorder);
+            metadataPassRefusalTests(device);
             std::cout << "Color metadata pass tests passed\n";
             return 0;
         }
@@ -25417,6 +25592,7 @@ int main(int argc, char** argv) {
         rotatedRepackTests(device, recorder);
         atomicViewTests(device, recorder);
         metadataPassTests(device, recorder);
+        metadataPassRefusalTests(device);
         cmaskPassTests(device, recorder);
         pendingKeyStoreTests(device, recorder);
         shadowedKeyStoreTests(device, recorder);

@@ -415,6 +415,7 @@ public:
     static ReadStatistics ReadCounts();
     // Whether the OPEN (unsubmitted) batch writes the range: a wait on such a range must submit it.
     bool OpenWriteOverlaps(std::uint64_t address, std::size_t bytes) const;
+    bool OpenCompletionPending() const;
     std::uint64_t PendingWriterSerial(std::uint64_t address, std::size_t bytes) const;
     std::uint64_t PendingWriterSerial(std::uint64_t address, std::size_t bytes, std::span<const std::uint64_t> exceptNotes) const;
     std::uint64_t PendingLeaseSerial(std::uint64_t address, std::size_t bytes) const;
@@ -490,6 +491,8 @@ public:
     std::uint64_t SamplesTotal();
     bool DumpSamples(VkDeviceAddress target, std::uint64_t address = 0, std::uint32_t blocks = 0xffffu);
     void NoteSampledDraw(VkCommandBuffer commands, bool counted = true);
+    void NoteShaderCountedDraw(VkCommandBuffer commands, std::uint64_t program = 0);
+    bool CountsShaderSamples() const;
     void NoteDrawTraceToken(std::uint64_t token) noexcept;
     void NoteFaultToken(AgcDriver::FaultToken token) noexcept;
     bool QueuesSampleDumps() const;
@@ -659,6 +662,7 @@ public:
     // The function the flush hook calls, on the accessing thread (which may hold the GPU mutex),
     // when an access overlaps one of that thread's queued labels; it records them. Set once.
     static void SetQueuedLabelRecorder(void (*recorder)());
+    static void RefuseGpuSampleCounterForTest(bool refuse);
     static void FailNextSubmitsForTest(unsigned count);
     static void FailNextOpensForTest(unsigned count);
     static void FailNextDiscardRegistrationsForTest(unsigned count);
@@ -785,6 +789,15 @@ public:
     // queries around each timed range; the totals per key are reported every 10 s. Begin returns the
     // range index to pass to End, or NoTiming when timing is off or the batch's queries are used up.
     static constexpr std::uint32_t NoTiming = 0xffffffffu;
+    static std::uint64_t TimestampTicks(std::uint64_t begin, std::uint64_t end);
+    struct GpuTimingTotals {
+        std::uint64_t copies = 0;
+        double copyMs = 0;
+        double classMs = 0;
+        double coveredMs = 0;
+        double batchMs = 0;
+    };
+    static GpuTimingTotals GpuTimingTotalsForTest();
     static constexpr std::uint64_t DrawTimingFlag = std::uint64_t{1} << 63u;
     static constexpr std::uint64_t DrawStageTimingFlag = std::uint64_t{1} << 62u;
     static constexpr std::uint64_t DrawTimingKey(std::uint64_t variantId) { return variantId | DrawTimingFlag; }
@@ -897,6 +910,7 @@ private:
         VkQueryPool handle;
         std::uint32_t slot = 0;
         std::uint64_t batch = 0;
+        VkBuffer counted = VK_NULL_HANDLE;
     };
     static_assert(std::is_nothrow_move_constructible_v<SampleSegment> && std::is_nothrow_move_assignable_v<SampleSegment>);
     struct Batch {
@@ -964,6 +978,8 @@ private:
         std::uint32_t segmentNext = 0;
         std::uint32_t segmentSlot = 0;
         bool segmentActive = false;
+        bool shaderSamples = false;
+        bool countingStarted = false;
         std::uint32_t queuedDumps = 0;
         std::vector<std::uint64_t> timedKeys;
         std::vector<std::uint64_t> timedBytes;
@@ -1106,10 +1122,20 @@ private:
     void foldSegments();
     void foldQueuedDumps(VkCommandBuffer commands, std::span<const Batch::StoreRun::Queued> writes, std::size_t first, std::size_t end, std::uint32_t& dumpIndex, std::uint32_t& consumed);
     void reserveSampleRestore(const Batch& batch);
+    void startCounting();
+    void settleShaderSamples();
+    void copySegment(VkCommandBuffer commands, const SampleSegment& segment, std::uint32_t index, std::uint32_t run = 1);
+    std::uint64_t segmentSamples(const SampleSegment& segment);
+    void traceShaderSamples(std::uint64_t dump, VkDeviceAddress target, std::uint64_t address, std::uint32_t blocks, std::size_t first);
     std::vector<SampleSegment> pendingSamples;
     std::uint64_t sampleBatches = 0;
     bool countingSamples = false;
     bool sampledDrawsHeld = false;
+    bool shaderSamplesDirty = false;
+    std::shared_ptr<Buffer> shaderSlots;
+    std::uint32_t shaderSlotNext = 0;
+    std::uint64_t sampleDumps = 0;
+    std::vector<std::uint64_t> shaderCountedPrograms;
     int meshArgumentState = 0;
     VkPipelineLayout meshArgumentLayout = VK_NULL_HANDLE;
     VkPipeline meshArgumentPipeline = VK_NULL_HANDLE;

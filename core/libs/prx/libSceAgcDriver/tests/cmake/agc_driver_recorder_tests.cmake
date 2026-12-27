@@ -79,7 +79,8 @@ if(BUILD_TESTING)
     set_tests_properties(agc_gpu_draw_stage_timing_key PROPERTIES ENVIRONMENT "APS5_PROFILE_GPU_DRAW_STAGES=1")
     add_test(NAME agc_gpu_timing_complete COMMAND agc_driver_recorder_tests --gpu-timing-complete-only)
     add_test(NAME agc_gpu_timing_incomplete COMMAND agc_driver_recorder_tests --gpu-timing-incomplete-only)
-    set_tests_properties(agc_gpu_timing_complete agc_gpu_timing_incomplete PROPERTIES
+    add_test(NAME agc_gpu_timing_reversed COMMAND agc_driver_recorder_tests --gpu-timing-reversed-only)
+    set_tests_properties(agc_gpu_timing_complete agc_gpu_timing_incomplete agc_gpu_timing_reversed PROPERTIES
         ENVIRONMENT "APS5_PROFILE_GPU=1" TIMEOUT 15 SKIP_RETURN_CODE 77)
     add_test(NAME agc_gpu_timing_every_present COMMAND agc_driver_recorder_tests --gpu-timing-sampled-only)
     add_test(NAME agc_gpu_timing_sampled COMMAND agc_driver_recorder_tests --gpu-timing-sampled-only)
@@ -88,7 +89,7 @@ if(BUILD_TESTING)
     add_test(NAME agc_gpu_timing_period_invalid COMMAND agc_driver_recorder_tests --gpu-timing-period-invalid-only)
     set_tests_properties(agc_gpu_timing_period_invalid PROPERTIES ENVIRONMENT "APS5_PROFILE_GPU_EVERY=0" TIMEOUT 15 SKIP_RETURN_CODE 77)
     if(WIN32)
-        set_tests_properties(agc_recorder_device_selection agc_gpu_timing_key agc_gpu_draw_stage_timing_key agc_gpu_timing_complete agc_gpu_timing_incomplete agc_gpu_timing_every_present agc_gpu_timing_sampled agc_gpu_timing_period_invalid PROPERTIES ENVIRONMENT_MODIFICATION
+        set_tests_properties(agc_recorder_device_selection agc_gpu_timing_key agc_gpu_draw_stage_timing_key agc_gpu_timing_complete agc_gpu_timing_incomplete agc_gpu_timing_reversed agc_gpu_timing_every_present agc_gpu_timing_sampled agc_gpu_timing_period_invalid PROPERTIES ENVIRONMENT_MODIFICATION
             "PATH=path_list_prepend:$<TARGET_FILE_DIR:libc>")
     endif()
     add_test(NAME agc_command_memory_reuse COMMAND agc_driver_recorder_tests --command-reuse-only)
@@ -423,9 +424,10 @@ if(BUILD_TESTING)
             "PATH=path_list_prepend:$<TARGET_FILE_DIR:libc>")
     endif()
     add_test(NAME agc_carried_shadow COMMAND agc_driver_recorder_tests --carried-shadow-only)
-    set_tests_properties(agc_carried_shadow PROPERTIES SKIP_RETURN_CODE 77 TIMEOUT 30)
+    add_test(NAME agc_carried_shadow_deferred COMMAND agc_driver_recorder_tests --carried-shadow-deferred-only)
+    set_tests_properties(agc_carried_shadow agc_carried_shadow_deferred PROPERTIES SKIP_RETURN_CODE 77 TIMEOUT 30)
     if(WIN32)
-        set_tests_properties(agc_carried_shadow PROPERTIES ENVIRONMENT_MODIFICATION
+        set_tests_properties(agc_carried_shadow agc_carried_shadow_deferred PROPERTIES ENVIRONMENT_MODIFICATION
             "PATH=path_list_prepend:$<TARGET_FILE_DIR:libc>")
     endif()
     add_test(NAME agc_resident_pending_writer COMMAND agc_driver_recorder_tests --resident-pending-writer-only)
