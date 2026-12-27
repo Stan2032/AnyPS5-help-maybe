@@ -4,11 +4,9 @@
 
 `CollectEpoch()` is 0 with `APS5_NO_COLLECT_MEMO=1`, and on a thread that has not bumped or adopted an epoch. The epoch is what separates a draw from later CPU stores, so without one the stamp stays the same after a store, and later draws read the copy from before it.
 
-This notes a copy only when there is a collect epoch. Without one, draws go through `ReusableDrawSnapshot`, which checks the range's collect generation.
+This notes a copy only when there is a collect epoch. Without one, each draw copies a small input again and takes a larger one through `ReusableDrawSnapshot`, which checks the range's collect generation.
 
 The new test `agc_draw_snapshot_epoch_no_collect_memo` runs the existing `--draw-snapshot-epoch-only` case with `APS5_NO_COLLECT_MEMO=1`. The two checks there that a second draw reuses the copy now apply only when there is a collect epoch. The checks on the drawn bytes are unchanged.
-
-#15529 edits the same condition, so whichever merges second needs a small conflict fix.
 
 ### Tested
 
@@ -20,9 +18,9 @@ Linux (Ubuntu 24.04), this change merged onto `main` 8fdb3d2486a. The control is
 | 26.0.8 | 33 pass, 3 skip, the new test fails | 34 pass, 3 skip |
 | 26.2.6 | 33 pass, 3 skip, the new test fails | 34 pass, 3 skip |
 
-The control fails with `a draw snapshot does not hold the guest bytes of its draw`. The new test and `agc_draw_snapshot_epoch` also passed three more runs on each version. The validation layer (1.4.363.1) was inserted in all runs, with no `VUID-` message.
+The control fails with `a draw snapshot does not hold the guest bytes of its draw`. The new test and `agc_draw_snapshot_epoch` also passed three more runs on each version. The validation layer (1.4.363.1) was inserted in every test that starts Vulkan (three `agc_recorder_*` tests do not), with no `VUID-` message.
 
-On 1 December the driver change and the new test also passed on an NVIDIA GeForce GTX 1050 (driver 582.67, Windows 11), applied onto `main` 483b81fb5a4. I have not repeated that on current `main`.
+On 1 December an earlier version of the driver change and the new test also passed on an NVIDIA GeForce GTX 1050 (driver 582.67, Windows 11), applied onto `main` 483b81fb5a4. I have not repeated that on current `main`.
 
 I found this with the `APS5_NO_COLLECT_MEMO` switch, not in a title. I have not measured how often a title's draw threads run without an epoch, or the cost of the extra check there. `python3 tools/check_conventions.py` passes.
 

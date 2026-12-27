@@ -1,0 +1,22 @@
+ours 22631042fb8 built 21:36, programs 1343, steps left 0
+sweep done 21:59: pass=3306 skip=212 fail=3
+  ours lvp2608 agc_driver_d16_depth_copy: ok ok ok
+  ours lvp2608 agc_driver_image_resinfo_dimension: ok ok ok
+  ours lvp2608 agc_driver_layered_array_color_draw: ok ok ok
+  ours lvp2626 agc_driver_d16_depth_copy: ok ok ok
+  ours lvp2626 agc_driver_image_resinfo_dimension: ok ok ok
+  ours lvp2626 agc_driver_layered_array_color_draw: ok ok ok
+  ours agc_driver_image_table: FAIL FAIL FAIL | [src/VulkanDevice.cpp:1921 VulkanDevice] VulkanDevice constructor window=(nil)~[src/VulkanDevice.cpp:1926 VulkanDevice] Vulkan loader loaded library=0x5639ba070070~
+  ours agc_driver_present_upscale: FAIL FAIL FAIL | [src/VulkanDevice.cpp:1921 VulkanDevice] VulkanDevice constructor window=0x7ffe123cb960~[src/VulkanDevice.cpp:1926 VulkanDevice] Vulkan loader loaded library=0x559035458db0~
+  ours agc_driver_pipelined_dma_plan_verify: FAIL ok ok | 100% tests passed, 0 tests failed out of 1~Total Test time (real) =   1.45 sec~
+main 8fdb3d2486a built 22:02, programs 6, steps left 0
+  main lvp2608 agc_driver_d16_depth_copy: ok ok ok
+  main lvp2608 agc_driver_image_resinfo_dimension: ok ok ok
+  main lvp2608 agc_driver_layered_array_color_draw: ok ok ok
+  main lvp2626 agc_driver_d16_depth_copy: ok ok ok
+  main lvp2626 agc_driver_image_resinfo_dimension: ok ok ok
+  main lvp2626 agc_driver_layered_array_color_draw: ok ok ok
+  main agc_driver_image_table: FAIL FAIL FAIL | [src/VulkanDevice.cpp:1921 VulkanDevice] VulkanDevice constructor window=(nil)~[src/VulkanDevice.cpp:1926 VulkanDevice] Vulkan loader loaded library=0x5576e5e33070~
+  main agc_driver_present_upscale: FAIL FAIL FAIL | [src/VulkanDevice.cpp:1921 VulkanDevice] VulkanDevice constructor window=0x7ffeb69b7ac0~[src/VulkanDevice.cpp:1926 VulkanDevice] Vulkan loader loaded library=0x564d83618db0~
+  main agc_driver_pipelined_dma_plan_verify: ok ok ok | 100% tests passed, 0 tests failed out of 1~Total Test time (real) =   1.44 sec~
+C11 FINISHED 22:04

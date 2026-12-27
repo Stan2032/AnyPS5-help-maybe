@@ -1,0 +1,10 @@
+tests 1, targets 1, tests without a build target 0: 
+main (x4 at once): runs=150 fail=14
+     14 pipelined DMA: a queued 64 KiB copy of memory nothing writes does not answer a read inside its destination
+main1 (x2 at once): runs=150 fail=0
+tests 1, targets 1, tests without a build target 0: 
+pr1 (x4 at once): runs=150 fail=7
+      7 pipelined DMA: a queued 64 KiB copy of memory nothing writes does not answer a read inside its destination
+pr11 (x2 at once): runs=150 fail=1
+      1 pipelined DMA: a queued 64 KiB copy of memory nothing writes does not answer a read inside its destination
+FLAKE FINISHED 22:11

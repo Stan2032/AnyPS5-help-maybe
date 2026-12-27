@@ -6,7 +6,7 @@ These tests now run with `APS5_NO_IDLE_STORE=1`, as `HostWriteHook`, `QueuedInde
 
 ### Tested
 
-Linux (Ubuntu 24.04), `main` 8fdb3d2486a and this change merged onto it, lavapipe 26.0.8 and 26.2.6, with `ANYPS5_REQUIRE_VULKAN=1`, `ANYPS5_NO_SHADER_CACHE=1`, `GALLIUM_OVERRIDE_CPU_CAPS=avx` and the validation layer (1.4.363.1), which was inserted in all runs and reported no `VUID-` message. To force the race I put a 200 ms pause before each pending check (not part of this PR). The counts are the same on both Mesa versions:
+Linux (Ubuntu 24.04), `main` 8fdb3d2486a and this change merged onto it, lavapipe 26.0.8 and 26.2.6, with `ANYPS5_REQUIRE_VULKAN=1`, `ANYPS5_NO_SHADER_CACHE=1`, `GALLIUM_OVERRIDE_CPU_CAPS=avx` and the validation layer (1.4.363.1), which was inserted in every run and reported no `VUID-` message. To force the race I put a 200 ms pause before each pending check (not part of this PR). The counts are the same on both Mesa versions:
 
 | | main | this change |
 |---|---|---|

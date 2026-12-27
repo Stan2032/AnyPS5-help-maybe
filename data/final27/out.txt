@@ -1,0 +1,8 @@
+main e746e62bd5a + 3 PRs built 22:18; differs from main: ShaderResources.cpp Recorder.cpp agc_driver_recorder_tests.cmake agc_driver_store_over_untracked_tests.cmake CopySurfaceBytes.cpp FlatApertureLdsBounds.cpp FlatApertures.cpp StorageFileWrite.cpp 
+  25.2.8 avx: pass=0 skip: VUID=0 fail: 
+  26.0.8 avx: pass=0 skip: VUID=0 fail: 
+  26.2.6 avx: pass=0 skip: VUID=0 fail: 
+  25.2.8 native: pass=0 skip: VUID=0 fail: 
+  26.0.8 native: pass=0 skip: VUID=0 fail: 
+  26.2.6 native: pass=0 skip: VUID=0 fail: 
+FINAL FINISHED 22:22

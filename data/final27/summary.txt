@@ -1,0 +1,6 @@
+25.2.8.avx.log: 100% tests passed, 0 tests failed out of 57 | skipped: agc_draw_input_mirrors agc_draw_input_mirrors_off agc_draw_input_reuse | failed: | VUID=0 layer=78 notfound=0 epoch-ran=3 flat-listed=16
+25.2.8.native.log: 100% tests passed, 0 tests failed out of 57 | skipped: agc_draw_input_mirrors agc_draw_input_mirrors_off agc_draw_input_reuse | failed: | VUID=0 layer=78 notfound=0 epoch-ran=3 flat-listed=16
+26.0.8.avx.log: 100% tests passed, 0 tests failed out of 57 | skipped: agc_draw_input_mirrors agc_draw_input_mirrors_off agc_draw_input_reuse | failed: | VUID=0 layer=78 notfound=0 epoch-ran=3 flat-listed=16
+26.0.8.native.log: 100% tests passed, 0 tests failed out of 57 | skipped: agc_draw_input_mirrors agc_draw_input_mirrors_off agc_draw_input_reuse | failed: | VUID=0 layer=78 notfound=0 epoch-ran=3 flat-listed=16
+26.2.6.avx.log: 100% tests passed, 0 tests failed out of 57 | skipped: agc_draw_input_mirrors agc_draw_input_mirrors_off agc_draw_input_reuse | failed: | VUID=0 layer=78 notfound=0 epoch-ran=3 flat-listed=16
+26.2.6.native.log: 100% tests passed, 0 tests failed out of 57 | skipped: agc_draw_input_mirrors agc_draw_input_mirrors_off agc_draw_input_reuse | failed: | VUID=0 layer=78 notfound=0 epoch-ran=3 flat-listed=16
