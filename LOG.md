@@ -377,4 +377,5 @@ Newest first. One entry per decision or result. Keep each short.
   - Recent PRs (32500 to 33535) on the same files: 32535 clashes with PR 5, 32555 with PR 6 (both known); nobody touches the flat test files.
 - 33522 comment (8124038976, oneandonlydean): "If you add them as a comment on #33465 they will not be lost" = optional. 33465 merged 11 minutes later with its own test evidence (same 44 to 40 counts, 5 of 5). Decision: no comment.
 - Issues since 26 Dec: 33019 (closed), 32926 NHL 27 read of 0x74, needs the game, no log from the crash itself.
-
+- **Full sweep, main a3c2f257a44 + all eight waiting branches (local 93415db0217; 28866 conflict resolved locally), SPIRV_TOOLS on, 26.0.8, done 27 Dec 18:06: 3,305 pass, 214 skip, 2 fail (3,521 tests).** present_upscale (no surface here) and image_table (own 30 s limit); both fail 3 of 3 on plain main too. draw_allocations (33465) and layered_array_color_draw (32766) are fixed on main. d16, resinfo, layered pass on 26.0.8 and 26.2.6. data/c10/. Only new conflict between our branches: PR 12 x 28866 test list (resolve_imgtable.py).
+- 27 Dec 18:00: the main clone and bench-wt had stale files under branches moved from proto-denorm (index = old ancestor commit). Fixed with git read-tree -m -u OLD HEAD. Never commit such "changes": they revert upstream.
