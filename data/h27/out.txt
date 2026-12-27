@@ -1,0 +1,27 @@
+built hpar c83133fecf4 18:30
+built hcom d8c6a0e934d 18:31
+hpar 4_8_2 RESULT callees=4 spirv_words=19341
+hpar 4_8_1 RESULT callees=4 spirv_words=22290
+hpar 8_8_1 RESULT callees=8 spirv_words=38627
+hpar 16_8_1 RESULT callees=16 spirv_words=65642
+hcom 4_8_2 RESULT callees=4 spirv_words=19082
+hcom 4_8_1 RESULT callees=4 spirv_words=22031
+hcom 8_8_1 RESULT callees=8 spirv_words=38368
+hcom 16_8_1 RESULT callees=16 spirv_words=65383
+size 4_8_2 parent 42221 commit 47273
+size 4_8_1 parent 55300 commit 61920
+size 8_8_1 parent 111394 commit 124630
+size 16_8_1 parent 223048 commit overflow/34844
+radv 8_8_1 hpar #1 create_ms=14856.0 rss_peak_mib=353.3 
+radv 8_8_1 hcom #1 create_ms=11947.3 rss_peak_mib=375.0 
+radv 16_8_1 hpar #1 create_ms=45460.0 rss_peak_mib=1600.6 
+radv 16_8_1 hcom #1 create_ms=50337.8 rss_peak_mib=1802.4 
+radv 8_8_1 hpar #2 create_ms=10632.2 rss_peak_mib=353.3 
+radv 8_8_1 hcom #2 create_ms=12296.1 rss_peak_mib=374.9 
+radv 16_8_1 hpar #2 create_ms=48927.5 rss_peak_mib=1600.6 
+radv 16_8_1 hcom #2 create_ms=52284.9 rss_peak_mib=1802.2 
+radv 8_8_1 hpar #3 create_ms=9746.5 rss_peak_mib=353.1 
+radv 8_8_1 hcom #3 create_ms=12385.2 rss_peak_mib=375.0 
+radv 16_8_1 hpar #3 create_ms=46574.4 rss_peak_mib=1600.5 
+radv 16_8_1 hcom #3 create_ms=50878.5 rss_peak_mib=1802.2 
+H27 FINISHED 18:40

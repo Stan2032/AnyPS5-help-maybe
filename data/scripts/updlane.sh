@@ -2,7 +2,7 @@
 # updates #28866's branch from #21776, then PR 9 from #28866; pushes each only if every check passes
 S=/tmp/claude-0/-home-user/85889a9d-9064-5b75-bd99-586aa48a3cfc/scratchpad; L=/opt/vvl/1.4.363.1/x86_64/share/vulkan/explicit_layer.d
 cd /home/user/proto-denorm || exit 1; unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE GIT_PREFIX
-until grep -aqE "H27 FINISHED|^STOP" $S/h27/out.txt; do sleep 5; done
+until grep -aqE "HFIX FINISHED|^STOP" $S/hfix/out.txt; do sleep 5; done
 R='^(agc_shader_memory|agc_shader_disk_cache|agc_driver_waterfall_images|agc_shader_lane_table|agc_driver_image_table|agc_driver_mesh_image_table|agc_driver_read_first_lane|agc_driver_nested|agc_shader_nested|agc_driver_sampler_table|agc_driver_pointer_.*table)'
 export ANYPS5_REQUIRE_VULKAN=1 ANYPS5_NO_SHADER_CACHE=1 MESA_SHADER_CACHE_DISABLE=true VK_LAYER_PATH=$L VK_INSTANCE_LAYERS=VK_LAYER_KHRONOS_validation VK_LOADER_DEBUG=layer
 one(){ # branch, ref to merge, base ref for the diff, captures
@@ -14,7 +14,7 @@ one(){ # branch, ref to merge, base ref for the diff, captures
   git merge-tree --write-tree upstream/main HEAD >/dev/null 2>&1 && echo "main: clean" || { echo "main: CONFLICT"; return 1; }
   git -c protocol.file.allow=always submodule update --init --recursive -q 2>&1 | grep -i fatal | head -2
   cmake -S . -B build > $S/upd_cmake.log 2>&1 || { echo "CMAKE FAIL"; return 1; }
-  T=$(ctest --test-dir build -N -V -R "$R" 2>/dev/null | grep -oE 'Test command: [^ ]+' | sed 's|.*/tests/|tests/|; s|"||g' | grep '^tests/' | sort -u | tr '\n' ' ')
+  T=$(python3 $S/agc_targets.py build "$R" 2>/dev/null); [ -n "$T" ] || { echo 'NO TARGETS'; return 1; }
   nice ninja -C build $T agc_shader_replay > $S/upd_build.log 2>&1 || { echo "BUILD FAIL"; grep -m3 error: $S/upd_build.log; git checkout -q -- .; return 1; }
   echo "programs $(echo $T | wc -w)"
   fail=0
@@ -39,4 +39,4 @@ one(){ # branch, ref to merge, base ref for the diff, captures
 }
 git fetch -q origin; git fetch -q upstream main +pull/21776/head:refs/remotes/upstream-pr/21776 || { echo 'FETCH FAILED'; exit 1; }
 one topic/shader-lane-table-observed-loads upstream-pr/21776 "" "" && one topic/shader-lane-table-nested-join origin/topic/shader-lane-table-observed-loads "" wdl
-git checkout -q --detach upstream/main; echo "LANE3 FINISHED $(date -u +%H:%M)"
+git checkout -q --detach upstream/main; echo "LANE4 FINISHED $(date -u +%H:%M)"
