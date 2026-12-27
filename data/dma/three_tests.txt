@@ -1,0 +1,10 @@
+main agc_driver_pipelined_dma: runs=150 ok=130 of-which-skipped=0 VUID=0 loader-lines=0
+     20 : pipelined DMA: a queued 64 KiB copy of memory nothing writes does not answer a read inside its destination
+main agc_driver_pipelined_dma_draw_pipeline: runs=150 ok=135 of-which-skipped=0 VUID=0 loader-lines=0
+     15 : pipelined DMA: a queued 64 KiB copy of memory nothing writes does not answer a read inside its destination
+main agc_driver_pipelined_dma_plan_verify: runs=150 ok=135 of-which-skipped=0 VUID=0 loader-lines=0
+     15 : pipelined DMA: a queued 64 KiB copy of memory nothing writes does not answer a read inside its destination
+fix agc_driver_pipelined_dma: runs=150 ok=150 of-which-skipped=0 VUID=0 loader-lines=0
+fix agc_driver_pipelined_dma_draw_pipeline: runs=150 ok=150 of-which-skipped=0 VUID=0 loader-lines=0
+fix agc_driver_pipelined_dma_plan_verify: runs=150 ok=150 of-which-skipped=0 VUID=0 loader-lines=0
+FLAKE3 FINISHED 22:53
