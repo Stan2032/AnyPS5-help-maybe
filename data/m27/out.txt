@@ -1,0 +1,34 @@
+built d27m a3c2f257a44 18:14
+built d27p dbe08584ef9 18:16
+d27m 4_8_2 RESULT callees=4 spirv_words=19092
+d27m 4_8_1 RESULT callees=4 spirv_words=22041
+d27m 8_8_1 RESULT callees=8 spirv_words=38378
+d27m 16_8_1 RESULT callees=16 spirv_words=65393
+d27p 4_8_2 RESULT callees=4 spirv_words=17970
+d27p 4_8_1 RESULT callees=4 spirv_words=19735
+d27p 8_8_1 RESULT callees=8 spirv_words=33704
+d27p 16_8_1 RESULT callees=16 spirv_words=55983
+size 4_8_2 main 47275 pr5 40874
+size 4_8_1 main 61922 pr5 49123
+size 8_8_1 main 124632 pr5 99034
+error: line /tmp/claude-0/-home-user/85889a9d-9064-5b75-bd99-586aa48a3cfc/scratchpad/hdr/tools/inlined_size.sh: line 10:  3717 Segmentation fault      spirv-opt --set-spec-const-default-value "8239:${
+size 16_8_1 main  pr5 198344
+cfg=1_8_1 label=d27m CHECK out=87b68faf block=85cde117 out0=d26bbe95 out31=433284d6
+cfg=1_8_1 label=d27p CHECK out=87b68faf block=85cde117 out0=d26bbe95 out31=433284d6
+cfg=2_8_1 label=d27m CHECK out=95a9e8e8 block=9ecfa7b6 out0=d26bbe95 out31=3f6c0650
+cfg=2_8_1 label=d27p CHECK out=95a9e8e8 block=9ecfa7b6 out0=d26bbe95 out31=3f6c0650
+cfg=4_8_2 label=d27m CHECK out=a4aac384 block=293cc6f9 out0=d26bbe95 out31=c4c8d730
+cfg=4_8_2 label=d27p CHECK out=a4aac384 block=293cc6f9 out0=d26bbe95 out31=c4c8d730
+radv 8_8_1 d27m #1 create_ms=13397.7 rss_peak_mib=374.6 
+radv 8_8_1 d27p #1 create_ms=7168.4 rss_peak_mib=291.1 
+radv 16_8_1 d27m #1 create_ms=58390.5 rss_peak_mib=1802.2 
+radv 16_8_1 d27p #1 create_ms=38500.1 rss_peak_mib=1410.2 
+radv 8_8_1 d27m #2 create_ms=12351.9 rss_peak_mib=374.9 
+radv 8_8_1 d27p #2 create_ms=7615.4 rss_peak_mib=291.1 
+radv 16_8_1 d27m #2 create_ms=51587.2 rss_peak_mib=1802.3 
+radv 16_8_1 d27p #2 create_ms=32280.0 rss_peak_mib=1410.2 
+radv 8_8_1 d27m #3 create_ms=13296.5 rss_peak_mib=375.0 
+radv 8_8_1 d27p #3 create_ms=7369.1 rss_peak_mib=291.0 
+radv 16_8_1 d27m #3 create_ms=50882.3 rss_peak_mib=1802.3 
+radv 16_8_1 d27p #3 create_ms=31476.6 rss_peak_mib=1410.3 
+M27 FINISHED 18:27
