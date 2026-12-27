@@ -1,0 +1,40 @@
+built hbase 4ccdec672f0 18:49
+ .../SpirvBackend/include/SpirvBackend/SpirvBda.hpp |  2 +
+ .../include/SpirvBackend/SpirvEmitterState.hpp     |  2 -
+ .../recompiler/SpirvBackend/src/SpirvBdaLookup.cpp | 75 ++++++++--------------
+ .../SpirvBackend/src/SpirvModuleEmitter.cpp        |  1 +
+ 4 files changed, 31 insertions(+), 49 deletions(-)
+built hnew 258aa83cc59 18:51
+hbase 4_8_2 RESULT callees=4 spirv_words=19092
+hbase 4_8_1 RESULT callees=4 spirv_words=22041
+hbase 8_8_1 RESULT callees=8 spirv_words=38378
+hbase 16_8_1 RESULT callees=16 spirv_words=65393
+hnew 4_8_2 RESULT callees=4 spirv_words=18951
+hnew 4_8_1 RESULT callees=4 spirv_words=21900
+hnew 8_8_1 RESULT callees=8 spirv_words=38237
+hnew 16_8_1 RESULT callees=16 spirv_words=65252
+valid 4_8_2
+valid 4_8_1
+valid 8_8_1
+valid 16_8_1
+size 4_8_2 main 47275 fix 40176
+size 4_8_1 main 61922 fix 52551
+size 8_8_1 main 124632 fix 105861
+size 16_8_1 main overflow fix 211947
+cfg=1_8_1 label=hbase CHECK out=87b68faf block=85cde117 out0=d26bbe95 out31=433284d6
+cfg=1_8_1 label=hnew CHECK out=87b68faf block=85cde117 out0=d26bbe95 out31=433284d6
+cfg=2_8_1 label=hbase CHECK out=95a9e8e8 block=9ecfa7b6 out0=d26bbe95 out31=3f6c0650
+cfg=2_8_1 label=hnew CHECK out=95a9e8e8 block=9ecfa7b6 out0=d26bbe95 out31=3f6c0650
+cfg=4_8_2 label=hbase CHECK out=a4aac384 block=293cc6f9 out0=d26bbe95 out31=c4c8d730
+cfg=4_8_2 label=hnew CHECK out=a4aac384 block=293cc6f9 out0=d26bbe95 out31=c4c8d730
+radv 8_8_1 hbase #1 create_ms=11795.3 rss_peak_mib=375.0 
+radv 8_8_1 hnew #1 create_ms=10478.8 rss_peak_mib=349.2 
+radv 16_8_1 hbase #1 create_ms=51990.8 rss_peak_mib=1802.4 
+radv 16_8_1 hnew #1 create_ms=44587.1 rss_peak_mib=1593.3 
+radv 8_8_1 hbase #2 create_ms=11524.3 rss_peak_mib=374.9 
+radv 8_8_1 hnew #2 create_ms=9879.5 rss_peak_mib=349.2 
+radv 16_8_1 hbase #2 create_ms=57102.3 rss_peak_mib=1802.4 
+radv 16_8_1 hnew #2 create_ms=43348.6 rss_peak_mib=1593.2 
+lvp_icd: pass=113 skip=21 VUID=0 layer=252 fail: agc_driver_bda_device agc_shader_memory agc_shader_memory_coherent_atomic_loads 
+lvp2608_icd: pass=113 skip=21 VUID=0 layer=252 fail: agc_driver_bda_device agc_shader_memory agc_shader_memory_coherent_atomic_loads 
+HFIX FINISHED 19:08

@@ -1,0 +1,30 @@
+built hnew d0ea99aff12 19:20
+hnew 4_8_2 RESULT callees=4 spirv_words=18954
+hnew 4_8_1 RESULT callees=4 spirv_words=21903
+hnew 8_8_1 RESULT callees=8 spirv_words=38240
+hnew 16_8_1 RESULT callees=16 spirv_words=65255
+valid 4_8_2
+valid 4_8_1
+valid 8_8_1
+valid 16_8_1
+size 4_8_2 main 47275 fix 40174
+size 4_8_1 main 61922 fix 52549
+size 8_8_1 main 124632 fix 105859
+size 16_8_1 main overflow fix 211945
+cfg=1_8_1 label=hbase CHECK out=87b68faf block=85cde117 out0=d26bbe95 out31=433284d6
+cfg=1_8_1 label=hnew CHECK out=87b68faf block=85cde117 out0=d26bbe95 out31=433284d6
+cfg=2_8_1 label=hbase CHECK out=95a9e8e8 block=9ecfa7b6 out0=d26bbe95 out31=3f6c0650
+cfg=2_8_1 label=hnew CHECK out=95a9e8e8 block=9ecfa7b6 out0=d26bbe95 out31=3f6c0650
+cfg=4_8_2 label=hbase CHECK out=a4aac384 block=293cc6f9 out0=d26bbe95 out31=c4c8d730
+cfg=4_8_2 label=hnew CHECK out=a4aac384 block=293cc6f9 out0=d26bbe95 out31=c4c8d730
+radv 8_8_1 hbase #1 create_ms=13836.4 rss_peak_mib=374.8 
+radv 8_8_1 hnew #1 create_ms=11484.2 rss_peak_mib=347.6 
+radv 16_8_1 hbase #1 create_ms=58691.3 rss_peak_mib=1802.4 
+radv 16_8_1 hnew #1 create_ms=45765.9 rss_peak_mib=1593.0 
+radv 8_8_1 hbase #2 create_ms=10835.5 rss_peak_mib=374.9 
+radv 8_8_1 hnew #2 create_ms=9506.3 rss_peak_mib=347.5 
+radv 16_8_1 hbase #2 create_ms=52659.2 rss_peak_mib=1802.4 
+radv 16_8_1 hnew #2 create_ms=45279.0 rss_peak_mib=1593.0 
+lvp_icd: pass=186 skip=24 VUID=0 layer=446 fail: 
+lvp2608_icd: pass=186 skip=24 VUID=0 layer=446 fail: 
+HFIX2 FINISHED 19:38

@@ -20,6 +20,8 @@ Treat every line as a dated snapshot; re-check live before acting. Results and h
 - **#13538**: Stan posted NIR vs ACO memory + nir-pass-rss patch (7416017778); waiting on Tamalero.
 
 ## Next (replaces TODO.md since 5 Dec; re-rank when an item finishes)
+- 28 Dec: second read of the header-check fix (branch fix/shader-bda-header-check-once): overlap scan, full sweep with it, does PR 5's gain hold on top; then how to offer it (regression from #32760, author edubox). Perf rule: a perf(...) title needs two title captures (LOG 27 Dec); decide the plan for it, PR 5 and PR 12, never retitle only to dodge.
+- 28 Dec: second read of the three PR texts (pr4, race, flat) with a fresh overlap scan, then "Do now".
 - **One PR merged (#32972, 27 Dec): 20 open slots.** Open: #28866 (waits for 21776). 33522 closed as duplicate of 33465. NEXT (28 Dec or later): second read of data/pr4/pr_body.md, data/race/pr_body.md and data/flat/pr_body.md, rerun data/scripts/overlap.sh, then to the page. After those: PR 5 (new body; branch tested 27 Dec), PR 12, PR 6. PR 9 after 28866.
 - Last full sweep: main a3c2f25 + 8 branches, 27 Dec 18:06: 3,305 pass, 214 skip, 2 fail, none ours (data/c10/).
 

@@ -1,0 +1,14 @@
+in:         tests/BdaContracts.cpp
+contract_only: 1/1 Test #3524: agc_driver_bda_device ............***Failed    0.01 sec | a function called by the BDA lookups checks the page-table header, so a driver that inlines it repeats the check at ever
+with_fix: 1/1 Test #3524: agc_driver_bda_device ............   Passed   12.05 sec | 
+(pull request): error: [commit-subject] Commit subject is not Conventional Commits: d0ea99aff12 local: fix
+(pull request): error: [commit-subject] Commit subject is not Conventional Commits: dde35a93dbb local: contract only
+2 findings, 2 errors; GitHub shows at most 10 error annotations, the job summary lists all
+ .../prx/libSceAgcDriver/tests/BdaContracts.cpp     | 12 ++++
+ core/libs/prx/libSceAgcDriver/tests/BdaShader.cpp  |  2 +
+ .../SpirvBackend/include/SpirvBackend/SpirvBda.hpp |  2 +
+ .../include/SpirvBackend/SpirvEmitterState.hpp     |  2 -
+ .../recompiler/SpirvBackend/src/SpirvBdaLookup.cpp | 74 ++++++++--------------
+ .../SpirvBackend/src/SpirvModuleEmitter.cpp        |  1 +
+ 6 files changed, 44 insertions(+), 49 deletions(-)
+RED FINISHED 19:19

@@ -1,0 +1,25 @@
+=== topic/shader-lane-table-observed-loads
+using the local merge
+head af9be794081 includes upstream-pr/21776 81a8be3ec76
+diff vs it: ShaderMemory.cpp agc_driver_image_table_tests.cmake agc_shader_memory_tests.cmake ImageTable.cpp WaterfallImages.cpp ImageTableAbi.hpp ResourceMaterializer.cpp ResourceTracker.cpp waterfall-lane-image-tables.md 
+main: clean
+programs 15
+25.2.8: 100% tests passed, 0 tests failed out of 95 PASSED=78 SKIPPED=17 NOTRUN=0 VUID=0
+26.0.8: 100% tests passed, 0 tests failed out of 95 PASSED=78 SKIPPED=17 NOTRUN=0 VUID=0
+28515 capture:   prepared: 1040299 SPIR-V words
+waterfall, gate lowered: 8 of 8
+conventions: All conventions checks passed.
+PUSHED af9be794081
+=== topic/shader-lane-table-nested-join
+head 86ad8231776 includes origin/topic/shader-lane-table-observed-loads af9be794081
+diff vs it: WaterfallImages.cpp ResourceTracker.cpp 
+main: clean
+programs 15
+25.2.8: 100% tests passed, 0 tests failed out of 95 PASSED=78 SKIPPED=17 NOTRUN=0 VUID=0
+26.0.8: 100% tests passed, 0 tests failed out of 95 PASSED=78 SKIPPED=17 NOTRUN=0 VUID=0
+28515 capture:   prepared: 1040299 SPIR-V words
+WDL capture:   prepared: 2266975 SPIR-V words
+waterfall, gate lowered: 8 of 8
+conventions: All conventions checks passed.
+PUSHED 86ad8231776
+LANE4 FINISHED 19:17
