@@ -1,0 +1,10 @@
+built change 7677698fda0 13:43
+change 25.2.8 tests=37 pass=34 skip=3 ['agc_draw_input_mirrors', 'agc_draw_input_mirrors_off', 'agc_draw_input_reuse'] fail=0 [] | VUID=0 layer=34 notfound=0
+change 26.0.8 tests=37 pass=34 skip=3 ['agc_draw_input_mirrors', 'agc_draw_input_mirrors_off', 'agc_draw_input_reuse'] fail=0 [] | VUID=0 layer=34 notfound=0
+change 26.2.6 tests=37 pass=34 skip=3 ['agc_draw_input_mirrors', 'agc_draw_input_mirrors_off', 'agc_draw_input_reuse'] fail=0 [] | VUID=0 layer=34 notfound=0
+built control 7677698fda0 13:44
+control 25.2.8 tests=2 pass=1 skip=0 [] fail=1 ['agc_draw_snapshot_epoch_no_collect_memo'] | VUID=0 layer=2 notfound=0
+control 26.0.8 tests=2 pass=1 skip=0 [] fail=1 ['agc_draw_snapshot_epoch_no_collect_memo'] | VUID=0 layer=2 notfound=0
+control 26.2.6 tests=2 pass=1 skip=0 [] fail=1 ['agc_draw_snapshot_epoch_no_collect_memo'] | VUID=0 layer=2 notfound=0
+All conventions checks passed.
+F737 FINISHED 13:44
