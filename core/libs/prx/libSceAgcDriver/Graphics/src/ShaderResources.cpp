@@ -10095,7 +10095,7 @@ std::shared_ptr<ShaderResources::DrawBindings> ShaderResources::PrepareDrawBindi
                 }
             }
             if (GuestMemory::TrackerGeneration() != stamp[0]) stamped = false;
-            else if (!owned && (!uploaded || stamp[1] != 0)) recorder.NoteUnwrittenDrawSnapshot(begin, bytes, stamp, buffer, offset);
+            else if (!owned && stamp[1] != 0) recorder.NoteUnwrittenDrawSnapshot(begin, bytes, stamp, buffer, offset);
         }
         keep({index, begin, std::move(buffer), offset, bytes});
         totalSnapshotBytes += bytes;
