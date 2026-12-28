@@ -1,0 +1,10 @@
+built change 00567a58027 13:15
+change 26.0.8 tests=214 pass=193 skip=21 fail=0  | VUID=0 layer=452 notfound=0
+change 25.2.8 tests=214 pass=193 skip=21 fail=0  | VUID=0 layer=452 notfound=0
+change 26.2.6 tests=214 pass=193 skip=21 fail=0  | VUID=0 layer=452 notfound=0
+built main 034e5fe0530 13:29
+main 26.0.8 tests=214 pass=193 skip=21 fail=0  | VUID=0 layer=452 notfound=0
+main 25.2.8 tests=214 pass=193 skip=21 fail=0  | VUID=0 layer=452 notfound=0
+main 26.2.6 tests=214 pass=193 skip=21 fail=0  | VUID=0 layer=452 notfound=0
+contract without the fix: 1/1 Test #3379: agc_driver_bda_device ............***Failed    0.01 sec a function called by the BDA lookups checks the page-table header, so a driver that inlines it r
+H28 FINISHED 13:41
