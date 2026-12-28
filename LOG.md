@@ -411,3 +411,4 @@ Newest first. One entry per decision or result. Keep each short.
 - **28 Dec 13:41: slowdown fix re-tested, READY.** main 034e5fe0530 and change: 214 tests, 193 pass, 21 skip, 0 fail, 0 VUID on all three Mesas both ways; contract alone fails (data/h28b/). Main now b03cd3b5ad9 (+20), still clean.
 - **28 Dec 13:45: #33737 updated and pushed, 7677698fda0** (merge of main 034e5fe0530 + the epoch test returns 77 when it cannot run, CodeRabbit's Minor): 34 pass, 3 skip, 0 fail, 0 VUID on 25.2.8 / 26.0.8 / 26.2.6; driver line reverted: agc_draw_snapshot_epoch_no_collect_memo fails on all three (data/f28/). #28866 update running, local d839abe2c7d.
 - Stan posted the reply to IvanFogel: #28866 issuecomment-8152193710, text and formatting checked, no reply yet.
+- **28 Dec 13:46: #33977 opened by Stan** (slowdown fix, c54c8578913); body and head match the prepared ones; no comments or labels yet.

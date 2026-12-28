@@ -15,9 +15,10 @@ How to check (cheap first):
 |---|---|---|---|---|
 | #32972 (Stan) | d16_depth_copy fix (fork PR 7) | 2026-12-27 12:15 | MERGED 27 Dec 12:00 by oneandonlydean | done |
 | #33737 (Stan) | draws can reuse an old copy of game memory; topic/agc-draw-snapshot-epoch-zero 716486ad2ca | 2026-12-27 23:57 | OPEN since 23:55, text matches data/pr4/pr_body.md; only CodeRabbit so far | watch reviews, labels, CI |
-| #33738 (Stan) | three tests that can fail on a busy machine; fix/agc-tests-idle-store-race 0766d635071 | 2026-12-27 23:57 | OPEN since 23:55, text matches data/race/pr_body.md; only CodeRabbit so far | watch reviews, labels, CI |
-| #33739 (Stan) | stop skipping four tests that work again; fix/agc-flat-lds-bounds-run-on-lavapipe 8f3899aa029 | 2026-12-27 23:57 | OPEN since 23:55, text matches data/flat/pr_body.md; only CodeRabbit so far | watch reviews, labels, CI |
-| #33740 (Stan) | three tests that fail at random on main; fix/agc-tests-dma-queue-empty 33fdf8721dc | 2026-12-27 23:57 | OPEN since 23:55, text matches data/dma/pr_body.md; only CodeRabbit so far | watch reviews, labels, CI |
+| #33977 (Stan) | header check once; perf numbers missing expected; watch for title captures | 28 Dec 13:46 | c54c8578913, open |  |
+| #33738 (Stan) | three tests that can fail on a busy machine; fix/agc-tests-idle-store-race 0766d635071 | 2026-12-27 23:57 | OPEN since 23:55, text matches data/race/pr_body.md; only CodeRabbit so far | watch reviews, labels, CI; MERGED 28 Dec |
+| #33739 (Stan) | stop skipping four tests that work again; fix/agc-flat-lds-bounds-run-on-lavapipe 8f3899aa029 | 2026-12-27 23:57 | OPEN since 23:55, text matches data/flat/pr_body.md; only CodeRabbit so far | watch reviews, labels, CI; MERGED 28 Dec |
+| #33740 (Stan) | three tests that fail at random on main; fix/agc-tests-dma-queue-empty 33fdf8721dc | 2026-12-27 23:57 | OPEN since 23:55, text matches data/dma/pr_body.md; only CodeRabbit so far | watch reviews, labels, CI; MERGED 28 Dec |
 | #28866 (Stan) | our 28515 fix, on 21776 | 2026-12-27 23:57 | open, 40d1732e313 (has 21776 a4ef71bd2a4) | when 21776 or main moves: merge, verify, push |
 | #33522 (Stan) | kept-owner try_emplace | 2026-12-27 16:02 | CLOSED 27 Dec 15:39 by oneandonlydean as duplicate of 33465 (ciurlaro, opened 12:26, merged 15:50) | none; 8124038976 read, optional suggestion only, 33465 already merged |
 | #32219 (DannyOppenheimer, merged) | 2026-12-24 15:20 | merged 24 Dec 14:43 | its test agc_driver_image_resinfo_dimension fails on lavapipe 26.0.8 (one MIN_LOD row) and 25.2.8 (old Mesa bug), passes 26.2.6; unreported | held note data/resinfo/held_note.md | second look 26 Dec |

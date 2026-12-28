@@ -426,3 +426,4 @@ Comment on https://github.com/boykopovar/AnyPS5/issues/28515. Short: what fails,
 ## 75. PR #33740: three tests that fail at random on main — OPENED 27 Dec 23:55 UTC by Stan, text checked against data/dma/pr_body.md (fix/agc-tests-dma-queue-empty 33fdf8721dc).
 
 - 28 Dec, #28866 reply to IvanFogel (issuecomment-8152193710), text data/ivan/reply.md. POSTED by Stan.
+- 28 Dec, PR #33977 (slowdown fix), text data/hdrpr/pr_body.md. POSTED by Stan.
