@@ -413,3 +413,4 @@ Newest first. One entry per decision or result. Keep each short.
 - Stan posted the reply to IvanFogel: #28866 issuecomment-8152193710, text and formatting checked, no reply yet.
 - **28 Dec 13:46: #33977 opened by Stan** (slowdown fix, c54c8578913); body and head match the prepared ones; no comments or labels yet.
 - **28 Dec 13:54: #28866 pushed, d839abe2c7d** (contains #21776 1507a0257e1; clean with main b03cd3b5ad9): 81 pass, 17 skip, 0 fail, 0 VUID on 25.2.8 and 26.0.8; 28515 prepares, 1,040,299 words (same as 27 Dec); waterfall 8 of 8; conventions pass; fork checks green. PR 9 local merge dc0af8b20e7 being tested.
+- **28 Dec 13:58: PR 9 (Watch Dogs) pushed, dc0af8b20e7** on #28866 d839abe2c7d: 81 pass, 17 skip, 0 fail, 0 VUID on both Mesas; both captures prepare (1,040,299 / 2,266,975 words, unchanged); waterfall 8 of 8. All 7 branches clean with main b03cd3b5ad9 (PR 5, PR 6 and PR 12 too).
