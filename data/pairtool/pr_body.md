@@ -14,17 +14,18 @@ No title was run with it, and nobody but its author has tried it.
 
 Ubuntu 24.04, Python 3, on `main` 4f01ebeeabd.
 
-- `performance_pair` in CTest: 22 cases pass. One runs the whole tool on Linux with `title_run.py`, `performance_compare.py`, `pr_labels.py` and `trace_digest.py` unchanged, and a fixture title that writes a native summary and trace. One feeds it a library built from another commit, which it rejects before the third capture.
-- Nine edits that each remove a check or change a rule make at least one case fail.
+- `performance_pair` in CTest: 24 cases pass. One runs the whole tool on Linux with `title_run.py`, `performance_compare.py`, `pr_labels.py` and `trace_digest.py` unchanged, and a fixture title that writes a native summary and trace. One feeds it a library built from another commit, which it rejects before the third capture.
+- Eleven edits that each remove a check or change a rule make at least one case fail.
+- A two-present summary line written by the driver itself (`agc_summary_cpu_time_tests busy-window`, no GPU work), repeated under two commits, passes the capture checks, and its report passes the label check.
 - `pr_labels`, `performance_compare` and `performance_csv` pass. `python3 tools/check_conventions.py` passes.
 
-Example, run on an earlier version with the same checkout and build code, with a real pull request and a package that holds no real executable:
+Example, with a real pull request and a package that holds no real executable:
 
 ```sh
 python3 tools/performance_pair.py PPSA00001 --games games --pull 33977 --trace-frames 3:2 --warmup-seconds 5 --seconds 20 --scene fixture --cmake-arg=-DCMAKE_C_COMPILER_LAUNCHER= --out out
 ```
 
-It fetched c54c8578913e, picked its merge base 4ccdec672f04, fetched the submodules and built both in 56 minutes on 4 cores, using 6.1 GB. Both `libSceAgcDriver.prx` files hold their own commit. The relinker then refused the package, and the tool stopped with the path of its log. A second run reused both builds and reached the same point in 34 seconds.
+It fetched c54c8578913e, picked its merge base 4ccdec672f04, fetched the submodules and built both in 56 minutes on 4 cores, using 6.1 GB. Both `libSceAgcDriver.prx` files hold their own commit. The relinker then refused the package, and the tool stopped with the path of its log. A second run reused both builds and reached the same point in 34 seconds. After this run the source folders got shorter names for Windows, and the tool now passes the gcc, g++ and Python options from `BUILD.md`; I repeated the configure step with them, not the builds.
 
 Report from the fixture title, two captures of each build:
 

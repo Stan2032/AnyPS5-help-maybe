@@ -1,0 +1,6 @@
+[src/HostCpu.cpp:220 operator()] host CPU Intel(R) Xeon(R) Processor @ 2.10GHz: has SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, POPCNT, LZCNT, BMI1, BMI2, MOVBE, CMPXCHG16B, LAHF/SAHF, AVX, AVX2, FMA, F16C, AES, PCLMULQDQ, RDRAND, RDSEED, ADX, SHA, CLFLUSHOPT, CLWB, RDPID, XSAVEOPT, XSAVEC, PREFETCHW, OS AVX state (XCR0); lacks SSE4A, CLZERO
+[trace] recording frames 0:2 from present 0; no GPU track: the device has no calibrated timestamps
+[trace] closed at present 2, formatting aps5-trace-01b5d9f2c0e8-16369.json.gz off-thread
+[trace] wrote aps5-trace-01b5d9f2c0e8-16369.json.gz and its line in aps5-summary.jsonl
+{"commit":"01b5d9f2c0e8","dirty":false,"env":{"APS5_TRACE_DIR":"<path>","APS5_TRACE_FRAMES":"0:2"},"gpu":"","driver":"","os":"Linux 6.18.44-fc-v5796","cpu":"Intel(R) Xeon(R) Processor @ 2.10GHz","cpu_threads":4,"memory_mib":16087,"resolution":"1x1","window":{"spec":"frames 0:2","first_present":0,"ms":108.316},"presents":2,"frame_ms":{"p50":108.307,"p90":108.307,"p99":108.307,"max":108.307},"gpu_busy_ms_per_present":0.000,"worker_busy_pct":{},"phase_totals_ms":{},"top_phases_ms_per_frame":{},"owned_draw_counts":{},"owned_storage_counts":{},"graphics_track":{},"trace_dropped":false,"trace":"aps5-trace-01b5d9f2c0e8-16369.json.gz"}
+summary CPU time busy-window passed
