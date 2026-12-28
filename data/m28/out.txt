@@ -1,0 +1,43 @@
+ core/shader/recompiler/SpirvBackend/src/SpirvModuleEmitter.cpp | 1 -
+ 1 file changed, 1 deletion(-)
+ 1/77 Test #2259: agc_driver_bda_span_reads ....................................***Failed    0.35 sec
+ 2/77 Test #3383: agc_driver_bda_span_reads_plan_verify ........................***Failed    0.34 sec
+ 3/77 Test #3382: agc_driver_bda_span_reads_draw_pipeline ......................***Failed    0.34 sec
+ 4/77 Test #3019: agc_driver_scalar_buffer_writes ..............................***Failed    1.36 sec
+ 5/77 Test #2591: agc_driver_global_atomics_float ..............................***Failed    0.71 sec
+ 6/77 Test #3676: agc_driver_flat_apertures_7 ..................................***Failed    1.79 sec
+ 7/77 Test #2589: agc_driver_global_atomics ....................................***Failed    0.20 sec
+ 8/77 Test #3670: agc_driver_flat_apertures_1 ..................................***Failed    1.76 sec
+ 9/77 Test #3023: agc_driver_scalar_memory_forms ...............................***Failed    7.09 sec
+10/77 Test #3675: agc_driver_flat_apertures_6 ..................................***Failed    2.03 sec
+11/77 Test #2598: agc_driver_global_vcc_base ...................................***Failed    0.89 sec
+12/77 Test #3682: agc_driver_flat_apertures_13 .................................***Failed    1.81 sec
+13/77 Test #3672: agc_driver_flat_apertures_3 ..................................***Failed    1.78 sec
+14/77 Test #3669: agc_driver_flat_apertures_0 ..................................***Failed    1.80 sec
+16/77 Test #3677: agc_driver_flat_apertures_8 ..................................***Failed    1.87 sec
+17/77 Test #3678: agc_driver_flat_apertures_9 ..................................***Failed    1.88 sec
+19/77 Test #3680: agc_driver_flat_apertures_11 .................................***Failed    1.96 sec
+20/77 Test #3681: agc_driver_flat_apertures_12 .................................***Failed    2.17 sec
+21/77 Test #3679: agc_driver_flat_apertures_10 .................................***Failed    1.86 sec
+22/77 Test #2258: agc_driver_bda_shadow_overlay ................................***Failed    0.24 sec
+23/77 Test #2593: agc_driver_global_load_addtid ................................***Failed    0.56 sec
+24/77 Test #2257: agc_driver_bda_anchor_reads ..................................***Failed    0.82 sec
+25/77 Test #2260: agc_driver_bda_store_heap_mirror .............................***Failed    0.30 sec
+26/77 Test #2592: agc_driver_global_atomics_lanes ..............................***Failed    0.49 sec
+27/77 Test #2590: agc_driver_global_atomics64 ..................................***Failed    1.02 sec
+28/77 Test #2518: agc_driver_flat_d16_loads ....................................***Failed    1.88 sec
+29/77 Test #3384: agc_driver_bda_store_heap_mirror_no_space_cache ..............***Failed    0.27 sec
+30/77 Test #2594: agc_driver_global_loads ......................................***Failed    0.41 sec
+31/77 Test #2517: agc_driver_flat_cache_bits ...................................***Failed    0.56 sec
+32/77 Test #2519: agc_driver_flat_loads ........................................***Failed    0.97 sec
+33/77 Test #3018: agc_driver_scalar_buffer_runtime_word3 .......................***Failed    0.43 sec
+34/77 Test #3390: agc_driver_bda_store_heap_mirror_alias .......................***Failed    1.34 sec
+37/77 Test #3673: agc_driver_flat_apertures_4 ..................................***Failed    1.81 sec
+38/77 Test #2595: agc_driver_global_loads_x2_x3 ................................***Failed    0.49 sec
+39/77 Test #3385: agc_driver_bda_store_heap_mirror_budget ......................***Failed    0.21 sec
+40/77 Test #2520: agc_driver_flat_loads_x2_x3 ..................................***Failed    0.53 sec
+41/77 Test #3674: agc_driver_flat_apertures_5 ..................................***Failed    1.77 sec
+42/77 Test #2521: agc_driver_flat_loads_x4 .....................................***Failed    0.40 sec
+44/77 Test #3671: agc_driver_flat_apertures_2 ..................................***Failed    1.93 sec
+45/77 Test #3386: agc_driver_bda_store_heap_mirror_store_pages .................***Failed    0.34 sec
+M28 FINISHED 14:01
