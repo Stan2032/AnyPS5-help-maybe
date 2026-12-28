@@ -51,11 +51,37 @@ textarea{display:block;width:100%;border:0;margin:0;padding:18px 22px;font:13.5p
 </style>
 <div class="band"><div class="wrap">
 <h1>Comments to post</h1>
-<p class="lead">Nothing to post right now. Last checked: 28 Dec, 13:46 UTC.</p>
+<p class="lead">One comment is ready. Last checked: 28 Dec, 14:53 UTC.</p>
 
 <section class="now" id="now">
-<h2 class="gh">Do now (0)</h2>
+<h2 class="gh">Do now (1)</h2>
 <div class="queue">
+<section class="ticket own" id="c33465">
+ <div class="head"><div class="num">1</div><div>
+  <span class="stamp">Ready</span>
+  <h2>#33465: keep your evidence from the closed PR</h2>
+  <p class="who"><b>Why:</b> oneandonlydean closed your #33522 as a duplicate and suggested adding your results here so they aren&#x27;t lost. Your bisect pins the cause to one merge, where #33465 had narrowed it to two.</p>
+ </div></div>
+ <ol class="steps"><li>Copy the comment.</li><li>Open #33465, paste it at the bottom and press <b>Comment</b>. The PR is already merged, which is fine.</li></ol>
+ <div class="actions"><button class="btn" data-copy="c33465t">Copy comment</button><a class="btn ghost" href="https://github.com/boykopovar/AnyPS5/pull/33465" target="_blank" rel="noopener">Open #33465</a><span class="copied" role="status"></span></div>
+ <textarea id="c33465t" readonly rows="14" aria-label="Comment">Adding the evidence from #33522, which was closed as a duplicate of this PR, so that it is kept here.
+
+**Bisect:** a first-parent bisect of `agc_driver_draw_allocations` ends at 56831c31efc, the merge of #27343. Its parent d66624960a7 passes. This narrows the range in the description (#27343 or #32132) to #27343. The four extra allocations are 24 bytes each.
+
+**Three lavapipe versions:** `main` af263de98c3 without and with the same `try_emplace` change, GCC 13.3, Ubuntu 24.04. The 29 tests are `agc_driver_draw_allocations`, `agc_recorder_kept_bytes`, `agc_driver_recorder` and `agc_driver_storage_cache*`.
+
+| lavapipe | `main` | with the change |
+|---|---|---|
+| 25.2.8 | 28 pass, `agc_driver_draw_allocations` fails | 29 pass |
+| 26.0.8 | 28 pass, `agc_driver_draw_allocations` fails | 29 pass |
+| 26.2.6 | 28 pass, `agc_driver_draw_allocations` fails | 29 pass |
+
+With the change, the same 29 tests also pass on 26.0.8 with the validation layer (1.4.363.1), with no `VUID-` message.
+
+This is only for the record. Nothing needs to change.
+
+AI-assisted: yes.</textarea>
+</section>
 </div>
 </section>
 <details class="group" id="waiting">
