@@ -1,4 +1,4 @@
-From e050c1a43314209c1daa8d25d824b249c1a5959a Mon Sep 17 00:00:00 2001
+From 33f2b1d730bd80b771979fc91e62f17cfd71088c Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Mon, 28 Dec 2026 14:58:20 +0000
 Subject: [PATCH] feat(tools): capture a perf pull request and its base in one
@@ -9,9 +9,9 @@ Claude-Session: https://claude.ai/code/session_0125gxvaRgLMwjs53eqvUzya
 ---
  CMakeLists.txt                       |   3 +
  docs/dev/GAME_TESTING.md             |  12 ++
- tools/performance_pair.py            | 240 +++++++++++++++++++++++
- tools/tests/test_performance_pair.py | 276 +++++++++++++++++++++++++++
- 4 files changed, 531 insertions(+)
+ tools/performance_pair.py            | 242 ++++++++++++++++++++++
+ tools/tests/test_performance_pair.py | 289 +++++++++++++++++++++++++++
+ 4 files changed, 546 insertions(+)
  create mode 100644 tools/performance_pair.py
  create mode 100644 tools/tests/test_performance_pair.py
 
@@ -54,10 +54,10 @@ index 9b5fa7b187b..b84acd4e2f9 100644
  Use this offline comparison when builds use different renderers or cannot both emit AnyPS5 performance traces. On Windows, record the same gameplay scene for each attempt with the same PresentMon console version. With a console release that supports `--v1_metrics`, use a command such as the following, replacing `1234` with the title process ID and changing the output file for each attempt.
 diff --git a/tools/performance_pair.py b/tools/performance_pair.py
 new file mode 100644
-index 00000000000..5a39b6a8e1f
+index 00000000000..085cef7932b
 --- /dev/null
 +++ b/tools/performance_pair.py
-@@ -0,0 +1,240 @@
+@@ -0,0 +1,242 @@
 +import argparse
 +import json
 +import os
@@ -110,6 +110,8 @@ index 00000000000..5a39b6a8e1f
 +        git(repo, "worktree", "add", "--detach", str(source), commit)
 +    if git(source, "rev-parse", "HEAD") != commit:
 +        raise ValueError(f"{source} is not at {commit[:12]}; remove it with git worktree remove")
++    if git(source, "config", "--type=bool", "--default=false", "--get", "core.sparseCheckout") == "true":
++        git(source, "sparse-checkout", "disable")
 +    git(source, "submodule", "update", "--init", "--recursive")
 +    if git(source, "status", "--porcelain", "--untracked-files=no"):
 +        raise ValueError(f"{source} has local changes; remove it with git worktree remove")
@@ -300,10 +302,10 @@ index 00000000000..5a39b6a8e1f
 +    raise SystemExit(main())
 diff --git a/tools/tests/test_performance_pair.py b/tools/tests/test_performance_pair.py
 new file mode 100644
-index 00000000000..7d262b835a0
+index 00000000000..164e39ad49a
 --- /dev/null
 +++ b/tools/tests/test_performance_pair.py
-@@ -0,0 +1,276 @@
+@@ -0,0 +1,289 @@
 +import contextlib
 +import io
 +import json
@@ -479,12 +481,25 @@ index 00000000000..7d262b835a0
 +        subprocess.run(["git", "-C", str(self.clone), "remote", "rename", "upstream", "origin"], check=True, capture_output=True)
 +        self.assertEqual(performance_pair.resolve_commits(self.clone, None, 7, None, None), (self.base, self.changed))
 +
-+    def test_checkout_is_reused_and_rejects_local_changes(self):
-+        self.project("checkout", "-q", "main")
-+        tracked = Path(self.project("rev-parse", "--show-toplevel")) / "file"
++    def commit_file(self, name):
++        tracked = Path(self.project("rev-parse", "--show-toplevel")) / name
++        tracked.parent.mkdir(exist_ok=True)
 +        tracked.write_text("one\n")
-+        self.project("add", "file")
++        self.project("add", name)
 +        self.project("commit", "-q", "-m", "file")
++
++    def test_sparse_repository_gets_a_complete_checkout(self):
++        self.commit_file("cmake/file")
++        _, commit = performance_pair.resolve_commits(self.clone, "upstream", None, "upstream/main", "upstream/main~1")
++        for command in (("checkout", "-q", "--detach", commit), ("sparse-checkout", "set", "tools")):
++            subprocess.run(["git", "-C", str(self.clone), *command], check=True, capture_output=True)
++        self.assertFalse((self.clone / "cmake").exists())
++        root = self.clone.parent / "out"
++        root.mkdir()
++        self.assertTrue((performance_pair.checkout(self.clone, root, commit) / "cmake/file").is_file())
++
++    def test_checkout_is_reused_and_rejects_local_changes(self):
++        self.commit_file("file")
 +        _, commit = performance_pair.resolve_commits(self.clone, "upstream", None, "upstream/main", "upstream/main~1")
 +        root = self.clone.parent / "out"
 +        root.mkdir()
