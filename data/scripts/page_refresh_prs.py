@@ -1,7 +1,7 @@
 # rebuild link + copy boxes of ready PR tickets from data/*/pr_body.md
 import html,re,sys,urllib.parse
 p='page/comments.html'; s=open(p).read(); q=lambda x:urllib.parse.quote(x,safe='')
-for id,f in (('ppr4','pr4'),('prace','race'),('pflat','flat'),('pdma','dma')):
+for id,f in (('ppr4','pr4'),('prace','race'),('pflat','flat'),('pdma','dma'),('phdr','hdrpr')):
     m=re.search(rf'<section class="ticket own" id="{id}">.*?</section>',s,re.S)
     if not m: print(id,'not on the page'); continue
     sec=m.group(0); b=open(f'data/{f}/pr_body.md').read().rstrip('\n'); t=html.unescape(re.search(rf'id="{id}t"[^>]*>(.*?)</textarea>',sec,re.S).group(1))

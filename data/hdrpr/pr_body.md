@@ -12,7 +12,7 @@ This checks the header once in the entry block and stores the count, or `BdaTabl
 
 ### Compile cost
 
-The compute shader attached to #28515, compiled by RADV (Mesa main, NAVI21, compile only, through the drm-shim). `main` does not compile this shader yet, so all three columns are `main` e746e62bd5a with #28866 and a follow-up to it merged:
+The compute shader attached to #28515, compiled by RADV (Mesa 2f052e90bf, NAVI21, compile only, through the drm-shim). `main` does not compile this shader yet, so all three columns are `main` e746e62bd5a with #28866 and a follow-up to it merged:
 
 | | #32760 reverted | main | this change |
 |---|---|---|---|
@@ -25,7 +25,15 @@ The latency estimate stays above the one from before #32760. I do not know wheth
 
 ### Tested
 
-Linux (Ubuntu 24.04), `main` b9f58d5c5e2 and this change merged onto it, with `ANYPS5_REQUIRE_VULKAN=1`, `ANYPS5_NO_SHADER_CACHE=1`, `GALLIUM_OVERRIDE_CPU_CAPS=avx` and the validation layer (1.4.363.1). @@TESTS@@
+Linux (Ubuntu 24.04), `main` b9f58d5c5e2 and this change merged onto it, with `ANYPS5_REQUIRE_VULKAN=1`, `ANYPS5_NO_SHADER_CACHE=1`, `GALLIUM_OVERRIDE_CPU_CAPS=avx` and the validation layer (1.4.363.1). 210 BDA, buffer, flat, scalar, shader-memory, recompiler, mesh, tessellation and indirect tests:
+
+| lavapipe | main | this change |
+|---|---|---|
+| 25.2.8 | 186 pass, 24 skip | 186 pass, 24 skip |
+| 26.0.8 | 186 pass, 24 skip | 186 pass, 24 skip |
+| 26.2.6 | 189 pass, 21 skip | 189 pass, 21 skip |
+
+The layer was inserted in both runs, with no `VUID-` message in either. With the shader change taken out and the new check kept, `agc_driver_bda_device` fails: `a function called by the BDA lookups checks the page-table header`.
 
 `python3 tools/check_conventions.py` passes. Not tested: hardware GPUs, Windows, a title.
 
