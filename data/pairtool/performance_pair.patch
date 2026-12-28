@@ -1,8 +1,8 @@
 From 02c48bdb918688dfca7cd28701ee8a2d40e4a818 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Mon, 28 Dec 2026 14:58:20 +0000
-Subject: [PATCH] feat(tools): capture a perf pull request and its base in one
- command
+Subject: [PATCH 1/2] feat(tools): capture a perf pull request and its base in
+ one command
 
 Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_0125gxvaRgLMwjs53eqvUzya
@@ -597,6 +597,166 @@ index 00000000000..164e39ad49a
 +
 +if __name__ == "__main__":
 +    unittest.main()
+-- 
+2.43.0
+
+
+From 01b5d9f2c0e88b8338d275bae343fd8a1c04615f Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 28 Dec 2026 16:10:31 +0000
+Subject: [PATCH 2/2] fix(tools): state how often equal builds look different
+ by chance
+
+Four captures of each build by default instead of two. The report keeps one
+summary line of each build and summaries.txt holds all of them.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_0125gxvaRgLMwjs53eqvUzya
+---
+ docs/dev/GAME_TESTING.md             |  2 +-
+ tools/performance_pair.py            | 20 ++++++++++++--------
+ tools/tests/test_performance_pair.py | 18 +++++++++++++-----
+ 3 files changed, 26 insertions(+), 14 deletions(-)
+
+diff --git a/docs/dev/GAME_TESTING.md b/docs/dev/GAME_TESTING.md
+index 21b548e99e7..7f2de900b36 100644
+--- a/docs/dev/GAME_TESTING.md
++++ b/docs/dev/GAME_TESTING.md
+@@ -234,7 +234,7 @@ python tools/performance_pair.py PPSA00001 --games games --pull 1234 --trace-sec
+ 
+ It builds and runs the code of the pull request, so review it first. The sources and builds stay under `--out` and are reused by the next run. Pass compiler settings with `--cmake-arg`. `--builds <main> <change>` uses two finished build directories instead.
+ 
+-Each build is captured `--rounds` times (default 2) with the performance profile above, in the order main, change, change, main. Bring the title to the same scene each time, or use a pad recipe. The tool stops when a capture is incomplete, ran another commit, had local changes, or differs from the first in its recorded configuration. `report.md` holds a table and every summary line, and is meant to be pasted into the description. The tool also prints the traces to attach and writes a digest of each. A row marked `overlap` shows no difference larger than the variation between runs of one build.
++Each build is captured `--rounds` times (default 4) with the performance profile above, starting with main, change, change, main. Bring the title to the same scene each time, or use a pad recipe. The tool stops when a capture is incomplete, ran another commit, had local changes, or differs from the first in its recorded configuration. `report.md` holds a table and one summary line of each build, and is meant to be pasted into the description. Attach `summaries.txt`, which holds every line, and the traces the tool lists. It also writes a digest of each trace. A row marked `overlap` does not show a difference. A row marked `separate` can still be chance: two equally fast builds give one in 33.3% of comparisons with two captures each, 10.0% with three and 2.9% with four.
+ 
+ ## Reading a saturated benchmark interval
+ 
+diff --git a/tools/performance_pair.py b/tools/performance_pair.py
+index a44e92ba30a..0e08596e536 100644
+--- a/tools/performance_pair.py
++++ b/tools/performance_pair.py
+@@ -1,5 +1,6 @@
+ import argparse
+ import json
++import math
+ import os
+ import re
+ import statistics
+@@ -138,14 +139,15 @@ def render(captures, scene, order):
+         apart = max(before) < min(after) or max(after) < min(before)
+         lines.append(f"| {name} | {middle:.2f} ({spread(before)}) | {moved:.2f} ({spread(after)}) | "
+                      f"{moved - middle:+.2f}{percent} | {'separate' if apart else 'overlap'} |")
+-    lines += ["", "Where the ranges overlap, the difference is not larger than the variation between runs of one build. "
+-              "The scene is the operator's description and was not verified."]
++    chance = 200 / math.comb(sum(len(captures[side]) for side in SIDES), len(captures["main"]))
++    lines += ["", f"Two equally fast builds give separate ranges by chance in {chance:.1f}% of comparisons with this number of captures. "
++              "Overlapping ranges do not show a difference. The scene is the operator's description and was not verified."]
+     warnings = [f"- {side} capture {number}: {warning}" for side in SIDES
+                 for number, run in enumerate(captures[side], 1) for warning in run["warnings"]]
+     if warnings:
+         lines += ["", *warnings]
+-    lines += ["", "<details><summary>Summary lines</summary>", "", "```json",
+-              *[run["line"] for side in SIDES for run in captures[side]], "```", "", "</details>", ""]
++    lines += ["", "<details><summary>Summary line of the first capture of each build; summaries.txt holds all</summary>", "", "```json",
++              *[captures[side][0]["line"] for side in SIDES], "```", "", "</details>", ""]
+     return "\n".join(lines)
+ 
+ 
+@@ -155,6 +157,8 @@ def write_report(out, captures, scene, order):
+         raise ValueError("the report does not satisfy the performance-number check of tools/pr_labels.py")
+     report = out / "report.md"
+     report.write_text(text, encoding="utf-8", newline="\n")
++    summaries = out / "summaries.txt"
++    summaries.write_text("".join(run["line"] + "\n" for side in SIDES for run in captures[side]), encoding="utf-8", newline="\n")
+     digests = []
+     for side in SIDES:
+         for number, run in enumerate(captures[side], 1):
+@@ -165,7 +169,7 @@ def write_report(out, captures, scene, order):
+             digest = out / f"digest-{side}-{number}.md"
+             digest.write_text(done.stdout, encoding="utf-8", newline="\n")
+             digests.append(digest)
+-    return report, digests
++    return report, summaries, digests
+ 
+ 
+ def main(argv=None):
+@@ -189,7 +193,7 @@ def main(argv=None):
+     window = parser.add_mutually_exclusive_group(required=True)
+     window.add_argument("--trace-frames", metavar="START:COUNT")
+     window.add_argument("--trace-seconds", metavar="START:LENGTH")
+-    parser.add_argument("--rounds", type=int, default=2, help="captures of each build (default: 2)")
++    parser.add_argument("--rounds", type=int, default=4, help="captures of each build (default: 4)")
+     parser.add_argument("--warmup-seconds", type=int, help="passed to title_run.py")
+     parser.add_argument("--seconds", type=int, help="passed to title_run.py")
+     parser.add_argument("--titles", type=Path, help="passed to title_run.py")
+@@ -225,12 +229,12 @@ def main(argv=None):
+             print(f"capture {number} of {len(order)}: {side}. Bring the title to the same scene each time.", flush=True)
+             captures[side].append(capture(args.title, builds[side], out / side, forwarded))
+             check_captures(captures, commits)
+-        report, digests = write_report(out, captures, args.scene, order)
++        report, summaries, digests = write_report(out, captures, args.scene, order)
+     except (OSError, ValueError, RuntimeError, KeyError) as error:
+         parser.exit(2, f"{parser.prog}: {error}\n")
+     except KeyboardInterrupt:
+         parser.exit(130, f"{parser.prog}: cancelled\n")
+-    print(f"\npaste into the pull request: {report}\nattach the traces:")
++    print(f"\npaste into the pull request: {report}\nattach the summary lines and traces:\n  {summaries}")
+     for side in SIDES:
+         for run in captures[side]:
+             print(f"  {run['trace']}")
+diff --git a/tools/tests/test_performance_pair.py b/tools/tests/test_performance_pair.py
+index 164e39ad49a..876829c4ede 100644
+--- a/tools/tests/test_performance_pair.py
++++ b/tools/tests/test_performance_pair.py
+@@ -118,13 +118,12 @@ class OrderAndChecks(unittest.TestCase):
+ 
+ 
+ class Report(unittest.TestCase):
+-    def test_report_passes_the_label_check_and_keeps_every_line(self):
++    def test_report_passes_the_label_check_with_one_line_of_each_build(self):
+         captures = pair()
+         text = performance_pair.render(captures, "menu | <b>", performance_pair.capture_order(2))
+         self.assertTrue(pr_labels.has_numbers(text))
+-        for side in performance_pair.SIDES:
+-            for capture in captures[side]:
+-                self.assertIn(capture["line"], text.splitlines())
++        self.assertEqual([line for line in text.splitlines() if line.startswith("{")],
++                         [captures[side][0]["line"] for side in performance_pair.SIDES])
+         self.assertIn("menu &#124; &lt;b&gt;", text)
+         self.assertIn("| p50 frame interval | 20.50 (20.00 to 21.00) | 10.50 (10.00 to 11.00) | -10.00 (-48.8%) | separate |", text)
+ 
+@@ -132,6 +131,12 @@ class Report(unittest.TestCase):
+         text = performance_pair.render(pair((20.0, 24.0), (19.0, 21.0)), "menu", ["main"])
+         self.assertIn("-2.00 (-9.1%) | overlap |", text)
+ 
++    def test_chance_of_separate_ranges_is_stated(self):
++        for count, chance in ((2, "33.3%"), (4, "2.9%")):
++            with self.subTest(count=count):
++                text = performance_pair.render(pair((20.0,) * count, (10.0,) * count), "menu", ["main"])
++                self.assertIn(f"by chance in {chance} of comparisons", text)
++
+     def test_zero_baseline_has_no_percentage(self):
+         captures = {"main": [run(MAIN, gpu_busy_ms_per_present=0.0)] * 2, "change": [run(CHANGE)] * 2}
+         self.assertIn("| +5.00 | separate |", performance_pair.render(captures, "menu", ["main"]))
+@@ -249,7 +254,7 @@ class EndToEnd(unittest.TestCase):
+ 
+     def invoke(self):
+         command = [sys.executable, str(performance_pair.TOOLS / "performance_pair.py"), "PPSA00001", "--games", str(self.root / "games"),
+-                   "--builds", *map(str, self.builds), "--trace-frames", "3:2", "--warmup-seconds", "1", "--seconds", "20",
++                   "--builds", *map(str, self.builds), "--trace-frames", "3:2", "--rounds", "2", "--warmup-seconds", "1", "--seconds", "20",
+                    "--scene", "main menu", "--out", str(self.root / "out")]
+         controller, terminal = os.openpty()
+         with os.fdopen(controller, "rb", buffering=0) as reader:
+@@ -275,6 +280,9 @@ class EndToEnd(unittest.TestCase):
+         self.assertIn("in the order main, change, change, main", text)
+         self.assertEqual(len(list((self.root / "out").glob("digest-*.md"))), 4)
+         self.assertEqual(output.count("aps5-trace-"), 4)
++        commits = [json.loads(line)["commit"] for line in (self.root / "out/summaries.txt").read_text().splitlines()]
++        self.assertEqual([commits[0], commits[2]], [commits[1], commits[3]])
++        self.assertNotEqual(commits[0], commits[2])
+ 
+     def test_stale_library_is_rejected(self):
+         self.builds[1] = self.make_build("three", 10.0, commit="0" * 12)
 -- 
 2.43.0
 
