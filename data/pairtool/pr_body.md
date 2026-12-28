@@ -2,7 +2,7 @@
 
 `tools/performance_pair.py` captures one title scene on a pull request and on the `main` commit it is based on, and writes the numbers that remove `perf numbers missing`.
 
-It is for people who own a title and want to supply those numbers for someone's `perf` pull request. `title_run.py --profile performance` captures one build and `performance_compare.py` compares two captures. Today the operator builds both commits, matches the runs and checks by hand that the lines satisfy `pr_labels.py`.
+It is for people who own a title and want to supply those numbers for a `perf` pull request, their own or someone else's. `title_run.py --profile performance` captures one build and `performance_compare.py` compares two captures. Today the operator builds both commits, matches the runs and checks by hand that the lines satisfy `pr_labels.py`.
 
 The tool builds both commits (or takes two finished builds), captures them in the order main, change, change, main, and checks each capture as it finishes. It stops when a capture is incomplete, ran another commit, had local changes, or differs in its recorded configuration. `report.md` has a table with the range of each build and every summary line. It calls the check of `pr_labels.py` before writing it. A row says `overlap` when the two ranges overlap.
 
@@ -10,7 +10,26 @@ No title was run with it, and nobody but its author has tried it.
 
 ### Tested
 
-@@TESTED@@
+Ubuntu 24.04, Python 3, on `main` 4f01ebeeabd.
+
+- `performance_pair` in CTest: 21 cases pass. One runs the whole tool on Linux with `title_run.py`, `performance_compare.py`, `pr_labels.py` and `trace_digest.py` unchanged, and a fixture title that writes a native summary and trace. One feeds it a library built from another commit, which it rejects before the third capture.
+- Seven edits that each remove a check or change a rule make at least one case fail.
+- `pr_labels`, `performance_compare` and `performance_csv` pass. `python3 tools/check_conventions.py` passes.
+
+Example, run before the last rebase, with a real pull request and a package that holds no real executable:
+
+```sh
+python3 tools/performance_pair.py PPSA00001 --games games --pull 33977 --trace-frames 3:2 --warmup-seconds 5 --seconds 20 --scene fixture --cmake-arg=-DCMAKE_C_COMPILER_LAUNCHER= --out out
+```
+
+It fetched c54c8578913e, picked its merge base 4ccdec672f04, fetched the submodules and built both in 56 minutes on 4 cores, using 6.1 GB. Both `libSceAgcDriver.prx` files hold their own commit. The relinker then refused the package, and the tool stopped with the path of its log. A second run reused both builds and reached the same point in 34 seconds.
+
+Report from the fixture title:
+
+| ms, median (range) | main 1f8bcb25df03 | change bce5dacc00ad | Change | Ranges |
+| --- | ---: | ---: | ---: | --- |
+| Mean frame interval | 20.00 (20.00 to 20.00) | 10.00 (10.00 to 10.00) | -10.00 (-50.0%) | separate |
+| GPU busy per present | 5.00 (5.00 to 5.00) | 5.00 (5.00 to 5.00) | +0.00 (+0.0%) | overlap |
 
 Not tested: a title, a GPU, Windows, macOS.
 

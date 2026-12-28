@@ -1,4 +1,4 @@
-From 33f2b1d730bd80b771979fc91e62f17cfd71088c Mon Sep 17 00:00:00 2001
+From 02c48bdb918688dfca7cd28701ee8a2d40e4a818 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Mon, 28 Dec 2026 14:58:20 +0000
 Subject: [PATCH] feat(tools): capture a perf pull request and its base in one
@@ -9,9 +9,9 @@ Claude-Session: https://claude.ai/code/session_0125gxvaRgLMwjs53eqvUzya
 ---
  CMakeLists.txt                       |   3 +
  docs/dev/GAME_TESTING.md             |  12 ++
- tools/performance_pair.py            | 242 ++++++++++++++++++++++
+ tools/performance_pair.py            | 244 ++++++++++++++++++++++
  tools/tests/test_performance_pair.py | 289 +++++++++++++++++++++++++++
- 4 files changed, 546 insertions(+)
+ 4 files changed, 548 insertions(+)
  create mode 100644 tools/performance_pair.py
  create mode 100644 tools/tests/test_performance_pair.py
 
@@ -30,7 +30,7 @@ index 15059b2d822..c1bf873ab68 100644
              ${CMAKE_CURRENT_SOURCE_DIR}/tools/tests/test_performance_compare.py)
          set_tests_properties(performance_compare PROPERTIES TIMEOUT 20)
 diff --git a/docs/dev/GAME_TESTING.md b/docs/dev/GAME_TESTING.md
-index 9b5fa7b187b..b84acd4e2f9 100644
+index 314b9bc1dae..21b548e99e7 100644
 --- a/docs/dev/GAME_TESTING.md
 +++ b/docs/dev/GAME_TESTING.md
 @@ -224,6 +224,18 @@ Each trace selector must match exactly one row. For periodic summaries with an e
@@ -45,19 +45,19 @@ index 9b5fa7b187b..b84acd4e2f9 100644
 +python tools/performance_pair.py PPSA00001 --games games --pull 1234 --trace-seconds 30:10 --seconds 120 --scene "Level and position, fixed camera, default settings" --out pair
 +```
 +
-+It builds and runs the code of the pull request, so review it first. The sources and builds stay under `--out` and are reused by the next run. `--builds <main> <change>` uses two finished build directories instead.
++It builds and runs the code of the pull request, so review it first. The sources and builds stay under `--out` and are reused by the next run. Pass compiler settings with `--cmake-arg`. `--builds <main> <change>` uses two finished build directories instead.
 +
 +Each build is captured `--rounds` times (default 2) with the performance profile above, in the order main, change, change, main. Bring the title to the same scene each time, or use a pad recipe. The tool stops when a capture is incomplete, ran another commit, had local changes, or differs from the first in its recorded configuration. `report.md` holds a table and every summary line, and is meant to be pasted into the description. The tool also prints the traces to attach and writes a digest of each. A row marked `overlap` shows no difference larger than the variation between runs of one build.
 +
- ## External PresentMon comparisons
+ ## Reading a saturated benchmark interval
  
- Use this offline comparison when builds use different renderers or cannot both emit AnyPS5 performance traces. On Windows, record the same gameplay scene for each attempt with the same PresentMon console version. With a console release that supports `--v1_metrics`, use a command such as the following, replacing `1234` with the title process ID and changing the output file for each attempt.
+ Inspect the same retained intervals you plan to compare for each capture. For example,
 diff --git a/tools/performance_pair.py b/tools/performance_pair.py
 new file mode 100644
-index 00000000000..085cef7932b
+index 00000000000..a44e92ba30a
 --- /dev/null
 +++ b/tools/performance_pair.py
-@@ -0,0 +1,242 @@
+@@ -0,0 +1,244 @@
 +import argparse
 +import json
 +import os
@@ -288,6 +288,8 @@ index 00000000000..085cef7932b
 +        report, digests = write_report(out, captures, args.scene, order)
 +    except (OSError, ValueError, RuntimeError, KeyError) as error:
 +        parser.exit(2, f"{parser.prog}: {error}\n")
++    except KeyboardInterrupt:
++        parser.exit(130, f"{parser.prog}: cancelled\n")
 +    print(f"\npaste into the pull request: {report}\nattach the traces:")
 +    for side in SIDES:
 +        for run in captures[side]:
