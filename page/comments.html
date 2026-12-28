@@ -51,14 +51,29 @@ textarea{display:block;width:100%;border:0;margin:0;padding:18px 22px;font:13.5p
 </style>
 <div class="band"><div class="wrap">
 <h1>Comments to post</h1>
-<p class="lead">One pull request is ready to open. Last checked: 28 Dec, 00:28 UTC.</p>
+<p class="lead">One reply is ready. The pull request is being re-tested. Last checked: 28 Dec, 13:06 UTC.</p>
 
 <section class="now" id="now">
-<h2 class="gh">Do now (1)</h2>
+<h2 class="gh">Do now (2)</h2>
 <div class="queue">
-<section class="ticket own" id="phdr">
+<section class="ticket own" id="c28866ivan">
  <div class="head"><div class="num">1</div><div>
   <span class="stamp">Ready</span>
+  <h2>#28866: reply to IvanFogel</h2>
+  <p class="who"><b>Why:</b> IvanFogel asked you whether #28866 can go before two of their PRs, and offered to carry your change over. This says yes, and names the one check they need to bring along.</p>
+ </div></div>
+ <ol class="steps"><li>Copy the comment.</li><li>Open #28866, paste it at the bottom and press <b>Comment</b>.</li></ol>
+ <div class="actions"><button class="btn" data-copy="c28866ivant">Copy comment</button><a class="btn ghost" href="https://github.com/boykopovar/AnyPS5/pull/28866#issuecomment-8149954216" target="_blank" rel="noopener">Open #28866</a><span class="copied" role="status"></span></div>
+ <textarea id="c28866ivant" readonly rows="8" aria-label="Comment">@IvanFogel Yes, that order works for me, and thanks for offering to carry it over.
+
+- The extra column check in `sameColumns` is `sharedMode`. It comes from #21776, which this PR contains, so `ResolutionColumn::Matches` in #30737 would need to hold and compare that field as well.
+- This PR cannot merge before #21776, so the order would be #21776, #28866, then #30737 and #30801. If yours are ready sooner, don't wait for me: I will adapt #28866 instead.
+
+AI-assisted: yes.</textarea>
+</section>
+<section class="ticket own" id="phdr">
+ <div class="head"><div class="num">2</div><div>
+  <span class="stamp">Wait: re-testing on today&#x27;s main</span>
   <h2>New PR: large shaders compile with less work and memory</h2>
   <p class="who"><b>What it does:</b> undoes a slowdown that #32760 added on 26 December. On the real shader from #28515, compiling takes about 8% less work and 9% less memory than on main. The text says clearly that it is untested in a game, and asks for a game comparison before anyone merges it.</p>
  </div></div>
