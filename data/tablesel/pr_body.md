@@ -12,11 +12,11 @@ The change:
 - **The store:** applies `MeasuredStoreChannels` once, before the switch over the modes, instead of leaving each case on the old mapping.
 - **Still on the old mapping:** table stores through the opt-in bindless lookup, whose result carries only descriptor word 3. The debt entry now says that instead of naming every table store.
 
-Rounding of UNORM and SNORM table stores is a separate gap and is not changed here.
+Rounding of UNORM and SNORM table stores in the shader is a separate gap and is not changed here.
 
 ### Tested
 
-**Setup:** Linux, GCC 13 Release, `BUILD_TESTING=ON`, Mesa lavapipe 25.2.8, Khronos validation layer loaded, shader cache off, on `main` 000eb56f8f.
+**Setup:** Linux, GCC 13 Release, `BUILD_TESTING=ON`, Mesa lavapipe 25.2.8, Khronos validation layer loaded, shader cache off, on `main` ebfab1b1e2c.
 
 **New `agc_driver_image_table_store_formats`** (and `_d16`): stores the same data through a table T# and through a bound T#, and compares every byte. The bound store's rule is the one #19096 measured on RDNA2.
 - **26 formats** with DMASK 0xF and 0x5, 32-bit and D16 data.
@@ -28,9 +28,9 @@ Rounding of UNORM and SNORM table stores is a separate gap and is not changed he
 | This PR | 260 of 260 match | 52 of 52 match |
 | `main`'s recompiler, same test | fails at the first two-channel format (8_8_SINT, X,Y,Z,W) | 52 of 52 match |
 
-**Related tests:** the 755 AGC tests whose names contain image, table, bindless, store, shader_memory, texture or swizzle.
-- **This PR:** 670 pass, 79 skip, 6 fail.
-- **`main`'s recompiler:** the same 6 fail, plus the new test, plus `agc_driver_image_table` at its 30 s limit (30.02 s; it took 29.25 s with this PR).
+**Related tests:** the 759 AGC tests whose names contain image, table, bindless, store, shader_memory, texture or swizzle.
+- **This PR:** 673 pass, 80 skip, 6 fail.
+- **`main`'s recompiler, same tests:** 672 pass, 80 skip, 7 fail: the same 6 and the new test. No other result differs.
 - **The 6** are sample, load and resinfo tests on this Mesa version; none stores through a table.
 - **Validation:** no messages (`VUID-`) in either run.
 
