@@ -1,0 +1,10 @@
+dump /tmp/claude-0/s/148478877255/scratchpad/pr12dump.i2X2
+main libs: d864b89c04 37b8b43f58 9c583831b1 ef2ab9409f 
+main formats rc=0 VUID=0 image table store formats: 52 stores match
+main formats-d16 rc=0 VUID=0 image table store formats: 52 stores match
+pr12 libs: d864b89c04 1aeab2a66e 9c583831b1 ef2ab9409f 
+pr12 formats-d16 rc=0 VUID=0 image table store formats: 52 stores match
+pr12 formats rc=0 VUID=0 image table store formats: 52 stores match
+formats bytes per store 4096 | table stores that differ main vs PR 12: 0 | direct stores that differ: 0 | table vs direct on main: [14, 16, 18, 22, 38, 40, 42, 43, 44, 45, 48, 49, 50]
+formats-d16 bytes per store 4096 | table stores that differ main vs PR 12: 0 | direct stores that differ: 0 | table vs direct on main: []
+CMPDONE
