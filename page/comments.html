@@ -51,40 +51,11 @@ textarea{display:block;width:100%;border:0;margin:0;padding:18px 22px;font:13.5p
 </style>
 <div class="band"><div class="wrap">
 <h1>Comments to post</h1>
-<p class="lead">One comment is ready to post. Last checked: 31 Dec, 16:46 UTC.</p>
+<p class="lead">Nothing to post right now. Last checked: 31 Dec, 18:31 UTC.</p>
 
 <section class="now" id="now">
-<h2 class="gh">Do now (1)</h2>
-<div class="queue">
-<section class="ticket own" id="c33977hdr">
- <div class="head"><div class="num">1</div><div>
-  <span class="stamp">Ready</span>
-  <h2>#33977: reply to videogamer10293&#x27;s test report</h2>
-  <p class="who"><b>Why:</b> they tested your PR on two real graphics cards. Everything passed, but they found that no test noticed when one safety check was removed. That gap is now fixed and pushed, and this tells them so. It also answers the review bot&#x27;s point about missing tests.</p>
- </div></div>
- <ol class="steps"><li>Copy the comment.</li><li>Open #33977, paste it at the bottom and press <b>Comment</b>.</li><li>Tell me when it&#x27;s up.</li></ol>
- <div class="actions"><button class="btn" data-copy="c33977hdrt">Copy comment</button><a class="btn ghost" href="https://github.com/boykopovar/AnyPS5/pull/33977" target="_blank" rel="noopener">Open #33977</a><span class="copied" role="status"></span></div>
- <textarea id="c33977hdrt" readonly rows="16" aria-label="Comment">@videogamer10293 thanks, that gap was real, and it is closed in f879e02.
-
-`agc_driver_bda_device` now also stores through page tables that have one thing wrong. Each store must fault with `InvalidTable` and write nothing. I removed the conditions of `EmitBdaTableCheck` one at a time, and each removal now fails the test:
-
-| Removed | Case that fails |
-|---|---|
-| header version | another version |
-| range count | too few ranges |
-| range size | another range size |
-| reserved word | a reserved word |
-| alignment of the table&#x27;s length | a partial last range |
-
-The cases use stores because the test skips its reads on a CPU device, so they also run on lavapipe. The shader code is unchanged since your run, apart from the merge of `main`.
-
-Run on lavapipe 25.2.8 with the validation layer: your `ctest` selection now matches 48 tests; 47 pass and `agc_driver_native_depth_bda_clear` is skipped. No `VUID-` lines. The new cases have not run on a hardware GPU.
-
-On CodeRabbit&#x27;s point about `BdaContracts.cpp`: other tests cover the call in `EmitProgram`. With it removed, 46 of the 80 BDA, flat, global and scalar tests fail on the same setup; with it, 76 pass and 4 are skipped.
-
-AI-assisted: yes.</textarea>
-</section>
-</div>
+<h2 class="gh">Do now (0)</h2>
+<p class="empty">Nothing to post or do right now.</p>
 </section>
 <details class="group" id="waiting">
 <summary>Waiting: not ready yet (0)</summary>
@@ -94,7 +65,7 @@ AI-assisted: yes.</textarea>
 </div>
 </details>
 <details class="group" id="history">
-<summary>Done and history (38 finished items)</summary>
+<summary>Done and history (39 finished items)</summary>
 <section class="posted" id="posted">
  <h2>Posted</h2>
  <p class="where">Newest first. Each link opens the comment itself; I add new ones as you post them.</p>
@@ -127,6 +98,14 @@ AI-assisted: yes.</textarea>
  </ul>
 </section>
 <div class="queue">
+<section class="ticket done" id="c33977hdr">
+ <div class="head"><div class="num">&#10003;</div><div>
+  <span class="stamp">Posted 31 Dec</span>
+  <h2>#33977: reply to videogamer10293&#x27;s test report</h2>
+  <p class="where">The test gap they found is fixed in the PR.</p>
+  <p class="clinks"><a href="https://github.com/boykopovar/AnyPS5/pull/33977" target="_blank" rel="noopener">The PR</a></p>
+ </div></div>
+</section>
 <section class="ticket done" id="p35010">
  <div class="head"><div class="num">&#10003;</div><div>
   <span class="stamp">Posted 31 Dec</span>
