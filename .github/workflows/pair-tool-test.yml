@@ -1,0 +1,74 @@
+name: Pair tool test
+on:
+  push:
+    branches: [test/pair-tool-ci]
+permissions:
+  contents: read
+concurrency:
+  group: pair-tool-${{ github.sha }}
+jobs:
+  tests:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-15, ubuntu-latest]
+        python: ['3.10', '3.12', '3.14']
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v6
+        with: {python-version: '${{ matrix.python }}'}
+      - run: python tools/tests/test_performance_pair.py -v
+  windows-build:
+    if: ${{ contains(github.event.head_commit.message, 'full build') }}
+    runs-on: windows-latest
+    timeout-minutes: 340
+    env:
+      WINLIBS_RELEASE: 15.2.0posix-14.0.0-ucrt-r7
+      WINLIBS_ZIP: winlibs-x86_64-posix-seh-gcc-15.2.0-mingw-w64ucrt-14.0.0-r7.zip
+      WINLIBS_SHA256: cb2fbad6162540cdf5e1facdce08d4dac359e8cf64f7f696a99274291763b815
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+        with: {persist-credentials: false, fetch-depth: 0}
+      - uses: actions/setup-python@v6
+        with: {python-version: '3.12'}
+      - name: CA bundle
+        run: |
+          for prefix in ucrt64 mingw64; do
+            bundle="C:/Program Files/Git/$prefix/etc/ssl/certs/ca-bundle.crt"
+            if [ -f "$bundle" ]; then echo "SSL_CERT_FILE=$bundle" >> "$GITHUB_ENV"; exit 0; fi
+          done
+          exit 1
+      - name: WinLibs
+        run: |
+          curl -sSfL -o "$RUNNER_TEMP/winlibs.zip" "https://github.com/brechtsanders/winlibs_mingw/releases/download/$WINLIBS_RELEASE/$WINLIBS_ZIP"
+          echo "$WINLIBS_SHA256  $RUNNER_TEMP/winlibs.zip" | sha256sum -c -
+          7z x "$RUNNER_TEMP/winlibs.zip" -oC:/winlibs > /dev/null
+          echo 'C:\winlibs\mingw64\bin' >> "$GITHUB_PATH"
+      - name: Package without a real executable
+        run: |
+          python - <<'PY'
+          import json, pathlib
+          package = pathlib.Path("C:/games/PPSA00001"); (package / "sce_sys").mkdir(parents=True)
+          (package / "eboot.bin").write_bytes(b"\x7fELF" + bytes(60))
+          (package / "sce_sys/param.json").write_text(json.dumps({"titleId": "PPSA00001", "contentVersion": "01.000.000",
+              "localizedParameters": {"defaultLanguage": "en-US", "en-US": {"titleName": "Fixture"}}}))
+          PY
+      - name: Run the tool
+        shell: pwsh
+        run: |
+          git remote add upstream https://github.com/boykopovar/AnyPS5
+          git fetch -q --no-tags upstream main
+          python tools/performance_pair.py PPSA00001 --games C:\games --candidate "HEAD~1" --trace-frames 3:2 --warmup-seconds 5 --seconds 20 --scene fixture --out C:\pair *>&1 | Tee-Object -FilePath tool.log | Select-String -Pattern '^\+|performance_pair|capture|error|fatal|main ' 
+          Write-Host "tool exit $LASTEXITCODE"
+          Get-Content tool.log -Tail 40
+          Get-ChildItem C:\pair\*\build\core\libs\libs\libSceAgcDriver.prx | Select-Object FullName, Length
+          exit 0
+      - if: always()
+        uses: actions/upload-artifact@v6
+        with: {name: windows-tool-log, path: tool.log}
