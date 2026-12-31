@@ -432,4 +432,4 @@ Comment on https://github.com/boykopovar/AnyPS5/issues/28515. Short: what fails,
 
 - 31 Dec, PR #35010 (table store DST_SEL), text data/tablesel/pr_body.md. POSTED by Stan.
 
-- 31 Dec, #33977 reply to videogamer10293 (header test f879e02), text data/hdrtest/comment.md. POSTED by Stan 18:30 UTC (comment id still to be read).
+- 31 Dec, #33977 reply to videogamer10293 (header test f879e02), text data/hdrtest/comment.md. POSTED by Stan 18:30 UTC (issuecomment-8262310303; key lines match the draft, table rendering not checked).
