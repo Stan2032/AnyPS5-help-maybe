@@ -1,0 +1,165 @@
+diff --git a/core/libs/prx/libSceAgcDriver/tests/execution/ImageTable.cpp b/core/libs/prx/libSceAgcDriver/tests/execution/ImageTable.cpp
+index d5a0263c897..12562a379c1 100644
+--- a/core/libs/prx/libSceAgcDriver/tests/execution/ImageTable.cpp
++++ b/core/libs/prx/libSceAgcDriver/tests/execution/ImageTable.cpp
+@@ -2264,10 +2264,11 @@ void RunStoreFormatTests(AgcDriver::VulkanDevice& device, bool half) {
+     } registeredTexels(StoreFormatTexels.data(), sizeof(StoreFormatTexels)), registeredSecond(StoreFormatSecondTexels.data(), sizeof(StoreFormatSecondTexels)), registeredValues(StoreFormatValues.data(), sizeof(StoreFormatValues));
+     constexpr std::array<std::uint32_t, 26> formats{30u, 34u, 36u, 37u, 41u, 43u, 44u, 48u, 133u, 134u, 135u, 136u, 6u, 12u, 19u, 21u, 28u, 61u, 63u, 70u, 76u, 13u, 29u, 71u, 20u, 22u};
+     constexpr std::array<std::uint32_t, 4> swizzles{0xf2eu, 0x24cu, 0x977u, 0x3acu};
+-    constexpr std::array<std::uint32_t, 24> edges{
++    constexpr std::array<std::uint32_t, 32> edges{
+         0x00000000u, 0x80000000u, 0x3f800000u, 0xbf800000u, 0x3f000000u, 0x7f800000u, 0xff800000u, 0x7fc00000u,
+         0xffc12345u, 0x00000001u, 0x807fffffu, 0x477fe000u, 0x477ff000u, 0x38800000u, 0x387fc000u, 0x33000001u,
+         0x7fffffffu, 0xffffffffu, 0x000003ffu, 0x00000400u, 0xffffff80u, 0xffffff7fu, 0x3b008081u, 0x3d042108u,
++        0x3dcccccdu, 0x3c909091u, 0x3e99999au, 0xbefbf7f0u, 0x3d112245u, 0x3c004101u, 0xbd112245u, 0xbc004101u,
+     };
+     std::uint32_t random = 0x2545f491u;
+     const auto next = [&] {
+@@ -2357,6 +2358,12 @@ void RunStoreFormatTests(AgcDriver::VulkanDevice& device, bool half) {
+                 same(name(format, selectors), direct, run(true));
+             }
+         }
++        for (const auto format : {1u, 2u, 7u, 8u, 14u, 15u, 23u, 24u, 56u, 57u, 65u, 66u}) {
++            const auto channels = format < 14u ? 0x204u : format < 56u ? 0x22cu : 0xfacu;
++            bind(0u, withSelectors(Image(StoreFormatTexels.data(), format), channels));
++            const auto direct = run(false);
++            same(name(format, channels), direct, run(true));
++        }
+         struct Record {
+             std::uint32_t format = 0;
+             std::uint32_t selectors = 0;
+diff --git a/core/shader/recompiler/ImageTableAbi.hpp b/core/shader/recompiler/ImageTableAbi.hpp
+index 5d83c638f33..c7fd70c01f5 100644
+--- a/core/shader/recompiler/ImageTableAbi.hpp
++++ b/core/shader/recompiler/ImageTableAbi.hpp
+@@ -7,7 +7,7 @@
+ 
+ namespace ShaderRecompiler::ImageTableAbi {
+ 
+-inline constexpr std::uint32_t Version = 7;
++inline constexpr std::uint32_t Version = 8;
+ 
+ inline constexpr std::uint32_t HeaderVersion = 0;
+ inline constexpr std::uint32_t HeaderElementBase = 1;
+@@ -55,6 +55,8 @@ inline constexpr std::uint32_t ModeShift = 1;
+ inline constexpr std::uint32_t ModeMask = 0xffu;
+ inline constexpr std::uint32_t StoreChannelsShift = 9;
+ inline constexpr std::uint32_t StoreChannelsMask = 0xfu;
++inline constexpr std::uint32_t StoreQuantizeShift = 13;
++inline constexpr std::uint32_t StoreQuantizeMask = 7u;
+ 
+ inline constexpr std::uint32_t OutsideSnapshotPoison = 0;
+ inline constexpr std::uint32_t OutsideDomainPoison = 1;
+diff --git a/core/shader/recompiler/Optimization/src/ResourceMaterializer.cpp b/core/shader/recompiler/Optimization/src/ResourceMaterializer.cpp
+index 7460b7ba28e..c79f1b4d8bf 100644
+--- a/core/shader/recompiler/Optimization/src/ResourceMaterializer.cpp
++++ b/core/shader/recompiler/Optimization/src/ResourceMaterializer.cpp
+@@ -3105,7 +3105,10 @@ ResolvedImageTables resolveImageTables(const ShaderInfo& info, const ResourceSna
+                     }
+                     out.elements[*index].samplers |= directSamplers[resource];
+                     record[Abi::ImageRecordFlags] = decoded << Abi::ModeShift;
+-                    if (image.resourceClass == ImageResourceClass::Storage && image.written) record[Abi::ImageRecordFlags] |= StoreChannelClass((words.dwords[1] >> 20u) & 0x1ffu) << Abi::StoreChannelsShift;
++                    if (image.resourceClass == ImageResourceClass::Storage && image.written) {
++                        const auto code = (words.dwords[1] >> 20u) & 0x1ffu;
++                        record[Abi::ImageRecordFlags] |= (StoreChannelClass(code) << Abi::StoreChannelsShift) | (StoreQuantizeKind(code) << Abi::StoreQuantizeShift);
++                    }
+                     record[Abi::ImageRecordElement] = *index;
+                 }
+             }
+diff --git a/core/shader/recompiler/SpirvBackend/include/SpirvBackend/SpirvBufferFormat.hpp b/core/shader/recompiler/SpirvBackend/include/SpirvBackend/SpirvBufferFormat.hpp
+index 757a55d8a2b..7792f0f9920 100644
+--- a/core/shader/recompiler/SpirvBackend/include/SpirvBackend/SpirvBufferFormat.hpp
++++ b/core/shader/recompiler/SpirvBackend/include/SpirvBackend/SpirvBufferFormat.hpp
+@@ -28,6 +28,8 @@ inline constexpr std::uint32_t StoreChannelInteger = 8u;
+ [[nodiscard]] SpirvBufferFormatInfo GetFormatInfo(IrBufferFormat format);
+ [[nodiscard]] SpirvBufferFormatInfo GetImageFormatInfo(IrBufferFormat format);
+ [[nodiscard]] std::array<std::uint32_t, PipelineSpecialization::StoreQuantizeWords> StoreQuantizeValues(std::uint32_t code);
++inline constexpr std::array StoreQuantizeFormats{IrBufferFormat::Format8UNorm, IrBufferFormat::Format8SNorm, IrBufferFormat::Format16UNorm, IrBufferFormat::Format16SNorm};
++[[nodiscard]] std::uint32_t StoreQuantizeKind(std::uint32_t code);
+ [[nodiscard]] std::uint32_t FormattedSelector(IrBufferFormat format, std::uint32_t output, std::uint32_t selector);
+ [[nodiscard]] SpirvFormattedSource ResolveFormattedSource(const SpirvBufferFormatInfo& info, std::uint32_t selector);
+ [[nodiscard]] std::uint32_t FormattedConstantBits(const SpirvBufferFormatInfo& info, SpirvFormattedSourceKind kind);
+diff --git a/core/shader/recompiler/SpirvBackend/include/SpirvBackend/SpirvEmitterState.hpp b/core/shader/recompiler/SpirvBackend/include/SpirvBackend/SpirvEmitterState.hpp
+index 8300b3d51bc..d5a8272d114 100644
+--- a/core/shader/recompiler/SpirvBackend/include/SpirvBackend/SpirvEmitterState.hpp
++++ b/core/shader/recompiler/SpirvBackend/include/SpirvBackend/SpirvEmitterState.hpp
+@@ -103,6 +103,7 @@ struct SpirvTableAccess {
+     std::array<SpirvSwizzleSelector, 4> swizzle{};
+     std::uint32_t modeSelector = 0;
+     std::uint32_t storeClass = 0;
++    std::uint32_t storeQuantize = 0;
+     std::array<std::uint32_t, 4> storeChannels{};
+     std::vector<std::pair<std::uint32_t, const ImageResource*>> conversionModes;
+     std::uint32_t samplerElement = 0;
+diff --git a/core/shader/recompiler/SpirvBackend/src/SpirvBufferFormat.cpp b/core/shader/recompiler/SpirvBackend/src/SpirvBufferFormat.cpp
+index 0e58636eff6..2cdeae7df11 100644
+--- a/core/shader/recompiler/SpirvBackend/src/SpirvBufferFormat.cpp
++++ b/core/shader/recompiler/SpirvBackend/src/SpirvBufferFormat.cpp
+@@ -260,6 +260,15 @@ std::array<std::uint32_t, PipelineSpecialization::StoreQuantizeWords> StoreQuant
+     return {quantized ? 1u : 0u, std::bit_cast<std::uint32_t>(scale), std::bit_cast<std::uint32_t>(reciprocal), quantized && snorm ? 1u : 0u};
+ }
+ 
++std::uint32_t StoreQuantizeKind(std::uint32_t code) {
++    const auto values = StoreQuantizeValues(code);
++    if (values[0] == 0u) return 0u;
++    for (std::uint32_t index = 0; index < StoreQuantizeFormats.size(); ++index) {
++        if (values == StoreQuantizeValues(static_cast<std::uint32_t>(StoreQuantizeFormats[index]))) return index + 1u;
++    }
++    throw std::runtime_error("StoreQuantizeKind: format " + std::to_string(code) + " is quantized to a width without a kind");
++}
++
+ std::uint32_t FormattedSelector(IrBufferFormat format, std::uint32_t output, std::uint32_t selector) {
+     const bool ownChannel = selector == 2u && !GcnGuestShaders() && format <= IrBufferFormat::Format32_32_32_32Float && output < GetFormatInfo(format).componentCount;
+     return ownChannel ? 4u + output : selector;
+diff --git a/core/shader/recompiler/SpirvBackend/src/SpirvImageEmitter.cpp b/core/shader/recompiler/SpirvBackend/src/SpirvImageEmitter.cpp
+index ea5252a7701..22121e36c7a 100644
+--- a/core/shader/recompiler/SpirvBackend/src/SpirvImageEmitter.cpp
++++ b/core/shader/recompiler/SpirvBackend/src/SpirvImageEmitter.cpp
+@@ -2616,6 +2616,16 @@ std::uint32_t ImageSampleIndex(SpirvValueEmitContext& ctx, const ImageEmitAccess
+ std::array<std::uint32_t, PipelineSpecialization::StoreQuantizeWords> StoreQuantizeWordValues(SpirvEmitterState& state, std::uint32_t resource) {
+     const auto u32 = TypeU32(state);
+     std::array<std::uint32_t, PipelineSpecialization::StoreQuantizeWords> words{};
++    if (state.tableAccess.storeQuantize != 0u) {
++        const auto unquantized = StoreQuantizeValues(0u);
++        for (std::uint32_t index = 0; index < words.size(); ++index) words[index] = ConstantU32(state, unquantized[index]);
++        for (std::uint32_t kind = 0; kind < StoreQuantizeFormats.size(); ++kind) {
++            const auto values = StoreQuantizeValues(static_cast<std::uint32_t>(StoreQuantizeFormats[kind]));
++            const auto match = Binary(state, spv::OpIEqual, TypeBool(state), state.tableAccess.storeQuantize, ConstantU32(state, kind + 1u));
++            for (std::uint32_t index = 0; index < words.size(); ++index) words[index] = Select(state, u32, match, ConstantU32(state, values[index]), words[index]);
++        }
++        return words;
++    }
+     if (!state.registrationModules) {
+         const auto first = PipelineSpecialization::StoreQuantizeBase + resource * PipelineSpecialization::StoreQuantizeWords;
+         for (std::uint32_t index = 0; index < words.size(); ++index) words[index] = state.module.SpecializationConstant(u32, first + index, 0u);
+@@ -2823,7 +2833,7 @@ void EmitByStoreOp(SpirvValueEmitContext& ctx, const ImageEmitAccess& access) {
+                 const auto source = state.module.AllocateId();
+                 state.module.AddFunction(spv::OpCompositeConstruct, TypeU32Vector(state, 4), source, lanes[0], lanes[1], lanes[2], lanes[3]);
+                 auto texel = StoreTexel(ctx, texelAccess, source, uintImage);
+-                if (!uintImage && !access.mem.imagePacked && !access.image.atomic && access.image.table == NoTable && access.image.conversionFormat == IrBufferFormat::Invalid) texel = QuantizeStoreTexel(state, access.mem.resource, texel);
++                if (!uintImage && !access.mem.imagePacked && !access.image.atomic && (access.image.table == NoTable || state.tableAccess.storeQuantize != 0u) && access.image.conversionFormat == IrBufferFormat::Invalid) texel = QuantizeStoreTexel(state, access.mem.resource, texel);
+                 EmitStorageImageWrite(state, access.mem.resource, mipLod, coord, texel, ImageSampleIndex(ctx, access));
+             });
+         }
+@@ -2863,7 +2873,7 @@ void EmitWriteOp(SpirvValueEmitContext& ctx, const ImageEmitAccess& access) {
+         const auto mipLod = access.image.mipMode == ImageMipMode::DynamicStorage ? LodU32(ctx, access) : 0u;
+         const auto coord = CoordU32(ctx, access);
+         auto texel = access.mem.imagePacked ? PackedStoreTexel(ctx, access, ctx.Arg(access.inst, 2)) : StoreTexel(ctx, access, ctx.Arg(access.inst, 2), uintImage);
+-        if (!uintImage && !access.mem.imagePacked && !access.image.atomic && access.image.table == NoTable && access.image.conversionFormat == IrBufferFormat::Invalid) texel = QuantizeStoreTexel(state, access.mem.resource, texel);
++        if (!uintImage && !access.mem.imagePacked && !access.image.atomic && (access.image.table == NoTable || state.tableAccess.storeQuantize != 0u) && access.image.conversionFormat == IrBufferFormat::Invalid) texel = QuantizeStoreTexel(state, access.mem.resource, texel);
+         if (access.image.atomic64) {
+             EmitAtomic64ImageStore(ctx, access, coord, texel);
+             return;
+@@ -4774,7 +4784,11 @@ TableAccessResult EmitTableAccess(SpirvValueEmitContext& ctx, const IrValue& ins
+         state.tableAccess.uniform = base.source < sources.size() && sources[base.source].tableColumn.has_value() && sources[base.source].tableColumn->selected;
+         if (!state.tableAccess.uniform) DecorateTableNonUniform(state, state.tableAccess.element);
+         state.tableAccess.dword3 = dword3;
+-        if (inst.Opcode() == IrOpcode::ImageWrite) state.tableAccess.storeClass = Binary(state, spv::OpBitwiseAnd, u32, Binary(state, spv::OpShiftRightLogical, u32, flags, ConstantU32(state, ImageTableAbi::StoreChannelsShift)), ConstantU32(state, ImageTableAbi::StoreChannelsMask));
++        if (inst.Opcode() == IrOpcode::ImageWrite) {
++            const auto field = [&](std::uint32_t shift, std::uint32_t mask) { return Binary(state, spv::OpBitwiseAnd, u32, Binary(state, spv::OpShiftRightLogical, u32, flags, ConstantU32(state, shift)), ConstantU32(state, mask)); };
++            state.tableAccess.storeClass = field(ImageTableAbi::StoreChannelsShift, ImageTableAbi::StoreChannelsMask);
++            state.tableAccess.storeQuantize = field(ImageTableAbi::StoreQuantizeShift, ImageTableAbi::StoreQuantizeMask);
++        }
+         if (inst.Opcode() == IrOpcode::ImageQueryDimensions || inst.Opcode() == IrOpcode::ImageRead) state.tableAccess.ownExtent = driverFault;
+         const bool swizzled = inst.Opcode() != IrOpcode::ImageQueryDimensions && inst.Opcode() != IrOpcode::ImageQueryLod && ImageOpcodeInfoOf(inst.Opcode()).access != ImageAccess::Atomic;
+         for (std::uint32_t component = 0u; swizzled && component < state.tableAccess.swizzle.size(); ++component) {
