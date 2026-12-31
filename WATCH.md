@@ -17,7 +17,7 @@ How to check (cheap first):
 | #33737 (Stan) | draws can reuse an old copy of game memory; topic/agc-draw-snapshot-epoch-zero 716486ad2ca | 2026-12-31 11:36 | merged 28 Dec, done |
 | #35010 (Stan) | table store DST_SEL channel rule; PR 12 and the rounding fix build on it | 2026-12-31 16:14 | open, head 250ceb0a1fa, text identical to prepared, no comments yet |
 | #34931 (Stan) | capture-pair tool; watch Windows/macOS test results, CodeRabbit | 2026-12-31 14:47 | open, head b465f79d456, no labels, 1 bot comment 2026-12-31 15:52: head 498dad30795, CodeRabbit's 4 findings fixed. |
-| #33977 (Stan) | header check once; perf numbers missing expected; watch for title captures | 2026-12-31 13:00 | open, head a2c46de9488 (main 1a5365d358d merged in, pushed 31 Dec; old base did not build with GCC 13). 247 focused tests: 230 pass, 17 skip, same on main; perf numbers missing |
+| #33977 (Stan) | header check once; perf numbers missing expected; watch for title captures | 2026-12-31 13:00 | open, head a2c46de9488 (main 1a5365d358d merged in, pushed 31 Dec; old base did not build with GCC 13). 247 focused tests: 230 pass, 17 skip, same on main; perf numbers missing 2026-12-31 16:46: head f879e021bba, header test added, reply ready. |
 | #33738 (Stan) | three tests that can fail on a busy machine; fix/agc-tests-idle-store-race 0766d635071 | 2026-12-31 11:36 | merged, done |
 | #33739 (Stan) | stop skipping four tests that work again; fix/agc-flat-lds-bounds-run-on-lavapipe 8f3899aa029 | 2026-12-31 11:36 | merged, done |
 | #33740 (Stan) | three tests that fail at random on main; fix/agc-tests-dma-queue-empty 33fdf8721dc | 2026-12-31 11:36 | merged, done |
