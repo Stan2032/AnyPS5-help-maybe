@@ -41,9 +41,9 @@ A run with `--trace-seconds 3:5` and two captures each gave the same +10.0%.
 
 In another run with two captures each, the program aborted in one recorded start. The tool repeated that capture and named it in the report. The program also changed its save files; every capture still began with the original ones. Ctrl+C during a recorded start ended the title and the tool. All six reports pass the label check. The program does no GPU work, so the GPU row was 0 in all of them.
 
-**Tests.** `performance_pair` in CTest runs 34 cases: all pass on Linux. With Windows Python 3.12.10 and Git 2.56.1 under Wine 9.0, 29 pass and 5 are skipped: they need a POSIX terminal or a Linux fixture. I left out the `git submodule update` call there, because Git's shell hangs in Wine; the fixtures have no submodules. Each of 27 edits that remove a check or change a rule makes at least one case fail. `title_run`, `performance_capture`, `performance_compare`, `performance_csv`, `pr_labels` and `check_conventions.py` pass.
+**Tests.** `performance_pair` in CTest runs 34 cases: all pass on Linux with Python 3.9 to 3.14. With Windows Python 3.12.10, MSYS2 Python 3.14.11 and Git 2.56.1 under Wine 9.0, 29 pass and 5 are skipped: they need a POSIX terminal or a Linux fixture. I left out the `git submodule update` call there, because Git's shell hangs in Wine; the fixtures have no submodules. Each of 27 edits that remove a check or change a rule makes at least one case fail. `title_run`, `performance_capture`, `performance_compare`, `performance_csv`, `pr_labels` and `check_conventions.py` pass.
 
-After the real builds and captures I only changed text: the exit code of a crashed title, the wording of the chance, and the help of the options.
+After the real builds and captures I only changed text (the exit code of a crashed title, the wording of the chance, the help of the options) and how the report files are written, which failed on Python 3.9.
 
 Not tested: a title, a GPU, macOS, and on Windows itself nothing, including the build.
 
