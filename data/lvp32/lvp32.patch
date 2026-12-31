@@ -1,0 +1,249 @@
+Binary files mesa-26.2.6/src/compiler/__pycache__/builtin_types.cpython-313.pyc and mesa-26.2.6-32l/src/compiler/__pycache__/builtin_types.cpython-313.pyc differ
+Binary files mesa-26.2.6/src/compiler/nir/__pycache__/nir_algebraic.cpython-313.pyc and mesa-26.2.6-32l/src/compiler/nir/__pycache__/nir_algebraic.cpython-313.pyc differ
+Binary files mesa-26.2.6/src/compiler/nir/__pycache__/nir_intrinsics.cpython-313.pyc and mesa-26.2.6-32l/src/compiler/nir/__pycache__/nir_intrinsics.cpython-313.pyc differ
+Binary files mesa-26.2.6/src/compiler/nir/__pycache__/nir_opcodes.cpython-313.pyc and mesa-26.2.6-32l/src/compiler/nir/__pycache__/nir_opcodes.cpython-313.pyc differ
+diff -ru mesa-26.2.6/src/gallium/auxiliary/draw/draw_llvm.c mesa-26.2.6-32l/src/gallium/auxiliary/draw/draw_llvm.c
+--- mesa-26.2.6/src/gallium/auxiliary/draw/draw_llvm.c	2026-10-28 15:17:44.000000000 +0000
++++ mesa-26.2.6-32l/src/gallium/auxiliary/draw/draw_llvm.c	2026-12-31 22:38:25.281957934 +0000
+@@ -1608,7 +1608,7 @@
+    struct lp_build_context bld, blduivec;
+    struct lp_build_loop_state lp_loop;
+    struct lp_build_if_state if_ctx;
+-   const int vector_length = lp_native_vector_width / 32;
++   const int vector_length = MIN2(lp_native_vector_width / 32, 8);
+    LLVMValueRef outputs[PIPE_MAX_SHADER_OUTPUTS][TGSI_NUM_CHANNELS];
+    struct lp_build_sampler_soa *sampler = 0;
+    struct lp_build_image_soa *image = NULL;
+diff -ru mesa-26.2.6/src/gallium/auxiliary/gallivm/lp_bld_jit_sample.c mesa-26.2.6-32l/src/gallium/auxiliary/gallivm/lp_bld_jit_sample.c
+--- mesa-26.2.6/src/gallium/auxiliary/gallivm/lp_bld_jit_sample.c	2026-10-28 15:17:44.000000000 +0000
++++ mesa-26.2.6-32l/src/gallium/auxiliary/gallivm/lp_bld_jit_sample.c	2026-12-31 22:20:10.671200254 +0000
+@@ -95,7 +95,7 @@
+    if (LLVMGetTypeKind(type) == LLVMVectorTypeKind) {
+       LLVMTypeRef element_type = LLVMGetElementType(type);
+       uint32_t element_count = LLVMGetVectorSize(type);
+-      LLVMValueRef elements[8] = { 0 };
++      LLVMValueRef elements[LP_MAX_VECTOR_WIDTH / 32] = { 0 };
+       for (uint32_t i = 0; i < lp_native_vector_width / 32; i++) {
+          if (i < element_count)
+             elements[i] = LLVMBuildExtractElement(builder, value, lp_build_const_int32(gallivm, i), "");
+@@ -123,7 +123,7 @@
+    if (LLVMGetTypeKind(type) == LLVMVectorTypeKind) {
+       LLVMTypeRef element_type = LLVMGetElementType(type);
+ 
+-      LLVMValueRef elements[8];
++      LLVMValueRef elements[LP_MAX_VECTOR_WIDTH / 32];
+       for (uint32_t i = 0; i < target_type.length; i++)
+          elements[i] = LLVMBuildExtractElement(builder, value, lp_build_const_int32(gallivm, i), "");
+ 
+diff -ru mesa-26.2.6/src/gallium/auxiliary/gallivm/lp_bld_jit_types.c mesa-26.2.6-32l/src/gallium/auxiliary/gallivm/lp_bld_jit_types.c
+--- mesa-26.2.6/src/gallium/auxiliary/gallivm/lp_bld_jit_types.c	2026-10-28 15:17:44.000000000 +0000
++++ mesa-26.2.6-32l/src/gallium/auxiliary/gallivm/lp_bld_jit_types.c	2026-12-31 22:19:48.690674267 +0000
+@@ -840,7 +840,7 @@
+    type.sign = true;          /* values are signed */
+    type.norm = false;         /* values are not limited to [0,1] or [-1,1] */
+    type.width = 32;           /* 32-bit float */
+-   type.length = MIN2(lp_native_vector_width / 32, 16); /* n*4 elements per vector */
++   type.length = MIN2(lp_native_vector_width / 32, 32); /* n*4 elements per vector */
+ 
+    enum lp_sampler_op_type op_type = (sample_key & LP_SAMPLER_OP_TYPE_MASK) >> LP_SAMPLER_OP_TYPE_SHIFT;
+    enum lp_sampler_lod_control lod_control = (sample_key & LP_SAMPLER_LOD_CONTROL_MASK) >> LP_SAMPLER_LOD_CONTROL_SHIFT;
+@@ -902,7 +902,7 @@
+    type.sign = true;          /* values are signed */
+    type.norm = false;         /* values are not limited to [0,1] or [-1,1] */
+    type.width = 32;           /* 32-bit float */
+-   type.length = MIN2(lp_native_vector_width / 32, 16); /* n*4 elements per vector */
++   type.length = MIN2(lp_native_vector_width / 32, 32); /* n*4 elements per vector */
+ 
+    LLVMTypeRef arg_types[LP_MAX_TEX_FUNC_ARGS];
+    LLVMTypeRef ret_type;
+@@ -928,7 +928,7 @@
+    type.sign = true;          /* values are signed */
+    type.norm = false;         /* values are not limited to [0,1] or [-1,1] */
+    type.width = 32;           /* 32-bit float */
+-   type.length = MIN2(lp_native_vector_width / 32, 16); /* n*4 elements per vector */
++   type.length = MIN2(lp_native_vector_width / 32, 32); /* n*4 elements per vector */
+ 
+    enum pipe_format format = params->format;
+    if (is64 && format == PIPE_FORMAT_NONE)
+@@ -951,7 +951,7 @@
+    type.sign = true;          /* values are signed */
+    type.norm = false;         /* values are not limited to [0,1] or [-1,1] */
+    type.width = 32;           /* 32-bit float */
+-   type.length = MIN2(lp_native_vector_width / 32, 16); /* n*4 elements per vector */
++   type.length = MIN2(lp_native_vector_width / 32, 32); /* n*4 elements per vector */
+ 
+    LLVMTypeRef arg_types[LP_MAX_TEX_FUNC_ARGS];
+    LLVMTypeRef ret_type;
+diff -ru mesa-26.2.6/src/gallium/auxiliary/gallivm/lp_bld_nir_soa.c mesa-26.2.6-32l/src/gallium/auxiliary/gallivm/lp_bld_nir_soa.c
+--- mesa-26.2.6/src/gallium/auxiliary/gallivm/lp_bld_nir_soa.c	2026-10-28 15:17:44.000000000 +0000
++++ mesa-26.2.6-32l/src/gallium/auxiliary/gallivm/lp_bld_nir_soa.c	2026-12-31 22:42:10.756033162 +0000
+@@ -3075,7 +3075,7 @@
+       src1 = LLVMBuildBitCast(builder, src1, vec_type, "");
+    }
+ 
+-   LLVMValueRef shuffle[LP_MAX_VECTOR_WIDTH / 32];
++   LLVMValueRef shuffle[LP_MAX_VECTOR_WIDTH / 16];
+    for (unsigned i = 0; i < length; i++) {
+ #if UTIL_ARCH_LITTLE_ENDIAN
+       shuffle[i * 2] = lp_build_const_int32(gallivm, i);
+@@ -4643,7 +4643,7 @@
+       LLVMAtomicOrdering ordering = LLVMAtomicOrderingSequentiallyConsistent;
+       LLVMBuildFence(builder, ordering, false, "");
+    }
+-   if (exec_scope != SCOPE_NONE) {
++   if (exec_scope > SCOPE_SUBGROUP) {
+       LLVMBasicBlockRef resume = lp_build_insert_new_block(gallivm, "resume");
+ 
+       lp_build_coro_suspend_switch(gallivm, bld->coro, resume, false);
+@@ -4700,6 +4700,27 @@
+    if (!lp_value_is_divergent(addr)) {
+       addr = global_addr_to_ptr(gallivm, addr, instr->def.bit_size);
+ 
++      if (!invocation_0_must_be_active(bld)) {
++         /* No lane may be active here, and then the address may be invalid. */
++         LLVMValueRef mask = mask_vec_with_helpers(bld);
++         LLVMValueRef lanes = LLVMBuildICmp(builder, LLVMIntNE, mask, uint_bld->zero, "");
++         LLVMTypeRef bits = LLVMIntTypeInContext(gallivm->context, uint_bld->type.length);
++         LLVMValueRef any = LLVMBuildICmp(builder, LLVMIntNE, LLVMBuildBitCast(builder, lanes, bits, ""),
++                                          LLVMConstNull(bits), "any_active");
++         LLVMValueRef slots[NIR_MAX_VEC_COMPONENTS];
++         struct lp_build_if_state ifthen;
++         for (unsigned c = 0; c < instr->def.num_components; c++)
++            slots[c] = lp_build_alloca(gallivm, res_bld->elem_type, "");
++         lp_build_if(&ifthen, gallivm, any);
++         for (unsigned c = 0; c < instr->def.num_components; c++)
++            LLVMBuildStore(builder, lp_build_pointer_get2(builder, res_bld->elem_type, addr,
++                                                          lp_build_const_int32(gallivm, c)), slots[c]);
++         lp_build_endif(&ifthen);
++         for (unsigned c = 0; c < instr->def.num_components; c++)
++            result[c] = LLVMBuildLoad2(builder, res_bld->elem_type, slots[c], "");
++         return;
++      }
++
+       for (unsigned c = 0; c < instr->def.num_components; c++) {
+          result[c] = lp_build_pointer_get2(builder, res_bld->elem_type,
+                                            addr, lp_build_const_int32(gallivm, c));
+diff -ru mesa-26.2.6/src/gallium/auxiliary/gallivm/lp_bld_pack.c mesa-26.2.6-32l/src/gallium/auxiliary/gallivm/lp_bld_pack.c
+--- mesa-26.2.6/src/gallium/auxiliary/gallivm/lp_bld_pack.c	2026-10-28 15:17:44.000000000 +0000
++++ mesa-26.2.6-32l/src/gallium/auxiliary/gallivm/lp_bld_pack.c	2026-12-31 22:38:25.282450942 +0000
+@@ -385,6 +385,11 @@
+    if (type.length * type.width == 256) {
+       LLVMValueRef shuffle = lp_build_const_unpack_shuffle_half(gallivm, type.length, lo_hi);
+       return LLVMBuildShuffleVector(gallivm->builder, a, b, shuffle, "");
++   } else if ((type.length == 32) && (type.width == 32)) {
++      LLVMValueRef elems[32];
++      for (unsigned i = 0; i < 32; i++)
++         elems[i] = lp_build_const_int32(gallivm, ((i & 0x0e) << 1) + ((i & 1) << 5) + (i >> 4) + (lo_hi << 1));
++      return LLVMBuildShuffleVector(gallivm->builder, a, b, LLVMConstVector(elems, 32), "");
+    } else if ((type.length == 16) && (type.width == 32)) {
+       LLVMValueRef shuffle = lp_build_const_unpack_shuffle_16wide(gallivm, lo_hi);
+       return LLVMBuildShuffleVector(gallivm->builder, a, b, shuffle, "");
+diff -ru mesa-26.2.6/src/gallium/auxiliary/gallivm/lp_bld_type.h mesa-26.2.6-32l/src/gallium/auxiliary/gallivm/lp_bld_type.h
+--- mesa-26.2.6/src/gallium/auxiliary/gallivm/lp_bld_type.h	2026-10-28 15:17:44.000000000 +0000
++++ mesa-26.2.6-32l/src/gallium/auxiliary/gallivm/lp_bld_type.h	2026-12-31 22:19:48.688690719 +0000
+@@ -59,7 +59,7 @@
+  * Should only be used when lp_native_vector_width isn't available,
+  * i.e. sizing/alignment of non-malloced variables.
+  */
+-#define LP_MAX_VECTOR_WIDTH 512
++#define LP_MAX_VECTOR_WIDTH 1024
+ 
+ /**
+  * Minimum vector alignment for static variable alignment
+diff -ru mesa-26.2.6/src/gallium/drivers/llvmpipe/lp_state_cs.c mesa-26.2.6-32l/src/gallium/drivers/llvmpipe/lp_state_cs.c
+--- mesa-26.2.6/src/gallium/drivers/llvmpipe/lp_state_cs.c	2026-10-28 15:17:44.000000000 +0000
++++ mesa-26.2.6-32l/src/gallium/drivers/llvmpipe/lp_state_cs.c	2026-12-31 22:20:03.100073481 +0000
+@@ -339,7 +339,7 @@
+    cs_type.sign = true;          /* values are signed */
+    cs_type.norm = false;         /* values are not limited to [0,1] or [-1,1] */
+    cs_type.width = 32;           /* 32-bit float */
+-   cs_type.length = MIN2(lp_native_vector_width / 32, 16); /* n*4 elements per vector */
++   cs_type.length = MIN2(lp_native_vector_width / 32, 32); /* n*4 elements per vector */
+    snprintf(func_name, sizeof(func_name), "cs_variant");
+ 
+    snprintf(func_name_coro, sizeof(func_name), "cs_co_variant");
+diff -ru mesa-26.2.6/src/gallium/drivers/llvmpipe/lp_state_fs.c mesa-26.2.6-32l/src/gallium/drivers/llvmpipe/lp_state_fs.c
+--- mesa-26.2.6/src/gallium/drivers/llvmpipe/lp_state_fs.c	2026-10-28 15:17:44.000000000 +0000
++++ mesa-26.2.6-32l/src/gallium/drivers/llvmpipe/lp_state_fs.c	2026-12-31 22:38:25.281371465 +0000
+@@ -2552,7 +2552,7 @@
+ 
+    row_type.length = fs_type.length;
+    unsigned vector_width =
+-      dst_type.floating ? lp_native_vector_width : lp_integer_vector_width;
++      dst_type.floating ? MIN2(lp_native_vector_width, 256) : MIN2(lp_integer_vector_width, 256);
+ 
+    /* Compute correct swizzle and count channels */
+    memset(swizzle, LP_BLD_SWIZZLE_DONTCARE, TGSI_NUM_CHANNELS);
+@@ -3227,7 +3227,7 @@
+    fs_type.sign = true;          /* values are signed */
+    fs_type.norm = false;         /* values are not limited to [0,1] or [-1,1] */
+    fs_type.width = 32;           /* 32-bit float */
+-   fs_type.length = MIN2(lp_native_vector_width / 32, 16); /* n*4 elements per vector */
++   fs_type.length = MIN2(lp_native_vector_width / 32, 8); /* n*4 elements per vector */
+ 
+    struct lp_type blend_type;
+    memset(&blend_type, 0, sizeof blend_type);
+diff -ru mesa-26.2.6/src/gallium/drivers/llvmpipe/lp_texture_handle.c mesa-26.2.6-32l/src/gallium/drivers/llvmpipe/lp_texture_handle.c
+--- mesa-26.2.6/src/gallium/drivers/llvmpipe/lp_texture_handle.c	2026-10-28 15:17:44.000000000 +0000
++++ mesa-26.2.6-32l/src/gallium/drivers/llvmpipe/lp_texture_handle.c	2026-12-31 22:19:48.691092485 +0000
+@@ -399,7 +399,7 @@
+    type.sign = true;          /* values are signed */
+    type.norm = false;         /* values are not limited to [0,1] or [-1,1] */
+    type.width = 32;           /* 32-bit float */
+-   type.length = MIN2(lp_native_vector_width / 32, 16); /* n*4 elements per vector */
++   type.length = MIN2(lp_native_vector_width / 32, 32); /* n*4 elements per vector */
+ 
+    struct lp_compute_shader_variant_jit cs = { 0 };
+    lp_jit_init_cs_types(gallivm, &cs);
+@@ -558,7 +558,7 @@
+    type.sign = true;          /* values are signed */
+    type.norm = false;         /* values are not limited to [0,1] or [-1,1] */
+    type.width = 32;           /* 32-bit float */
+-   type.length = MIN2(lp_native_vector_width / 32, 16); /* n*4 elements per vector */
++   type.length = MIN2(lp_native_vector_width / 32, 32); /* n*4 elements per vector */
+ 
+    struct lp_compute_shader_variant_jit cs = { 0 };
+    lp_jit_init_cs_types(gallivm, &cs);
+@@ -668,7 +668,7 @@
+    type.sign = true;          /* values are signed */
+    type.norm = false;         /* values are not limited to [0,1] or [-1,1] */
+    type.width = 32;           /* 32-bit float */
+-   type.length = MIN2(lp_native_vector_width / 32, 16); /* n*4 elements per vector */
++   type.length = MIN2(lp_native_vector_width / 32, 32); /* n*4 elements per vector */
+ 
+    struct lp_compute_shader_variant_jit cs = { 0 };
+    lp_jit_init_cs_types(gallivm, &cs);
+@@ -889,7 +889,7 @@
+    type.sign = true;          /* values are signed */
+    type.norm = false;         /* values are not limited to [0,1] or [-1,1] */
+    type.width = 32;           /* 32-bit float */
+-   type.length = MIN2(lp_native_vector_width / 32, 16); /* n*4 elements per vector */
++   type.length = MIN2(lp_native_vector_width / 32, 32); /* n*4 elements per vector */
+ 
+    struct lp_compute_shader_variant_jit cs = { 0 };
+    lp_jit_init_cs_types(gallivm, &cs);
+@@ -1010,7 +1010,7 @@
+    type.sign = true;          /* values are signed */
+    type.norm = false;         /* values are not limited to [0,1] or [-1,1] */
+    type.width = 32;           /* 32-bit float */
+-   type.length = MIN2(lp_native_vector_width / 32, 16); /* n*4 elements per vector */
++   type.length = MIN2(lp_native_vector_width / 32, 32); /* n*4 elements per vector */
+ 
+    struct lp_compute_shader_variant_jit cs = { 0 };
+    lp_jit_init_cs_types(gallivm, &cs);
+@@ -1129,7 +1129,7 @@
+    type.sign = true;          /* values are signed */
+    type.norm = false;         /* values are not limited to [0,1] or [-1,1] */
+    type.width = 32;           /* 32-bit float */
+-   type.length = MIN2(lp_native_vector_width / 32, 16); /* n*4 elements per vector */
++   type.length = MIN2(lp_native_vector_width / 32, 32); /* n*4 elements per vector */
+ 
+    struct lp_compute_shader_variant_jit cs = { 0 };
+    lp_jit_init_cs_types(gallivm, &cs);
+Binary files mesa-26.2.6/src/util/__pycache__/drirc_gen.cpython-313.pyc and mesa-26.2.6-32l/src/util/__pycache__/drirc_gen.cpython-313.pyc differ
+Binary files mesa-26.2.6/src/util/format/__pycache__/u_format_pack.cpython-313.pyc and mesa-26.2.6-32l/src/util/format/__pycache__/u_format_pack.cpython-313.pyc differ
+Binary files mesa-26.2.6/src/util/format/__pycache__/u_format_parse.cpython-313.pyc and mesa-26.2.6-32l/src/util/format/__pycache__/u_format_parse.cpython-313.pyc differ
+Binary files mesa-26.2.6/src/util/perf/__pycache__/u_trace.cpython-313.pyc and mesa-26.2.6-32l/src/util/perf/__pycache__/u_trace.cpython-313.pyc differ
+Binary files mesa-26.2.6/src/vulkan/util/__pycache__/vk_entrypoints.cpython-313.pyc and mesa-26.2.6-32l/src/vulkan/util/__pycache__/vk_entrypoints.cpython-313.pyc differ
+Binary files mesa-26.2.6/src/vulkan/util/__pycache__/vk_extensions.cpython-313.pyc and mesa-26.2.6-32l/src/vulkan/util/__pycache__/vk_extensions.cpython-313.pyc differ
+Binary files mesa-26.2.6/src/vulkan/util/__pycache__/vk_physical_device_features_gen.cpython-313.pyc and mesa-26.2.6-32l/src/vulkan/util/__pycache__/vk_physical_device_features_gen.cpython-313.pyc differ
