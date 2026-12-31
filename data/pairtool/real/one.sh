@@ -1,0 +1,1 @@
+cd /home/user/tool-pair; exec xvfb-run -a -s "-screen 0 1280x720x24" python3 tools/title_run.py PPSA00001 --build /tmp/claude-0/s/148478877255/scratchpad/pair/m20 --out /tmp/claude-0/s/148478877255/scratchpad/pair/one --profile performance --scene fixture --runs 1 --games /tmp/claude-0/s/148478877255/scratchpad/real/games --trace-frames 200:300 --warmup-seconds 5 --seconds 20
