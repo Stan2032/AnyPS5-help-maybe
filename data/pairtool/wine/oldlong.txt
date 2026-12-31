@@ -1,0 +1,54 @@
+3.12.10 nt git version 2.56.1.windows.1
+test_invalid_arguments_are_named (test_performance_pair.Arguments.test_invalid_arguments_are_named) ... ok
+test_cmake_arguments_follow_the_defaults (test_performance_pair.Build.test_cmake_arguments_follow_the_defaults) ... ok
+test_long_source_path_is_rejected_on_windows (test_performance_pair.Build.test_long_source_path_is_rejected_on_windows) ... ok
+test_change_without_commits_is_rejected (test_performance_pair.Commits.test_change_without_commits_is_rejected) ... ok
+test_checkout_is_reused_and_rejects_local_changes (test_performance_pair.Commits.test_checkout_is_reused_and_rejects_local_changes) ... ERROR
+test_missing_remote_is_named (test_performance_pair.Commits.test_missing_remote_is_named) ... ok
+test_named_baseline_replaces_the_merge_base (test_performance_pair.Commits.test_named_baseline_replaces_the_merge_base) ... ok
+test_origin_is_the_default_without_an_upstream_remote (test_performance_pair.Commits.test_origin_is_the_default_without_an_upstream_remote) ... ok
+test_pull_request_is_compared_with_its_merge_base (test_performance_pair.Commits.test_pull_request_is_compared_with_its_merge_base) ... ok
+test_sparse_repository_gets_a_complete_checkout (test_performance_pair.Commits.test_sparse_repository_gets_a_complete_checkout) ... ERROR
+test_stale_library_is_rejected (test_performance_pair.EndToEnd.test_stale_library_is_rejected) ... skipped 'the fixture title is a Linux script'
+test_two_builds_produce_a_report_that_passes_the_label_check (test_performance_pair.EndToEnd.test_two_builds_produce_a_report_that_passes_the_label_check) ... skipped 'the fixture title is a Linux script'
+test_capture_from_another_commit_is_rejected (test_performance_pair.OrderAndChecks.test_capture_from_another_commit_is_rejected) ... ok
+test_dirty_or_unknown_tree_is_rejected (test_performance_pair.OrderAndChecks.test_dirty_or_unknown_tree_is_rejected) ... ok
+test_first_capture_alone_is_checked (test_performance_pair.OrderAndChecks.test_first_capture_alone_is_checked) ... ok
+test_matching_captures_pass (test_performance_pair.OrderAndChecks.test_matching_captures_pass) ... ok
+test_order_alternates_which_build_runs_first (test_performance_pair.OrderAndChecks.test_order_alternates_which_build_runs_first) ... ok
+test_other_machine_is_rejected (test_performance_pair.OrderAndChecks.test_other_machine_is_rejected) ... ok
+test_same_commit_on_both_sides_is_rejected (test_performance_pair.OrderAndChecks.test_same_commit_on_both_sides_is_rejected) ... ok
+test_unknown_commit_is_rejected (test_performance_pair.OrderAndChecks.test_unknown_commit_is_rejected) ... ok
+test_chance_of_separate_ranges_is_stated (test_performance_pair.Report.test_chance_of_separate_ranges_is_stated) ... ok
+test_overlapping_ranges_are_named (test_performance_pair.Report.test_overlapping_ranges_are_named) ... ok
+test_report_passes_the_label_check_with_one_line_of_each_build (test_performance_pair.Report.test_report_passes_the_label_check_with_one_line_of_each_build) ... ok
+test_zero_baseline_has_no_percentage (test_performance_pair.Report.test_zero_baseline_has_no_percentage) ... ok
+
+======================================================================
+ERROR: test_checkout_is_reused_and_rejects_local_changes (test_performance_pair.Commits.test_checkout_is_reused_and_rejects_local_changes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\old\tools\tests\test_performance_pair.py", line 204, in test_checkout_is_reused_and_rejects_local_changes
+    source = performance_pair.checkout(self.clone, root, commit)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\old\tools\performance_pair.py", line 52, in checkout
+    raise ValueError(f"{source} has {len(str(source))} characters and the build needs at most {WINDOWS_SOURCE_LIMIT} on Windows; "
+ValueError: C:\users\firstname.lastname\AppData\Local\Temp\tmpkv66tj0k\out\56c89dd3e731 has 75 characters and the build needs at most 70 on Windows; use a shorter --out
+
+======================================================================
+ERROR: test_sparse_repository_gets_a_complete_checkout (test_performance_pair.Commits.test_sparse_repository_gets_a_complete_checkout)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\old\tools\tests\test_performance_pair.py", line 197, in test_sparse_repository_gets_a_complete_checkout
+    self.assertTrue((performance_pair.checkout(self.clone, root, commit) / "cmake/file").is_file())
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\old\tools\performance_pair.py", line 52, in checkout
+    raise ValueError(f"{source} has {len(str(source))} characters and the build needs at most {WINDOWS_SOURCE_LIMIT} on Windows; "
+ValueError: C:\users\firstname.lastname\AppData\Local\Temp\tmpzny6rwgy\out\d447a6dad956 has 75 characters and the build needs at most 70 on Windows; use a shorter --out
+
+----------------------------------------------------------------------
+Ran 24 tests in 20.979s
+
+FAILED (errors=2, skipped=2)
+submodule commands skipped: 0
+ALLDONE

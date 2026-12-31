@@ -1,0 +1,32 @@
+3.12.10 nt git version 2.56.1.windows.1
+test_invalid_arguments_are_named (test_performance_pair.Arguments.test_invalid_arguments_are_named) ... ok
+test_cmake_arguments_follow_the_defaults (test_performance_pair.Build.test_cmake_arguments_follow_the_defaults) ... ok
+test_long_source_path_is_rejected_on_windows (test_performance_pair.Build.test_long_source_path_is_rejected_on_windows) ... ok
+test_change_without_commits_is_rejected (test_performance_pair.Commits.test_change_without_commits_is_rejected) ... ok
+test_checkout_is_reused_and_rejects_local_changes (test_performance_pair.Commits.test_checkout_is_reused_and_rejects_local_changes) ... ok
+test_missing_remote_is_named (test_performance_pair.Commits.test_missing_remote_is_named) ... ok
+test_named_baseline_replaces_the_merge_base (test_performance_pair.Commits.test_named_baseline_replaces_the_merge_base) ... ok
+test_origin_is_the_default_without_an_upstream_remote (test_performance_pair.Commits.test_origin_is_the_default_without_an_upstream_remote) ... ok
+test_pull_request_is_compared_with_its_merge_base (test_performance_pair.Commits.test_pull_request_is_compared_with_its_merge_base) ... ok
+test_sparse_repository_gets_a_complete_checkout (test_performance_pair.Commits.test_sparse_repository_gets_a_complete_checkout) ... ok
+test_stale_library_is_rejected (test_performance_pair.EndToEnd.test_stale_library_is_rejected) ... skipped 'the fixture title is a Linux script'
+test_two_builds_produce_a_report_that_passes_the_label_check (test_performance_pair.EndToEnd.test_two_builds_produce_a_report_that_passes_the_label_check) ... skipped 'the fixture title is a Linux script'
+test_capture_from_another_commit_is_rejected (test_performance_pair.OrderAndChecks.test_capture_from_another_commit_is_rejected) ... ok
+test_dirty_or_unknown_tree_is_rejected (test_performance_pair.OrderAndChecks.test_dirty_or_unknown_tree_is_rejected) ... ok
+test_first_capture_alone_is_checked (test_performance_pair.OrderAndChecks.test_first_capture_alone_is_checked) ... ok
+test_matching_captures_pass (test_performance_pair.OrderAndChecks.test_matching_captures_pass) ... ok
+test_order_alternates_which_build_runs_first (test_performance_pair.OrderAndChecks.test_order_alternates_which_build_runs_first) ... ok
+test_other_machine_is_rejected (test_performance_pair.OrderAndChecks.test_other_machine_is_rejected) ... ok
+test_same_commit_on_both_sides_is_rejected (test_performance_pair.OrderAndChecks.test_same_commit_on_both_sides_is_rejected) ... ok
+test_unknown_commit_is_rejected (test_performance_pair.OrderAndChecks.test_unknown_commit_is_rejected) ... ok
+test_chance_of_separate_ranges_is_stated (test_performance_pair.Report.test_chance_of_separate_ranges_is_stated) ... ok
+test_overlapping_ranges_are_named (test_performance_pair.Report.test_overlapping_ranges_are_named) ... ok
+test_report_passes_the_label_check_with_one_line_of_each_build (test_performance_pair.Report.test_report_passes_the_label_check_with_one_line_of_each_build) ... ok
+test_zero_baseline_has_no_percentage (test_performance_pair.Report.test_zero_baseline_has_no_percentage) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 22.230s
+
+OK (skipped=2)
+submodule commands skipped: 4
+ALLDONE
