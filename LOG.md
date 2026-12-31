@@ -459,3 +459,4 @@ Newest first. One entry per decision or result. Keep each short.
   - PR 12 on top of the fix: local/pr12-on-fix, test run started. Then rounding gap.
 - **2026-12-31 16:05:** PR 12 on the DST_SEL fix (local/pr12-on-fix d9f3f5c348a): 759 tests 673/80/6, no test differs from the fix alone, 0 VUID; store module 31,956 -> 13,125 words, 6 writes, 403 selects. Waits for the fix to merge.
   - Rounding (local/table-store-rounding 726f5de74f1, on the DST_SEL fix): QuantizeStoreTexel now runs for tables, kind in record flags bits 13-15. Without it a NaN stored to 8_UNORM through a table is 0xff, direct 0 (lavapipe 25.2.8); so it is more than off-by-one. Test 284 of 284 (24 new normalized stores). Full run + control: data/tablernd/rnd.sh, running. Waits for the fix to merge.
+- **2026-12-31 16:14:** #35010 opened by Stan (table store DST_SEL fix), body identical to pr_body.md, head 250ceb0a1fa. Rounding fix full run: 759 tests 673/80/6, same 6, 0 VUID; control running.
