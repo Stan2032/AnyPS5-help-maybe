@@ -1,0 +1,1 @@
+cd /home/user/tool-pair; exec python3 tools/performance_pair.py PPSA00001 --games /tmp/claude-0/s/148478877255/scratchpad/real/games --candidate local/header-on-main --trace-frames 200:300 --warmup-seconds 5 --seconds 20 --rounds 2 --scene "fixture" --out /tmp/claude-0/s/148478877255/scratchpad/real/out

@@ -1,0 +1,32 @@
+absent caught (1)
+tty caught (1)
+lacking caught (1)
+scene caught (1)
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+AssertionError: if package == out
+overlap PATTERN MISSING
+nosaves caught (1)
+wind caught (1)
+package caught (1)
+force caught (1)
+nopull caught (1)
+comp caught (1)
+mbase caught (1)
+same caught (1)
+config caught (1)
+chance caught (2)
+apart caught (1)
+retry caught (1)
+norep caught (1)
+retr0 caught (1)
+mem caught (1)
+advice caught (1)
+cfgfirst caught (3)
+exitcode caught (1)
+local caught (1)
+order caught (1)
+sparse caught (1)
+dirty caught (1)
+inside caught (2)
+MUTDONE
