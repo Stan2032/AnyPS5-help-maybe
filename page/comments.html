@@ -80,7 +80,7 @@ The cases use stores because the test skips its reads on a CPU device, so they a
 
 Run on lavapipe 25.2.8 with the validation layer: your `ctest` selection now matches 48 tests; 47 pass and `agc_driver_native_depth_bda_clear` is skipped. No `VUID-` lines. The new cases have not run on a hardware GPU.
 
-On CodeRabbit&#x27;s point about `BdaContracts.cpp`: other tests cover the call in `EmitProgram`. On c54c857, removing it fails 44 of 77 BDA, flat, global and scalar tests on lavapipe 26.0.8.
+On CodeRabbit&#x27;s point about `BdaContracts.cpp`: other tests cover the call in `EmitProgram`. With it removed, 46 of the 80 BDA, flat, global and scalar tests fail on the same setup; with it, 76 pass and 4 are skipped.
 
 AI-assisted: yes.</textarea>
 </section>
