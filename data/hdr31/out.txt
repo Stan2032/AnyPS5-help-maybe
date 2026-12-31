@@ -1,0 +1,14 @@
+VkLayer_INTEL_nullhw.json
+VkLayer_MESA_overlay.json
+VkLayer_khronos_validation.json
+Skipping submodule '3rdparty/quickjs/test262'
+tests 247, targets 123, tests without a build target 0: 
+built change 48fd1d4ccdc 12:52
+change tests=247 pass=230 skip=17 fail=0  | VUID=0 layer=535 notfound=0
+Skipping submodule '3rdparty/quickjs/test262'
+tests 247, targets 123, tests without a build target 0: 
+built main 1a5365d358d 12:56
+main tests=247 pass=230 skip=17 fail=0  | VUID=0 layer=535 notfound=0
+HDR FINISHED 12:59
+
+[exited with code 0]

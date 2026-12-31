@@ -15,7 +15,7 @@ How to check (cheap first):
 |---|---|---|---|---|
 | #32972 (Stan) | d16_depth_copy fix (fork PR 7) | 2026-12-31 11:36 | merged, done |
 | #33737 (Stan) | draws can reuse an old copy of game memory; topic/agc-draw-snapshot-epoch-zero 716486ad2ca | 2026-12-31 11:36 | merged 28 Dec, done |
-| #33977 (Stan) | header check once; perf numbers missing expected; watch for title captures | 2026-12-31 11:36 | open, head 5cde197c340c (Stan pressed Update branch 28 Dec onto a main that GCC 13 cannot build); 45 tests pass on RTX 5070 Ti (videogamer10293); merge with newer main being built locally |
+| #33977 (Stan) | header check once; perf numbers missing expected; watch for title captures | 2026-12-31 13:00 | open, head a2c46de9488 (main 1a5365d358d merged in, pushed 31 Dec; old base did not build with GCC 13). 247 focused tests: 230 pass, 17 skip, same on main; perf numbers missing |
 | #33738 (Stan) | three tests that can fail on a busy machine; fix/agc-tests-idle-store-race 0766d635071 | 2026-12-31 11:36 | merged, done |
 | #33739 (Stan) | stop skipping four tests that work again; fix/agc-flat-lds-bounds-run-on-lavapipe 8f3899aa029 | 2026-12-31 11:36 | merged, done |
 | #33740 (Stan) | three tests that fail at random on main; fix/agc-tests-dma-queue-empty 33fdf8721dc | 2026-12-31 11:36 | merged, done |
