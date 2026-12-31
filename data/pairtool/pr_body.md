@@ -12,11 +12,12 @@ No title was run with it, and nobody but its author has tried it.
 
 ### Tested
 
-Ubuntu 24.04, Python 3, on `main` 4f01ebeeabd.
+Ubuntu 24.04, Python 3, on `main` 695d2848be9.
 
 - `performance_pair` in CTest: 24 cases pass. One runs the whole tool on Linux with `title_run.py`, `performance_compare.py`, `pr_labels.py` and `trace_digest.py` unchanged, and a fixture title that writes a native summary and trace. One feeds it a library built from another commit, which it rejects before the third capture.
 - Eleven edits that each remove a check or change a rule make at least one case fail.
 - A two-present summary line written by the driver itself (`agc_summary_cpu_time_tests busy-window`, no GPU work), repeated under two commits, passes the capture checks, and its report passes the label check.
+- Windows Python 3.12.10 and Git 2.56.1 under Wine 9.0, on an earlier commit: 20 cases passed, the 2 Linux cases were skipped and 2 failed because the temporary folder had a long path. With the path rule forced on under Linux, the same 2 cases fail before the fix and pass after it. I did not repeat the Wine run.
 - `pr_labels`, `performance_compare` and `performance_csv` pass. `python3 tools/check_conventions.py` passes.
 
 Example, with a real pull request and a package that holds no real executable:
@@ -34,7 +35,7 @@ Report from the fixture title, two captures of each build:
 | Mean frame interval | 20.00 (20.00 to 20.00) | 10.00 (10.00 to 10.00) | -10.00 (-50.0%) | separate |
 | GPU busy per present | 5.00 (5.00 to 5.00) | 5.00 (5.00 to 5.00) | +0.00 (+0.0%) | overlap |
 
-Not tested: a title, a GPU, Windows, macOS.
+Not tested: a title, a GPU, macOS, and on Windows itself nothing, including the build.
 
 ### Checklist
 - [x] Based on current `main`; no other open PR implements the same functions
