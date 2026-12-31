@@ -13,26 +13,26 @@ How to check (cheap first):
 
 | Item | What we care about | Last checked | State at last check | Waiting on / next |
 |---|---|---|---|---|
-| #32972 (Stan) | d16_depth_copy fix (fork PR 7) | 2026-12-27 12:15 | MERGED 27 Dec 12:00 by oneandonlydean | done |
-| #33737 (Stan) | draws can reuse an old copy of game memory; topic/agc-draw-snapshot-epoch-zero 716486ad2ca | 2026-12-27 23:57 | OPEN since 23:55, text matches data/pr4/pr_body.md; only CodeRabbit so far | watch reviews, labels, CI |
-| #33977 (Stan) | header check once; perf numbers missing expected; watch for title captures | 28 Dec 13:46 | c54c8578913, open |  |
-| #33738 (Stan) | three tests that can fail on a busy machine; fix/agc-tests-idle-store-race 0766d635071 | 2026-12-27 23:57 | OPEN since 23:55, text matches data/race/pr_body.md; only CodeRabbit so far | watch reviews, labels, CI; MERGED 28 Dec |
-| #33739 (Stan) | stop skipping four tests that work again; fix/agc-flat-lds-bounds-run-on-lavapipe 8f3899aa029 | 2026-12-27 23:57 | OPEN since 23:55, text matches data/flat/pr_body.md; only CodeRabbit so far | watch reviews, labels, CI; MERGED 28 Dec |
-| #33740 (Stan) | three tests that fail at random on main; fix/agc-tests-dma-queue-empty 33fdf8721dc | 2026-12-27 23:57 | OPEN since 23:55, text matches data/dma/pr_body.md; only CodeRabbit so far | watch reviews, labels, CI; MERGED 28 Dec |
-| #28866 (Stan) | our 28515 fix, on 21776 | 2026-12-27 23:57 | open, d839abe2c7d (has 21776 a4ef71bd2a4) | when 21776 or main moves: merge, verify, push |
-| #33522 (Stan) | kept-owner try_emplace | 2026-12-27 16:02 | CLOSED 27 Dec 15:39 by oneandonlydean as duplicate of 33465 (ciurlaro, opened 12:26, merged 15:50) | none; 8124038976 read, optional suggestion only, 33465 already merged |
+| #32972 (Stan) | d16_depth_copy fix (fork PR 7) | 2026-12-31 11:36 | merged, done |
+| #33737 (Stan) | draws can reuse an old copy of game memory; topic/agc-draw-snapshot-epoch-zero 716486ad2ca | 2026-12-31 11:36 | merged 28 Dec, done |
+| #33977 (Stan) | header check once; perf numbers missing expected; watch for title captures | 2026-12-31 11:36 | open, head 5cde197c340c (Stan pressed Update branch 28 Dec onto a main that GCC 13 cannot build); 45 tests pass on RTX 5070 Ti (videogamer10293); merge with newer main being built locally |
+| #33738 (Stan) | three tests that can fail on a busy machine; fix/agc-tests-idle-store-race 0766d635071 | 2026-12-31 11:36 | merged, done |
+| #33739 (Stan) | stop skipping four tests that work again; fix/agc-flat-lds-bounds-run-on-lavapipe 8f3899aa029 | 2026-12-31 11:36 | merged, done |
+| #33740 (Stan) | three tests that fail at random on main; fix/agc-tests-dma-queue-empty 33fdf8721dc | 2026-12-31 11:36 | merged, done |
+| #28866 (Stan) | our 28515 fix, on 21776 | 2026-12-31 11:36 | open, head 27b2255ab55; eudaryon 31 Dec: 68 of 68 on RX 6700 XT, Mesa 26.3.2 (1 skipped, same on main), no VUID; hands off until 21776 is in |
+| #33522 (Stan) | kept-owner try_emplace | 2026-12-31 11:36 | closed as duplicate; #33465 merged |
 | #32219 (DannyOppenheimer, merged) | 2026-12-24 15:20 | merged 24 Dec 14:43 | its test agc_driver_image_resinfo_dimension fails on lavapipe 26.0.8 (one MIN_LOD row) and 25.2.8 (old Mesa bug), passes 26.2.6; unreported | held note data/resinfo/held_note.md | second look 26 Dec |
-| #21776 (relativespace2K) | base of 28866 | 2026-12-27 16:02 | open, d51ad3d; conflicts with main bf55c82 in ShaderDiskCache.cpp (two field counts) since 32758 merged | on update or merge: update 28866 |
-| #19821 (c1b3r-p3d1a) | covers fork PR 3 (draw key) | 2026-12-24 15:28 | open, head moved to 80dd0ce | none for us |
-| #29015 / #29025 (brajankw) | overlap with lane-table code | 2026-12-25 13:33 | 29015 merged; captures re-checked on main 08b8409, it does not cover them. 29025 open | re-check captures if 29025 merges |
-| #21669 / #32445 | idle-store fix / formatted_buffer_once | 2026-12-25 15:15 | both merged (in main 6abc879) | re-verify our race branch on it |
-| #19096 | conflicts with PR 12 | 2026-12-24 17:55 | open, "review queue" | if it lands first, PR 12 test needs changing |
-| #24523 | overlaps PR 12 (packed table images) | 2026-12-24 15:28 | open, "needs rebase" | none yet |
-| #32535 (Vemast, BDA writes) | flat_apertures already explained on the thread by oneandonlydean; only our compile cost is new; draft held in data/32535 | 2026-12-25 15:15 | open, head e0f1c2036ab, "perf numbers missing" | second look 26 Dec: is the cost worth a comment? |
-| #32644 (Nawid3333, wave LDS order) | additive one-line conflict with #21776 | 2026-12-25 11:07 | open | keep both lines when either merges |
-| #32555 (Vemast) | conflicts with PR 6 in SpirvOptimizer.cpp (#32618 merged 25 Dec) | 2026-12-25 13:11 | open | re-measure PR 6 if it lands |
-| #32474 (MarcZX10, reused image tables) / #32472 (sampled array views) | same area as our table branches | 2026-12-24 15:28 | open; text merges clean with all nine branches; not tested together | test together if one lands |
-| #27779 / #27947 / #29025 / #28132 (adjusted S# tables, issue #32091) | same tracker file as #28866; a retail title aborts on it | 2026-12-24 19:26 | heads unchanged. Our 10 branches + 27779+27947: 184 pass 11 skip 0 fail on 26.0.8, 183/11 on 25.2.8 (image_table hit its 30 s limit); our branches + 29025: 186/11/0 on both; 0 VUID, layer loaded. Control (our tracker without the PR) fails with "GetSamplerResource dword 0 is not a valid runtime value". 28132 conflicts with main; 29025 conflicts with 27779+27947 | nothing to add: tested by others on Windows, RADV, NVIDIA; re-run our branches if one merges |
+| #21776 (relativespace2K) | base of 28866 | 2026-12-31 11:36 | open, head dbf77480851 (oneandonlydean pushes 31 Dec), needs rebase label |
+| #19821 (c1b3r-p3d1a) | covers fork PR 3 (draw key) | 2026-12-31 11:36 | open, needs rebase |
+| #29015 / #29025 (brajankw) | overlap with lane-table code | 2026-12-31 11:36 | both merged (29025 30 Dec) |
+| #21669 / #32445 | idle-store fix / formatted_buffer_once | 2026-12-31 11:36 | both merged |
+| #19096 | conflicts with PR 12 | 2026-12-31 11:36 | MERGED 30 Dec: fork PR 12 now conflicts in SpirvImageEmitter.cpp and ImageTable.cpp, rework possible |
+| #24523 | overlaps PR 12 (packed table images) | 2026-12-31 11:36 | open, needs rebase |
+| #32535 (Vemast, BDA writes) | flat_apertures already explained on the thread by oneandonlydean; only our compile cost is new; draft held in data/32535 | 2026-12-31 11:36 | open, perf numbers missing |
+| #32644 (Nawid3333, wave LDS order) | additive one-line conflict with #21776 | 2026-12-31 11:36 | MERGED 28 Dec |
+| #32555 (Vemast) | conflicts with PR 6 in SpirvOptimizer.cpp (#32618 merged 25 Dec) | 2026-12-31 11:36 | open, needs rebase |
+| #32474 (MarcZX10, reused image tables) / #32472 (sampled array views) | same area as our table branches | 2026-12-31 11:36 | open, both |
+| #27779 / #27947 / #29025 / #28132 (adjusted S# tables, issue #32091) | same tracker file as #28866; a retail title aborts on it | 2026-12-31 11:36 | both closed 31 Dec after #29025 merged |
 
 ### Finished (no longer checked)
 
@@ -54,21 +54,22 @@ How to check (cheap first):
 | Item | Last checked | State at last check | Waiting on / next |
 |---|---|---|---|
 | #30095 (Stan, flat_apertures since #28861) | 2026-12-11 11:48 | CLOSED by oneandonlydean (7618401555): fixed by #30107; "If the segfault still shows on a build with that commit, please reopen." | full-suite A/B on main with 30107 (main-health row) |
-| #29543 (Stan, bindless lavapipe segfault) | 2026-12-24 15:28 | open, 11 comments, last 14 Dec; Mesa MR 45970 still open | Mesa MR 45970 |
-| #32136 (Stan: f64 div_scale test fails on lavapipe 26.1+) | test from #30890; one-line skip fix in the issue | 2026-12-24 15:28 | CLOSED 23 Dec by #32147 (merged 22:59) | none |
+| #29543 (Stan, bindless lavapipe segfault) | 2026-12-31 11:36 | open, waits for Mesa |
+| #32136 (Stan: f64 div_scale test fails on lavapipe 26.1+) | test from #30890; one-line skip fix in the issue | 2026-12-31 11:36 | closed 23 Dec |
 | #32241 (LeandroLP23) | embedded vertex fetch keeps a plan after a write to V# words 1-3 | 2026-12-24 15:28 | open; author has PR #32371 |
 | #32245 (kratagit) | Layer behind a mesh shader stale on AMD Windows driver | 2026-12-24 15:28 | open; Ketz7 has PRs #32390 and #32464 |
 | #32146 (maxcurzi) | tests that need /dev/udmabuf imports: buffer_whole_window_store, recorder and others skip or leave out one check | 2026-12-23 15:35 | open, head f9fb009; explains 2 of our 3 new sweep failures, same messages |
 | #32148 (maxcurzi) | readfirstlane exchange across narrow subgroups in fault-reporting programs | 2026-12-24 09:40 | MERGED into main 07e1aab | none |
 | #28761 (Stan) | 2026-12-24 15:28 | closed via #29202; d16 test still needs fork PR 7 (Stan's note 7466548653) | PR slot |
-| #28515 (PPSA01859) | 2026-12-24 15:28 | open, 13 comments, last 3 Dec; waits for #28866 | #28866 merge |
-| #7345 (RE4) | 2026-12-24 15:28 | open, 21 comments, last 17 Dec (Stan asked for a test of #28866); no tester yet | reporter's shader |
-| #12089 (table image_store compile time, Mafia family) | 2026-12-24 15:28 | open, 6 comments, last 17 Dec | a retest on current main; our fix is on the fork, unposted |
-| #13538 (Tamalero) | 2026-12-24 15:28 | open, 38 comments, last 9 Dec | none asked of Stan |
+| #34350 (loydmathis2004-source, PPSA03671, table call with LDS) | 2026-12-31 11:36 | open; Nawid3333 analysed it, David-cmrg has a fork commit 7b26ac40bdc (continue table calls that use LDS), no PR yet; could test it on lavapipe |
+| #28515 (PPSA01859) | 2026-12-31 11:36 | open, 13 comments, unchanged |
+| #7345 (RE4) | 2026-12-31 11:36 | open, 21 comments, unchanged since 17 Dec |
+| #12089 (table image_store compile time, Mafia family) | 2026-12-31 11:36 | open, unchanged |
+| #13538 (Tamalero) | 2026-12-31 11:36 | open, unchanged |
 | Discussion #21176 (Watch Dogs) | 2026-12-11 09:55 | last comment Stan 4 Dec; Pinos4uro silent since 16 Nov | Pinos4uro |
-| #28913 (brajankw tracking) | 2026-12-24 15:28 | open, 4 comments, last 22 Dec | none |
-| #28700 (backlog proposal) | 2026-12-24 15:28 | open, 4 comments, last 20 Dec | none |
-| Mesa MR 45970 (gallivm empty exec) | 2026-12-24 15:28 | opened, 3 notes, last touched 9 Dec, no milestone | merge -> #29543 skips can go |
+| #28913 (brajankw tracking) | 2026-12-31 11:36 | open |
+| #28700 (backlog proposal) | 2026-12-31 11:36 | open |
+| Mesa MR 45970 (gallivm empty exec) | 2026-12-31 11:36 | open, no change since 9 Dec |
 
 ## Main health (local lavapipe checks)
 
