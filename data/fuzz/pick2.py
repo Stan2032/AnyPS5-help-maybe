@@ -43,8 +43,20 @@ class Q_(P):
             self.o(f's_and_saveexec_{self.t} {m}, {self.VC}', *([f's_cbranch_execz {L1}'] if z else []), *[f'v_mov_b32 v{d + i}, s{sb + i}' for i in range(n)], f'{L1}:', f's_xor_{self.t} {self.EX}, {self.EX}, {m}', *([f's_cbranch_execz {L2}'] if z else []), *[f'v_mov_b32 v{d + i}, s{sa + i}' for i in range(n)], f'{L2}:', f's_mov_{self.t} {self.EX}, {m}')
             R['key'] = np.where(t, full(b), full(a))
         elif src in ('rl', 'rfl1'):    # one lane's choice for the whole wave, no loop
-            sa, sb = self.fixed(n, tab, a), self.fixed(n, tab, b); t = pick(sa, sb); R['s'] = self.sr(n, 4); R['direct'] = 1; l = r.randrange(self.w) if src == 'rl' else self.first(self.ex)
+            sa, sb = self.fixed(n, tab, a), self.fixed(n, tab, b); t = pick(sa, sb); R['s'] = self.sr(n, 4); R['direct'] = 1; on = [int(x) for x in np.flatnonzero(self.ex)] or [0]; l = r.choice(on) if src == 'rl' else self.first(self.ex)   # an inactive lane never got the choice: see rls, rlj
             self.o(*[(f'v_readlane_b32 s{R["s"] + i}, v{d + i}, {l}' if src == 'rl' else f'v_readfirstlane_b32 s{R["s"] + i}, v{d + i}') for i in range(n)]); R['key'] = full(b if t[l] else a)
+        elif src in STALE:    # every lane holds an older value, some lanes then choose, and the lane read may be one that did not. s: the older value is a T#, j: maths, t: a T# each lane loaded
+            sa, sb = self.fixed(n, tab, a), self.fixed(n, tab, b); R['s'] = self.sr(n, 4); R['direct'] = 1; m, m2 = self.mk(), self.mk(); kd = src[-1]; old = np.full(self.w, -2, dtype=np.int64); allon = self.r.random() < .5 or kd == 't'
+            if kd == 's': e = r.choice([k for k in range(8) if k not in (a, b)]); sc = self.fixed(n, tab, e); w_ = [f'v_mov_b32 v{d + i}, s{sc + i}' for i in range(n)]; old = full(e)
+            elif kd == 'j': w_ = [f'v_lshlrev_b32 v{d + i}, {i + 1}, v{c}' for i in range(n)]
+            else: k7 = self.key(7); w_ = [f'buffer_load_dwordx4 v[{d + i}:{d + i + 3}], v{k7}, {tab}, 0 idxen' + (f' offset:{4 * i}' if i else '') for i in (0, 4)] + ['s_waitcnt 0']
+            ex = self.ex.copy(); R['allon'] = allon
+            if allon and kd != 't': self.o(f's_mov_{self.t} {m}, {self.EX}', f's_mov_{self.t} {self.EX}, -1', *w_, f's_mov_{self.t} {self.EX}, {m}'); had = np.ones(self.w, bool)
+            else: self.o(*w_); had = ex
+            u = self.cond(r.choice([10, 13, 14]), 1 << r.randrange(3)); self.o(f's_and_saveexec_{self.t} {m2}, {self.VC}'); t = pick(sa, sb); took = u & ex; inside = src.startswith('rl') and r.random() < .5
+            rd = lambda l: [(f'v_readlane_b32 s{R["s"] + i}, v{d + i}, {l}' if src.startswith('rl') else f'v_readfirstlane_b32 s{R["s"] + i}, v{d + i}') for i in range(n)]
+            l = r.choice([int(x) for x in np.flatnonzero(had)] or [0]) if src.startswith('rl') else self.first(ex); self.o(*(rd(l) if inside else []), f's_mov_{self.t} {self.EX}, {m2}', *([] if inside else rd(l)))
+            R['key'] = full((b if t[l] else a) if took[l] else int(old[l]) if kd != 't' else -2); R['lane'] = (l, bool(took[l])); self.sh['took'] = bool(took[l]); self.sh['inside'] = inside
         elif src in ('hzf', 'hzl', 'hzm'):   # the address words come from one lane, the rest from another
             sa, sb = self.fixed(n, tab, a), self.fixed(n, tab, b); t = pick(sa, sb); R['s'] = self.sr(n, 4); R['direct'] = 1
             if src == 'hzl': l, l2 = r.sample(range(self.w), 2); self.o(*[f'v_readlane_b32 s{R["s"] + i}, v{d + i}, {l if i < 2 else l2}' for i in range(n)])
@@ -54,9 +66,10 @@ class Q_(P):
             R['key'] = full(b if t[l] else a)
         return R
     def waterfall(self, Rs, body): return body() if all(R.get('direct') for R in Rs) else super().waterfall(Rs, body)
-def _tex(k, x): return np.where(np.asarray(k) < 0, 0, 0x1000 * (np.asarray(k) + 1) + x)
+def _tex(k, x): return np.where(np.asarray(k) < -1, 0xbad0000, np.where(np.asarray(k) < 0, 0, 0x1000 * (np.asarray(k) + 1) + x))   # -1: null T#, -2: no right answer, must be refused
 wf.TEX = _tex; pickf.TEX = _tex
-NEW = ['uz', 'zu', 'd0', 'u4', 'br', 'scs', 'sc64', 'rl', 'rfl1', 'hzf', 'hzl', 'hzm', 'ifg', 'ifgz', 'ift', 'iftz']; SHAPES2 = pickf.SHAPES + NEW
+STALE = ['rls', 'rlj', 'rlt', 'rfs', 'rfj', 'rft']
+NEW = ['uz', 'zu', 'd0', 'u4', 'br', 'scs', 'sc64', 'rl', 'rfl1', 'hzf', 'hzl', 'hzm', 'ifg', 'ifgz', 'ift', 'iftz']; SHAPES2 = pickf.SHAPES + NEW + STALE
 if __name__ == '__main__':
     binary, icd, wave, seed, per = sys.argv[1], sys.argv[2], int(sys.argv[3]), int(sys.argv[4]), int(sys.argv[5]); force = json.loads(sys.argv[6]) if len(sys.argv) > 6 and sys.argv[6][0] == '{' else {}; r = random.Random(seed); inp = inputs(r); Q_.inp = inp; Q = []; t0 = time.time(); shapes = force.pop('shapes', NEW)
     for src in shapes:
