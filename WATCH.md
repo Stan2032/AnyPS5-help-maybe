@@ -21,7 +21,9 @@ How to check (cheap first):
 | #33738 (Stan) | three tests that can fail on a busy machine; fix/agc-tests-idle-store-race 0766d635071 | 2026-12-31 11:36 | merged, done |
 | #33739 (Stan) | stop skipping four tests that work again; fix/agc-flat-lds-bounds-run-on-lavapipe 8f3899aa029 | 2026-12-31 11:36 | merged, done |
 | #33740 (Stan) | three tests that fail at random on main; fix/agc-tests-dma-queue-empty 33fdf8721dc | 2026-12-31 11:36 | merged, done |
-| #35212 (Stan, PR 5, one BDA write lookup) | tested on main 9576b38e3cf; overlaps #32535 | 2027-01-01 18:10 | open, head 9c060de42b9, text matches the draft |
+| #35212 (Stan, PR 5, one BDA write lookup) | tested on main 9576b38e3cf; overlaps #32535 | 2027-01-01 19:00 | open, head 9c060de42b9, text matches the draft | 1 Jan: CodeRabbit, nothing actionable; no person has replied.
+| #34602 (oneandonlydean, descriptor webs under one EXEC) | my per-lane texture choice builds on it | 2027-01-01 19:00 | open, head 224e155b2a2, merges cleanly with main, no human approval yet |
+| #28242 (notaxeltv, ReadLane as a table key) | neighbour of the same work, other functions | 2027-01-01 19:00 | open, head 2a9077ef246, needs rebase |
 | #35184 (Stan, in-place texel waterfalls) | tested on main 3a1e7586c0e, driver unchanged to 9576b38e3cf; merges and passes with #28866 locally | 2027-01-01 15:43 | open, head 1cfbe45054e, text matches the draft, no comments yet |
 | #35094 (Stan, bindless tests back on lavapipe) | passes on main 84064b08c32; test files only; watch agc_driver_bindless_images_heap and runtime_address_sync in CI | 2027-01-01 11:15 | open, head 0b918c88752, no comments, no check results visible yet |
 | #35024 (bt-rs, D16 reads keep the upper half on PS5) | whether Nawid3333 or bt-rs sends the code fix; offer a lavapipe run then | 2027-01-01 12:09 | open, docs only, fix not written yet |

@@ -65,6 +65,8 @@ Open: main after #35010; PR 12's gain on a real shader. The bindless path is not
 Known before any claim:
 1. No title is known to need the branch-free form. Ghost of Yotei has the form with a branch, which already works.
 2. Depends on #34602, which is open. If it is closed or changed, redo the base.
+Settled 1 Jan: a choice that can't be rebuilt makes the recompiler refuse, as main does (the other rule gave 36 wrong of 378; this one 0). Upstream's tests require it.
+Needs #28866's prover, so a second step: an if/else choice whose registers held other data before (ifuu with junk), and a per-lane table read as a choice (vu, vv, ifvu).
 To settle, each with a run:
 - shaders main compiles must give the same SPIR-V (compare over the tests' shaders and the random sets);
 - T# halves read from different lanes: right or refused, never wrong (pick2.py hzf, hzl, hzm);

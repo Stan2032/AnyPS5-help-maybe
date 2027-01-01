@@ -3,7 +3,11 @@ import sys; import pickf, wf; from pickf import *
 class Q_(P):
     def first(self, m): return int(np.flatnonzero(m)[0]) if m.any() else 0
     def resource(self, tag):
-        src = self.pick('src', SHAPES2)
+        src = self.pick('src', SHAPES2); junk = self.pick('junk', ['none'])
+        if junk != 'none':   # the registers the T# goes into already hold something else, as they do in a compiled shader
+            k = self.key(7) if junk == 'load' else None; d = self.nv
+            if junk == 'load': self.o(*[f'buffer_load_dwordx4 v[{d + i}:{d + i + 3}], v{k}, s[8:11], 0 idxen' + (f' offset:{4 * i}' if i else '') for i in (0, 4)], 's_waitcnt 0')
+            else: self.o(*[f'v_lshlrev_b32 v{d + i}, {i + 1}, v11' for i in range(8)])
         if src in pickf.SHAPES: return super().resource(tag)
         r = self.r; n = 8; tab = 's[8:11]'; R = {'kind': 'image', 'n': n, 'src': src, 'k': None}; d = R['d'] = self.vr(n); c = r.choice([11, 12, 15]); bit = 1 << r.randrange(3); full = lambda k: np.full(self.w, k, dtype=np.int64); a, b = r.sample(range(8), 2)
         def pick(sa, sb, cc=None, bb=None):
@@ -31,6 +35,13 @@ class Q_(P):
             if src == 'scs': self.o(*[f's_cselect_b32 s{R["s"] + i}, s{sa + i}, s{sb + i}' for i in range(n)])
             else: self.o(*[f's_cselect_b64 s[{R["s"] + i}:{R["s"] + i + 1}], s[{sa + i}:{sa + i + 1}], s[{sb + i}:{sb + i + 1}]' for i in range(0, n, 2)])
             R['key'] = full(a if (t & self.ex).any() else b)
+        elif src in ('ifg', 'ifgz', 'ift', 'iftz'):    # both halves of an if/else write registers that held older values: maths (ifg) or an earlier table T# (ift)
+            z = src.endswith('z'); sa, sb = self.fixed(n, tab, a), self.fixed(n, tab, b)
+            if src.startswith('ift'): k = self.key(7); self.o(*[f'buffer_load_dwordx4 v[{d + i}:{d + i + 3}], v{k}, {tab}, 0 idxen' + (f' offset:{4 * i}' if i else '') for i in (0, 4)], 's_waitcnt 0')
+            else: self.o(*[f'v_lshlrev_b32 v{d + i}, {i + 1}, v{c}' for i in range(n)])
+            t = self.cond(c, bit); m = self.mk(); L1, L2 = self.lab(), self.lab()
+            self.o(f's_and_saveexec_{self.t} {m}, {self.VC}', *([f's_cbranch_execz {L1}'] if z else []), *[f'v_mov_b32 v{d + i}, s{sb + i}' for i in range(n)], f'{L1}:', f's_xor_{self.t} {self.EX}, {self.EX}, {m}', *([f's_cbranch_execz {L2}'] if z else []), *[f'v_mov_b32 v{d + i}, s{sa + i}' for i in range(n)], f'{L2}:', f's_mov_{self.t} {self.EX}, {m}')
+            R['key'] = np.where(t, full(b), full(a))
         elif src in ('rl', 'rfl1'):    # one lane's choice for the whole wave, no loop
             sa, sb = self.fixed(n, tab, a), self.fixed(n, tab, b); t = pick(sa, sb); R['s'] = self.sr(n, 4); R['direct'] = 1; l = r.randrange(self.w) if src == 'rl' else self.first(self.ex)
             self.o(*[(f'v_readlane_b32 s{R["s"] + i}, v{d + i}, {l}' if src == 'rl' else f'v_readfirstlane_b32 s{R["s"] + i}, v{d + i}') for i in range(n)]); R['key'] = full(b if t[l] else a)
@@ -45,7 +56,7 @@ class Q_(P):
     def waterfall(self, Rs, body): return body() if all(R.get('direct') for R in Rs) else super().waterfall(Rs, body)
 def _tex(k, x): return np.where(np.asarray(k) < 0, 0, 0x1000 * (np.asarray(k) + 1) + x)
 wf.TEX = _tex; pickf.TEX = _tex
-NEW = ['uz', 'zu', 'd0', 'u4', 'br', 'scs', 'sc64', 'rl', 'rfl1', 'hzf', 'hzl', 'hzm']; SHAPES2 = pickf.SHAPES + NEW
+NEW = ['uz', 'zu', 'd0', 'u4', 'br', 'scs', 'sc64', 'rl', 'rfl1', 'hzf', 'hzl', 'hzm', 'ifg', 'ifgz', 'ift', 'iftz']; SHAPES2 = pickf.SHAPES + NEW
 if __name__ == '__main__':
     binary, icd, wave, seed, per = sys.argv[1], sys.argv[2], int(sys.argv[3]), int(sys.argv[4]), int(sys.argv[5]); force = json.loads(sys.argv[6]) if len(sys.argv) > 6 and sys.argv[6][0] == '{' else {}; r = random.Random(seed); inp = inputs(r); Q_.inp = inp; Q = []; t0 = time.time(); shapes = force.pop('shapes', NEW)
     for src in shapes:

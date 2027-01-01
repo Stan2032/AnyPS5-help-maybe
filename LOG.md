@@ -580,3 +580,15 @@ Overlap: only #32535 (head unchanged 649701072a4, needs rebase).
 **First version** (on main alone, `local/pick-per-lane`): uu, uuu, ifuu, ifuuz 24 of 24 right, wave32 and wave64. Shapes with a per-lane table read as one choice (vu, vv, ifvu) still refused.
 **Rule kept:** the new step only runs for a handle the final check would refuse (same check, same arguments); what main already accepts keeps main's path. Read for this: table planning takes only plain memory reads, and the guarded fallback never looks through a lane read.
 **Also running:** joined tree `local/c0101b` (main de056c8d7ef + all our changes) building for a full run.
+
+### 2027-01-01 19:00 UTC. Per-lane texture choice: two rules compared, strict one kept
+**Where:** local branch `local/pick-v2` (main 4df08c4153e + PR 34602), not pushed.
+**Question:** when one of the choices can't be rebuilt, should the recompiler (a) drop that choice and raise a fault if a lane takes it ("fold", what main documents for choices made by a branch), or (b) refuse the shader, as main does today ("strict")?
+**Read first, and it mattered:** upstream's waterfall tests (StaleWave32, MaskedStaleWave32 in WaterfallImages.cpp) REQUIRE a refusal when some lanes may hold an unknown descriptor. My first idea broke that rule. Lesson: read the area's tests before settling a design.
+**Measured** (pick2.py, seed 3, 21 shapes x 3 programs x clean/maths-junk/table-junk registers x wave32/wave64 = 378 programs per build, 32-lane renderer, same programs for each build):
+- base (main + 34602): most refused, 0 wrong. fold: 36 wrong (all in vu and ifvu, where one choice is a per-lane table read; the dispatch faults and the result is lost). strict: 0 wrong, 0 faults.
+- strict turns uu, uuu, ifuu (clean registers), uz, zu, d0, u4, br, scs, sc64, rl, rfl1 from refused to right. Still refused: ifuu with junk registers, vu, vv, ifvu, kk, and hzf/hzl/hzm (halves from different lanes; refusing is correct).
+- control shape `v` (no choice at all) gives the same counts in base, fold and strict, so its refusals are main's, not mine. That answers the open question from the earlier run.
+**Inside an if, a loop, or after an if, with junk** (seed 4, wraps.sh): see the next entry for the full count; 0 wrong so far.
+**Harness mistake caught:** the first comparison run failed in under a second for all 18 files. A copied libSceAgcDriver.prx looks for libkernel.prx beside itself. Fixed by linking the two helper libraries next to each copy. A run that ends far too fast did not run.
+**Not covered:** buffers, image stores and atomics, samplers in the random set, pixel shaders, 8/16-lane devices, compile cost, "nothing main accepts changed". Tests written, being built now.

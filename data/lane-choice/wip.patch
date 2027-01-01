@@ -1,0 +1,343 @@
+diff --git a/core/libs/prx/libSceAgcDriver/tests/ShaderMemory.cpp b/core/libs/prx/libSceAgcDriver/tests/ShaderMemory.cpp
+index 6b483f403a6..0e9bcceecfe 100644
+--- a/core/libs/prx/libSceAgcDriver/tests/ShaderMemory.cpp
++++ b/core/libs/prx/libSceAgcDriver/tests/ShaderMemory.cpp
+@@ -3572,33 +3572,67 @@ void verifyDescriptorWebSelectOrder() {
+     CompileDescriptorWeb(code, 0x25000u, "descriptor web select order: per-lane T# selects in two blocks were not split into arms");
+ }
+ 
+-void verifyDescriptorWebLaneReadBesidePhi() {
++void RequireDescriptorArms(const std::vector<std::uint32_t>& code, std::uint32_t address, bool fault, std::size_t images, std::size_t samplers, const char* message) {
+     using namespace ShaderRecompiler;
+-    const auto split = [](const std::vector<std::uint32_t>& code, std::uint32_t address, bool fault, std::size_t images, std::size_t samplers, const char* message) {
+-        WithDescriptorWebRequest(code, address, [&](RecompileRequest& request) {
+-            const auto plan = GetResourcePlan(request);
+-            require(plan->info.usesFaultBuffer == fault && plan->info.images.size() == images && plan->info.samplers.size() == samplers, message);
+-            AgcDriver::ShaderMemory memory({});
+-            const auto capture = memory.Capture(request);
+-            const auto memoryRegions = memory.Regions();
+-            request.context.memory = memoryRegions;
+-            static_cast<void>(Recompile(request, *capture));
+-        });
+-    };
+-    split({
++    WithDescriptorWebRequest(code, address, [&](RecompileRequest& request) {
++        const auto plan = GetResourcePlan(request);
++        require(plan->info.usesFaultBuffer == fault && plan->info.images.size() == images && plan->info.samplers.size() == samplers, message);
++        AgcDriver::ShaderMemory memory({});
++        const auto capture = memory.Capture(request);
++        const auto memoryRegions = memory.Regions();
++        request.context.memory = memoryRegions;
++        static_cast<void>(Recompile(request, *capture));
++    });
++}
++
++void verifyDescriptorWebLaneReadBesidePhi() {
++    RequireDescriptorArms({
+         0xf40c0200u, 0xfa000000u, 0xf4080500u, 0xfa000020u, 0xf4080600u, 0xfa000040u, 0xf4080400u, 0xfa000050u, 0xbf8cc07fu, 0xbf078010u,
+         0xbf840001u, 0x7daa0080u, 0x7e0e0280u, 0x7d8a0011u, 0xbea43c6au, 0x7e0e0281u, 0xbefe0324u, 0xbf078010u, 0xbf840001u, 0xbe950380u,
+         0x7e2c0507u, 0xf09c0f08u, 0x00a20000u, 0xbf8c3f70u, 0xe0700000u, 0x80060000u, 0xbf810000u}, 0x5b000u, false, 1u, 4u, "descriptor web lane read beside phi: an S# dword read from a lane where another dword's paths join was not split into arms");
+-    split({
++    RequireDescriptorArms({
+         0xf40c0200u, 0xfa000000u, 0xf40c0700u, 0xfa000060u, 0xf4080500u, 0xfa000020u, 0xf4080600u, 0xfa000040u, 0xf4080400u, 0xfa000050u,
+         0xbf8cc07fu, 0xbf078010u, 0xbf840001u, 0x7daa0080u, 0x7e0e0208u, 0x7d8a0011u, 0xbea43c6au, 0x7e0e021cu, 0xbefe0324u, 0xbf078010u,
+         0xbf840001u, 0xbe89031du, 0x7e100507u, 0xf09c0f08u, 0x00a20000u, 0xbf8c3f70u, 0xe0700000u, 0x80060000u, 0xbf810000u}, 0x5c000u, true, 6u, 1u, "descriptor web lane read beside phi: a T# dword read from a lane where another dword's paths join was not split into arms");
+-    split({
++    RequireDescriptorArms({
+         0xf40c0200u, 0xfa000000u, 0xf40c0700u, 0xfa000060u, 0xf4080500u, 0xfa000020u, 0xf4080600u, 0xfa000040u, 0xf4080400u, 0xfa000050u,
+         0xbf8cc07fu, 0xbf078010u, 0xbf840001u, 0x7daa0080u, 0xbf078010u, 0xbf840001u, 0xbe89031du, 0x7e0e0208u, 0x7d8a0011u, 0xbea43c6au,
+         0x7e0e021cu, 0xbefe0324u, 0x7e100507u, 0xf09c0f08u, 0x00a20000u, 0xbf8c3f70u, 0xe0700000u, 0x80060000u, 0xbf810000u}, 0x5d000u, true, 6u, 1u, "descriptor web lane select beside phi: a T# dword selected per lane where another dword's paths join was not split into arms");
+ }
+ 
++void verifyDescriptorWebLaneChoice() {
++    RequireDescriptorArms({
++        0xf40c0200u, 0xfa000000u, 0xf40c0800u, 0xfa000060u, 0xf4080500u, 0xfa000020u, 0xf4080600u, 0xfa000040u, 0xf4000400u, 0xfa000050u,
++        0xbf8c0000u, 0x7d880010u, 0x7e040220u, 0x02040408u, 0x7e060221u, 0x02060609u, 0x7e080222u, 0x0208080au, 0x7e0a0223u, 0x020a0a0bu,
++        0x7e0c0224u, 0x020c0c0cu, 0x7e0e0225u, 0x020e0e0du, 0x7e100226u, 0x0210100eu, 0x7e120227u, 0x0212120fu, 0x7e100502u, 0x7e120503u,
++        0x7e140504u, 0x7e160505u, 0x7e180506u, 0x7e1a0507u, 0x7e1c0508u, 0x7e1e0509u, 0xf09c0f08u, 0x00a20000u, 0xbf8c3f70u, 0xe0700000u,
++        0x80060000u, 0xbf810000u}, 0x5e000u, true, 2u, 1u, "descriptor web lane choice: a T# that each lane picks with no branch, read from the first lane, was not split into the two T#s");
++    RequireDescriptorArms({
++        0xf40c0200u, 0xfa000000u, 0xf40c0800u, 0xfa000060u, 0xf4080500u, 0xfa000020u, 0xf4080600u, 0xfa000040u, 0xf4000400u, 0xfa000050u,
++        0xbf8c0000u, 0x7d880010u, 0x7e040220u, 0x02040408u, 0x7e060221u, 0x02060609u, 0x7e080222u, 0x0208080au, 0x7e0a0223u, 0x020a0a0bu,
++        0x7e0c0224u, 0x020c0c0cu, 0x7e0e0225u, 0x020e0e0du, 0x7e100226u, 0x0210100eu, 0x7e120227u, 0x0212120fu, 0xbe91137eu, 0xd7600008u,
++        0x00002302u, 0xd7600009u, 0x00002303u, 0xd760000au, 0x00002304u, 0xd760000bu, 0x00002305u, 0xd760000cu, 0x00002306u, 0xd760000du,
++        0x00002307u, 0xd760000eu, 0x00002308u, 0xd760000fu, 0x00002309u, 0xf09c0f08u, 0x00a20000u, 0xbf8c3f70u, 0xe0700000u, 0x80060000u,
++        0xbf810000u}, 0x5f000u, true, 2u, 1u, "descriptor web lane choice: a T# that each lane picks with no branch, read from a numbered lane, was not split into the two T#s");
++    RequireDescriptorArms({
++        0xf40c0200u, 0xfa000000u, 0xf4080500u, 0xfa000020u, 0xf4080600u, 0xfa000040u, 0xf4000400u, 0xfa000050u, 0xbf8c0000u, 0x7d880010u,
++        0x7e040286u, 0x02040414u, 0x7e060280u, 0x02060615u, 0x7e080280u, 0x02080816u, 0x7e0a0280u, 0x020a0a17u, 0x7e0002ffu, 0x3fc00000u,
++        0x7e0202f0u, 0x7e280502u, 0x7e2a0503u, 0x7e2c0504u, 0x7e2e0505u, 0xf09c0f08u, 0x00a20000u, 0xbf8c3f70u, 0xe0700000u, 0x80060000u,
++        0xbf810000u}, 0x60000u, false, 1u, 2u, "descriptor web lane choice: an S# that each lane picks with no branch was not split into the two S#s");
++    RefuseDescriptorWeb({
++        0xf40c0200u, 0xfa000000u, 0xf40c0800u, 0xfa000060u, 0xf4080500u, 0xfa000020u, 0xf4080600u, 0xfa000040u, 0xf4000400u, 0xfa000050u,
++        0xbf8c0000u, 0x7d880010u, 0x7e040220u, 0x02040408u, 0x7e060221u, 0x02060609u, 0x7e080222u, 0x0208080au, 0x7e0a0223u, 0x020a0a0bu,
++        0x7e0c0224u, 0x020c0c0cu, 0x7e0e0225u, 0x020e0e0du, 0x7e100226u, 0x0210100eu, 0x7e120227u, 0x0212120fu, 0x7e100502u, 0x7e120503u,
++        0x7e140504u, 0x7e160505u, 0x7da20083u, 0x7e180506u, 0x7e1a0507u, 0x7e1c0508u, 0x7e1e0509u, 0xf09c0f08u, 0x00a20000u, 0xbf8c3f70u,
++        0xe0700000u, 0x80060000u, 0xbf810000u}, 0x61000u, "a per-lane descriptor selection mixes dwords selected differently", "descriptor web lane choice: a T# whose halves were read from the first lanes of two EXECs was not refused");
++    RefuseDescriptorWeb({
++        0xf40c0200u, 0xfa000000u, 0xf40c0800u, 0xfa000060u, 0xf4080500u, 0xfa000020u, 0xf4080600u, 0xfa000040u, 0xf4000400u, 0xfa000050u,
++        0xbf8c0000u, 0x7d880010u, 0x7e040220u, 0x02040408u, 0x7e060221u, 0x02060609u, 0x7e080222u, 0x0208080au, 0x7e0a0223u, 0x020a0a0bu,
++        0x7e0c0224u, 0x020c0c0cu, 0x7e0e0225u, 0x020e0e0du, 0x7e100226u, 0x0210100eu, 0x7e120227u, 0x0212120fu, 0xd7600008u, 0x00010102u,
++        0xd7600009u, 0x00010103u, 0xd760000au, 0x00010104u, 0xd760000bu, 0x00010105u, 0xd760000cu, 0x00010b06u, 0xd760000du, 0x00010b07u,
++        0xd760000eu, 0x00010b08u, 0xd760000fu, 0x00010b09u, 0xf09c0f08u, 0x00a20000u, 0xbf8c3f70u, 0xe0700000u, 0x80060000u, 0xbf810000u}, 0x62000u, "a per-lane descriptor selection mixes dwords selected differently", "descriptor web lane choice: a T# whose halves were read from two numbered lanes was not refused");
++}
++
+ void verifyDescriptorWebStateCap() {
+     std::vector<std::uint32_t> code{
+         0xf4000400u, 0xfa000050u, 0xf4080500u, 0xfa000020u, 0xf4080600u, 0xfa000040u, 0xf40c0200u, 0xfa000000u, 0xf40c0700u, 0xfa000060u, 0xbf8cc07fu};
+@@ -19888,6 +19922,7 @@ int main(int argc, char** argv) {
+         verifyDescriptorWebDeepDwordChain();
+         verifyDescriptorWebSelectOrder();
+         verifyDescriptorWebLaneReadBesidePhi();
++        verifyDescriptorWebLaneChoice();
+         verifyDescriptorWebStateCap();
+         verifyDescriptorWebNestedSelectCap();
+         verifyDescriptorWebFirstLane();
+diff --git a/core/libs/prx/libSceAgcDriver/tests/execution/DescriptorWebFaults.cpp b/core/libs/prx/libSceAgcDriver/tests/execution/DescriptorWebFaults.cpp
+index e1b138292d6..c4fb6460e5c 100644
+--- a/core/libs/prx/libSceAgcDriver/tests/execution/DescriptorWebFaults.cpp
++++ b/core/libs/prx/libSceAgcDriver/tests/execution/DescriptorWebFaults.cpp
+@@ -300,6 +300,24 @@ alignas(256) constexpr std::array<std::uint32_t, 35> NestedReadOtherExecLaterBlo
+     0x7e16021du, 0x020e1609u, 0x7d8a0080u, 0x7e14021cu, 0x02041408u, 0xbf068010u, 0xbf850001u, 0x7e04021cu, 0xbf068010u, 0xbf850001u, 0xbf800000u, 0xbea43c6au,
+     0x7e4c0507u, 0xbefe0324u, 0x7e060226u, 0x7e100502u, 0x7e120503u, 0xf09c0f08u, 0x00a20000u, 0xbf8c3f70u, 0xe0700000u, 0x80060000u, 0xbf810000u};
+ 
++alignas(256) constexpr std::array<std::uint32_t, 42> LaneChoiceCode{
++    0xf40c0200u, 0xfa000000u, 0xf40c0800u, 0xfa000060u, 0xf4080500u, 0xfa000020u, 0xf4080600u, 0xfa000040u, 0xf4000400u, 0xfa000050u, 0xbf8c0000u, 0x7d880010u,
++    0x7e040220u, 0x02040408u, 0x7e060221u, 0x02060609u, 0x7e080222u, 0x0208080au, 0x7e0a0223u, 0x020a0a0bu, 0x7e0c0224u, 0x020c0c0cu, 0x7e0e0225u, 0x020e0e0du,
++    0x7e100226u, 0x0210100eu, 0x7e120227u, 0x0212120fu, 0x7e100502u, 0x7e120503u, 0x7e140504u, 0x7e160505u, 0x7e180506u, 0x7e1a0507u, 0x7e1c0508u, 0x7e1e0509u,
++    0xf09c0f08u, 0x00a20000u, 0xbf8c3f70u, 0xe0700000u, 0x80060000u, 0xbf810000u};
++
++alignas(256) constexpr std::array<std::uint32_t, 51> NumberedLaneChoiceCode{
++    0xf40c0200u, 0xfa000000u, 0xf40c0800u, 0xfa000060u, 0xf4080500u, 0xfa000020u, 0xf4080600u, 0xfa000040u, 0xf4000400u, 0xfa000050u, 0xbf8c0000u, 0x7d880010u,
++    0x7e040220u, 0x02040408u, 0x7e060221u, 0x02060609u, 0x7e080222u, 0x0208080au, 0x7e0a0223u, 0x020a0a0bu, 0x7e0c0224u, 0x020c0c0cu, 0x7e0e0225u, 0x020e0e0du,
++    0x7e100226u, 0x0210100eu, 0x7e120227u, 0x0212120fu, 0xbe91137eu, 0xd7600008u, 0x00002302u, 0xd7600009u, 0x00002303u, 0xd760000au, 0x00002304u, 0xd760000bu,
++    0x00002305u, 0xd760000cu, 0x00002306u, 0xd760000du, 0x00002307u, 0xd760000eu, 0x00002308u, 0xd760000fu, 0x00002309u, 0xf09c0f08u, 0x00a20000u, 0xbf8c3f70u,
++    0xe0700000u, 0x80060000u, 0xbf810000u};
++
++alignas(256) constexpr std::array<std::uint32_t, 31> SamplerLaneChoiceCode{
++    0xf40c0200u, 0xfa000000u, 0xf4080500u, 0xfa000020u, 0xf4080600u, 0xfa000040u, 0xf4000400u, 0xfa000050u, 0xbf8c0000u, 0x7d880010u, 0x7e040286u, 0x02040414u,
++    0x7e060280u, 0x02060615u, 0x7e080280u, 0x02080816u, 0x7e0a0280u, 0x020a0a17u, 0x7e0002ffu, 0x3fc00000u, 0x7e0202f0u, 0x7e280502u, 0x7e2a0503u, 0x7e2c0504u,
++    0x7e2e0505u, 0xf09c0f08u, 0x00a20000u, 0xbf8c3f70u, 0xe0700000u, 0x80060000u, 0xbf810000u};
++
+ template <std::size_t CodeWords>
+ void RequireTexels(AgcDriver::VulkanDevice& device, const std::array<std::uint32_t, CodeWords>& code, std::uint32_t first, std::uint32_t second, const std::string& name) {
+     for (const auto& [selector, texel] : {std::pair{0u, first}, std::pair{1u, second}}) {
+@@ -395,6 +413,9 @@ void RunTests(AgcDriver::VulkanDevice& device) {
+     RequireTexels(device, NestedReadSameExecCode, FirstTexel, SecondTexel, "a lane read of a per-lane dword beside a lane read under the same EXEC");
+     RequireRefused(device, NestedReadOtherExecCode, "a lane read of a per-lane dword beside a lane read under another EXEC");
+     RequireRefused(device, NestedReadOtherExecLaterBlockCode, "a lane read of a per-lane dword of an earlier block beside a lane read under another EXEC");
++    RequireTexels(device, LaneChoiceCode, FirstTexel, SecondTexel, "a T# that each lane picks with no branch, read from the first lane,");
++    RequireTexels(device, NumberedLaneChoiceCode, FirstTexel, SecondTexel, "a T# that each lane picks with no branch, read from a numbered lane,");
++    RequireTexels(device, SamplerLaneChoiceCode, FirstTexel, 0u, "an S# that each lane picks with no branch");
+ }
+ 
+ }
+diff --git a/core/libs/prx/libSceAgcDriver/tests/execution/WaterfallImages.cpp b/core/libs/prx/libSceAgcDriver/tests/execution/WaterfallImages.cpp
+index 0ac2d5a0e42..417f3ca0add 100644
+--- a/core/libs/prx/libSceAgcDriver/tests/execution/WaterfallImages.cpp
++++ b/core/libs/prx/libSceAgcDriver/tests/execution/WaterfallImages.cpp
+@@ -163,6 +163,49 @@ std::array<std::uint32_t, 8> Image(std::uint32_t texture) {
+     return {static_cast<std::uint32_t>(address >> 8u), static_cast<std::uint32_t>(address >> 40u) | (format << 20u) | (3u << 30u), 7u, 0x90000facu, 0u, 0u, 0u, 0u};
+ }
+ 
++alignas(256) constexpr std::array<std::uint32_t, 55> ChosenFirstLaneWave32{
++    0x2c1c0082u, 0x7e1e0280u, 0x7e140280u, 0xf42c0600u, 0xfa000000u, 0xf42c0800u, 0xfa000020u, 0xbf8c0000u,
++    0x36020081u, 0x7d8a0280u, 0x7e040220u, 0x02040418u, 0x7e060221u, 0x02060619u, 0x7e080222u, 0x0208081au,
++    0x7e0a0223u, 0x020a0a1bu, 0x7e0c0224u, 0x020c0c1cu, 0x7e0e0225u, 0x020e0e1du, 0x7e100226u, 0x0210101eu,
++    0x7e120227u, 0x0212121fu, 0xbea8037eu, 0xbeaa037eu, 0x7e100502u, 0x7e120503u, 0x7e140504u, 0x7e160505u,
++    0x7e180506u, 0x7e1a0507u, 0x7e1c0508u, 0x7e1e0509u, 0xbeae037eu, 0x7da40408u, 0x7da40609u, 0x7da4080au,
++    0x7da40a0bu, 0x7da40c0cu, 0x7da40e0du, 0x7da4100eu, 0x7da4120fu, 0xf0000f08u, 0x00020a0eu, 0x8a287e28u,
++    0x8a7e7e2eu, 0xbf89ffeau, 0xbefe032au, 0xbf8c0000u, 0xe0702000u, 0x80010a00u, 0xbf810000u,
++};
++
++alignas(256) constexpr std::array<std::uint32_t, 64> ChosenReadLaneWave32{
++    0x2c1c0082u, 0x7e1e0280u, 0x7e140280u, 0xf42c0600u, 0xfa000000u, 0xf42c0800u, 0xfa000020u, 0xbf8c0000u,
++    0x36020081u, 0x7d8a0280u, 0x7e040220u, 0x02040418u, 0x7e060221u, 0x02060619u, 0x7e080222u, 0x0208081au,
++    0x7e0a0223u, 0x020a0a1bu, 0x7e0c0224u, 0x020c0c1cu, 0x7e0e0225u, 0x020e0e1du, 0x7e100226u, 0x0210101eu,
++    0x7e120227u, 0x0212121fu, 0xbea8037eu, 0xbeaa037eu, 0xbeac1328u, 0xd7600008u, 0x00005902u, 0xd7600009u,
++    0x00005903u, 0xd760000au, 0x00005904u, 0xd760000bu, 0x00005905u, 0xd760000cu, 0x00005906u, 0xd760000du,
++    0x00005907u, 0xd760000eu, 0x00005908u, 0xd760000fu, 0x00005909u, 0xbeae037eu, 0x7da40408u, 0x7da40609u,
++    0x7da4080au, 0x7da40a0bu, 0x7da40c0cu, 0x7da40e0du, 0x7da4100eu, 0x7da4120fu, 0xf0000f08u, 0x00020a0eu,
++    0x8a287e28u, 0x8a7e7e2eu, 0xbf89ffe1u, 0xbefe032au, 0xbf8c0000u, 0xe0702000u, 0x80010a00u, 0xbf810000u,
++};
++
++alignas(256) constexpr std::array<std::uint32_t, 58> ChosenUnderExecWave32{
++    0x2c1c0082u, 0x7e1e0280u, 0x7e140280u, 0xf42c0600u, 0xfa000000u, 0xf42c0800u, 0xfa000020u, 0xbf8c0000u,
++    0x36020081u, 0x7d8a0280u, 0xbeb23c6au, 0x7e040220u, 0x7e060221u, 0x7e080222u, 0x7e0a0223u, 0x7e0c0224u,
++    0x7e0e0225u, 0x7e100226u, 0x7e120227u, 0x897e327eu, 0x7e040218u, 0x7e060219u, 0x7e08021au, 0x7e0a021bu,
++    0x7e0c021cu, 0x7e0e021du, 0x7e10021eu, 0x7e12021fu, 0xbefe0332u, 0xbea8037eu, 0xbeaa037eu, 0x7e100502u,
++    0x7e120503u, 0x7e140504u, 0x7e160505u, 0x7e180506u, 0x7e1a0507u, 0x7e1c0508u, 0x7e1e0509u, 0xbeae037eu,
++    0x7da40408u, 0x7da40609u, 0x7da4080au, 0x7da40a0bu, 0x7da40c0cu, 0x7da40e0du, 0x7da4100eu, 0x7da4120fu,
++    0xf0000f08u, 0x00020a0eu, 0x8a287e28u, 0x8a7e7e2eu, 0xbf89ffeau, 0xbefe032au, 0xbf8c0000u, 0xe0702000u,
++    0x80010a00u, 0xbf810000u,
++};
++
++alignas(256) constexpr std::array<std::uint32_t, 64> ChosenReadLaneWave64{
++    0x2c1c0082u, 0x7e1e0280u, 0x7e140280u, 0xf42c0600u, 0xfa000000u, 0xf42c0800u, 0xfa000020u, 0xbf8c0000u,
++    0x36020081u, 0x7d8a0280u, 0x7e040220u, 0x02040418u, 0x7e060221u, 0x02060619u, 0x7e080222u, 0x0208081au,
++    0x7e0a0223u, 0x020a0a1bu, 0x7e0c0224u, 0x020c0c1cu, 0x7e0e0225u, 0x020e0e1du, 0x7e100226u, 0x0210101eu,
++    0x7e120227u, 0x0212121fu, 0xbea8047eu, 0xbeaa047eu, 0xbeac1428u, 0xd7600008u, 0x00005902u, 0xd7600009u,
++    0x00005903u, 0xd760000au, 0x00005904u, 0xd760000bu, 0x00005905u, 0xd760000cu, 0x00005906u, 0xd760000du,
++    0x00005907u, 0xd760000eu, 0x00005908u, 0xd760000fu, 0x00005909u, 0xbeae047eu, 0x7da40408u, 0x7da40609u,
++    0x7da4080au, 0x7da40a0bu, 0x7da40c0cu, 0x7da40e0du, 0x7da4100eu, 0x7da4120fu, 0xf0000f08u, 0x00020a0eu,
++    0x8aa87e28u, 0x8afe7e2eu, 0xbf89ffe1u, 0xbefe042au, 0xbf8c0000u, 0xe0702000u, 0x80010a00u, 0xbf810000u,
++};
++
+ std::uint32_t TextureOf(std::uint32_t iteration, std::uint32_t key) {
+     return key == Records - 1u - iteration ? Textures : (key + iteration) % Textures;
+ }
+@@ -302,6 +345,29 @@ void Run(AgcDriver::VulkanDevice& device, std::span<const std::uint32_t> code, s
+     }
+ }
+ 
++void RunChosen(AgcDriver::VulkanDevice& device, std::span<const std::uint32_t> code, std::uint32_t wave, const std::string& what, bool nullChoice = false) {
++    for (std::uint32_t texture = 0u; texture < Textures; ++texture) {
++        for (std::uint32_t x = 0u; x < textures[texture].size(); ++x) textures[texture][x] = 0x1000u * (texture + 1u) + x;
++    }
++    auto& data = guest[0];
++    for (std::uint32_t key = 0u; key < Records; ++key) data.table[key] = Image(key % Textures);
++    if (nullChoice) data.table[1] = {};
++    data.output.fill(0xdeadbeefu);
++    const auto lanes = wave == 64u ? 64u : std::min(32u, device.Target().subgroupSize);
++    const auto userData = UserData(data, lanes);
++    const std::array regions{MemoryRegion{reinterpret_cast<std::uintptr_t>(&data), std::as_bytes(std::span(&data, 1u))}};
++    auto request = Request(device, code, wave, lanes, userData, regions);
++    request.useCache = false;
++    std::vector<RecompileResult> shaders;
++    shaders.push_back(Recompile(request));
++    const auto outcome = Dispatch(device, shaders);
++    Require(outcome.failure.empty() && outcome.Text().find("BDA access failed") == std::string::npos, what + " failed:\n" + outcome.Text());
++    for (std::uint32_t lane = 0u; lane < lanes; ++lane) {
++        const auto expected = lane % 2u == 0u ? textures[0][lane / 4u] : nullChoice ? 0u : textures[1][lane / 4u];
++        Require(data.output[lane] == expected, what + ": lane " + std::to_string(lane) + " read " + std::to_string(data.output[lane]) + ", expected " + std::to_string(expected));
++    }
++}
++
+ void RunSampled(AgcDriver::VulkanDevice& device) {
+     alignas(256) static auto code = WholeWave32;
+     const auto load = std::find(code.begin(), code.end(), 0xf0000f08u);
+@@ -437,6 +503,11 @@ int main(int argc, char** argv) {
+         Run(*device, FirstLaneWave32, 32u, false, "wave32 waterfall picking lanes with v_readfirstlane");
+         Run(*device, Compare64Wave32, 32u, false, "wave32 waterfall comparing the T# with v_cmpx_eq_u64");
+         Run(*device, GuardedWave32, 32u, false, "wave32 waterfall behind a branch over the lanes inside the table");
++        RunChosen(*device, ChosenFirstLaneWave32, 32u, "wave32 waterfall over one of two T#s that each lane picks");
++        RunChosen(*device, ChosenFirstLaneWave32, 32u, "wave32 waterfall over a T# or a null T# that each lane picks", true);
++        RunChosen(*device, ChosenReadLaneWave32, 32u, "wave32 waterfall with v_readlane over one of two T#s that each lane picks");
++        RunChosen(*device, ChosenUnderExecWave32, 32u, "wave32 waterfall over one of two T#s written under EXEC");
++        RunChosen(*device, ChosenReadLaneWave64, 64u, "wave64 waterfall over one of two T#s that each lane picks");
+         RunWithoutRecords(*device, {0u, 0u, 0u, 0u}, "a waterfall no lane enters over a null table V#");
+         RunWithoutRecords(*device, Buffer(guest[0].table.data(), 0u, 0u), "a waterfall no lane enters over a table V# with stride 0 and no records");
+         auto unchecked = Buffer(guest[0].table.data(), 32u, 0u);
+diff --git a/core/shader/recompiler/Optimization/src/ResourceTracker.cpp b/core/shader/recompiler/Optimization/src/ResourceTracker.cpp
+index 3bfbbfa9709..91ddf5c5ca0 100644
+--- a/core/shader/recompiler/Optimization/src/ResourceTracker.cpp
++++ b/core/shader/recompiler/Optimization/src/ResourceTracker.cpp
+@@ -2783,12 +2783,41 @@ private:
+         }
+         std::array<bool, 2> split {};
+         const auto phis = CollectHandlePhis(handles, handleCount, split, foldedImage);
+-        if (phis.empty()) {
++        bool laneChoice = false;
++        for (std::uint32_t slot = foldedImage ? 1u : 0u; slot < handleCount; slot++) {
++            if (!split[slot] && RefusedLaneChoice(inst, *handles[slot])) {
++                split[slot] = true;
++                laneChoice = true;
++            }
++        }
++        if (!laneChoice && phis.empty()) {
+             return;
+         }
+-        if (!SplitDescriptorEdges(inst, handles, split, handleCount, phis)) {
+-            SplitDescriptorWeb(inst, handles, split, handleCount, foldedImage);
++        if (laneChoice || !SplitDescriptorEdges(inst, handles, split, handleCount, phis)) {
++            SplitDescriptorWeb(inst, handles, split, handleCount, foldedImage, laneChoice);
++        }
++    }
++
++    bool RefusedLaneChoice(const IrValue& inst, const IrValue& handle) {
++        if (std::ranges::none_of(handle.Arguments(), [](const IrValue* dword) { return SelectsPerLane(*dword->Resolve(), true); })) {
++            return false;
+         }
++        const bool sampler = handle.Opcode() == IrOpcode::GetSamplerResource;
++        const auto index = inst.Flags<MemoryFlags>().index;
++        const auto& memoryInfo = m_program.Resources().memoryInfo;
++        const bool sampleAdjust = index < memoryInfo.size() && (memoryInfo[index].imageSampleFlags & RdnaImageSampleFlagAdjust) != 0u;
++        DescriptorSource descriptor;
++        MakeSource(handle, sampler ? 4u : 8u, sampler, sampler && sampleAdjust, descriptor);
++        std::uint32_t badDword = 0;
++        return !ValidateSource(descriptor, badDword);
++    }
++
++    static bool ReadsLane(const IrValue& value, bool laneChoice) {
++        return value.Opcode() == IrOpcode::ReadFirstLane || (laneChoice && LaneRead(value));
++    }
++
++    static bool SelectsPerLane(const IrValue& value, bool laneChoice) {
++        return value.Opcode() == IrOpcode::SelectU32 || ReadsLane(value, laneChoice);
+     }
+ 
+     bool SplitDescriptorEdges(IrValue& inst, const std::array<IrValue*, 2>& handles, const std::array<bool, 2>& split, std::uint32_t handleCount, const std::vector<IrValue*>& phis, FirstLane lane = {}) {
+@@ -2944,6 +2973,7 @@ private:
+         static constexpr std::size_t maxArms = 64u;
+         static constexpr std::uint32_t foldedArm = 0xffffffffu;
+         std::string failure;
++        bool laneChoice = false;
+         bool foldedValue = false;
+         std::vector<std::vector<IrValue*>> arms;
+         std::map<std::pair<std::vector<IrValue*>, WebLanes>, IrValue*> selectors;
+@@ -3033,7 +3063,7 @@ private:
+         IrValue* lane = nullptr;
+         std::size_t laneOrder = 0;
+         for (IrValue* value : tuple) {
+-            if (value->Opcode() != IrOpcode::SelectU32 && value->Opcode() != IrOpcode::ReadFirstLane) {
++            if (!SelectsPerLane(*value, web.laneChoice)) {
+                 continue;
+             }
+             const auto found = web.order.find(value->Parent());
+@@ -3056,7 +3086,7 @@ private:
+         }
+         if (phi == tuple.end()) {
+             if (std::ranges::any_of(tuple, [](IrValue* value) { return Detail::HoldsFoldableValue(value, phiSearchDepth); })) {
+-                if (StrictDescriptorWebs()) {
++                if (web.laneChoice || StrictDescriptorWebs()) {
+                     return GiveUp(web, "a descriptor dword depends on the program counter, EXEC, a lane mask, the lane index or texels");
+                 }
+                 web.foldedValue = true;
+@@ -3064,7 +3094,7 @@ private:
+             }
+             for (IrValue* value : tuple) {
+                 if (Rematerialize(value, position, false, descriptorDwordDepth) == nullptr) {
+-                    if (StrictDescriptorWebs()) {
++                    if (web.laneChoice || StrictDescriptorWebs()) {
+                         return GiveUp(web, "a descriptor dword is not rebuilt from user data, the SRT and uniform operations before the read (" + RebuildBlocker(value, phiSearchDepth) + ")");
+                     }
+                     web.foldedValue = true;
+@@ -3182,7 +3212,7 @@ private:
+                 } else {
+                     armLanes.varying[index] = true;
+                 }
+-            } else if (value->HasImmediate() || LaneInvariantDword(*value) || (select && !value->IsPhi() && value->Opcode() != IrOpcode::ReadFirstLane) || (EarlierPhi(*value, block, web) && (sameLanes || !lanes.varying[index]))) {
++            } else if (value->HasImmediate() || LaneInvariantDword(*value) || (select && !value->IsPhi() && !ReadsLane(*value, web.laneChoice)) || (EarlierPhi(*value, block, web) && (sameLanes || !lanes.varying[index]))) {
+                 left.push_back(value);
+                 if (select) {
+                     right.push_back(value);
+@@ -3230,7 +3260,7 @@ private:
+         return &node;
+     }
+ 
+-    void SplitDescriptorWeb(IrValue& inst, const std::array<IrValue*, 2>& handles, const std::array<bool, 2>& split, std::uint32_t handleCount, bool foldedImage) {
++    void SplitDescriptorWeb(IrValue& inst, const std::array<IrValue*, 2>& handles, const std::array<bool, 2>& split, std::uint32_t handleCount, bool foldedImage, bool laneChoice) {
+         std::vector<IrValue*> tuple;
+         std::array<std::size_t, 2> offsets {};
+         for (std::uint32_t slot = 0; slot < handleCount; slot++) {
+@@ -3240,8 +3270,9 @@ private:
+             }
+         }
+         DescriptorWeb web;
++        web.laneChoice = laneChoice;
+         IrValue* selector = WebSelector(tuple, {nullptr, std::vector<bool>(tuple.size(), false)}, web, inst);
+-        const bool firstLane = (selector == nullptr || web.arms.empty() || web.foldedValue) && SplitFirstLaneEdges(inst, handles, split, handleCount, foldedImage);
++        const bool firstLane = !laneChoice && (selector == nullptr || web.arms.empty() || web.foldedValue) && SplitFirstLaneEdges(inst, handles, split, handleCount, foldedImage);
+         const bool select = !firstLane && selector != nullptr && !web.arms.empty() && (web.arms.size() > 1u || web.foldedValue);
+         if (select) {
+             for (const auto& [block, phi] : web.phis) {
