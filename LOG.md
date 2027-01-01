@@ -528,3 +528,15 @@ Newest first. One entry per decision or result. Keep each short.
   - At 8 lanes, `v_readfirstlane` inside a scalar loop differs (seed 1, program 30); at 32 lanes the same programs match. The debt notes describe narrow-subgroup limits of this kind; not checked that this exact case is covered by them. lavapipe only.
   - **Mistake:** llvm-mc with `-o /dev/stdout` as root deleted the container's /dev/stdout link on an assembly error. Restored, tool now writes to a normal file. Never pass /dev/* as an output path to a tool that renames or deletes its output.
   - Not covered: floats, memory operations, LDS, images, graphics stages, real GPUs.
+
+## 2027-01-01 14:28 UTC: waterfalls that change the texel in place; the depth-clear crash
+
+**Path.** Texture-loop fuzzer on main: 180 programs, 113 right, 61 refused, 6 loud faults. Our combined branch fixed 1 of the 61 refusals, so #28866/PR 9 do NOT cover this. 51 of 60 had an in-place update of the loaded texel.
+**Cause.** `ResourceTracker::ObservingCondition` looks only at the texel's direct users for the lane select. `MaskedSelectEliminator` removes that select when the next instruction writes the same register, so the direct user is the add/shift/mul and the proof gives up. #6488 (origin of the rule) has the same limit; no other PR found touching it.
+**Change.** Follow lane-local operations up to the select (cap 1024 values). Branch `fix/shader-waterfall-texel-in-place` (local, NOT pushed yet).
+**Measured.** Same 180: 154 right; with #28866+PR 9 163 right; nothing that was right broke. Richer set (random in-place ops, other lane conditions, both select arms) 120 programs: main 37 right, change 113, 0 wrong. Planted model error caught in 5 of 40. Both new tests fail without the change.
+**Gaps.** No game shader known to need it (RE4 #7345, #28515, #34350 show other shapes). 32 lanes only through the private Mesa; upstream's lavapipe has 8 lanes so CI runs only the analysis test. wave64: 11 of 16 still refused. Still refused: descriptor chosen by cndmask between two loads; nested loops fault loudly through GuardedSingleSource (InvalidDescriptor) unless #28866 is in.
+**My mistakes.** A "must be refused" case was valid (first lane reads its own texel). Library swap is no control for agc_shader_memory_tests: recompiler is linked in; revert the source. First scan for other idle-store tests was broken by `xargs -r` returning success on no input.
+
+**Full graphics run** (main 97409a85 + all our branches, 26.2.6): 4027 tests, 3734 pass, 290 skip, 3 fail: image_table (30 s limit, known here), frame_replay_passes (passes 3/3 alone), depth_clear_hle.
+**depth_clear_hle** crashes on plain main too: 9 of 24 (same options), 27 of 30 under load; 0 of 30 with APS5_NO_IDLE_STORE=1. Race between the test's own recorder and the driver's idle store, since d43c5b0adf1 (29 Dec). Nawid3333's #35087 (1 Jan) fixes it with the lock: 42 of 42 clean here on Linux. Nothing for us to do; their PR says main was not run on Linux, we have that number if asked.

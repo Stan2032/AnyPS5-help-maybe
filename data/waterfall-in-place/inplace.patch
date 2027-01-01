@@ -1,0 +1,173 @@
+diff --git a/core/libs/prx/libSceAgcDriver/tests/ShaderMemory.cpp b/core/libs/prx/libSceAgcDriver/tests/ShaderMemory.cpp
+index 9d47091926c..bda27d23cb6 100644
+--- a/core/libs/prx/libSceAgcDriver/tests/ShaderMemory.cpp
++++ b/core/libs/prx/libSceAgcDriver/tests/ShaderMemory.cpp
+@@ -10330,6 +10330,18 @@ void verifyLaneImageTable() {
+     require(sampleColumn.laneKey && !sampleColumn.implicitDerivatives, "lane image table: a compute sample without a LOD was marked as using implicit derivatives");
+     require(fault(CompileTable(sampled)) == Abi::PoisonReason::Count, "lane image table: different records under a compute sample without a LOD faulted");
+ 
++    const auto afterLoad = [](std::initializer_list<std::uint32_t> words) {
++        auto code = TableWaterfallCode;
++        const auto load = std::ranges::find(code, 0xf0000f08u);
++        code.insert(load + 2, words);
++        std::ranges::replace(code, 0xbf85ffe0u, 0xbf85ffe0u - static_cast<std::uint32_t>(words.size()));
++        return code;
++    };
++    for (const auto& changed : {afterLoad({0x4a141485u}), afterLoad({0x34141482u}), afterLoad({0x34141482u, 0x3a141485u})}) {
++        const auto changedPlan = GetResourcePlan(request(changed, 4u));
++        require(changedPlan->info.images.size() == 1u && changedPlan->info.images[0].table == 0u && changedPlan->descriptorSources.at(changedPlan->info.images[0].source).tableColumn->laneKey, "lane image table: a texel changed in its own register inside the waterfall lost the lane table");
++    }
++
+     auto firstLaneCode = std::vector<std::uint32_t>(sampleCode.begin(), sampleCode.begin() + 4);
+     firstLaneCode.insert(firstLaneCode.end(), {0x7e040280u, 0x7e060280u, 0x7e080280u, 0x7e0a0280u, 0x7e0c0280u, 0x7e0e0280u, 0x7e100280u, 0x7e120280u});
+     firstLaneCode.insert(firstLaneCode.end(), {0xbf078010u, 0xbf840001u, 0x7daa0080u});
+diff --git a/core/libs/prx/libSceAgcDriver/tests/execution/WaterfallImages.cpp b/core/libs/prx/libSceAgcDriver/tests/execution/WaterfallImages.cpp
+index 0ac2d5a0e42..251dcd68f3e 100644
+--- a/core/libs/prx/libSceAgcDriver/tests/execution/WaterfallImages.cpp
++++ b/core/libs/prx/libSceAgcDriver/tests/execution/WaterfallImages.cpp
+@@ -268,7 +268,7 @@ bool Faulted(const Outcome& outcome) {
+     return outcome.Text().find("image table:") != std::string::npos;
+ }
+ 
+-void Run(AgcDriver::VulkanDevice& device, std::span<const std::uint32_t> code, std::uint32_t wave, bool partial, const std::string& what, std::uint32_t records = Records, bool sampled = false) {
++void Run(AgcDriver::VulkanDevice& device, std::span<const std::uint32_t> code, std::uint32_t wave, bool partial, const std::string& what, std::uint32_t records = Records, bool sampled = false, std::uint32_t added = 0u) {
+     for (std::uint32_t texture = 0u; texture < Textures; ++texture) {
+         for (std::uint32_t x = 0u; x < textures[texture].size(); ++x) textures[texture][x] = (sampled ? 0x40000000u : 0u) + 0x1000u * (texture + 1u) + x;
+     }
+@@ -295,7 +295,7 @@ void Run(AgcDriver::VulkanDevice& device, std::span<const std::uint32_t> code, s
+             const auto key = lane % Records;
+             const auto texture = TextureOf(iteration, key);
+             const bool skipped = partial && lane % 8u == 7u;
+-            const auto expected = skipped || key >= records || texture == Textures ? 0u : textures[texture][sampled ? 0u : lane / 4u];
++            const auto expected = skipped ? 0u : (key >= records || texture == Textures ? 0u : textures[texture][sampled ? 0u : lane / 4u]) + added;
+             const auto actual = guest[iteration].output[lane];
+             Require(actual == expected, what + ": iteration " + std::to_string(iteration) + " lane " + std::to_string(lane) + " read " + std::to_string(actual) + ", expected " + std::to_string(expected));
+         }
+@@ -311,6 +311,16 @@ void RunSampled(AgcDriver::VulkanDevice& device) {
+     Run(device, code, 32u, false, "wave32 waterfall around an image_sample without a LOD", Records, true);
+ }
+ 
++void RunChangedTexel(AgcDriver::VulkanDevice& device) {
++    alignas(256) static std::array<std::uint32_t, WholeWave32.size() + 1u> code{};
++    const auto after = std::find(WholeWave32.begin(), WholeWave32.end(), 0xf0000f08u) + 2;
++    auto out = std::copy(WholeWave32.begin(), after, code.begin());
++    *out++ = 0x4a141485u;
++    std::copy(after, WholeWave32.end(), out);
++    std::replace(code.begin(), code.end(), 0xbf85ffe0u, 0xbf85ffdfu);
++    Run(device, code, 32u, false, "wave32 waterfall that adds to the texel in its own register", Records, false, 5u);
++}
++
+ void RunMaskedTable(AgcDriver::VulkanDevice& device, bool invalid, bool unbounded = false, bool partial = false) {
+     const std::string what = (partial ? invalid ? "partially skipped descriptor loads from a short-stride table" : "partially skipped descriptor loads from a valid table" : invalid ? "skipped descriptor loads from a nonempty swizzled table" : "skipped descriptor loads from a valid table") + std::string(unbounded ? " with an unbounded key" : "");
+     auto& data = guest[0];
+@@ -432,6 +442,7 @@ int main(int argc, char** argv) {
+         Run(*device, WholeWave32, 32u, false, "wave32 waterfall over the whole wave");
+         Run(*device, WholeWave32, 32u, false, "wave32 waterfall over a table V# with fewer records than keys", Records - 1u);
+         RunSampled(*device);
++        RunChangedTexel(*device);
+         Run(*device, PartialWave32, 32u, true, "wave32 waterfall under a partial EXEC");
+         if (device->Target().subgroupSize >= 32u) Run(*device, PartialWave64, 64u, true, "wave64 waterfall under a partial EXEC");
+         Run(*device, FirstLaneWave32, 32u, false, "wave32 waterfall picking lanes with v_readfirstlane");
+diff --git a/core/shader/recompiler/Optimization/include/Optimization/MaskedSelectEliminator.hpp b/core/shader/recompiler/Optimization/include/Optimization/MaskedSelectEliminator.hpp
+index 54e0e3398d8..2dbc49bdd87 100644
+--- a/core/shader/recompiler/Optimization/include/Optimization/MaskedSelectEliminator.hpp
++++ b/core/shader/recompiler/Optimization/include/Optimization/MaskedSelectEliminator.hpp
+@@ -18,6 +18,7 @@ public:
+     [[nodiscard]] MaskedSelectEliminationStats Eliminate(IrProgram& program) const;
+ };
+ 
++[[nodiscard]] bool IrOpcodeIsLaneLocal(IrOpcode opcode);
+ [[nodiscard]] bool GuardImplies(const IrProgram& program, const IrValue* condition, const IrValue* consequence);
+ [[nodiscard]] bool GuardImpliesMaskOnPath(const IrProgram& program, const IrValue* condition, const IrValue* low, const IrValue* high, std::span<const IrBlock* const> path);
+ 
+diff --git a/core/shader/recompiler/Optimization/src/MaskedSelectEliminator.cpp b/core/shader/recompiler/Optimization/src/MaskedSelectEliminator.cpp
+index 4cf32d39286..2ece3845e73 100644
+--- a/core/shader/recompiler/Optimization/src/MaskedSelectEliminator.cpp
++++ b/core/shader/recompiler/Optimization/src/MaskedSelectEliminator.cpp
+@@ -14,15 +14,7 @@
+ #include <vector>
+ 
+ namespace ShaderRecompiler {
+-namespace {
+-
+-constexpr std::uint32_t DepthLimit = 8;
+-
+-bool isSelect(IrOpcode opcode) {
+-    return opcode == IrOpcode::SelectU1 || opcode == IrOpcode::SelectU32 || opcode == IrOpcode::SelectF32;
+-}
+-
+-bool isLaneLocal(IrOpcode opcode) {
++bool IrOpcodeIsLaneLocal(IrOpcode opcode) {
+     if (IrOpcodeHasSideEffects(opcode)) return false;
+     switch (opcode) {
+         case IrOpcode::Identity:
+@@ -201,6 +193,14 @@ bool isLaneLocal(IrOpcode opcode) {
+     }
+ }
+ 
++namespace {
++
++constexpr std::uint32_t DepthLimit = 8;
++
++bool isSelect(IrOpcode opcode) {
++    return opcode == IrOpcode::SelectU1 || opcode == IrOpcode::SelectU32 || opcode == IrOpcode::SelectF32;
++}
++
+ bool readsOnlyWhereActive(IrOpcode opcode) {
+     switch (opcode) {
+         case IrOpcode::LoadBufferU8:
+@@ -1224,7 +1224,7 @@ private:
+         slot(unread, user.Id(), MaskSets::All);
+         slot(groups, user.Id(), std::uint32_t{0});
+         if (sameBlock ? user.IsPhi() : !followable(regions, user.Parent(), family.acrossLoops)) return known = Reader::Outside;
+-        const bool passes = user.IsPhi() || isLaneLocal(user.Opcode()) || isExplicitLodSample(program, user) || (sampledByQuad && user.Opcode() == IrOpcode::ImageSampleRaw);
++        const bool passes = user.IsPhi() || IrOpcodeIsLaneLocal(user.Opcode()) || isExplicitLodSample(program, user) || (sampledByQuad && user.Opcode() == IrOpcode::ImageSampleRaw);
+         return known = passes ? Reader::Passes : Reader::Reads;
+     }
+ 
+@@ -1393,7 +1393,7 @@ std::uint32_t removeIntraBlockLoopSelects(IrProgram& program, const std::vector<
+             IrValue* inst = *it;
+             if (!inst->HasUses() || inst->Opcode() == IrOpcode::Phi) continue;
+             const bool select = isSelect(inst->Opcode()) && inst->ArgumentCount() == 3u;
+-            if (!select && !isLaneLocal(inst->Opcode())) continue;
++            if (!select && !IrOpcodeIsLaneLocal(inst->Opcode())) continue;
+             const IrValue* target = select ? inst->Argument(0)->Resolve() : nullptr;
+             const IrValue* common = nullptr;
+             bool ok = true;
+diff --git a/core/shader/recompiler/Optimization/src/ResourceTracker.cpp b/core/shader/recompiler/Optimization/src/ResourceTracker.cpp
+index 313b3f60b24..e9123c02e5a 100644
+--- a/core/shader/recompiler/Optimization/src/ResourceTracker.cpp
++++ b/core/shader/recompiler/Optimization/src/ResourceTracker.cpp
+@@ -1,3 +1,4 @@
++#include "Optimization/MaskedSelectEliminator.hpp"
+ #include "Optimization/ResourceTracker.hpp"
+ #include "Optimization/DeadCodeEliminator.hpp"
+ #include "Optimization/SrtWalker.hpp"
+@@ -2384,18 +2385,24 @@ private:
+     }
+ 
+     static IrValue* ObservingCondition(const IrValue& inst) {
++        constexpr std::size_t limit = 1024u;
+         IrValue* condition = nullptr;
+         std::vector<const IrValue*> pending {&inst};
++        std::unordered_set<const IrValue*> reached {&inst};
+         while (!pending.empty()) {
+             const IrValue* value = pending.back();
+             pending.pop_back();
++            if (reached.size() > limit) {
++                return nullptr;
++            }
+             for (const IrUse& use : value->OperandUses()) {
+                 const IrValue* user = use.user;
+-                if (user->IsIdentity() || (user->Opcode() == IrOpcode::CompositeExtractU32x4 && use.operand == 0u)) {
+-                    pending.push_back(user);
++                const bool select = user->Opcode() == IrOpcode::SelectU32 && user->ArgumentCount() == 3u && use.operand == 1u;
++                if (!select && (user->IsIdentity() || IrOpcodeIsLaneLocal(user->Opcode()))) {
++                    if (reached.insert(user).second) pending.push_back(user);
+                     continue;
+                 }
+-                if (user->Opcode() != IrOpcode::SelectU32 || user->ArgumentCount() != 3u || use.operand != 1u) {
++                if (!select) {
+                     return nullptr;
+                 }
+                 IrValue* selector = user->Argument(0)->Resolve();
