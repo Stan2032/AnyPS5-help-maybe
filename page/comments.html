@@ -51,57 +51,11 @@ textarea{display:block;width:100%;border:0;margin:0;padding:18px 22px;font:13.5p
 </style>
 <div class="band"><div class="wrap">
 <h1>Comments to post</h1>
-<p class="lead">One new PR to open when you like. Last checked: 1 Jan, 15:39 UTC.</p>
+<p class="lead">Nothing to post right now. Last checked: 1 Jan, 15:43 UTC.</p>
 
 <section class="now" id="now">
-<h2 class="gh">Do now (1)</h2>
-<div class="queue">
-<section class="ticket own" id="pinplace">
- <div class="head"><div class="num">1</div><div>
-  <span class="stamp">Checked, gaps below</span>
-  <h2>New PR: stop refusing some texture-picking loops</h2>
-  <p class="who"><b>What it does:</b> some shaders loop so that each lane can read its own texture. If the shader then changes the value it read in place, such as adding 5 to it, main refuses the whole shader. This makes those shaders work.</p>
-  <p class="who"><b>Checked:</b> on 120 random loops of this kind, main handles 37 and this handles 113, with no wrong results. The new tests fail without the fix, and a full graphics run with it found no new failures.</p>
-  <p class="who"><b>Not tested, and I can&#x27;t here:</b> a real game or a real graphics card. I don&#x27;t know of a game that needs it, and the text says so.</p>
- </div></div>
- <ol class="steps"><li>Press <b>Open PR form</b>. Check that it says base <code>main</code> and head <code>fix/shader-waterfall-texel-in-place</code>, then press <b>Create pull request</b>.</li><li>If the form is empty, copy the title and text from below.</li><li>Tell me, and I&#x27;ll watch it.</li></ol>
- <div class="actions"><a class="btn" href="https://github.com/boykopovar/AnyPS5/compare/main...Stan2032:AnyPS5-help-maybe:fix/shader-waterfall-texel-in-place?quick_pull=1&amp;title=fix%28shader%29%3A%20plan%20waterfalls%20that%20change%20the%20loaded%20texel%20in%20its%20own%20register&amp;body=%23%23%23%20What%0A%0ASome%20shaders%20loop%20so%20that%20each%20lane%20can%20read%20its%20own%20texture%20%28a%20waterfall%20loop%29.%20Main%20turns%20such%20a%20loop%20into%20an%20image%20table%20read%2C%20as%20long%20as%20the%20loaded%20texel%20is%20only%20used%20by%20the%20lanes%20the%20loop%20selected.%20It%20looked%20for%20that%20lane%20select%20among%20the%20texel%27s%20direct%20users.%0A%0AWhen%20the%20next%20instruction%20writes%20the%20same%20register%2C%20such%20as%20%60v_add_nc_u32%20v10%2C%205%2C%20v10%60%20after%20an%20%60image_load%60%20into%20v10%2C%20%60MaskedSelectEliminator%60%20has%20already%20dropped%20the%20texel%27s%20own%20select.%20The%20add%20is%20then%20the%20direct%20user%2C%20and%20the%20shader%20is%20refused%20with%20%60GetImageResource%20dword%200%20is%20not%20a%20valid%20runtime%20value%60.%0A%0A%60ObservingCondition%60%20now%20follows%20the%20texel%20through%20operations%20that%20keep%20each%20lane%27s%20value%20to%20itself%2C%20up%20to%20the%20select%20that%20observes%20it.%20Anything%20else%2C%20such%20as%20a%20store%2C%20a%20phi%20or%20a%20read%20across%20lanes%2C%20still%20ends%20the%20search%2C%20and%20so%20does%20passing%20more%20than%201%2C024%20values.%0A%0A%23%23%23%20Tested%0A%0ALinux%2C%20Mesa%20lavapipe%2026.2.6%2C%20Khronos%20validation%20layer%20loaded%2C%20no%20messages.%0A-%20%2A%2ANew%20cases%3A%2A%2A%20%60agc_shader_memory%60%20%28an%20add%2C%20a%20shift%2C%20a%20shift%20then%20an%20xor%29%20and%20%60agc_driver_waterfall_images%60%20%28an%20add%29.%20Both%20fail%20without%20the%20change.%20The%20second%20needs%2032%20lanes%2C%20so%20it%20skips%20on%20CI%3B%20I%20ran%20it%20on%20a%20local%20lavapipe%20build%20with%2032%20lanes.%0A-%20%2A%2A319%20related%20AGC%20tests%3A%2A%2A%20262%20pass%2C%2056%20skip%2C%201%20times%20out.%20That%20one%2C%20%60agc_driver_image_table%60%2C%20goes%20over%20its%2030%20s%20limit%20on%20my%20machine%20without%20the%20change%20too.%0A-%20%2A%2AGenerated%20loops%2C%2032%20lanes%3A%2A%2A%20of%20120%20random%20loops%20that%20change%20the%20texel%20in%20place%2C%20main%20compiles%2037%20and%20this%20PR%20113.%20Every%20result%20is%20right.%0A-%20%2A%2ACompile%20time%3A%2A%2A%20about%200.2%20s%20more%20at%20most%2C%20on%20a%20worst%20case%20with%201%2C000%20to%202%2C000%20texture%20reads%20feeding%20one%20sum.%0A%0A%2A%2ANot%20tested%3A%2A%2A%20a%20title%2C%20or%20a%20hardware%20GPU.%20I%20found%20this%20with%20generated%20shaders%20and%20do%20not%20know%20of%20a%20title%20that%20needs%20it.%0A%0A%2328866%20changes%20the%20same%20file%20for%20a%20different%20case%20%28lanes%20that%20skipped%20the%20load%29.%20The%20two%20pass%20together%20in%20a%20local%20merge.%0A%0A%23%23%23%20Checklist%0A-%20%5Bx%5D%20Based%20on%20current%20%60main%60%3B%20no%20other%20open%20PR%20implements%20the%20same%20functions%0A-%20%5Bx%5D%20One%20topic%20per%20PR%3B%20follow-ups%20go%20in%20a%20new%20PR%0A-%20%5Bx%5D%20No%20comments%20in%20code%20except%20%5Btechnical%20debt%5D%28https%3A%2F%2Fgithub.com%2Fboykopovar%2FAnyPS5%2Fblob%2Fmain%2Fdocs%2Fdev%2FCONVENTIONS.md%29%20and%20the%20licence%20notice%20of%20code%20adapted%20from%20upstream%20%28see%20AGENTS.md%29%0A-%20%5Bx%5D%20Unimplemented%20paths%20throw%20%28%60NotImplemented_nid_no_patch%60%29%3B%20silent%20stubs%20are%20listed%20under%20Silent%20stubs%20in%20their%20library%27s%20%5Btechnical%20debt%5D%28https%3A%2F%2Fgithub.com%2Fboykopovar%2FAnyPS5%2Ftree%2Fmain%2Fdocs%2Fdev%2Fdebt%29%20file%0A-%20%5Bx%5D%20No%20notes%2C%20investigation%20%60.md%60%20files%20or%20images%20added%20to%20the%20repository%20%28attach%20them%20to%20this%20PR%29%0A-%20%5Bx%5D%20New%20third-party%20code%20is%20a%20submodule%20built%20from%20source%0A-%20%5Bx%5D%20Generic%20behaviour%2C%20not%20specific%20to%20one%20title%0A-%20%5Bx%5D%20Depends%20on%3A%20none%0A-%20%5Bx%5D%20Fixes%3A%20none%0A-%20%5Bx%5D%20Unblocks%3A%20none%0A-%20%5Bx%5D%20GPUs%20tested%3A%20Mesa%20lavapipe%2026.2.6%20%28software%29%20on%20Linux%0A-%20%5Bx%5D%20AI-assisted%3A%20yes" target="_blank" rel="noopener">Open PR form</a><button class="btn ghost" data-copy="pipt">Copy title</button><button class="btn ghost" data-copy="pipb">Copy text</button><span class="copied" role="status"></span></div>
- <textarea id="pipt" readonly rows="2" aria-label="PR title">fix(shader): plan waterfalls that change the loaded texel in its own register</textarea>
- <textarea id="pipb" readonly rows="18" aria-label="PR text">### What
-
-Some shaders loop so that each lane can read its own texture (a waterfall loop). Main turns such a loop into an image table read, as long as the loaded texel is only used by the lanes the loop selected. It looked for that lane select among the texel&#x27;s direct users.
-
-When the next instruction writes the same register, such as `v_add_nc_u32 v10, 5, v10` after an `image_load` into v10, `MaskedSelectEliminator` has already dropped the texel&#x27;s own select. The add is then the direct user, and the shader is refused with `GetImageResource dword 0 is not a valid runtime value`.
-
-`ObservingCondition` now follows the texel through operations that keep each lane&#x27;s value to itself, up to the select that observes it. Anything else, such as a store, a phi or a read across lanes, still ends the search, and so does passing more than 1,024 values.
-
-### Tested
-
-Linux, Mesa lavapipe 26.2.6, Khronos validation layer loaded, no messages.
-- **New cases:** `agc_shader_memory` (an add, a shift, a shift then an xor) and `agc_driver_waterfall_images` (an add). Both fail without the change. The second needs 32 lanes, so it skips on CI; I ran it on a local lavapipe build with 32 lanes.
-- **319 related AGC tests:** 262 pass, 56 skip, 1 times out. That one, `agc_driver_image_table`, goes over its 30 s limit on my machine without the change too.
-- **Generated loops, 32 lanes:** of 120 random loops that change the texel in place, main compiles 37 and this PR 113. Every result is right.
-- **Compile time:** about 0.2 s more at most, on a worst case with 1,000 to 2,000 texture reads feeding one sum.
-
-**Not tested:** a title, or a hardware GPU. I found this with generated shaders and do not know of a title that needs it.
-
-#28866 changes the same file for a different case (lanes that skipped the load). The two pass together in a local merge.
-
-### Checklist
-- [x] Based on current `main`; no other open PR implements the same functions
-- [x] One topic per PR; follow-ups go in a new PR
-- [x] No comments in code except [technical debt](https://github.com/boykopovar/AnyPS5/blob/main/docs/dev/CONVENTIONS.md) and the licence notice of code adapted from upstream (see AGENTS.md)
-- [x] Unimplemented paths throw (`NotImplemented_nid_no_patch`); silent stubs are listed under Silent stubs in their library&#x27;s [technical debt](https://github.com/boykopovar/AnyPS5/tree/main/docs/dev/debt) file
-- [x] No notes, investigation `.md` files or images added to the repository (attach them to this PR)
-- [x] New third-party code is a submodule built from source
-- [x] Generic behaviour, not specific to one title
-- [x] Depends on: none
-- [x] Fixes: none
-- [x] Unblocks: none
-- [x] GPUs tested: Mesa lavapipe 26.2.6 (software) on Linux
-- [x] AI-assisted: yes</textarea>
-</section>
-</div>
+<h2 class="gh">Do now (0)</h2>
+<p class="empty">Nothing to post or do right now.</p>
 
 </section>
 <details class="group" id="waiting">
@@ -112,7 +66,7 @@ Linux, Mesa lavapipe 26.2.6, Khronos validation layer loaded, no messages.
 </div>
 </details>
 <details class="group" id="history">
-<summary>Done and history (41 finished items)</summary>
+<summary>Done and history (42 finished items)</summary>
 <section class="posted" id="posted">
  <h2>Posted</h2>
  <p class="where">Newest first. Each link opens the comment itself; I add new ones as you post them.</p>
@@ -145,6 +99,14 @@ Linux, Mesa lavapipe 26.2.6, Khronos validation layer loaded, no messages.
  </ul>
 </section>
 <div class="queue">
+<section class="ticket done" id="p35184">
+ <div class="head"><div class="num">&#10003;</div><div>
+  <span class="stamp">Opened 1 Jan</span>
+  <h2>#35184: stop refusing some texture-picking loops</h2>
+  <p class="where">Waiting for a maintainer&#x27;s review.</p>
+  <p class="clinks"><a href="https://github.com/boykopovar/AnyPS5/pull/35184" target="_blank" rel="noopener">Your PR</a></p>
+ </div></div>
+</section>
 <section class="ticket done" id="c33977hdr">
  <div class="head"><div class="num">&#10003;</div><div>
   <span class="stamp">Posted 31 Dec</span>

@@ -437,3 +437,5 @@ Comment on https://github.com/boykopovar/AnyPS5/issues/28515. Short: what fails,
 - 2027-01-01 01:02 UTC: new PR "test(agc): run the bindless heap tests on lavapipe again", text data/blskip/pr_body.md. OPENED by Stan 1 Jan 11:12 UTC as PR 35094, head 0b918c88752, live text identical to the prepared text.
 
 - 1 Jan, #35010 description edited by Stan (bindless-lookup line removed). Verified live 11:30 UTC.
+
+- 1 Jan, PR #35184 opened by Stan (15:41 UTC), text data/waterfall-in-place/pr_body.md. Verified: text and head match.
