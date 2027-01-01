@@ -558,3 +558,10 @@ Newest first. One entry per decision or result. Keep each short.
 Tree d3b6656b37e = main 3a1e7586c0e + all our branches + `fix/shader-waterfall-texel-in-place` (pushed, 1cfbe45054e). Mesa 26.2.6, SPIRV-Tools off, validation on: 4036 tests, 3745 pass, 290 skip, 1 fail = depth_clear_hle (main's race, #35087 fixes it; all 10 VUID lines are its). image_table and frame_replay_passes passed this time, so both earlier failures were load.
 **Decision: hold the PR text.** Nobody waits for it and no title is known to need it; it edits the function #28866 also depends on. Look again when #28866 merges, or at once if an issue shows a waterfall whose texel is changed in place (chain: ReadFirstLane/ReadLane of a per-lane LoadBuffer, texel's first use an add/mul/shift into its own register).
 **What would prove the hold wrong:** a title report with that shape. Check new "GetImageResource dword 0" issues against it.
+
+## 2027-01-01 15:39 UTC: in-place texel PR goes to Stan's page
+
+Stan: "Don't feel the need to hold fixes, if they emeperically and logically fix something". Hold lifted; saved as a working rule.
+Second look: whole diff read; no open PR on this gap (#6488 has the same limit); compile cost on 1, 250, 1000, 2000 reads into one sum: main 2.59/2.62/2.60/2.76 s, change 2.53/2.55/2.75/2.82 s (median of 3, whole runner); joined build with #28866 passes waterfall_images at 32 lanes, 0 VUID. Main 9576b38e3cf: no driver/recompiler change since 3a1e7586c0e, merges clean.
+Random maths soak on the combined build: 16 batches of 120 (32 and 64 lanes), 0 refused, 0 wrong. This closes the 32-lane wfuzz gap from the morning.
+**Re-examine under the new rule:** PR 5 (held only for a stronger case). PR 12 and rounding really do depend on #35010.
