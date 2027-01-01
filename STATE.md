@@ -19,13 +19,13 @@ Treat every line as a dated snapshot; re-check live before acting. Results and h
 - **#28476**: oneandonlydean asked the author for an NVIDIA-only memory rule. **#22944**: head 97edeec (6 Dec: 5-line runtime fix in BdaResources.cpp; codegen unchanged since Stan's 30 Nov measurement).
 - **#13538**: Stan posted NIR vs ACO memory + nir-pass-rss patch (7416017778); waiting on Tamalero.
 
-## Next (rewritten 2027-01-01 01:23 UTC; gaps per item in GAPS.md, links in map/CONNECTIONS.md)
-Main: b8ea0822214. Stan's open PRs: #28866, #33977, #34931, #35010. Nobody is waiting for a reply from Stan.
-1. Bindless skip PR (dea70d4790a, not opened): re-run on main with #28291, then a harsher control (every entry pointed at slot 0), CPU variants, SPIRV-Tools off, repeats. The page says hold until then.
-2. #28866 on today's main: private merge local/28866-on-main only. Maintainers do the real merge (Dean, 30 Dec: "You do not need to do anything"). If the private run finds a fault, that is worth a comment; otherwise stay silent.
-3. #35010 through the bindless path: `--store-formats` with APS5_BINDLESS_IMAGES=1, which lavapipe has skipped until now.
-4. PR 9 (Watch Dogs) on top of 2, private.
-5. After #35010 merges: PR 12 and the rounding fix on that main.
+## Next (rewritten 2027-01-01 02:26 UTC; gaps per item in GAPS.md, links in map/CONNECTIONS.md)
+Main: d14480c8535. Stan's open PRs: #28866, #33977, #34931, #35010. Nobody is waiting for a reply from Stan.
+1. Bindless skip PR (0b918c88752): on the page, Stan's choice to open. Once open: watch CI, above all agc_driver_bindless_images_heap (crashed on other machines in December) and runtime_address_sync's time.
+2. #28866: wait for the maintainers' merge of main, then compare it with local/28866-on-main and rerun the lane tests. Stay silent unless a run finds a fault.
+3. Open gaps worth a run: whether the heap tests added by #29101, #29121, #29123, #29679, #30801 pass on lavapipe without the skip; whether plain main also times out in split_table_call_run at 32 lanes.
+4. After #35010 merges: PR 12 and the rounding fix on that main.
+5. PR 9 (Watch Dogs): after #28866. Private merge local/pr9-on-main passes.
 6. The two game shader files (28515, Watch Dogs) are gone with the old container: ask Stan for them when a result depends on it.
 
 Older plans and states are in LOG.md.
