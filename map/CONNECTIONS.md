@@ -1,0 +1,26 @@
+# Connections
+
+What links pieces of this project that look unrelated. Stan's idea, 1 Jan 2027. A link goes in only with the fact behind it; a guess goes under "Checked, no link" or "Open" until a run or the code settles it. Loose links would make everything look connected.
+
+Tool: `python3 map/impact.py REPO OLDMAIN..NEWMAIN BASE..HEAD` ranks new main commits by the rare names and files they share with our diff.
+
+**How good it is (measured 1 Jan, two past cases only):** #21199, which broke #21776's matcher, ranks 4 of 269; #19096, which changed what PR 12 relies on, ranks 5 of 307. Reading every commit that shares a file means 31 and 33. It can't see links that exist only when the code runs: it put #28291 first for the bindless tests, but on common words, not for the real reason. So: rerun the tests after any change to the driver or the recompiler, whatever the ranking says.
+
+## Mechanisms that reach across topics
+| Mechanism | Shows up in | Consequence |
+|---|---|---|
+| A value's operands are found by position and count | #21199 added one operand to buffer loads; #21776's matcher then rejected every load, silently (fixed in d19fca52a33) | a change to any IR opcode's operands: search for `ArgumentCount() !=` on that opcode |
+| Lavapipe runs a uniform load when no lane is active | #29543, the bindless test skips, the SPIRV-Tools bindless test skip, Mesa MR 45970 | one Mesa release settles all of them |
+| Lavapipe flushes or keeps denormals by version | #28761, #29202, #32136 (div_scale), the d16 copy fix (#32972) | a numeric failure on one Mesa only: check this first |
+| Two PRs add to one test list line | #28866 against the bindless PR, #35010, PR 12 and the rounding fix | each pair conflicts in agc_driver_image_table_tests.cmake; keep both sides |
+| Two branches raise one version number to the same value | #28866 and main, 20 Dec (blocked): a clean merge, wrong result | compare version constants before any merge |
+| A skip hides whether a change works | bindless tests skipped here, so #35010's path through the heap was never run | when a skip goes, rerun every open PR that touches the code behind it |
+
+## Our work against itself (merge test, main b8ea0822214)
+#28866 conflicts with the bindless PR, #35010, PR 12 and the rounding fix, each time only in that test list. All other pairs merge cleanly.
+
+## Waiting on each other
+#21776 (merged 1 Jan) -> #28866 -> PR 9. #35010 -> PR 12 and the rounding fix. Mesa MR 45970 -> the last #29543 skip. A title capture -> #33977, and PR 5's case; #34931 is the tool for it.
+
+## Checked, no link
+- #35010 and #28866 both touch ImageTableAbi.hpp: #28866 only rewords a message, so the version numbers do not clash (1 Jan).
