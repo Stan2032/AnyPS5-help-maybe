@@ -27,10 +27,10 @@ Would be wrong if: a lane outside the proven set reads a table entry it did not 
 | Main version | its own base 3fd2b29a8c9 | private merge with b8ea0822214: one conflict (a test list in agc_driver_image_table_tests.cmake), building |
 | #21199 moved the load's EXEC operand from 4 to 5 | read our diff: it uses `read.written`, never an operand number | the run on the merged tree |
 | A load through a TYPE 2 V# keeps the old register value | read: LaneRecords poisons the table when the type is not 0, so it faults instead of sampling the kept T# | no test has such a table; a title that relies on it would fault |
-| Lanes per wave on the host | 4, 8, 16, 32 (private renderer); eudaryon 64 of 64 lanes on RX 6700 XT | NVIDIA, Intel |
+| Lanes per wave on the host | 4, 8, 16 and 32 on lavapipe (32 on a private build); on an RX 6700 XT eudaryon selected 68 tests: none failed, 1 skipped, the same one as on main (31 Dec) | NVIDIA, Intel |
 | Guest wave size | 32 and 64 | - |
-| The real #28515 shader | compiled on older mains (last: 28 Dec) | **the shader file was lost with the old container (31 Dec)**, so the new main can't be checked against it. Needs the file again |
-| The game itself | - | can't here |
+| The real #28515 shader | compiled on older mains; the last run in the log is from 27 Dec | **the shader file went with the old container (31 Dec; whole disk searched 1 Jan)**, so the new main can't be checked against it. Needs the file again |
+| The game itself (PPSA01859) | eudaryon got in-game frames with an early version of the branch (Dec, before #21199 and the other changes since) | the current version: can't here |
 
 ## C. PR 9, nested joins (Watch Dogs; dc0af8b20e7, waits for #28866)
 Same rows as B. Also open: its shader file was lost too; it does not contain #28866's current head.

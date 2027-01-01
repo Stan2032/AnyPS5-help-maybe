@@ -21,10 +21,10 @@ How to check (cheap first):
 | #33738 (Stan) | three tests that can fail on a busy machine; fix/agc-tests-idle-store-race 0766d635071 | 2026-12-31 11:36 | merged, done |
 | #33739 (Stan) | stop skipping four tests that work again; fix/agc-flat-lds-bounds-run-on-lavapipe 8f3899aa029 | 2026-12-31 11:36 | merged, done |
 | #33740 (Stan) | three tests that fail at random on main; fix/agc-tests-dma-queue-empty 33fdf8721dc | 2026-12-31 11:36 | merged, done |
-| #28866 (Stan) | our 28515 fix, on 21776 | 2027-01-01 00:20 | open, head 27b2255ab55; eudaryon 31 Dec: 68 of 68 on RX 6700 XT, Mesa 26.3.2 (1 skipped, same on main), no VUID; hands off until 21776 is in 2026-12-31 18:29: no new ask, conflicts with main, hands off. |
+| #28866 (Stan) | our 28515 fix, on 21776 | 2027-01-01 01:23 | open, head 27b2255ab55, no new comment since eudaryon 31 Dec. Base #21776 is merged, so maintainers merge main in next; do not push. Private merge with main b8ea0822214: one conflict, a test list. | maintainers |
 | #33522 (Stan) | kept-owner try_emplace | 2026-12-31 11:36 | closed as duplicate; #33465 merged |
 | #32219 (DannyOppenheimer, merged) | 2026-12-24 15:20 | merged 24 Dec 14:43 | its test agc_driver_image_resinfo_dimension fails on lavapipe 26.0.8 (one MIN_LOD row) and 25.2.8 (old Mesa bug), passes 26.2.6; unreported | held note data/resinfo/held_note.md | second look 26 Dec |
-| #21776 (relativespace2K) | base of 28866 | 2027-01-01 00:20 | open, head dbf77480851 (oneandonlydean pushes 31 Dec), needs rebase label 2026-12-31 18:29: head 98dbb806ffb, conflicts with main. |
+| #21776 (relativespace2K) | base of 28866 | 2027-01-01 01:23 | MERGED 1 Jan 00:18 UTC (21c51a994ca, oneandonlydean) | done; watch for follow-up breakage |
 | #19821 (c1b3r-p3d1a) | covers fork PR 3 (draw key) | 2026-12-31 11:36 | open, needs rebase |
 | #29015 / #29025 (brajankw) | overlap with lane-table code | 2026-12-31 11:36 | both merged (29025 30 Dec) |
 | #21669 / #32445 | idle-store fix / formatted_buffer_once | 2026-12-31 11:36 | both merged |

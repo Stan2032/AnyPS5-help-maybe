@@ -19,17 +19,16 @@ Treat every line as a dated snapshot; re-check live before acting. Results and h
 - **#28476**: oneandonlydean asked the author for an NVIDIA-only memory rule. **#22944**: head 97edeec (6 Dec: 5-line runtime fix in BdaResources.cpp; codegen unchanged since Stan's 30 Nov measurement).
 - **#13538**: Stan posted NIR vs ACO memory + nir-pass-rss patch (7416017778); waiting on Tamalero.
 
-## Next (replaces TODO.md since 5 Dec; re-rank when an item finishes)
-- 28 Dec: second read of the header-check fix (branch fix/shader-bda-header-check-once): overlap scan, full sweep with it, does PR 5's gain hold on top; then how to offer it (regression from #32760, author edubox). Perf rule: a perf(...) title needs two title captures (LOG 27 Dec); decide the plan for it, PR 5 and PR 12, never retitle only to dodge.
-- 28 Dec: second read of the three PR texts (pr4, race, flat) with a fresh overlap scan, then "Do now".
-- **One PR merged (#32972, 27 Dec): 20 open slots.** Open: #28866 (waits for 21776). 33522 closed as duplicate of 33465. NEXT (28 Dec or later): second read of data/pr4/pr_body.md, data/race/pr_body.md and data/flat/pr_body.md, rerun data/scripts/overlap.sh, then to the page. After those: PR 5 (new body; branch tested 27 Dec), PR 12, PR 6. PR 9 after 28866.
-- Last full sweep: main a3c2f25 + 8 branches, 27 Dec 18:06: 3,305 pass, 214 skip, 2 fail, none ours (data/c10/).
+## Next (rewritten 2027-01-01 01:23 UTC; gaps per item in GAPS.md, links in map/CONNECTIONS.md)
+Main: b8ea0822214. Stan's open PRs: #28866, #33977, #34931, #35010. Nobody is waiting for a reply from Stan.
+1. Bindless skip PR (dea70d4790a, not opened): re-run on main with #28291, then a harsher control (every entry pointed at slot 0), CPU variants, SPIRV-Tools off, repeats. The page says hold until then.
+2. #28866 on today's main: private merge local/28866-on-main only. Maintainers do the real merge (Dean, 30 Dec: "You do not need to do anything"). If the private run finds a fault, that is worth a comment; otherwise stay silent.
+3. #35010 through the bindless path: `--store-formats` with APS5_BINDLESS_IMAGES=1, which lavapipe has skipped until now.
+4. PR 9 (Watch Dogs) on top of 2, private.
+5. After #35010 merges: PR 12 and the rounding fix on that main.
+6. The two game shader files (28515, Watch Dogs) are gone with the old container: ask Stan for them when a result depends on it.
 
-**24 Dec state.** 28866 (Stan's one upstream PR) waits for 21776 and CI approval. 29281 merged with Stan's commits. RE4/RE2 (7345) waits for a game test. Queue once 28866 merges, one PR at a time: PR 5, PR 7, flat-lds skip removal (8f3899a), PR 9, PR 12, then fix/agc-tests-idle-store-race (test only, five tests; 21669 has merged).
-1. Keep 28866 and PR 9 on 21776's head (data/scripts/updlane.sh). Since 24 Dec: only when 28866 conflicts with main or needs a real fix; every push takes it out of the review queue for hours.
-2. PR 12: re-run on each new main; clashes with 19096 (held).
-3. Lavapipe sweep on each large main move: ^agc_ AND the 51 graphics tests without that prefix (scratch c4/run.sh; list in LOG 24 Dec), targets from data/scripts/agc_targets.py. Last: main c46a73f + 10 branches, 26.0.8 (26 Dec 01:12): 3,203 pass, 206 skip, 2 fail, none ours. Script data/scripts/fullsweep.sh.
-4. After 21776 merges: redo 3b0a175 on main, offer it only if relativespace2K has not taken it.
+Older plans and states are in LOG.md.
 
 ## Ideas (unverified; test before anything is posted)
 - **Explicit-LOD gather on any table image (CodeRabbit, 6 Dec) — CHECKED 6 Dec: real but already documented debt** (docs/dev/debt batch-28 entry: tables gather base level; #23666 keeps the gate). Lane-table image_gather4_l compiles to 8 OpImageGather, no Lod, no fetch. No issue needed. Original note: main's LOD-honouring gather path (SpirvImageEmitter ~L2127, #12790) requires `table == NoTable`, so a table-backed image_gather4_l may take plain OpImageGather and lose the LOD. Write a test on main (pointer or selected table + gather4_l at LOD 1, check texels come from mip 1). If it fails, it is a main bug independent of #21776: issue or small PR.
