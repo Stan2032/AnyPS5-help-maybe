@@ -492,3 +492,9 @@ Newest first. One entry per decision or result. Keep each short.
   - image_table_lazy_alias: not a driver bug. On lavapipe a host import resolves write protection, the sampled view is then untracked (CollectWrites 0), so TextureService refreshes it on every draw; the test wants the old data until present. With APS5_NO_HOST_IMPORT=1 it fails too; that cause was NOT traced (my extra CollectWritesUncached call disturbed that run).
   - Four of the 12 take 25 to 38 s alone here against upstream's 30 s rule, so the group needs splitting. WIP branch (local, unpushed) fix/agc-tests-bindless-skip-lavapipe on main 8afcbf17a79; HeapDrawPass.cpp gained the same skip on main since.
 - 2027-01-01 00:20 UTC. Fork's Windows/Mac run 52335304983 still queued with zero jobs.
+
+- 2027-01-01 01:02 UTC. **PR ready: fix/agc-tests-bindless-skip-lavapipe dea70d4790a** (on main 64cfe5f7e26; clean with bf79a9f6004), text data/blskip/pr_body.md, page ticket pblskip. main: 4 pass, 15 skip; branch: 20 pass, 2 skip on 25.2.8, 26.0.8, 26.2.6; 0 VUID. Control (image mode 0): 8 of 20 fail.
+  - Correction to the entry above: the crash is in RunPointerChainRecordTests only, not in the whole pointers group.
+  - **Tripwire renderer:** bindless_images_heap crashed on CI and on two other machines in Dec but passes here, so a local pass proves nothing. Mesa 26.2.6 with llvm.debugtrap in the no-active-lane branch of visit_load_global (`$S/mesa/lvptrap.json`): the 20 tests never trap, pointer chains does (rc 133).
+  - lazy_alias: also fails with APS5_NO_HOST_IMPORT=1 (sampled range stale right after the write through the second mapping) and with APS5_NO_ALIAS_WRITES=1, so alias tracking is NOT the cause. Whether it passes on a hardware GPU on Linux is unknown.
+  - Merge check in the shallow clone: use `git merge-tree --merge-base=<last main merged into the PR>`. 21776 clean; 28866 no new conflicts; 29679 one in BindlessImages.cpp.

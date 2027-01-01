@@ -1,0 +1,3 @@
+4717a4718,4719
+>          lp_build_else(&ifthen);
+>          lp_build_intrinsic(builder, "llvm.debugtrap", LLVMVoidTypeInContext(gallivm->context), NULL, 0, 0);
