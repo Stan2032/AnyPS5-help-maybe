@@ -499,3 +499,14 @@ Newest first. One entry per decision or result. Keep each short.
   - **Tripwire renderer:** bindless_images_heap crashed on CI and on two other machines in Dec but passes here, so a local pass proves nothing. Mesa 26.2.6 with llvm.debugtrap in the no-active-lane branch of visit_load_global (`$S/mesa/lvptrap.json`): the 20 tests never trap, pointer chains does (rc 133).
   - lazy_alias: also fails with APS5_NO_HOST_IMPORT=1 (sampled range stale right after the write through the second mapping) and with APS5_NO_ALIAS_WRITES=1, so alias tracking is NOT the cause. Whether it passes on a hardware GPU on Linux is unknown.
   - Merge check in the shallow clone: use `git merge-tree --merge-base=<last main merged into the PR>`. 21776 clean; 28866 no new conflicts; 29679 one in BindlessImages.cpp.
+- 2027-01-01 02:02 UTC. **Path of the night of 1 Jan, in order.**
+  - **#28866 on main b8ea0822214** (private merge 87556bee25c, one conflict in a test list): 173 tests, none fail on 25.2.8 and 26.2.6 at 8 lanes. At 32 lanes 154 pass, 17 skip, 2 over their time limit (image_table, split_table_call_run). waterfall_images skips at 8 lanes and passes at 32.
+  - **PR 9 on top** (no conflict, local/pr9-on-main): same counts at 8 lanes; 154 pass, 17 skip, 1 timeout at 32, nested-join case and its refused twin included. split_table_call_run left out of that run.
+  - split_table_call_run at 32 lanes: gdb samples show LLVM compiling the whole time. Its test grew with #34605 (31 Dec). Not ours; plain main not checked at 32 lanes.
+  - **Bindless PR on main b8ea0822214** (668b8540565): 20 pass, 2 skip on all three Mesas with avx, native AVX-512 on 26.2.6, tripwire silent with both.
+  - **Old control was weak, new one is not:** every heap entry at slot 0 (local/bl-sab, SABOTAGE_BINDLESS=slot) fails all 14 re-enabled and both new tests, by reading the wrong picture. Mode 0 fails only 9 of 20.
+  - Skip lifted on that main: pointer chains crash on 26.2.6 (rc 139), trap in the tripwire, pass on 26.0.8. So the skip stays.
+  - **Wrong link, caught by the control:** I thought #35010's stores had never run through the heap. The heap runs passed with the heap broken, and the code says only sampled images go there. Nothing to test.
+  - #35040 (Remi-Bon, revalidation) with the bindless PR: 34 pass, 2 skip, none fail on 25.2.8 and 26.2.6. Nobody asked; no comment.
+  - Found by the wrong lead: #28866 adds image_table_bindless_pixel_lanes, which skips until the bindless PR is in. Whoever merges second runs it on lavapipe for the first time (local/28866-plus-bl dba9289fd88, result below).
+

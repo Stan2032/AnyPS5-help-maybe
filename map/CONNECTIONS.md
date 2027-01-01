@@ -14,7 +14,7 @@ Tool: `python3 map/impact.py REPO OLDMAIN..NEWMAIN BASE..HEAD` ranks new main co
 | Lavapipe flushes or keeps denormals by version | #28761, #29202, #32136 (div_scale), the d16 copy fix (#32972) | a numeric failure on one Mesa only: check this first |
 | Two PRs add to one test list line | #28866 against the bindless PR, #35010, PR 12 and the rounding fix | each pair conflicts in agc_driver_image_table_tests.cmake; keep both sides |
 | Two branches raise one version number to the same value | #28866 and main, 20 Dec (blocked): a clean merge, wrong result | compare version constants before any merge |
-| A skip hides whether a change works | bindless tests skipped here, so #35010's path through the heap was never run | when a skip goes, rerun every open PR that touches the code behind it |
+| A skip hides whether a change works | the bindless tests, skipped on lavapipe since December; while skipped, 15 of 19 heap tests said nothing about any change to the heap | when a skip goes, rerun every open PR that changes the code behind it, and first check the PR can reach that code at all |
 
 ## Our work against itself (merge test, main b8ea0822214)
 #28866 conflicts with the bindless PR, #35010, PR 12 and the rounding fix, each time only in that test list. All other pairs merge cleanly.
@@ -24,3 +24,4 @@ Tool: `python3 map/impact.py REPO OLDMAIN..NEWMAIN BASE..HEAD` ranks new main co
 
 ## Checked, no link
 - #35010 and #28866 both touch ImageTableAbi.hpp: #28866 only rewords a message, so the version numbers do not clash (1 Jan).
+- #35010 (table stores) and the bindless heap: I listed this as a link on 1 Jan because both write table records. Wrong: only sampled images can use the heap. The fault-injection run showed it before the code did, since the heap runs passed with the heap broken. The same rule (`BindlessCandidate`) keeps #28866's lane tables, nested tables and PR 12's stores off the heap.

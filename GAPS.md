@@ -7,15 +7,15 @@ Would be wrong if: any of the 14 re-enabled tests crashes or fails on upstream's
 
 | Variable | Tested | Open |
 |---|---|---|
-| Main version | 64cfe5f7e26 | main b8ea0822214 holds #28291, a rewrite of the recorder's failure paths: re-run |
+| Main version | 64cfe5f7e26; merged with b8ea0822214 (after #28291's recorder rewrite, 1 Jan): 20 pass, 2 skip, none fail on all three Mesas | main moves daily: d14480c8535 merges cleanly, not run |
 | Mesa version | 25.2.8, 26.0.8, 26.2.6 | later Mesa |
 | LLVM under 26.2.6 | 20.1.2 (CI's), 23 on an earlier commit of the branch | 23 on the exact commit |
-| CPU features | `avx` cap (the usual test setting) | none, avx2, avx512: the code lavapipe generates differs, and the December crash depended on it |
+| CPU features | `avx` cap on all three Mesas; native AVX-512 on 26.2.6; the tripwire with both | avx2 cap; native on 25.2.8 and 26.0.8 |
 | Crash hidden on this machine | tripwire renderer traps the faulting load with no active lane: 20 tests never trap, the skipped one does | other faulting operations with no active lane (texel fetch, store, atomic) are not trapped |
 | SPIRV-Tools | on | off |
 | Repeats | single runs per Mesa | flakiness: 10 repeats |
 | Load | -j1, -j2 under 30 s; -j4 up to 36.5 s | CI's load is unknown |
-| The path is really used | control: image mode forced to 0 fails 8 of 20 | the other 12 pass under that control, so they need another one |
+| The path is really used | control: every heap entry stored at slot 0 fails all 14 re-enabled tests and both new ones, by reading the wrong picture (1 Jan). Image mode forced to 0 fails only 9 of 20, because mode 0 is the normal mode for the rest | - |
 | `lazy_alias` skip | fails on lavapipe for a reason of its own | whether it passes on any Linux GPU: can't here |
 | Hardware GPU, Windows, macOS | - | can't here |
 
@@ -24,16 +24,18 @@ Would be wrong if: a lane outside the proven set reads a table entry it did not 
 
 | Variable | Tested | Open |
 |---|---|---|
-| Main version | its own base 3fd2b29a8c9 | private merge with b8ea0822214: one conflict (a test list in agc_driver_image_table_tests.cmake), building |
-| #21199 moved the load's EXEC operand from 4 to 5 | read our diff: it uses `read.written`, never an operand number | the run on the merged tree |
+| Main version | its own base 3fd2b29a8c9; private merge with b8ea0822214 (one conflict, a test list): 173 tests, 147 pass and 26 skip on 26.2.6, 145 and 28 on 25.2.8, none fail (1 Jan) | the maintainers' own merge, once it exists |
+| #21199 moved the load's EXEC operand from 4 to 5 | read our diff: it uses `read.written`, never an operand number | closed by the run on the merged tree (1 Jan) |
 | A load through a TYPE 2 V# keeps the old register value | read: LaneRecords poisons the table when the type is not 0, so it faults instead of sampling the kept T# | no test has such a table; a title that relies on it would fault |
-| Lanes per wave on the host | 4, 8, 16 and 32 on lavapipe (32 on a private build); on an RX 6700 XT eudaryon selected 68 tests: none failed, 1 skipped, the same one as on main (31 Dec) | NVIDIA, Intel |
+| Lanes per wave on the host | 4, 8, 16 and 32 on lavapipe (32 on a private build; on the merged tree 8 and 32, where `waterfall_images` skips at 8 and passes at 32); on an RX 6700 XT eudaryon selected 68 tests: none failed, 1 skipped, the same one as on main (31 Dec) | NVIDIA, Intel |
 | Guest wave size | 32 and 64 | - |
 | The real #28515 shader | compiled on older mains; the last run in the log is from 27 Dec | **the shader file went with the old container (31 Dec; whole disk searched 1 Jan)**, so the new main can't be checked against it. Needs the file again |
 | The game itself (PPSA01859) | eudaryon got in-game frames with an early version of the branch (Dec, before #21199 and the other changes since) | the current version: can't here |
 
 ## C. PR 9, nested joins (Watch Dogs; dc0af8b20e7, waits for #28866)
-Same rows as B. Also open: its shader file was lost too; it does not contain #28866's current head.
+Same rows as B. Private merge onto #28866 + main b8ea0822214 (no conflict): the same counts as B at 8 lanes, and at 32 lanes `waterfall_images`, which holds the nested-join case and the one that must be refused, passes (1 Jan). Open: its shader file was lost too, and the pushed branch does not contain #28866's current head.
+
+At 32 lanes two tests go over their time limits on my 4 cores: `image_table` (30 s; main does it too, at 8 lanes) and `split_table_call_run` (200 s; gdb shows LLVM compiling the whole time, and #34605 made that test bigger on 31 Dec). Not checked: whether plain main also times out on the second one at 32 lanes.
 
 ## D. #35010, table store channels (250ceb0a1fa, open upstream)
 Would be wrong if: a store through a table writes other channels than a direct store of the same T#.
@@ -41,7 +43,7 @@ Would be wrong if: a store through a table writes other channels than a direct s
 | Variable | Tested | Open |
 |---|---|---|
 | Formats, DST_SEL, DMASK, D16 | 26 formats, 4 swizzles, 2 masks | the other DMASKs |
-| Bindless path | never here: lavapipe skipped those tests | run `--store-formats` with the bindless settings (found through the map, 1 Jan) |
+| Bindless path | does not exist for stores: `BindlessCandidate` (ResourceMaterializer.cpp:3610) takes only sampled images. Seen in a run too: with every heap entry at slot 0 the 260 and 52 store comparisons still match. The 20 bindless tests pass with this PR merged in (1 Jan) | - |
 | Hardware GPU | - | can't here |
 
 ## E. #33977, header check once (f879e021bba, open upstream)
@@ -54,4 +56,4 @@ Open: a real game, a hardware GPU, Windows with a real console, macOS.
 Open: no title shader known that gains. Both real shaders I had showed no change, and both files are lost (see B).
 
 ## H. PR 12 and the rounding fix (local, wait for #35010)
-Open: main after #35010; bindless path; PR 12's gain on a real shader.
+Open: main after #35010; PR 12's gain on a real shader. The bindless path is not open: stores never take it (see D).

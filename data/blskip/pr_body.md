@@ -11,19 +11,21 @@ Only test files change. Both skips apply to llvmpipe only.
 
 ### Tested
 
-Linux (Ubuntu 24.04, 4 cores), SPIRV-Tools on, with `ANYPS5_REQUIRE_VULKAN=1`, `ANYPS5_NO_SHADER_CACHE=1`, `GALLIUM_OVERRIDE_CPU_CAPS=avx` and the validation layer, which reported no `VUID-` message in any run. These are the bindless tests of the three changed programs:
+Linux (Ubuntu 24.04, 4 cores), SPIRV-Tools on, this branch merged with `main` b8ea0822214, with `ANYPS5_REQUIRE_VULKAN=1`, `ANYPS5_NO_SHADER_CACHE=1` and the validation layer, which reported no `VUID-` message in any run. These are the bindless tests of the three changed programs:
 
-| lavapipe | `main` dcb91e4ab2a | this change on 64cfe5f7e26 |
+| lavapipe | `main` dcb91e4ab2a | this change |
 |---|---|---|
 | 25.2.8 | 4 pass, 15 skipped | 20 pass, 2 skipped |
 | 26.0.8 | 4 pass, 15 skipped | 20 pass, 2 skipped |
 | 26.2.6 (CI's version) | 4 pass, 15 skipped | 20 pass, 2 skipped |
 
-**Is the crash gone from the other tests, or only hidden on my machine?** `agc_driver_bindless_images_heap` crashed on other machines in December (#29543), so a pass on mine is not enough. I built a private lavapipe 26.2.6 that traps whenever a uniform global load runs with no active lane, which is the load that faults in #29543. The 20 tests never trap. `agc_driver_image_table_bindless_pointer_chains`, with its skip lifted, does.
+Those runs use `GALLIUM_OVERRIDE_CPU_CAPS=avx`. 26.2.6 gives the same result with the CPU's native features (AVX-512).
 
-**Control:** with the image mode in `BindlessResolvers.cpp` forced to 0, 8 of the 20 tests fail.
+**Is the crash gone from the other tests, or only hidden on my machine?** `agc_driver_bindless_images_heap` crashed on other machines in December (#29543), so a pass on mine is not enough. I built a private lavapipe 26.2.6 that traps whenever a uniform global load runs with no active lane, which is the load that faults in #29543. The 20 tests never trap, with `avx` or with native features. `agc_driver_image_table_bindless_pointer_chains`, with its skip lifted, does.
 
-**Time:** the tests that run again add about 210 s of test time here. Run one or two at a time, each finishes in under 30 s. With four at once, the two `runtime_address` tests and `agc_driver_mesh_image_table_bindless` went over 30 s in some runs (36 s at most). Their limit is 60 s.
+**Control:** with `BindlessTable::Insert` changed to store slot 0 for every entry, all 14 tests fail, and so do the two new ones.
+
+**Time:** the tests that run again add about 210 s of test time here. With four running at once on 4 cores, most runs kept every test under 30 s; the slowest single result was 38 s (`agc_driver_image_table_runtime_address_sync`). Their limit is 60 s.
 
 `python3 tools/check_conventions.py` and `tools/check_skips.py` pass. #29679 edits the lines next to the skip removed from `BindlessImages.cpp`, so whichever merges second has a small conflict there. Not tested: hardware GPUs, Windows.
 
