@@ -540,3 +540,15 @@ Newest first. One entry per decision or result. Keep each short.
 
 **Full graphics run** (main 97409a85 + all our branches, 26.2.6): 4027 tests, 3734 pass, 290 skip, 3 fail: image_table (30 s limit, known here), frame_replay_passes (passes 3/3 alone), depth_clear_hle.
 **depth_clear_hle** crashes on plain main too: 9 of 24 (same options), 27 of 30 under load; 0 of 30 with APS5_NO_IDLE_STORE=1. Race between the test's own recorder and the driver's idle store, since d43c5b0adf1 (29 Dec). Nawid3333's #35087 (1 Jan) fixes it with the lock: 42 of 42 clean here on Linux. Nothing for us to do; their PR says main was not run on Linux, we have that number if asked.
+
+## 2027-01-01 14:51 UTC: in-place texel change, attacked
+
+- **Overlap search:** no open PR touches this rule except #28866 (merges cleanly with the private 28866-on-main).
+- **Is every followed operation lane-local?** Read the list: arithmetic, conversions, bit ops, selects. No loads, no cross-lane, no side effects.
+- **Loops?** Every step dominates the next, so a texel cannot meet a condition from another pass. Phis still refuse.
+- **Related tests (319):** 26.2.6 one fail (image_table 30 s limit). 26.0.8 three more, `image_sample_lod_clamp` edge_quads, affine_quads, sampler_bias: the SAME three fail on plain main, 26.2.6 passes all; older Mesa only, not worth reporting. 32 lanes: 64 tests, only image_table.
+- **wave64:** v_cmp + s_and forms are refused on main and with this change alone (12 of 24), all 24 work with #28866. So no extra work here.
+- **Random, everything combined:** 340 programs (240 at wave32, 100 at wave64): 273 right, 60 refused, 7 store nothing. Those 7 were re-run one by one: each logs `BDA access failed ... reason=8` (loud), a passing control logs nothing. 0 wrong values.
+- **My mistakes:** loud.py first matched start-up lines as "fault"; only the passing control showed it.
+- **Still open:** nested loops with the guarded guess; T# chosen by cndmask between two loads; no title known to need any of it.
+- **#35094:** github bot lists #29679 as overlapping (known, tested together: 42 pass). No person has written.
