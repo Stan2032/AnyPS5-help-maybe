@@ -552,3 +552,9 @@ Newest first. One entry per decision or result. Keep each short.
 - **My mistakes:** loud.py first matched start-up lines as "fault"; only the passing control showed it.
 - **Still open:** nested loops with the guarded guess; T# chosen by cndmask between two loads; no title known to need any of it.
 - **#35094:** github bot lists #29679 as overlapping (known, tested together: 42 pass). No person has written.
+
+## 2027-01-01 15:20 UTC: full graphics run with the in-place texel fix
+
+Tree d3b6656b37e = main 3a1e7586c0e + all our branches + `fix/shader-waterfall-texel-in-place` (pushed, 1cfbe45054e). Mesa 26.2.6, SPIRV-Tools off, validation on: 4036 tests, 3745 pass, 290 skip, 1 fail = depth_clear_hle (main's race, #35087 fixes it; all 10 VUID lines are its). image_table and frame_replay_passes passed this time, so both earlier failures were load.
+**Decision: hold the PR text.** Nobody waits for it and no title is known to need it; it edits the function #28866 also depends on. Look again when #28866 merges, or at once if an issue shows a waterfall whose texel is changed in place (chain: ReadFirstLane/ReadLane of a per-lane LoadBuffer, texel's first use an add/mul/shift into its own register).
+**What would prove the hold wrong:** a title report with that shape. Check new "GetImageResource dword 0" issues against it.
