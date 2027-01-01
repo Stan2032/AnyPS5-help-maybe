@@ -520,3 +520,11 @@ Newest first. One entry per decision or result. Keep each short.
 - 2027-01-01 12:09 UTC. **Two gaps closed.** #35010 with all 15 DMASKs (probe + control, numbers in GAPS D); split_table_call_run at 32 lanes is slow on plain main too (353 s).
   - First probe stopped on "selects a channel the converted image format does not have": my probe dropped the test's own exclusion for three-channel formats. Fixed the probe, not a bug.
   - Lead followed and dropped: #35024's D16 upper half. Real, but Nawid3333 has offered the fix. Reading the thread before writing code saved duplicate work.
+
+- 2027-01-01 13:21 UTC: **Shader fuzzer built** (`data/fuzz`, private, nothing pushed upstream). Random gfx1013 programs are assembled with llvm-mc-20, recompiled and run through `Recompile` + `Dispatch` on lavapipe (`FuzzRunner.cpp` dropped into `tests/execution`, target `tests/agc_driver_fuzz_runner_tests`), and every lane is compared with an exact Python model. Main 97409a85e8f.
+  - Early counts, all 0 wrong and 0 refused once my model was right: straight-line integer/mask programs (1,300+), 240 control-flow programs at 32 lanes, 86 forms of 64-bit, 16-bit, DPP, permlane and convert operations.
+  - **Model errors of mine, not recompiler faults:** `s_absdiff_i32` wraps in 32 bits; DPP `bank_mask` selects groups of four consecutive lanes and masks only the destination write; two runs sharing one output file made a whole table invalid.
+  - Planted-error controls: two wrong ALU rules caught in 30 of 100 programs; a forgotten lane break in 5 of 50; an inverted vcc branch in 7 of 50.
+  - At 8 lanes, `v_readfirstlane` inside a scalar loop differs (seed 1, program 30); at 32 lanes the same programs match. The debt notes describe narrow-subgroup limits of this kind; not checked that this exact case is covered by them. lavapipe only.
+  - **Mistake:** llvm-mc with `-o /dev/stdout` as root deleted the container's /dev/stdout link on an assembly error. Restored, tool now writes to a normal file. Never pass /dev/* as an output path to a tool that renames or deletes its output.
+  - Not covered: floats, memory operations, LDS, images, graphics stages, real GPUs.
