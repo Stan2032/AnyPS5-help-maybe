@@ -439,3 +439,4 @@ Comment on https://github.com/boykopovar/AnyPS5/issues/28515. Short: what fails,
 - 1 Jan, #35010 description edited by Stan (bindless-lookup line removed). Verified live 11:30 UTC.
 
 - 1 Jan, PR #35184 opened by Stan (15:41 UTC), text data/waterfall-in-place/pr_body.md. Verified: text and head match.
+- 1 Jan, PR #35212 (PR 5) opened by Stan, text data/pr5/pr_body.md. Verified.
