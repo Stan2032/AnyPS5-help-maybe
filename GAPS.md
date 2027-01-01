@@ -44,7 +44,7 @@ Would be wrong if: a store through a table writes other channels than a direct s
 
 | Variable | Tested | Open |
 |---|---|---|
-| Formats, DST_SEL, DMASK, D16 | committed test: 26 formats, 2 masks. Private probe 1 Jan (data/tablesel/mask_probe_patch.py) on main 84064b08c32: all 15 masks, 26 formats, 14 channel orders (+1 per format), 32- and 16-bit data: 4 x 5940 comparisons with a direct store on 26.2.6 and 25.2.8, none differ. Without the shader fix 1883 of 5940 differ (32-bit data) | compares with a direct store, so an error shared by both would not show; the 1296 channel orders are not all run; W=1 on three-channel formats is refused by the recompiler |
+| Formats, DST_SEL, DMASK, D16 | committed test: 26 formats, 2 masks. Private probe 1 Jan (data/tablesel/mask_probe_patch.py) on main 84064b08c32: all 15 masks, 26 formats, 14 channel orders (+1 per format), 32- and 16-bit data: 4 x 5940 comparisons with a direct store on 26.2.6 and 25.2.8, none differ. Without the shader fix 1883 of 5940 differ (32-bit data) and 0 of 5940 with 16-bit data: the fix leaves D16 stores alone, so the 16-bit half only shows that nothing broke | compares with a direct store, so an error shared by both would not show; the 1296 channel orders are not all run; W=1 on three-channel formats is refused by the recompiler |
 | Bindless path | does not exist for stores: `BindlessCandidate` (ResourceMaterializer.cpp:3610) takes only sampled images. Seen in a run too: with every heap entry at slot 0 the 260 and 52 store comparisons still match. The 20 bindless tests pass with this PR merged in (1 Jan) | - |
 | Hardware GPU | - | can't here |
 
