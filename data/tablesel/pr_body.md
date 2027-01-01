@@ -10,7 +10,6 @@ What a table store got wrong, as #19096 lists for direct stores:
 The change:
 - **Where the format comes from:** the driver already writes a flags word per table image, with the image's mode. It now also puts `StoreChannelClass` of the T#'s format there, in four unused bits. `ImageTableAbi::Version` goes from 6 to 7.
 - **The store:** applies `MeasuredStoreChannels` once, before the switch over the modes, instead of leaving each case on the old mapping.
-- **Still on the old mapping:** table stores through the opt-in bindless lookup, whose result carries only descriptor word 3. The debt entry now says that instead of naming every table store.
 
 Rounding of UNORM and SNORM table stores in the shader is a separate gap and is not changed here.
 

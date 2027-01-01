@@ -51,11 +51,74 @@ textarea{display:block;width:100%;border:0;margin:0;padding:18px 22px;font:13.5p
 </style>
 <div class="band"><div class="wrap">
 <h1>Comments to post</h1>
-<p class="lead">Nothing to post right now. Last checked: 1 Jan, 11:15 UTC.</p>
+<p class="lead">One small text correction, no hurry. Last checked: 1 Jan, 11:28 UTC.</p>
 
 <section class="now" id="now">
-<h2 class="gh">Do now (0)</h2>
-<p class="empty">Nothing to post or do right now.</p>
+<h2 class="gh">Do now (1)</h2>
+<section class="ticket own" id="p35010edit">
+ <div class="head"><div class="num">1</div><div>
+  <span class="stamp">Small, no hurry</span>
+  <h2>#35010: correct one line in the description</h2>
+  <p class="who"><b>Why:</b> I wrote that one kind of image write still uses the old behaviour. I checked the code again, and that kind can't happen. The fix itself is right, and only the wording was wrong.</p>
+  <p class="who"><b>Already done:</b> I corrected the same sentence in the PR's own notes file (1e63fb3). This text is the same as the current description with that one line removed.</p>
+ </div></div>
+ <ol class="steps"><li>Press <b>Copy text</b>, then <b>Open #35010</b>.</li><li>In the first post, press the <b>...</b> menu, then <b>Edit</b>. Replace all the text and press <b>Update comment</b>.</li></ol>
+ <div class="actions"><button class="btn" data-copy="p35010b">Copy text</button> <a class="btn" href="https://github.com/boykopovar/AnyPS5/pull/35010">Open #35010</a></div>
+ <textarea id="p35010b" readonly rows="14" aria-label="PR description">### What
+
+#19096 gave `image_store` RDNA2&#x27;s channel rule for the T#&#x27;s DST_SEL, but left stores through an image table on the old mapping, because a table&#x27;s module reads only descriptor word 3 and not the format. This change gives table stores the same rule.
+
+What a table store got wrong, as #19096 lists for direct stores:
+- **Four-channel formats with DST_SEL X,Y,Z,1:** alpha is stored as 0 instead of 1.
+- **Two-channel formats with DST_SEL X,Y,Z,W:** (x, y) is stored instead of (x, w).
+- **Less usual swizzles** in one-, two- and four-channel formats.
+
+The change:
+- **Where the format comes from:** the driver already writes a flags word per table image, with the image&#x27;s mode. It now also puts `StoreChannelClass` of the T#&#x27;s format there, in four unused bits. `ImageTableAbi::Version` goes from 6 to 7.
+- **The store:** applies `MeasuredStoreChannels` once, before the switch over the modes, instead of leaving each case on the old mapping.
+
+Rounding of UNORM and SNORM table stores in the shader is a separate gap and is not changed here.
+
+### Tested
+
+**Setup:** Linux, GCC 13 Release, `BUILD_TESTING=ON`, Mesa lavapipe 25.2.8, Khronos validation layer loaded, shader cache off, on `main` ebfab1b1e2c.
+
+**New `agc_driver_image_table_store_formats`** (and `_d16`): stores the same data through a table T# and through a bound T#, and compares every byte. The bound store&#x27;s rule is the one #19096 measured on RDNA2.
+- **26 formats** with DMASK 0xF and 0x5, 32-bit and D16 data.
+- **7 one-, two- and four-channel formats** with each of the 14 DST_SEL tuples of `agc_driver_image_store_dst_sel`.
+- **Two formats in one table:** two workgroups of one dispatch pick images with different channel counts and DST_SEL.
+
+| | 32-bit stores | D16 stores |
+|---|---|---|
+| This PR | 260 of 260 match | 52 of 52 match |
+| `main`&#x27;s recompiler, same test | fails at the first two-channel format (8_8_SINT, X,Y,Z,W) | 52 of 52 match |
+
+**Related tests:** the 759 AGC tests whose names contain image, table, bindless, store, shader_memory, texture or swizzle.
+- **This PR:** 673 pass, 80 skip, 6 fail.
+- **`main`&#x27;s recompiler, same tests:** 672 pass, 80 skip, 7 fail: the same 6 and the new test. No other result differs.
+- **The 6** are sample, load and resinfo tests on this Mesa version; none stores through a table.
+- **Validation:** no messages (`VUID-`) in either run.
+
+**Module size:** the finished module of the `image_store` in `agc_shader_memory`&#x27;s table registration test goes from 44,246 to 31,956 words, because the channels are now chosen once instead of in every mode&#x27;s case.
+
+**Not tested:** a title, or a hardware GPU. No capture I have shows a title that needs this.
+
+### Checklist
+- [x] Based on current `main`; no other open PR implements the same functions
+- [x] One topic per PR; follow-ups go in a new PR
+- [x] No comments in code except [technical debt](https://github.com/boykopovar/AnyPS5/blob/main/docs/dev/CONVENTIONS.md) and the licence notice of code adapted from upstream (see AGENTS.md)
+- [x] Unimplemented paths throw (`NotImplemented_nid_no_patch`); silent stubs are listed under Silent stubs in their library&#x27;s [technical debt](https://github.com/boykopovar/AnyPS5/tree/main/docs/dev/debt) file
+- [x] No notes, investigation `.md` files or images added to the repository (attach them to this PR)
+- [x] New third-party code is a submodule built from source
+- [x] Generic behaviour, not specific to one title
+- [x] Depends on: none
+- [x] Fixes: none
+- [x] Unblocks: none
+- [x] GPUs tested: Mesa lavapipe 25.2.8 (software, 8 lanes) on Linux
+- [x] AI-assisted: yes
+</textarea>
+</section>
+
 </section>
 <details class="group" id="waiting">
 <summary>Waiting on something (0)</summary>

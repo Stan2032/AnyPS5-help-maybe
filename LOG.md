@@ -513,3 +513,7 @@ Newest first. One entry per decision or result. Keep each short.
   - With #28866 merged in: 22 pass, 2 skip on three renderers; bindless_pixel_lanes passes.
   - **My text was wrong:** it said two open PRs touch the same lines. A scan of 306 open PRs (script ovl1/cmp.sh: conflict with us but not with main) found five around the skip in BindlessImages.cpp, plus #28866. Text fixed before it reached the page. Lesson: recount overlaps right before handing over, never from memory.
 
+- 2027-01-01 11:28 UTC. **After #35094 opened.** On main 84064b08c32: 20 pass, 2 skip on 25.2.8, 26.0.8, 26.2.6; the new registration checker accepts it.
+  - #29679 + ours: 45 bindless tests, 42 pass, 3 skip on three renderers. Four first showed "Not Run" (programs not built) and were built and run; 3 pass, 1 skip.
+  - **Wrong statement of mine found:** #35010's description and debt note said table stores through the bindless lookup stay on the old mapping. BindlessCandidate requires resourceClass Sampled, so no store reaches it. Debt note fixed (1e63fb390fe, docs only); description text on the page; rounding draft fixed. The rounding and PR 12 local branches still carry the old note: merge #35010 into them before use.
+  - #35035 (truncating 10_10_10_2 render targets) is a different path from our rounding fix and merges cleanly with it.

@@ -16,7 +16,7 @@ Would be wrong if: any of the 14 re-enabled tests crashes or fails on upstream's
 | Repeats | 19 runs over all settings, each 20 pass and 2 skip (1 Jan) | rarer flakes than 1 in 19 |
 | Load | -j1, -j2 under 30 s; -j4 up to 36.5 s | CI's load is unknown |
 | The path is really used | control: every heap entry stored at slot 0 fails all 14 re-enabled tests and both new ones, by reading the wrong picture (1 Jan). Image mode forced to 0 fails only 9 of 20, because mode 0 is the normal mode for the rest | - |
-| Other open PRs | 306 open PRs found by search: #29101, #29121, #29123, #29679, #30801 conflict next to the removed skip, none removes it; #28866 in the test list | PRs the search did not return; whether the new heap tests those five add pass on lavapipe once the skip is gone |
+| Other open PRs | #29679 merged privately with ours on main 84064b08c32 (local/bl-29679): 45 bindless tests on tripwire, 26.2.6, 25.2.8: 42 pass, 3 skip, 0 fail, 0 VUID. 306 open PRs found by search: #29101, #29121, #29123, #29679, #30801 conflict next to the removed skip, none removes it; #28866 in the test list | PRs the search did not return; the same for #29101, #29121, #29123, #30801 (not run: they conflict with main in many files) |
 | With #28866 merged in | its bindless_pixel_lanes runs for the first time: 22 pass, 2 skip on 25.2.8, 26.2.6 and the tripwire (local/28866-plus-bl) | - |
 | `lazy_alias` skip | fails on lavapipe for a reason of its own | whether it passes on any Linux GPU: can't here |
 | Hardware GPU, Windows, macOS | - | can't here |

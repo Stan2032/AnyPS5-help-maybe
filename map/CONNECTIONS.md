@@ -26,3 +26,5 @@ Tool: `python3 map/impact.py REPO OLDMAIN..NEWMAIN BASE..HEAD` ranks new main co
 - #35010 and #28866 both touch ImageTableAbi.hpp: #28866 only rewords a message, so the version numbers do not clash (1 Jan).
 - #35010 (table stores) and the bindless heap: I listed this as a link on 1 Jan because both write table records. Wrong: only sampled images can use the heap. The fault-injection run showed it before the code did, since the heap runs passed with the heap broken. The same rule (`BindlessCandidate`) keeps #28866's lane tables, nested tables and PR 12's stores off the heap.
 - #34618 (TYPE 3 buffer loads keep their destination) and #28866: same area as #21199, but it adds no operand to a load, so the lane matcher is untouched. Its one conflict, in ShaderDiskCache.hpp, is with main itself (read at 10391909aab, 1 Jan).
+- #35010 / rounding fix vs the bindless lookup: cannot meet (BindlessCandidate takes Sampled images only). Texts that said otherwise were corrected 1 Jan.
+- #35035 vs the rounding fix: render-target export vs image store, no shared path, merge cleanly.

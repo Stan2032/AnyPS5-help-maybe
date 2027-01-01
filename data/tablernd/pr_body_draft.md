@@ -10,7 +10,6 @@ What differs without it:
 
 The change:
 - **Where the format comes from:** three more bits of the flags word that already carries the store channel class name the kind: none, UNORM8, SNORM8, UNORM16 or SNORM16. `ImageTableAbi::Version` goes from 7 to 8.
-- **Unchanged:** table stores through the opt-in bindless lookup, whose result does not carry the flags.
 
 **Cost:** the finished module of the `image_store` in `agc_shader_memory`'s table registration test grows from 31,956 to 33,269 words (4%).
 
