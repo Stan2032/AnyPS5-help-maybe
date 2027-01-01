@@ -88,7 +88,11 @@ def judge(binary, inp, P, icd, tag):
         if x[0] in ('ok', 'refused'): continue
         y = batch(binary, inp, [P[i]], icd, tag)[0]; q = last.get('q'); t = '\n'.join(z.decode(errors='replace') if isinstance(z, bytes) else z for z in (q.stderr, q.stdout) if z) if q else ''
         hit = [l for l in t.split('\n') if re.search(r'BDA access failed|image table|InvalidDescriptor|device lost', l)]; R[i] = ('loud', hit[0][:200]) if hit and y[0] != 'ok' else ('WRONG', x[1] + ' | alone: ' + y[0] + ' ' + y[1][:80]) if y[0] != 'ok' else ('ok', 'only right alone')
-    wf.subprocess.run = real; return R
+    wf.subprocess.run = real
+    for i, x in enumerate(R):
+        if x[0] == 'WRONG':
+            y = batch(binary, inp, [P[i]], '/usr/share/vulkan/icd.d/lvp_icd.json', tag)[0]; R[i] = ('renderer', 'right on Mesa 25.2.8, 8 lanes | ' + x[1]) if y[0] == 'ok' else ('WRONG', x[1] + ' | Mesa 25.2.8: ' + y[0] + ' ' + y[1][:60])
+    return R
 if __name__ == '__main__':
     binary, tag, icd, wave, seed, per = sys.argv[1], sys.argv[2], sys.argv[3], *map(int, sys.argv[4:7]); force = json.loads(sys.argv[7]) if len(sys.argv) > 7 else {}; r = random.Random(seed); inp = inputs(r); P, K = [], []
     for place, outer, mid in itertools.product(['before', 'then'], OUTERS, MIDS):

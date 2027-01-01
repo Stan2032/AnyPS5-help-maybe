@@ -75,13 +75,18 @@ To settle, each with a run:
 - a null T# as one choice; more than 64 choices; compile cost.
 Not covered by design, for now: image stores and atomics, buffers (V#), a per-lane table read as one of the choices (vu, vv, ifvu).
 
-## J. Lane masks that are nested, joined or 64 lanes wide (local, on top of #28866; started 1 Jan)
-What it is: a stronger version of #28866's "every lane that reads also loaded" proof. Would replace PR 9's two special rules.
-Known before any claim:
-1. One real game needs part of it: Watch Dogs: Legion `e001c80100` (the joined form). Nested, looped and 64-lane forms: no game known. They are how compilers write ordinary code, so likely, not shown.
-2. The Watch Dogs file itself is gone with the old container. Only the synthetic copy of its shape (NestedJoinWave32) can be tested here.
-3. A wrong "yes" is silent: a lane that reads without having loaded gets a null texture (zeros), no error. So the proof must never say yes wrongly. Scrambled programs are the check.
-4. It relies on "a running lane's own bit is set in a ballot of true", as upstream's EntryLaneWalk does. Helper lanes in pixel shaders could break that; only derivatives could be affected. Not tested.
-5. Not yet: cost on big shaders, pixel shaders, 8-lane hosts, hardware, plan tests and negative twins in upstream's suite, unchanged output for shaders accepted before.
-6. Still refused on purpose: a T# picked per lane from two table loads (older T# kept by lanes that skipped). Could become a choice of KEY instead; no game known.
-7. Blocked by #28866: it edits the same functions. Dependent PRs are allowed ("Depends on"), or wait.
+## J. Lane masks that are nested, joined or 64 lanes wide (local/lanes-llvm, on top of #28866; updated 2027-01-01 22:08 UTC)
+What it is: a general check for "every lane that reads also loaded", in place of #28866's AND-only one. Would replace PR 9's two special rules.
+Would be wrong if: it says yes for a lane that reads without having loaded. That is silent (null texture, zeros). Everything below is aimed at that.
+| Part | Evidence | What is missing |
+|---|---|---|
+| Logic | model test 13.8 million claims, 0 wrong; unit test; 21 breaks caught | a reader other than me |
+| Whole shaders | 156 of 160 valid programs right (56 with #28866 alone); scrambled 4,100, 0 wrong | SDWA compares, 64-bit compares mixed with words, pixel shaders, 8 and 16 lanes |
+| Waterfall tests | pass at 32 lanes on the #28866 tree with six new programs | a hardware run |
+| Ordinary loop with a new T# per pass | main and #28866 fault or refuse, ours right | a game known to have it |
+| Cost | 656 steps on generated shaders, 50 ms worst case | a big real shader |
+| Helper lanes | none | on AMD Windows they are left out of host ballots (debt, shader.md); only derivatives could be affected |
+| Shaders accepted before | not yet | same output before and after (fingerprints) |
+| Registered unit test, debt text, conventions, overlap search | not yet | do before the page |
+Refused or loud on purpose: a T# kept from an earlier pass, or picked from two table loads; buffers and stores; more than 128 nested conditions; arithmetic on masks.
+Known game for the joined form only: Watch Dogs: Legion `e001c80100`.

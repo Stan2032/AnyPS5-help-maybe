@@ -3,13 +3,14 @@ scramble.py BIN TAG ICD WAVE SEED COUNT [gen: lw|wf]   Every defined program mus
 import sys; import llvmw; from llvmw import *; import rdna
 MASK = re.compile(r'^s_(and|or|xor|andn2|mov|and_saveexec|or_saveexec)_(b32|b64) ')
 def scramble(r, lines, wave):
-    lines = [q.strip() for l in lines for q in l.split('\n') if q.strip()]; E, V = ('exec_lo', 'vcc_lo') if wave == 32 else ('exec', 'vcc'); at = [i for i, l in enumerate(lines) if MASK.match(l)]; regs = set()
+    lines = [q.strip() for l in lines for q in l.split('\n') if q.strip()]; E, V = ('exec_lo', 'vcc_lo') if wave == 32 else ('exec', 'vcc'); T = 'b32' if wave == 32 else 'b64'
+    at = [i for i, l in enumerate(lines) if MASK.match(l) and MASK.match(l)[2] == T]; regs = set(); done = set()
     for i in at: regs.update(x for x in rdna.split(lines[i])[1] if rdna.REG.match(x))
-    regs = sorted(regs) + [E, V]; what = []
+    regs = sorted(regs | {E, V}); what = []
     for _ in range(r.choice([1, 1, 2, 2, 3])):
-        i = r.choice(at); m = MASK.match(lines[i])
-        if not m: continue
-        op, a = rdna.split(lines[i]); k = r.choice(['op', 'op', 'src', 'src', 'src', 'drop', 'dst', 'swap', 'insert']); base, t = m[1], m[2]; old = lines[i]
+        i = r.choice(at)
+        if i in done: continue
+        m = MASK.match(lines[i]); op, a = rdna.split(lines[i]); k = r.choice(['op', 'op', 'src', 'src', 'src', 'drop', 'dst', 'swap', 'insert']); base, t = m[1], m[2]; old = lines[i]; done.add(i)
         if k == 'op': base = r.choice(['and', 'or', 'xor', 'andn2']) if base in ('and', 'or', 'xor', 'andn2') else {'and_saveexec': 'or_saveexec', 'or_saveexec': 'and_saveexec'}.get(base, base)
         elif k == 'src': j = r.randrange(1, len(a)); a[j] = r.choice(regs + regs + ['-1', '0'])
         elif k == 'dst': a[0] = r.choice(regs)
@@ -18,7 +19,7 @@ def scramble(r, lines, wave):
         elif k == 'insert': lines[i] += f'\ns_{r.choice(["and", "or", "xor", "andn2"])}_{t} {E}, {E}, {r.choice(regs)}'; what.append(f'after {old}: ' + lines[i].split('\n')[-1]); continue
         lines[i] = f's_{base}_{t} ' + ', '.join(a)
         if lines[i] != old: what.append(f'{old} -> {lines[i]}')
-    return lines, what
+    return [q for l in lines for q in l.split('\n')], what
 class Mut:
     def __init__(self, p, lines, c, what): self.w = p.w; self.a = lines; self.acc = p.acc; self.v = {p.acc: np.where(c.lanes(), c.vec(p.acc), 0xdeadbeef)}; self.sh = dict(p.sh, what=' ; '.join(what)); self.base = p
     text = wf.W.text
@@ -26,7 +27,7 @@ def make(r, inp, wave, count, gen):
     P = []; skipped = collections.Counter()
     while len(P) < count:
         try: p = LW(r, inp, wave, {}) if gen == 'lw' else wf.W(r, inp, wave, {})
-        except AssertionError: continue
+        except (AssertionError, TypeError): continue
         lines, what = scramble(r, p.a, wave)
         if not what: continue
         try: c = rdna.run(lines, inp, wave, 3000)

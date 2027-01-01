@@ -1,0 +1,1164 @@
+diff --git a/core/libs/prx/libSceAgcDriver/tests/execution/WaterfallImages.cpp b/core/libs/prx/libSceAgcDriver/tests/execution/WaterfallImages.cpp
+index 14a24539d9a..1b3303415ae 100644
+--- a/core/libs/prx/libSceAgcDriver/tests/execution/WaterfallImages.cpp
++++ b/core/libs/prx/libSceAgcDriver/tests/execution/WaterfallImages.cpp
+@@ -87,6 +87,149 @@ alignas(256) constexpr std::array<std::uint32_t, 65> BallotCompareWave32{
+     0xbf810000u,
+ };
+ 
++alignas(256) constexpr std::array<std::uint32_t, 128> NestedJoinWave32{
++    0x36020083u, 0x2c1c0082u, 0x7e1e0280u, 0x7e140280u, 0x7e040208u, 0x7e060209u, 0x7e08020au, 0x7e0a020bu,
++    0x7e0c020cu, 0x7e0e020du, 0x7e10020eu, 0x7e12020fu, 0x36200087u, 0xbe9c037eu, 0xbe8f037eu, 0xbe97130fu,
++    0xbf063c3cu, 0xd7600010u, 0x00002f02u, 0xd7600011u, 0x00002f03u, 0xd4c2001au, 0x00020410u, 0xd4c2001bu,
++    0x00020611u, 0x8518807eu, 0x876a1a18u, 0x876b1b6au, 0xbeea3c6bu, 0xbf880001u, 0x7e160280u, 0x8a0f6b0fu,
++    0xbefe036au, 0xbf85ffedu, 0x7d842087u, 0xbe8f3c6au, 0xbf88001cu, 0xbe8e037eu, 0xbe97130eu, 0xbf063c3cu,
++    0xd7600010u, 0x00002f02u, 0xd7600011u, 0x00002f03u, 0xd4c2001au, 0x00020410u, 0xd4c2001bu, 0x00020611u,
++    0x8518807eu, 0x876a1a18u, 0x876b1b6au, 0xbeea3c6bu, 0xbf880001u, 0x7e160280u, 0x8a0e6b0eu, 0xbefe036au,
++    0xbf85ffedu, 0x7d8a1c80u, 0xbe8e3c6au, 0xbf880001u, 0x7e160280u, 0x8a7e7e0eu, 0xbf880001u, 0x7e160280u,
++    0xbefe030eu, 0x8a7e7e0fu, 0xbf880038u, 0xe0382000u, 0x80000201u, 0xe0382010u, 0x80000601u, 0xbf8c3f70u,
++    0xbe94037eu, 0xbe961314u, 0xbf063c3cu, 0xd7600008u, 0x00002d02u, 0xd7600009u, 0x00002d03u, 0xd760000au,
++    0x00002d04u, 0xd760000bu, 0x00002d05u, 0xd760000cu, 0x00002d06u, 0xd760000du, 0x00002d07u, 0xd760000eu,
++    0x00002d08u, 0xd760000fu, 0x00002d09u, 0xd4c2001eu, 0x00020408u, 0xd4c2001fu, 0x00020609u, 0xd4c20020u,
++    0x0002080au, 0xd4c20021u, 0x00020a0bu, 0xd4c20022u, 0x00020c0cu, 0xd4c20023u, 0x00020e0du, 0xd4c20024u,
++    0x0002100eu, 0xd4c20025u, 0x0002120fu, 0x8518807eu, 0x876a1e18u, 0x876a1f6au, 0x876a206au, 0x876a216au,
++    0x876a226au, 0x876a236au, 0x876a246au, 0x876b256au, 0xbeea3c6bu, 0xbf880002u, 0xf0000f08u, 0x00020a0eu,
++    0x8a146b14u, 0xbefe036au, 0xbf85ffceu, 0xbf8c3f70u, 0xbefe031cu, 0xe0702000u, 0x80010a00u, 0xbf810000u,
++};
++
++alignas(256) constexpr std::array<std::uint32_t, 129> NestedJoinStaleWave32{
++    0x36020083u, 0x2c1c0082u, 0x7e1e0280u, 0x7e140280u, 0x7e040208u, 0x7e060209u, 0x7e08020au, 0x7e0a020bu,
++    0x7e0c020cu, 0x7e0e020du, 0x7e10020eu, 0x7e12020fu, 0x36200087u, 0xbe9c037eu, 0xbe8f037eu, 0xbe97130fu,
++    0xbf063c3cu, 0xd7600010u, 0x00002f02u, 0xd7600011u, 0x00002f03u, 0xd4c2001au, 0x00020410u, 0xd4c2001bu,
++    0x00020611u, 0x8518807eu, 0x876a1a18u, 0x876b1b6au, 0xbeea3c6bu, 0xbf880001u, 0x7e160280u, 0x8a0f6b0fu,
++    0xbefe036au, 0xbf85ffedu, 0x7d842087u, 0xbe8f3c6au, 0xbf88001cu, 0xbe8e037eu, 0xbe97130eu, 0xbf063c3cu,
++    0xd7600010u, 0x00002f02u, 0xd7600011u, 0x00002f03u, 0xd4c2001au, 0x00020410u, 0xd4c2001bu, 0x00020611u,
++    0x8518807eu, 0x876a1a18u, 0x876b1b6au, 0xbeea3c6bu, 0xbf880001u, 0x7e160280u, 0x8a0e6b0eu, 0xbefe036au,
++    0xbf85ffedu, 0x7d8a1c80u, 0xbe8e3c6au, 0xbf880001u, 0x7e160280u, 0x8a7e7e0eu, 0xbf880001u, 0x7e160280u,
++    0xbefe030eu, 0x8a7e7e0fu, 0xbf880039u, 0xe0382000u, 0x80000201u, 0xe0382010u, 0x80000601u, 0xbf8c3f70u,
++    0xbefe030fu, 0xbe94037eu, 0xbe961314u, 0xbf063c3cu, 0xd7600008u, 0x00002d02u, 0xd7600009u, 0x00002d03u,
++    0xd760000au, 0x00002d04u, 0xd760000bu, 0x00002d05u, 0xd760000cu, 0x00002d06u, 0xd760000du, 0x00002d07u,
++    0xd760000eu, 0x00002d08u, 0xd760000fu, 0x00002d09u, 0xd4c2001eu, 0x00020408u, 0xd4c2001fu, 0x00020609u,
++    0xd4c20020u, 0x0002080au, 0xd4c20021u, 0x00020a0bu, 0xd4c20022u, 0x00020c0cu, 0xd4c20023u, 0x00020e0du,
++    0xd4c20024u, 0x0002100eu, 0xd4c20025u, 0x0002120fu, 0x8518807eu, 0x876a1e18u, 0x876a1f6au, 0x876a206au,
++    0x876a216au, 0x876a226au, 0x876a236au, 0x876a246au, 0x876b256au, 0xbeea3c6bu, 0xbf880002u, 0xf0000f08u,
++    0x00020a0eu, 0x8a146b14u, 0xbefe036au, 0xbf85ffceu, 0xbf8c3f70u, 0xbefe031cu, 0xe0702000u, 0x80010a00u,
++    0xbf810000u,
++};
++
++alignas(256) constexpr std::array<std::uint32_t, 120> JoinWave32{
++    0x36020083u, 0x2c1c0082u, 0x7e1e0280u, 0x7e140280u, 0x7e040208u, 0x7e060209u, 0x7e08020au, 0x7e0a020bu,
++    0x7e0c020cu, 0x7e0e020du, 0x7e10020eu, 0x7e12020fu, 0x36200087u, 0xbe9c037eu, 0xbe8f037eu, 0xbe97130fu,
++    0xbf063c3cu, 0xd7600010u, 0x00002f02u, 0xd7600011u, 0x00002f03u, 0xd4c2001au, 0x00020410u, 0xd4c2001bu,
++    0x00020611u, 0x8518807eu, 0x876a1a18u, 0x876b1b6au, 0xbeea3c6bu, 0xbf880001u, 0x7e160280u, 0x8a0f6b0fu,
++    0xbefe036au, 0xbf85ffedu, 0x7d842087u, 0xbe8f3c6au, 0xbf880014u, 0xbe8e037eu, 0xbe97130eu, 0xbf063c3cu,
++    0xd7600010u, 0x00002f02u, 0xd7600011u, 0x00002f03u, 0xd4c2001au, 0x00020410u, 0xd4c2001bu, 0x00020611u,
++    0x8518807eu, 0x876a1a18u, 0x876b1b6au, 0xbeea3c6bu, 0xbf880001u, 0x7e160280u, 0x8a0e6b0eu, 0xbefe036au,
++    0xbf85ffedu, 0x8a7e7e0fu, 0xbf880038u, 0xe0382000u, 0x80000201u, 0xe0382010u, 0x80000601u, 0xbf8c3f70u,
++    0xbe94037eu, 0xbe961314u, 0xbf063c3cu, 0xd7600008u, 0x00002d02u, 0xd7600009u, 0x00002d03u, 0xd760000au,
++    0x00002d04u, 0xd760000bu, 0x00002d05u, 0xd760000cu, 0x00002d06u, 0xd760000du, 0x00002d07u, 0xd760000eu,
++    0x00002d08u, 0xd760000fu, 0x00002d09u, 0xd4c2001eu, 0x00020408u, 0xd4c2001fu, 0x00020609u, 0xd4c20020u,
++    0x0002080au, 0xd4c20021u, 0x00020a0bu, 0xd4c20022u, 0x00020c0cu, 0xd4c20023u, 0x00020e0du, 0xd4c20024u,
++    0x0002100eu, 0xd4c20025u, 0x0002120fu, 0x8518807eu, 0x876a1e18u, 0x876a1f6au, 0x876a206au, 0x876a216au,
++    0x876a226au, 0x876a236au, 0x876a246au, 0x876b256au, 0xbeea3c6bu, 0xbf880002u, 0xf0000f08u, 0x00020a0eu,
++    0x8a146b14u, 0xbefe036au, 0xbf85ffceu, 0xbf8c3f70u, 0xbefe031cu, 0xe0702000u, 0x80010a00u, 0xbf810000u,
++};
++
++alignas(256) constexpr std::array<std::uint32_t, 131> NarrowLoadJoinWave32{
++    0x36020083u, 0x2c1c0082u, 0x7e1e0280u, 0x7e140280u, 0x7e040208u, 0x7e060209u, 0x7e08020au, 0x7e0a020bu,
++    0x7e0c020cu, 0x7e0e020du, 0x7e10020eu, 0x7e12020fu, 0x36200087u, 0xbe9c037eu, 0xbe8f037eu, 0xbe97130fu,
++    0xbf063c3cu, 0xd7600010u, 0x00002f02u, 0xd7600011u, 0x00002f03u, 0xd4c2001au, 0x00020410u, 0xd4c2001bu,
++    0x00020611u, 0x8518807eu, 0x876a1a18u, 0x876b1b6au, 0xbeea3c6bu, 0xbf880001u, 0x7e160280u, 0x8a0f6b0fu,
++    0xbefe036au, 0xbf85ffedu, 0x7d842087u, 0xbe8f3c6au, 0xbf88001cu, 0xbe8e037eu, 0xbe97130eu, 0xbf063c3cu,
++    0xd7600010u, 0x00002f02u, 0xd7600011u, 0x00002f03u, 0xd4c2001au, 0x00020410u, 0xd4c2001bu, 0x00020611u,
++    0x8518807eu, 0x876a1a18u, 0x876b1b6au, 0xbeea3c6bu, 0xbf880001u, 0x7e160280u, 0x8a0e6b0eu, 0xbefe036au,
++    0xbf85ffedu, 0x7d8a1c80u, 0xbe8e3c6au, 0xbf880001u, 0x7e160280u, 0x8a7e7e0eu, 0xbf880001u, 0x7e160280u,
++    0xbefe030eu, 0x8a7e7e0fu, 0xbf88003bu, 0xbe9f037eu, 0x7daa0280u, 0xe0382000u, 0x80000201u, 0xe0382010u,
++    0x80000601u, 0xbf8c3f70u, 0xbefe031fu, 0xbe94037eu, 0xbe961314u, 0xbf063c3cu, 0xd7600008u, 0x00002d02u,
++    0xd7600009u, 0x00002d03u, 0xd760000au, 0x00002d04u, 0xd760000bu, 0x00002d05u, 0xd760000cu, 0x00002d06u,
++    0xd760000du, 0x00002d07u, 0xd760000eu, 0x00002d08u, 0xd760000fu, 0x00002d09u, 0xd4c2001eu, 0x00020408u,
++    0xd4c2001fu, 0x00020609u, 0xd4c20020u, 0x0002080au, 0xd4c20021u, 0x00020a0bu, 0xd4c20022u, 0x00020c0cu,
++    0xd4c20023u, 0x00020e0du, 0xd4c20024u, 0x0002100eu, 0xd4c20025u, 0x0002120fu, 0x8518807eu, 0x876a1e18u,
++    0x876a1f6au, 0x876a206au, 0x876a216au, 0x876a226au, 0x876a236au, 0x876a246au, 0x876b256au, 0xbeea3c6bu,
++    0xbf880002u, 0xf0000f08u, 0x00020a0eu, 0x8a146b14u, 0xbefe036au, 0xbf85ffceu, 0xbf8c3f70u, 0xbefe031cu,
++    0xe0702000u, 0x80010a00u, 0xbf810000u,
++};
++
++alignas(256) constexpr std::array<std::uint32_t, 59> BranchesWave32{
++    0x36020083u, 0x7e1c0280u, 0x7e1e0280u, 0x7e140280u, 0x7e040208u, 0x7e060209u, 0x7e08020au, 0x7e0a020bu,
++    0x7e0c020cu, 0x7e0e020du, 0x7e10020eu, 0x7e12020fu, 0x36200087u, 0xbe94037eu, 0x7daa2087u, 0xe0382000u,
++    0x80000201u, 0xe0382010u, 0x80000601u, 0xbf8c0000u, 0x7d882084u, 0xbe963c6au, 0x8916167eu, 0x2c1c0082u,
++    0xbe983d16u, 0x897e187eu, 0xd548000eu, 0x02190500u, 0x887e187eu, 0x7e400502u, 0x7e420503u, 0x7e440504u,
++    0x7e460505u, 0x7e480506u, 0x7e4a0507u, 0x7e4c0508u, 0x7e4e0509u, 0xd4e2006au, 0x00020420u, 0xbe9c036au,
++    0xd4e2006au, 0x00020822u, 0x871c1c6au, 0xd4e2006au, 0x00020c24u, 0x871c1c6au, 0xd4e2006au, 0x00021026u,
++    0x871c1c6au, 0xbe9c3c1cu, 0xf0000f08u, 0x00080a0eu, 0x897e1c7eu, 0xbf89ffe7u, 0xbefe0314u, 0xbf8c0000u,
++    0xe0702000u, 0x80010a00u, 0xbf810000u,
++};
++
++alignas(256) constexpr std::array<std::uint32_t, 64> LayersWave32{
++    0x36020083u, 0x7e1c0280u, 0x7e1e0280u, 0x7e140280u, 0x7e040208u, 0x7e060209u, 0x7e08020au, 0x7e0a020bu,
++    0x7e0c020cu, 0x7e0e020du, 0x7e10020eu, 0x7e12020fu, 0x36200087u, 0xbe94037eu, 0x7daa2087u, 0x2c1c0082u,
++    0xd5480011u, 0x02090300u, 0xbe960380u, 0x4a242301u, 0x36242483u, 0xbe98037eu, 0xe0382000u, 0x80000212u,
++    0xe0382010u, 0x80000612u, 0xbf8c0000u, 0x7e400502u, 0x7e420503u, 0x7e440504u, 0x7e460505u, 0x7e480506u,
++    0x7e4a0507u, 0x7e4c0508u, 0x7e4e0509u, 0xd4e2006au, 0x00020420u, 0xbe9c036au, 0xd4e2006au, 0x00020822u,
++    0x871c1c6au, 0xd4e2006au, 0x00020c24u, 0x871c1c6au, 0xd4e2006au, 0x00021026u, 0x871c1c6au, 0xbe9c3c1cu,
++    0xf0000f08u, 0x00080a0eu, 0x897e1c7eu, 0xbf89ffe7u, 0xbefe0318u, 0x7d842280u, 0x4a2222c1u, 0x8816166au,
++    0x8a7e167eu, 0xbf89ffd9u, 0x887e167eu, 0xbefe0314u, 0xbf8c0000u, 0xe0702000u, 0x80010a00u, 0xbf810000u,
++};
++
++alignas(256) constexpr std::array<std::uint32_t, 59> BranchesWave64{
++    0x36020083u, 0x7e1c0280u, 0x7e1e0280u, 0x7e140280u, 0x7e040208u, 0x7e060209u, 0x7e08020au, 0x7e0a020bu,
++    0x7e0c020cu, 0x7e0e020du, 0x7e10020eu, 0x7e12020fu, 0x36200087u, 0xbe94047eu, 0x7daa2087u, 0xe0382000u,
++    0x80000201u, 0xe0382010u, 0x80000601u, 0xbf8c0000u, 0x7d882084u, 0xbe96246au, 0x8996167eu, 0x2c1c0082u,
++    0xbe982516u, 0x89fe187eu, 0xd548000eu, 0x02190500u, 0x88fe187eu, 0x7e400502u, 0x7e420503u, 0x7e440504u,
++    0x7e460505u, 0x7e480506u, 0x7e4a0507u, 0x7e4c0508u, 0x7e4e0509u, 0xd4e2006au, 0x00020420u, 0xbe9c046au,
++    0xd4e2006au, 0x00020822u, 0x879c1c6au, 0xd4e2006au, 0x00020c24u, 0x879c1c6au, 0xd4e2006au, 0x00021026u,
++    0x879c1c6au, 0xbe9c241cu, 0xf0000f08u, 0x00080a0eu, 0x89fe1c7eu, 0xbf89ffe7u, 0xbefe0414u, 0xbf8c0000u,
++    0xe0702000u, 0x80010a00u, 0xbf810000u,
++};
++
++alignas(256) constexpr std::array<std::uint32_t, 64> LayersWave64{
++    0x36020083u, 0x7e1c0280u, 0x7e1e0280u, 0x7e140280u, 0x7e040208u, 0x7e060209u, 0x7e08020au, 0x7e0a020bu,
++    0x7e0c020cu, 0x7e0e020du, 0x7e10020eu, 0x7e12020fu, 0x36200087u, 0xbe94047eu, 0x7daa2087u, 0x2c1c0082u,
++    0xd5480011u, 0x02090300u, 0xbe960480u, 0x4a242301u, 0x36242483u, 0xbe98047eu, 0xe0382000u, 0x80000212u,
++    0xe0382010u, 0x80000612u, 0xbf8c0000u, 0x7e400502u, 0x7e420503u, 0x7e440504u, 0x7e460505u, 0x7e480506u,
++    0x7e4a0507u, 0x7e4c0508u, 0x7e4e0509u, 0xd4e2006au, 0x00020420u, 0xbe9c046au, 0xd4e2006au, 0x00020822u,
++    0x879c1c6au, 0xd4e2006au, 0x00020c24u, 0x879c1c6au, 0xd4e2006au, 0x00021026u, 0x879c1c6au, 0xbe9c241cu,
++    0xf0000f08u, 0x00080a0eu, 0x89fe1c7eu, 0xbf89ffe7u, 0xbefe0418u, 0x7d842280u, 0x4a2222c1u, 0x8896166au,
++    0x8afe167eu, 0xbf89ffd9u, 0x88fe167eu, 0xbefe0414u, 0xbf8c0000u, 0xe0702000u, 0x80010a00u, 0xbf810000u,
++};
++
++alignas(256) constexpr std::array<std::uint32_t, 59> BranchesStaleWave32{
++    0x36020083u, 0x7e1c0280u, 0x7e1e0280u, 0x7e140280u, 0x7e040208u, 0x7e060209u, 0x7e08020au, 0x7e0a020bu,
++    0x7e0c020cu, 0x7e0e020du, 0x7e10020eu, 0x7e12020fu, 0x36200087u, 0xbe94037eu, 0x7daa2087u, 0xe0382000u,
++    0x80000201u, 0xe0382010u, 0x80000601u, 0xbf8c0000u, 0x7d882084u, 0xbe963c6au, 0x8916167eu, 0x2c1c0082u,
++    0xbe983d16u, 0x897e187eu, 0xd548000eu, 0x02190500u, 0x887e147eu, 0x7e400502u, 0x7e420503u, 0x7e440504u,
++    0x7e460505u, 0x7e480506u, 0x7e4a0507u, 0x7e4c0508u, 0x7e4e0509u, 0xd4e2006au, 0x00020420u, 0xbe9c036au,
++    0xd4e2006au, 0x00020822u, 0x871c1c6au, 0xd4e2006au, 0x00020c24u, 0x871c1c6au, 0xd4e2006au, 0x00021026u,
++    0x871c1c6au, 0xbe9c3c1cu, 0xf0000f08u, 0x00080a0eu, 0x897e1c7eu, 0xbf89ffe7u, 0xbefe0314u, 0xbf8c0000u,
++    0xe0702000u, 0x80010a00u, 0xbf810000u,
++};
++
++alignas(256) constexpr std::array<std::uint32_t, 63> LayersStaleWave32{
++    0x36020083u, 0x7e1c0280u, 0x7e1e0280u, 0x7e140280u, 0xe0382000u, 0x80000201u, 0xe0382010u, 0x80000601u,
++    0xbf8c0000u, 0x36200087u, 0xbe94037eu, 0x7daa2087u, 0x2c1c0082u, 0xd5480011u, 0x02090300u, 0xbe960380u,
++    0x4a242301u, 0x36242483u, 0xbe98037eu, 0x7daa2282u, 0xe0382000u, 0x80000212u, 0xe0382010u, 0x80000612u,
++    0xbf8c0000u, 0xbefe0318u, 0x7e400502u, 0x7e420503u, 0x7e440504u, 0x7e460505u, 0x7e480506u, 0x7e4a0507u,
++    0x7e4c0508u, 0x7e4e0509u, 0xd4e2006au, 0x00020420u, 0xbe9c036au, 0xd4e2006au, 0x00020822u, 0x871c1c6au,
++    0xd4e2006au, 0x00020c24u, 0x871c1c6au, 0xd4e2006au, 0x00021026u, 0x871c1c6au, 0xbe9c3c1cu, 0xf0000f08u,
++    0x00080a0eu, 0x897e1c7eu, 0xbf89ffe7u, 0xbefe0318u, 0x7d842280u, 0x4a2222c1u, 0x8816166au, 0x8a7e167eu,
++    0xbf89ffd7u, 0x887e167eu, 0xbefe0314u, 0xbf8c0000u, 0xe0702000u, 0x80010a00u, 0xbf810000u,
++};
++
+ alignas(256) constexpr std::array<std::uint32_t, 50> PartialWave64{
+     0x36020083u, 0x2c1c0082u, 0x7e1e0280u, 0x7e140280u, 0x36200087u, 0xbe9c047eu, 0x7daa2087u, 0xe0382000u,
+     0x80000201u, 0xe0382010u, 0x80000601u, 0xbf8c3f70u, 0xbe94047eu, 0xbe961414u, 0xd7600008u, 0x00002d02u,
+@@ -380,6 +523,40 @@ void RequireRefused(AgcDriver::VulkanDevice& device, std::span<const std::uint32
+     Require(refused, what + " was accepted");
+ }
+ 
++void RequirePlanned(AgcDriver::VulkanDevice& device, std::span<const std::uint32_t> code, std::uint32_t wave, const std::string& what) {
++    auto& data = guest[0];
++    const auto lanes = wave == 64u ? 64u : std::min(32u, device.Target().subgroupSize);
++    const auto userData = UserData(data, lanes);
++    const std::array regions{MemoryRegion{reinterpret_cast<std::uintptr_t>(&data), std::as_bytes(std::span(&data, 1u))}};
++    auto request = Request(device, code, wave, lanes, userData, regions);
++    request.useCache = false;
++    Require(DecoratesNonUniform(Recompile(request).spirv.Words()), what + ": the per-lane table slot is not decorated NonUniform");
++}
++
++struct RejoinedLanes {
++    std::span<const std::uint32_t> code;
++    std::uint32_t wave;
++    std::string what;
++};
++
++void RequireRejoinedLanes(AgcDriver::VulkanDevice& device) {
++    for (const auto& [code, wave, what] : {
++             RejoinedLanes{NestedJoinWave32, 32u, "wave32 waterfall after an if/else whose then branch holds waterfalls and keeps the loading lanes in a mask phi"},
++             RejoinedLanes{JoinWave32, 32u, "wave32 waterfall after an if/else whose then branch holds a waterfall"},
++             RejoinedLanes{BranchesWave32, 32u, "wave32 waterfall after an if/else between it and the T# load"},
++             RejoinedLanes{BranchesWave64, 64u, "wave64 waterfall after an if/else between it and the T# load"},
++             RejoinedLanes{LayersWave32, 32u, "wave32 waterfall in a loop that loads another T# every iteration"},
++             RejoinedLanes{LayersWave64, 64u, "wave64 waterfall in a loop that loads another T# every iteration"},
++         }) {
++        if (device.Target().subgroupSize < 32u) RequirePlanned(device, code, wave, what);
++        else Run(device, code, wave, true, what);
++    }
++    RequireRefused(device, NestedJoinStaleWave32, "a waterfall after the same if/else that also runs the then lanes, whose T# VGPRs were not loaded");
++    RequireRefused(device, NarrowLoadJoinWave32, "a waterfall after the same if/else whose T# load runs under a narrower EXEC than the waterfall");
++    RequireRefused(device, BranchesStaleWave32, "a waterfall after an if/else that ends with lanes the T# load skipped");
++    RequireRefused(device, LayersStaleWave32, "a waterfall in a loop where some iterations keep the T# of the one before");
++}
++
+ void RunWithoutRecords(AgcDriver::VulkanDevice& device, const std::array<std::uint32_t, 4>& table, const std::string& what) {
+     auto& data = guest[0];
+     data.output.fill(0xdeadbeefu);
+@@ -436,6 +613,7 @@ int main(int argc, char** argv) {
+         if (sharedReads) splitPlan = SplitStateAbi::Encode({});
+         const auto device = OpenVulkanTestDevice();
+         if (!device) return VulkanTestSkipped;
++        if (!maskedOnly && !sharedReads) RequireRejoinedLanes(*device);
+         if (device->Target().subgroupSize < 32u) {
+             std::printf("skipped, the host subgroup has %u lanes and LLVM cannot compile the wave32 emulation\n", device->Target().subgroupSize);
+             return VulkanTestSkipped;
+diff --git a/core/shader/recompiler/CMakeLists.txt b/core/shader/recompiler/CMakeLists.txt
+index 108571469f1..e1e35dbf37a 100644
+--- a/core/shader/recompiler/CMakeLists.txt
++++ b/core/shader/recompiler/CMakeLists.txt
+@@ -112,6 +112,7 @@ function(add_shader_recompiler target runtimeTarget)
+             ${CMAKE_CURRENT_FUNCTION_LIST_DIR}/Optimization/src/GotoPhiRefiner.cpp
+             ${CMAKE_CURRENT_FUNCTION_LIST_DIR}/Optimization/src/HostInterpolationChecker.cpp
+             ${CMAKE_CURRENT_FUNCTION_LIST_DIR}/Optimization/src/ReadLaneEliminator.cpp
++            ${CMAKE_CURRENT_FUNCTION_LIST_DIR}/Optimization/src/LaneImplication.cpp
+             ${CMAKE_CURRENT_FUNCTION_LIST_DIR}/Optimization/src/MaskedSelectEliminator.cpp
+             ${CMAKE_CURRENT_FUNCTION_LIST_DIR}/Optimization/src/TessellationLowering.cpp
+             ${CMAKE_CURRENT_FUNCTION_LIST_DIR}/Optimization/src/QuadHelperProof.cpp
+diff --git a/core/shader/recompiler/Optimization/include/Optimization/LaneImplication.hpp b/core/shader/recompiler/Optimization/include/Optimization/LaneImplication.hpp
+new file mode 100644
+index 00000000000..30f93987d9d
+--- /dev/null
++++ b/core/shader/recompiler/Optimization/include/Optimization/LaneImplication.hpp
+@@ -0,0 +1,12 @@
++#ifndef CORE_SHADER_RECOMPILIER_OPTIMIZATION_INCLUDE_OPTIMIZATION_LANEIMPLICATION_HPP
++#define CORE_SHADER_RECOMPILIER_OPTIMIZATION_INCLUDE_OPTIMIZATION_LANEIMPLICATION_HPP
++
++#include "IntermediateRepresentation/IrProgram.hpp"
++
++namespace ShaderRecompiler {
++
++[[nodiscard]] bool LanesImply(const IrProgram& program, const IrBlock& block, const IrValue& condition, const IrValue& consequence);
++
++}
++
++#endif
+diff --git a/core/shader/recompiler/Optimization/src/LaneImplication.cpp b/core/shader/recompiler/Optimization/src/LaneImplication.cpp
+new file mode 100644
+index 00000000000..c722813d30e
+--- /dev/null
++++ b/core/shader/recompiler/Optimization/src/LaneImplication.cpp
+@@ -0,0 +1,288 @@
++#include "Optimization/LaneImplication.hpp"
++#include "IntermediateRepresentation/IdMap.hpp"
++#include <algorithm>
++#include <array>
++#include <cstddef>
++#include <cstdint>
++#include <functional>
++#include <limits>
++#include <map>
++#include <set>
++#include <unordered_map>
++#include <unordered_set>
++#include <utility>
++#include <vector>
++
++namespace ShaderRecompiler {
++namespace {
++
++using Mask = std::uint32_t;
++
++constexpr Mask Never = 0u;
++constexpr Mask Always = 1u;
++constexpr std::size_t StepLimit = std::size_t{1} << 16u;
++constexpr std::uint32_t HeightLimit = 128u;
++
++bool isImmediate(const IrValue* value, std::uint32_t immediate) {
++    return value->HasImmediate() && value->Type() == IrType::U32 && value->ImmediateU32() == immediate;
++}
++
++const IrValue* argumentBeside(const IrValue* value, IrOpcode opcode, std::uint32_t immediate) {
++    if (value->Opcode() != opcode || value->ArgumentCount() != 2u || !isImmediate(value->Argument(1)->Resolve(), immediate)) return nullptr;
++    return value->Argument(0)->Resolve();
++}
++
++const IrValue* ownBitWord(const IrValue* value) {
++    const IrValue* bit = argumentBeside(value, IrOpcode::INotEqual32, 0u);
++    const IrValue* shifted = bit == nullptr ? nullptr : argumentBeside(bit, IrOpcode::BitwiseAnd32, 1u);
++    if (shifted == nullptr || shifted->Opcode() != IrOpcode::ShiftRightLogical32) return nullptr;
++    const IrValue* lane = argumentBeside(shifted->Argument(1)->Resolve(), IrOpcode::BitwiseAnd32, 31u);
++    return lane != nullptr && lane->Opcode() == IrOpcode::LaneId ? shifted->Argument(0)->Resolve() : nullptr;
++}
++
++const IrValue* incomingFrom(const IrValue& phi, const IrBlock* predecessor) {
++    for (std::size_t index = 0; index < phi.PhiBlockCount(); ++index) {
++        if (phi.PhiBlock(index) == predecessor) return phi.Argument(index)->Resolve();
++    }
++    return nullptr;
++}
++
++class LaneMasks {
++public:
++    LaneMasks(const IrProgram& program, std::uint32_t half) : program(program), half(half), nodes(2u) {}
++
++    [[nodiscard]] bool GaveUp() const { return gaveUp; }
++
++    void Step() { gaveUp = gaveUp || ++steps > StepLimit; }
++
++    Mask Not(Mask mask) { return Choose(mask, Never, Always); }
++    Mask Both(Mask left, Mask right) { return Choose(left, right, Never); }
++    Mask Either(Mask left, Mask right) { return Choose(left, Always, right); }
++
++    Mask Of(const IrValue* root) {
++        std::vector<const IrValue*> pending{root->Resolve()};
++        while (!pending.empty()) {
++            const IrValue* value = pending.back();
++            if (known.contains(value)) {
++                pending.pop_back();
++                continue;
++            }
++            const Shape shape = shapeOf(*value);
++            bool complete = true;
++            for (const IrValue* input : shape.inputs) {
++                if (input == nullptr || known.contains(input)) continue;
++                pending.push_back(input);
++                complete = false;
++            }
++            if (!complete) continue;
++            known.emplace(value, maskOf(*value, shape));
++            pending.pop_back();
++        }
++        return known.at(root->Resolve());
++    }
++
++    Mask WithEqualAtoms(Mask mask) {
++        const auto used = atomsOf(mask);
++        for (auto left = used.begin(); left != used.end(); ++left) {
++            for (auto right = std::next(left); right != used.end() && !gaveUp; ++right) {
++                if (equalAtoms(*left, *right)) mask = Both(mask, Choose(atomMask(*left), atomMask(*right), Not(atomMask(*right))));
++            }
++        }
++        return mask;
++    }
++
++    Mask Before(Mask mask, const IrBlock& block, const IrBlock& predecessor) {
++        std::unordered_map<Mask, Mask> rewritten;
++        return before(mask, block, predecessor, rewritten);
++    }
++
++private:
++    enum class Kind : std::uint8_t { Atom, Constant, Same, Not, And, Or, Xor, Select };
++
++    struct Shape {
++        Kind kind = Kind::Atom;
++        std::array<const IrValue*, 3> inputs{};
++        bool constant = false;
++    };
++
++    struct Node {
++        std::uint32_t atom = std::numeric_limits<std::uint32_t>::max();
++        Mask low = Never;
++        Mask high = Never;
++        std::uint32_t height = 0;
++    };
++
++    Shape shapeOf(const IrValue& value) const {
++        const auto argument = [&](std::size_t index) { return value.Argument(index)->Resolve(); };
++        if (value.HasImmediate()) {
++            if (value.Type() == IrType::Bool) return {Kind::Constant, {}, value.ImmediateBool()};
++            if (isImmediate(&value, 0u)) return {Kind::Constant, {}, false};
++            if (isImmediate(&value, std::numeric_limits<std::uint32_t>::max())) return {Kind::Constant, {}, true};
++            return {};
++        }
++        switch (value.Opcode()) {
++            case IrOpcode::LogicalNot:
++            case IrOpcode::BitwiseNot32:
++                return {Kind::Not, {argument(0)}};
++            case IrOpcode::LogicalAnd:
++            case IrOpcode::BitwiseAnd32:
++                return {Kind::And, {argument(0), argument(1)}};
++            case IrOpcode::LogicalOr:
++            case IrOpcode::BitwiseOr32:
++                return {Kind::Or, {argument(0), argument(1)}};
++            case IrOpcode::LogicalXor:
++            case IrOpcode::BitwiseXor32:
++                return {Kind::Xor, {argument(0), argument(1)}};
++            case IrOpcode::SelectU1:
++            case IrOpcode::SelectU32:
++                return {Kind::Select, {argument(0), argument(1), argument(2)}};
++            case IrOpcode::INotEqual32:
++                if (const IrValue* word = ownBitWord(&value)) return {Kind::Same, {word}};
++                return {};
++            case IrOpcode::ULessThan32:
++                if (const IrValue* lane = argumentBeside(&value, IrOpcode::ULessThan32, 32u); lane != nullptr && lane->Opcode() == IrOpcode::LaneId) return {Kind::Constant, {}, half == 0u};
++                return {};
++            case IrOpcode::CompositeExtractU32x4:
++                if (argument(0)->Opcode() == IrOpcode::Ballot && isImmediate(argument(1), half)) return {Kind::Same, {argument(0)->Argument(0)->Resolve()}};
++                return {};
++            default:
++                return {};
++        }
++    }
++
++    Mask maskOf(const IrValue& value, const Shape& shape) {
++        const auto input = [&](std::size_t index) { return known.at(shape.inputs[index]); };
++        switch (shape.kind) {
++            case Kind::Constant: return shape.constant ? Always : Never;
++            case Kind::Same: return input(0);
++            case Kind::Not: return Not(input(0));
++            case Kind::And: return Both(input(0), input(1));
++            case Kind::Or: return Either(input(0), input(1));
++            case Kind::Xor: return Choose(input(0), Not(input(1)), input(1));
++            case Kind::Select: return Choose(input(0), input(1), input(2));
++            case Kind::Atom: break;
++        }
++        atoms.push_back(&value);
++        return atomMask(static_cast<std::uint32_t>(atoms.size() - 1u));
++    }
++
++    Mask atomMask(std::uint32_t atom) { return node(atom, Never, Always); }
++
++    Mask node(std::uint32_t atom, Mask low, Mask high) {
++        if (low == high) return low;
++        const auto [entry, added] = unique.try_emplace({atom, low, high}, static_cast<Mask>(nodes.size()));
++        if (added) {
++            const std::uint32_t height = std::max(nodes[low].height, nodes[high].height) + 1u;
++            gaveUp = gaveUp || height > HeightLimit;
++            nodes.push_back({atom, low, high, height});
++        }
++        return entry->second;
++    }
++
++    Mask Choose(Mask condition, Mask yes, Mask no) {
++        if (condition == Always) return yes;
++        if (condition == Never || gaveUp) return no;
++        if (yes == no) return yes;
++        if (yes == Always && no == Never) return condition;
++        const std::array<Mask, 3> key{condition, yes, no};
++        if (const auto found = choices.find(key); found != choices.end()) return found->second;
++        Step();
++        const std::uint32_t atom = std::min({nodes[condition].atom, nodes[yes].atom, nodes[no].atom});
++        const auto side = [&](Mask mask, bool set) { return nodes[mask].atom != atom ? mask : set ? nodes[mask].high : nodes[mask].low; };
++        const Mask low = Choose(side(condition, false), side(yes, false), side(no, false));
++        const Mask high = Choose(side(condition, true), side(yes, true), side(no, true));
++        const Mask result = node(atom, low, high);
++        choices.emplace(key, result);
++        return result;
++    }
++
++    Mask before(Mask mask, const IrBlock& block, const IrBlock& predecessor, std::unordered_map<Mask, Mask>& rewritten) {
++        if (mask <= Always || gaveUp) return mask;
++        if (const auto found = rewritten.find(mask); found != rewritten.end()) return found->second;
++        Step();
++        const Node entry = nodes[mask];
++        const Mask low = before(entry.low, block, predecessor, rewritten);
++        const Mask high = before(entry.high, block, predecessor, rewritten);
++        const IrValue* value = atoms[entry.atom];
++        const IrValue* incoming = value->Parent() == &block && value->IsPhi() ? incomingFrom(*value, &predecessor) : nullptr;
++        Mask result = Never;
++        if (incoming != nullptr) {
++            result = Choose(Of(incoming), high, low);
++        } else if (value->Parent() == &block) {
++            result = Either(low, high);
++        } else {
++            result = Choose(atomMask(entry.atom), high, low);
++        }
++        rewritten.emplace(mask, result);
++        return result;
++    }
++
++    std::set<std::uint32_t> atomsOf(Mask mask) const {
++        std::set<std::uint32_t> used;
++        std::vector<Mask> pending{mask};
++        std::unordered_set<Mask> seen;
++        while (!pending.empty()) {
++            const Mask current = pending.back();
++            pending.pop_back();
++            if (current <= Always || !seen.insert(current).second) continue;
++            used.insert(nodes[current].atom);
++            pending.push_back(nodes[current].low);
++            pending.push_back(nodes[current].high);
++        }
++        return used;
++    }
++
++    bool equalAtoms(std::uint32_t left, std::uint32_t right) {
++        Step();
++        const auto [entry, added] = equal.try_emplace({left, right}, false);
++        if (added) entry->second = EquivalentValue(program.Resources(), atoms[left], atoms[right], RuntimeReadComparison::SameInstruction);
++        return entry->second;
++    }
++
++    const IrProgram& program;
++    std::uint32_t half;
++    bool gaveUp = false;
++    std::size_t steps = 0;
++    std::vector<Node> nodes;
++    std::vector<const IrValue*> atoms;
++    std::map<std::array<std::uint32_t, 3>, Mask> unique;
++    std::map<std::array<Mask, 3>, Mask> choices;
++    std::map<std::pair<std::uint32_t, std::uint32_t>, bool> equal;
++    std::unordered_map<const IrValue*, Mask> known;
++};
++
++bool NoLaneReaches(const IrProgram& program, LaneMasks& masks, const IrBlock& block, Mask wanted) {
++    const auto& order = program.BlockOrder();
++    IdMap<IrBlock, std::size_t> positions;
++    for (std::size_t position = 0; position < order.size(); ++position) positions.Emplace(order[position], position);
++    if (!positions.Contains(&block)) return false;
++    std::vector<Mask> covered(order.size(), Never);
++    std::map<std::size_t, Mask, std::greater<>> pending{{positions.At(&block), wanted}};
++    while (!pending.empty()) {
++        const auto [position, arriving] = *pending.begin();
++        pending.erase(pending.begin());
++        masks.Step();
++        const Mask fresh = masks.WithEqualAtoms(masks.Both(arriving, masks.Not(covered[position])));
++        if (masks.GaveUp()) return false;
++        if (fresh == Never) continue;
++        if (position == 0u) return false;
++        covered[position] = masks.Either(covered[position], fresh);
++        for (const IrBlock* predecessor : order[position]->Predecessors()) {
++            Mask& waiting = pending.try_emplace(positions.At(predecessor), Never).first->second;
++            waiting = masks.Either(waiting, masks.Before(fresh, *order[position], *predecessor));
++        }
++    }
++    return true;
++}
++
++}
++
++bool LanesImply(const IrProgram& program, const IrBlock& block, const IrValue& condition, const IrValue& consequence) {
++    for (std::uint32_t half = 0; half * 32u < program.WaveSize(); ++half) {
++        LaneMasks masks(program, half);
++        if (!NoLaneReaches(program, masks, block, masks.Both(masks.Of(&condition), masks.Not(masks.Of(&consequence))))) return false;
++    }
++    return true;
++}
++
++}
+diff --git a/core/shader/recompiler/Optimization/src/ResourceTracker.cpp b/core/shader/recompiler/Optimization/src/ResourceTracker.cpp
+index eaf59b9b576..af582f9fc75 100644
+--- a/core/shader/recompiler/Optimization/src/ResourceTracker.cpp
++++ b/core/shader/recompiler/Optimization/src/ResourceTracker.cpp
+@@ -1,4 +1,5 @@
+ #include "Optimization/ResourceTracker.hpp"
++#include "Optimization/LaneImplication.hpp"
+ #include "Optimization/DeadCodeEliminator.hpp"
+ #include "Optimization/SrtWalker.hpp"
+ #include "Optimization/ResourceMaterializer.hpp"
+@@ -2268,64 +2269,6 @@ private:
+         return shifted->Argument(0)->Resolve();
+     }
+ 
+-    struct LaneProof {
+-        const IrValue* condition = nullptr;
+-        const IrValue* consequence = nullptr;
+-        bool word = false;
+-        bool operator==(const LaneProof&) const = default;
+-    };
+-
+-    struct LaneSearch {
+-        std::vector<LaneProof> assumed;
+-        std::vector<LaneProof> refuted;
+-        std::uint32_t steps = 0;
+-    };
+-
+-    bool LanesEntail(const IrValue* condition, const IrValue* consequence, bool word, LaneSearch& search) const {
+-        condition = condition->Resolve();
+-        if (++search.steps > 16384u) return false;
+-        if (!word && (condition == consequence || EquivalentValue(m_program.Resources(), condition, consequence))) return true;
+-        const LaneProof proof{condition, consequence, word};
+-        if (std::ranges::find(search.assumed, proof) != search.assumed.end()) return true;
+-        if (std::ranges::find(search.refuted, proof) != search.refuted.end()) return false;
+-        const auto op = condition->Opcode();
+-        const IrValue* bitWord = word ? nullptr : LaneBitWord(condition);
+-        bool entailed = false;
+-        if (!word && op == IrOpcode::LogicalAnd && condition->ArgumentCount() == 2u) {
+-            entailed = LanesEntail(condition->Argument(0), consequence, false, search) || LanesEntail(condition->Argument(1), consequence, false, search);
+-        } else if (word && op == IrOpcode::BitwiseAnd32 && condition->ArgumentCount() == 2u) {
+-            entailed = LanesEntail(condition->Argument(0), consequence, true, search) || LanesEntail(condition->Argument(1), consequence, true, search);
+-        } else if (bitWord != nullptr) {
+-            entailed = LanesEntail(bitWord, consequence, true, search);
+-        } else if (word && op == IrOpcode::CompositeExtractU32x4 && condition->ArgumentCount() == 2u && condition->Argument(0)->Resolve()->Opcode() == IrOpcode::Ballot) {
+-            std::uint32_t component = 0;
+-            const IrValue* ballot = condition->Argument(0)->Resolve();
+-            entailed = immediateU32(condition->Argument(1), component) && component == 0u && ballot->ArgumentCount() == 1u && LanesImply(ballot->Argument(0), consequence, search);
+-        } else if (condition->IsPhi() && condition->Parent() != nullptr && consequence->Parent() != nullptr && consequence->Parent() != condition->Parent() && Dominates(consequence->Parent(), condition->Parent())) {
+-            search.assumed.push_back(proof);
+-            entailed = condition->ArgumentCount() != 0u;
+-            for (std::size_t edge = 0; entailed && edge < condition->ArgumentCount(); edge++) {
+-                entailed = LanesEntail(condition->Argument(edge), consequence, word, search);
+-            }
+-            search.assumed.pop_back();
+-        }
+-        if (!entailed) search.refuted.push_back(proof);
+-        return entailed;
+-    }
+-
+-    bool LanesImply(const IrValue* condition, const IrValue* consequence, LaneSearch& search) const {
+-        consequence = consequence->Resolve();
+-        if (consequence->HasImmediate() && consequence->Type() == IrType::Bool && consequence->ImmediateBool()) return true;
+-        if (LanesEntail(condition, consequence, false, search)) return true;
+-        return consequence->Opcode() == IrOpcode::LogicalAnd && consequence->ArgumentCount() == 2u && LanesImply(condition, consequence->Argument(0), search) && LanesImply(condition, consequence->Argument(1), search);
+-    }
+-
+-    bool ObservedLanesLoaded(const IrValue* observed, const IrValue* written) const {
+-        if (observed == nullptr || written == nullptr || m_program.WaveSize() != 32u) return false;
+-        LaneSearch search;
+-        return LanesImply(observed, written, search);
+-    }
+-
+     bool TryMakeLaneTableColumn(IrValue& handle, bool implicitDerivatives, IrValue* observed, TableColumnPlan& plan) {
+         if (handle.Opcode() != IrOpcode::GetImageResource || handle.ArgumentCount() != 8u || handle.Parent() == nullptr) {
+             return false;
+@@ -2362,7 +2305,7 @@ private:
+             std::array<IrValue*, 8> others {};
+             std::ranges::transform(reads, others.begin(), &LaneTableRead::other);
+             std::vector<std::array<IrValue*, 8>> visited;
+-            if (MayHoldDescriptor(others, 0u, visited) && !ObservedLanesLoaded(observed, reads[0].written)) {
++            if (MayHoldDescriptor(others, 0u, visited) && (observed == nullptr || reads[0].written == nullptr || !LanesImply(m_program, *handle.Parent(), *observed, *reads[0].written))) {
+                 return false;
+             }
+         }
+diff --git a/core/shader/recompiler/tests/LaneImplication.cpp b/core/shader/recompiler/tests/LaneImplication.cpp
+new file mode 100644
+index 00000000000..fee4fcaa9b7
+--- /dev/null
++++ b/core/shader/recompiler/tests/LaneImplication.cpp
+@@ -0,0 +1,547 @@
++#include "Optimization/LaneImplication.hpp"
++#include <algorithm>
++#include <array>
++#include <bit>
++#include <cstddef>
++#include <cstdint>
++#include <cstdio>
++#include <cstdlib>
++#include <exception>
++#include <initializer_list>
++#include <iterator>
++#include <random>
++#include <stdexcept>
++#include <string>
++#include <unordered_map>
++#include <utility>
++#include <vector>
++
++using namespace ShaderRecompiler;
++
++namespace {
++
++void Require(bool condition, const std::string& what) {
++    if (!condition) throw std::runtime_error(what);
++}
++
++class Graph {
++public:
++    using Edges = std::vector<std::pair<std::size_t, std::size_t>>;
++
++    Graph(std::uint32_t waveSize, std::size_t count, const Edges& edges) {
++        program.SetWaveSize(waveSize);
++        for (std::size_t index = 0; index < count; ++index) blocks.push_back(&program.CreateBlock());
++        program.SetEntryBlock(*blocks.front());
++        program.BlockOrder() = blocks;
++        for (const auto& [from, to] : edges) {
++            blocks[to]->AddPredecessor(blocks[from]);
++            blocks[from]->AddSuccessor(blocks[to]);
++        }
++        lane = &Emit(0u, IrOpcode::LaneId, {});
++    }
++
++    IrValue& Number(std::uint32_t number) {
++        auto& value = program.CreateValue(IrOpcode::Void, IrType::U32);
++        value.SetImmediateU32(number);
++        return value;
++    }
++
++    IrValue& Constant(bool set) {
++        auto& value = program.CreateValue(IrOpcode::Void, IrType::Bool);
++        value.SetImmediateBool(set);
++        return value;
++    }
++
++    IrValue& Emit(std::size_t block, IrOpcode opcode, std::initializer_list<IrValue*> arguments, std::uint64_t flags = 0) {
++        auto& value = program.CreateValue(opcode, IrOpcodeType(opcode));
++        value.SetFlags(flags);
++        for (IrValue* argument : arguments) value.AddArgument(argument);
++        blocks[block]->AppendInstruction(&value);
++        return value;
++    }
++
++    IrValue& Phi(std::size_t block, IrType type = IrType::Bool) {
++        auto& value = program.CreateValue(IrOpcode::Phi, type);
++        blocks[block]->AppendInstruction(&value);
++        return value;
++    }
++
++    IrValue& Unknown(std::size_t block) { return Emit(block, IrOpcode::UndefU32, {}, ++unknowns); }
++    IrValue& UnknownMask(std::size_t block) { return Emit(block, IrOpcode::INotEqual32, {&Unknown(block), &Number(0u)}); }
++    IrValue& Not(std::size_t block, IrValue& mask) { return Emit(block, IrOpcode::LogicalNot, {&mask}); }
++    IrValue& And(std::size_t block, IrValue& left, IrValue& right) { return Emit(block, IrOpcode::LogicalAnd, {&left, &right}); }
++    IrValue& Or(std::size_t block, IrValue& left, IrValue& right) { return Emit(block, IrOpcode::LogicalOr, {&left, &right}); }
++    IrValue& Xor(std::size_t block, IrValue& left, IrValue& right) { return Emit(block, IrOpcode::LogicalXor, {&left, &right}); }
++
++    IrValue& BallotWord(std::size_t block, IrValue& mask, std::uint32_t component) {
++        return Emit(block, IrOpcode::CompositeExtractU32x4, {&Emit(block, IrOpcode::Ballot, {&mask}), &Number(component)});
++    }
++
++    IrValue& HalfWord(std::size_t block, IrValue& low, IrValue& high, std::uint32_t bound = 32u) {
++        return Emit(block, IrOpcode::SelectU32, {&Emit(block, IrOpcode::ULessThan32, {lane, &Number(bound)}), &low, &high});
++    }
++
++    IrValue& Word(std::size_t block, IrValue& mask) {
++        if (program.WaveSize() == 32u) return BallotWord(block, mask, 0u);
++        return HalfWord(block, BallotWord(block, mask, 0u), BallotWord(block, mask, 1u));
++    }
++
++    IrValue& LaneBit(std::size_t block, IrValue& word, IrValue* of = nullptr, std::uint32_t wrap = 31u, std::uint32_t bits = 1u) {
++        auto& index = Emit(block, IrOpcode::BitwiseAnd32, {of == nullptr ? lane : of, &Number(wrap)});
++        auto& shifted = Emit(block, IrOpcode::ShiftRightLogical32, {&word, &index});
++        return Emit(block, IrOpcode::INotEqual32, {&Emit(block, IrOpcode::BitwiseAnd32, {&shifted, &Number(bits)}), &Number(0u)});
++    }
++
++    void Validate() {
++        auto& info = program.Metadata().blockInfo;
++        info.assign(blocks.size(), {});
++        for (std::size_t index = 0; index < blocks.size(); ++index) {
++            auto& terminator = info[index].terminator;
++            info[index].id = static_cast<std::uint32_t>(index);
++            std::vector<std::uint32_t> targets;
++            for (const IrBlock* successor : blocks[index]->Successors()) targets.push_back(static_cast<std::uint32_t>(std::ranges::find(blocks, successor) - blocks.begin()));
++            terminator.kind = targets.empty() ? TerminatorKind::Return : targets.size() == 1u ? TerminatorKind::Branch : TerminatorKind::IndirectBranch;
++            if (targets.size() == 1u) terminator.trueBlock = targets.front();
++            if (targets.size() < 2u) continue;
++            info[index].indirectTarget = &Number(0u);
++            terminator.indirectTargets = targets;
++        }
++        ValidateProgram(program, true);
++    }
++
++    [[nodiscard]] bool Implies(std::size_t block, const IrValue& condition, const IrValue& consequence) const {
++        return LanesImply(program, *blocks[block], condition, consequence);
++    }
++
++    IrProgram program;
++    std::vector<IrBlock*> blocks;
++    IrValue* lane = nullptr;
++
++private:
++    std::uint64_t unknowns = 0;
++};
++
++enum class Update { AndNot, Xor, WordXor, Widened };
++
++void NarrowedLoops(std::uint32_t waveSize) {
++    const std::string wave = " at wave" + std::to_string(waveSize);
++    for (const Update update : {Update::AndNot, Update::Xor, Update::WordXor, Update::Widened}) {
++        Graph graph(waveSize, 3u, {{0u, 1u}, {1u, 1u}, {1u, 2u}});
++        auto& loaded = graph.UnknownMask(0u);
++        auto& active = graph.Phi(1u);
++        auto& picked = graph.And(1u, active, graph.UnknownMask(1u));
++        IrValue* remaining = nullptr;
++        switch (update) {
++            case Update::AndNot: remaining = &graph.And(1u, active, graph.Not(1u, picked)); break;
++            case Update::Xor: remaining = &graph.Xor(1u, active, picked); break;
++            case Update::WordXor: remaining = &graph.LaneBit(1u, graph.Emit(1u, IrOpcode::BitwiseXor32, {&graph.Word(1u, active), &graph.Word(1u, picked)})); break;
++            case Update::Widened: remaining = &graph.Or(1u, active, graph.UnknownMask(1u)); break;
++        }
++        active.AddPhiOperand(graph.blocks[0], &loaded);
++        active.AddPhiOperand(graph.blocks[1], remaining);
++        graph.Validate();
++        const bool expected = update != Update::Widened;
++        Require(graph.Implies(1u, picked, loaded) == expected, "the lanes a loop picks: form " + std::to_string(static_cast<int>(update)) + wave);
++        Require(graph.Implies(2u, *remaining, loaded) == expected, "the lanes a loop leaves: form " + std::to_string(static_cast<int>(update)) + wave);
++        Require(graph.Implies(1u, loaded, active) != expected, "the lanes a loop keeps: form " + std::to_string(static_cast<int>(update)) + wave);
++    }
++}
++
++void Joins(std::uint32_t waveSize, std::size_t count) {
++    Graph graph(waveSize, 1u, {});
++    auto& whole = graph.UnknownMask(0u);
++    IrValue* joined = &whole;
++    IrValue* taken = nullptr;
++    for (std::size_t join = 0; join < count; ++join) {
++        taken = &graph.LaneBit(0u, graph.Word(0u, graph.And(0u, *joined, graph.UnknownMask(0u))));
++        auto& other = graph.LaneBit(0u, graph.Emit(0u, IrOpcode::BitwiseXor32, {&graph.Word(0u, *joined), &graph.Word(0u, *taken)}));
++        joined = &graph.LaneBit(0u, graph.Emit(0u, IrOpcode::BitwiseOr32, {&graph.Word(0u, *taken), &graph.Word(0u, other)}));
++    }
++    graph.Validate();
++    const std::string what = std::to_string(count) + " joins at wave" + std::to_string(waveSize);
++    Require(graph.Implies(0u, *joined, whole), "a lane runs after " + what + " but not before");
++    Require(graph.Implies(0u, whole, *joined), "a lane is lost after " + what);
++    Require(!graph.Implies(0u, whole, *taken), "every lane takes the last branch of " + what);
++}
++
++void SwappedMasks() {
++    Graph graph(32u, 2u, {{0u, 1u}, {1u, 1u}});
++    auto& start = graph.UnknownMask(0u);
++    auto& rest = graph.Not(0u, start);
++    auto& first = graph.Phi(1u);
++    auto& second = graph.Phi(1u);
++    first.AddPhiOperand(graph.blocks[0], &start);
++    first.AddPhiOperand(graph.blocks[1], &second);
++    second.AddPhiOperand(graph.blocks[0], &rest);
++    second.AddPhiOperand(graph.blocks[1], &first);
++    graph.Validate();
++    Require(graph.Implies(1u, first, graph.Not(1u, second)), "two masks that swap every iteration overlap");
++    Require(!graph.Implies(1u, first, start), "a mask that swaps every iteration keeps its first value");
++}
++
++void WaveHalves() {
++    Graph graph(64u, 1u, {});
++    auto& mask = graph.UnknownMask(0u);
++    auto& low = graph.BallotWord(0u, mask, 0u);
++    auto& high = graph.BallotWord(0u, mask, 1u);
++    graph.Validate();
++    Require(graph.Implies(0u, graph.LaneBit(0u, graph.HalfWord(0u, low, high)), mask), "a lane's bit in its own half of the ballot");
++    Require(!graph.Implies(0u, graph.LaneBit(0u, graph.HalfWord(0u, high, low)), mask), "a lane's bit in the other half of the ballot");
++    Require(!graph.Implies(0u, graph.LaneBit(0u, graph.HalfWord(0u, low, high, 16u)), mask), "a ballot split at another lane");
++    Require(!graph.Implies(0u, graph.LaneBit(0u, low), mask), "the low half of the ballot read by every lane");
++}
++
++void OtherBits() {
++    Graph graph(32u, 1u, {});
++    auto& mask = graph.UnknownMask(0u);
++    auto& word = graph.BallotWord(0u, mask, 0u);
++    graph.Validate();
++    Require(graph.Implies(0u, graph.LaneBit(0u, word), mask), "a lane's bit in the ballot");
++    Require(!graph.Implies(0u, graph.LaneBit(0u, graph.BallotWord(0u, mask, 1u)), mask), "the unused ballot word of a 32-lane wave");
++    Require(!graph.Implies(0u, graph.LaneBit(0u, word, &graph.Unknown(0u)), mask), "another lane's bit in the ballot");
++    Require(!graph.Implies(0u, graph.LaneBit(0u, word, nullptr, 15u), mask), "a lane index wrapped at 16");
++    Require(!graph.Implies(0u, graph.LaneBit(0u, word, nullptr, 31u, 3u), mask), "two bits of the ballot");
++    Require(!graph.Implies(0u, graph.LaneBit(0u, graph.Number(6u)), graph.Constant(false)), "a word with some bits set");
++}
++
++void RepeatedCompare() {
++    Graph graph(32u, 3u, {{0u, 1u}, {1u, 1u}, {1u, 2u}});
++    auto& key = graph.Unknown(0u);
++    auto& loaded = graph.Emit(0u, IrOpcode::INotEqual32, {&key, &graph.Number(0u)});
++    auto& changing = graph.Phi(1u, IrType::U32);
++    auto& same = graph.Emit(1u, IrOpcode::INotEqual32, {&key, &graph.Number(0u)});
++    auto& changed = graph.Emit(1u, IrOpcode::INotEqual32, {&changing, &graph.Number(0u)});
++    changing.AddPhiOperand(graph.blocks[0], &key);
++    changing.AddPhiOperand(graph.blocks[1], &graph.Unknown(1u));
++    graph.Validate();
++    Require(graph.Implies(2u, same, loaded), "the same compare of the same value in a loop");
++    Require(!graph.Implies(2u, changed, loaded), "the same compare of a value the loop replaces");
++}
++
++void RepeatedReads() {
++    Graph graph(32u, 1u, {});
++    MemoryInfo memory;
++    memory.kind = ResourceKind::ScalarBuffer;
++    memory.dataBits = 32u;
++    memory.dataDwords = 1u;
++    memory.componentCount = 1u;
++    graph.program.Resources().memoryInfo.push_back(memory);
++    auto& buffer = graph.Emit(0u, IrOpcode::GetBufferResource, {&graph.Number(0u), &graph.Number(0u), &graph.Number(0u), &graph.Number(0u)});
++    const auto read = [&](std::uint32_t pc) -> IrValue& {
++        auto& word = graph.Emit(0u, IrOpcode::ReadConstBuffer, {&buffer, &graph.Number(0u)});
++        word.SetFlags(MemoryFlags{0u, pc});
++        return graph.Emit(0u, IrOpcode::INotEqual32, {&word, &graph.Number(0u)});
++    };
++    auto& before = read(0u);
++    auto& after = read(8u);
++    graph.Validate();
++    Require(graph.Implies(0u, before, before), "a mask implies itself");
++    Require(!graph.Implies(0u, after, before), "two reads of one address return the same word");
++}
++
++void HugeMask() {
++    Graph graph(32u, 1u, {});
++    std::vector<IrValue*> left;
++    std::vector<IrValue*> right;
++    for (std::uint32_t pair = 0; pair < 20u; ++pair) {
++        left.push_back(&graph.UnknownMask(0u));
++        right.push_back(&graph.UnknownMask(0u));
++    }
++    IrValue* every = left.front();
++    for (IrValue* mask : left) every = &graph.And(0u, *every, *mask);
++    IrValue* any = &graph.Constant(false);
++    for (std::size_t pair = 0; pair < left.size(); ++pair) any = &graph.Or(0u, *any, graph.And(0u, *left[pair], *right[pair]));
++    auto& huge = graph.Or(0u, *any, *every);
++    graph.Validate();
++    Require(graph.Implies(0u, *every, *left.back()), "a long conjunction");
++    Require(!graph.Implies(0u, graph.And(0u, huge, *left.front()), graph.And(0u, huge, *left.front())), "a mask past the step limit is accepted");
++}
++
++void NestedConditions(std::size_t count, bool accepted) {
++    for (const bool outward : {false, true}) {
++        Graph graph(32u, 2u, {{0u, 1u}});
++        auto& first = graph.UnknownMask(0u);
++        IrValue* every = &first;
++        for (std::size_t condition = 1; condition < count; ++condition) {
++            auto& mask = graph.UnknownMask(0u);
++            every = outward ? &graph.And(0u, mask, *every) : &graph.And(0u, *every, mask);
++        }
++        Require(graph.Implies(1u, *every, first) == accepted, std::to_string(count) + " nested conditions");
++    }
++}
++
++class RandomMasks {
++public:
++    RandomMasks(std::uint32_t seed, bool oddities) : random(seed), oddities(oddities), count(1u + Pick(7u)), graph(Pick(2u) == 0u ? 32u : 64u, count, Connect()) {
++        slots.emplace(graph.lane, 0u);
++        code.resize(count);
++        code[0].push_back(graph.lane);
++        phis.resize(count);
++        std::vector<std::size_t> order(count);
++        for (std::size_t block = 0; block < count; ++block) order[block] = block;
++        std::ranges::stable_sort(order, {}, [&](std::size_t block) { return std::popcount(dominators[block]); });
++        for (const std::size_t block : order) Fill(block);
++        for (std::size_t block = 0; block < count; ++block) {
++            for (IrValue* phi : phis[block]) {
++                for (const IrBlock* predecessor : graph.blocks[block]->Predecessors()) {
++                    const auto from = Position(predecessor);
++                    phi->AddPhiOperand(graph.blocks[from], phi->Type() == IrType::Bool ? &Mask(from) : &Word(from));
++                }
++            }
++        }
++        graph.Validate();
++        cells.resize(slots.size());
++    }
++
++    void Check(std::size_t walks, const std::string& name) {
++        std::vector<Claim> claims;
++        for (std::size_t block = 0; block < count; ++block) {
++            for (const Value& condition : masks) {
++                for (const Value& consequence : masks) {
++                    if (condition.value != consequence.value && Dominates(condition.block, block) && Dominates(consequence.block, block)) claims.push_back({block, condition.value, consequence.value});
++                }
++            }
++        }
++        while (claims.size() > 200u) {
++            claims[Pick(static_cast<std::uint32_t>(claims.size()))] = claims.back();
++            claims.pop_back();
++        }
++        for (std::size_t walk = 0; walk < walks; ++walk) Walk(claims);
++        for (const Claim& claim : claims) {
++            const bool implied = graph.Implies(claim.block, *claim.condition, *claim.consequence);
++            const auto which = [&] { return name + " block " + std::to_string(claim.block) + " %" + std::to_string(claim.condition->Id()) + " => %" + std::to_string(claim.consequence->Id()) + "\n" + ProgramToString(graph.program); };
++            if (implied && claim.broken) throw std::runtime_error("a lane breaks an accepted implication: " + which());
++            if (!implied && !claim.broken && !oddities) throw std::runtime_error("no lane breaks a refused implication: " + which());
++        }
++    }
++
++private:
++    struct Value {
++        IrValue* value;
++        std::size_t block;
++    };
++    struct Claim {
++        std::size_t block;
++        const IrValue* condition;
++        const IrValue* consequence;
++        bool broken = false;
++    };
++    struct Cell {
++        std::uint64_t mask = 0;
++        std::array<std::uint32_t, 64> words{};
++    };
++
++    std::uint32_t Pick(std::uint32_t limit) { return static_cast<std::uint32_t>(random() % limit); }
++    std::size_t Position(const IrBlock* block) const { return static_cast<std::size_t>(std::ranges::find(graph.blocks, block) - graph.blocks.begin()); }
++    bool Dominates(std::size_t definition, std::size_t use) const { return (dominators[use] >> definition & 1u) != 0u; }
++
++    Graph::Edges Connect() {
++        std::vector<std::size_t> names(count);
++        for (std::size_t block = 0; block < count; ++block) names[block] = block;
++        for (std::size_t block = count; Pick(2u) == 0u && block > 2u; --block) std::swap(names[block - 1u], names[1u + Pick(static_cast<std::uint32_t>(block) - 1u)]);
++        Graph::Edges edges;
++        const auto connect = [&](std::size_t from, std::size_t to) {
++            const std::pair edge{names[from], names[to]};
++            if (std::ranges::find(edges, edge) == edges.end()) edges.push_back(edge);
++        };
++        for (std::uint32_t block = 1; block < count; ++block) connect(Pick(block), block);
++        for (std::uint32_t extra = Pick(count + 1u); count > 1u && extra > 0u; --extra) {
++            const auto from = Pick(count);
++            connect(from, 1u + Pick(count - 1u));
++        }
++        const std::uint32_t all = (1u << count) - 1u;
++        dominators.assign(count, all);
++        dominators[0] = 1u;
++        for (bool changed = true; changed;) {
++            changed = false;
++            for (std::uint32_t block = 1; block < count; ++block) {
++                std::uint32_t shared = all;
++                for (const auto& [from, to] : edges) {
++                    if (to == block) shared &= dominators[from];
++                }
++                shared |= 1u << block;
++                changed = changed || shared != dominators[block];
++                dominators[block] = shared;
++            }
++        }
++        return edges;
++    }
++
++    void Record(std::size_t block, IrValue& value) {
++        slots.emplace(&value, slots.size());
++        (value.IsPhi() ? phis : code)[block].push_back(&value);
++    }
++
++    IrValue& Keep(std::size_t block, IrValue& value) {
++        for (IrValue* instruction : graph.blocks[block]->Instructions()) {
++            if (!slots.contains(instruction)) Record(block, *instruction);
++        }
++        if (value.Type() == IrType::Bool) masks.push_back({&value, block});
++        if (value.Type() == IrType::U32) words.push_back({&value, block});
++        return value;
++    }
++
++    IrValue* Earlier(const std::vector<Value>& values, std::size_t block) {
++        std::vector<IrValue*> usable;
++        for (const Value& value : values) {
++            if (Dominates(value.block, block)) usable.push_back(value.value);
++        }
++        if (usable.empty()) return nullptr;
++        const auto size = static_cast<std::uint32_t>(usable.size());
++        return usable[size - 1u - Pick(Pick(3u) == 0u ? size : std::min(size, 5u))];
++    }
++
++    IrValue& Mask(std::size_t block) {
++        IrValue* value = Pick(12u) == 0u ? nullptr : Earlier(masks, block);
++        return value != nullptr ? *value : graph.Constant(Pick(2u) == 0u);
++    }
++
++    IrValue& Word(std::size_t block) {
++        const auto roll = Pick(8u);
++        IrValue* value = roll < 2u ? nullptr : Earlier(words, block);
++        return value != nullptr ? *value : graph.Number(oddities && roll == 1u ? Pick(7u) : roll == 0u ? 0xffffffffu : 0u);
++    }
++
++    void Fill(std::size_t block) {
++        for (std::uint32_t phi = graph.blocks[block]->Predecessors().empty() ? 0u : Pick(4u); phi > 0u; --phi) Keep(block, graph.Phi(block, Pick(3u) == 0u ? IrType::U32 : IrType::Bool));
++        for (std::uint32_t step = 2u + Pick(6u); step > 0u; --step) {
++            switch (Pick(oddities ? 15u : 11u)) {
++                case 0:
++                case 1: Keep(block, graph.UnknownMask(block)); break;
++                case 2: Keep(block, graph.Not(block, Mask(block))); break;
++                case 3: Keep(block, graph.And(block, Mask(block), Mask(block))); break;
++                case 4: Keep(block, graph.Or(block, Mask(block), Mask(block))); break;
++                case 5: Keep(block, graph.Xor(block, Mask(block), Mask(block))); break;
++                case 6: Keep(block, graph.Emit(block, IrOpcode::SelectU1, {&Mask(block), &Mask(block), &Mask(block)})); break;
++                case 7:
++                case 8: Keep(block, graph.Word(block, Mask(block))); break;
++                case 9: Keep(block, graph.LaneBit(block, Word(block))); break;
++                case 10: {
++                    constexpr std::array operations{IrOpcode::BitwiseAnd32, IrOpcode::BitwiseOr32, IrOpcode::BitwiseXor32};
++                    Keep(block, graph.Emit(block, operations[Pick(3u)], {&Word(block), &Word(block)}));
++                    break;
++                }
++                case 11: Keep(block, graph.LaneBit(block, Word(block), Pick(2u) == 0u ? &Word(block) : nullptr, Pick(2u) == 0u ? 15u : 31u, 1u + Pick(3u))); break;
++                case 12: Keep(block, graph.BallotWord(block, Mask(block), Pick(2u))); break;
++                case 13: Keep(block, graph.Emit(block, Pick(2u) == 0u ? IrOpcode::IEqual32 : IrOpcode::INotEqual32, {&Word(block), &Word(block)})); break;
++                default: Keep(block, graph.Emit(block, IrOpcode::ReadFirstLane, {&Word(block), &Mask(block)})); break;
++            }
++        }
++    }
++
++    Cell Read(const IrValue* value) const {
++        if (!value->HasImmediate()) return cells[slots.at(value)];
++        Cell cell;
++        if (value->Type() == IrType::Bool) cell.mask = value->ImmediateBool() ? ~std::uint64_t{0} : 0u;
++        else cell.words.fill(value->ImmediateU32());
++        return cell;
++    }
++
++    Cell Evaluate(const IrValue& value) {
++        std::array<Cell, 3> inputs;
++        for (std::size_t index = 0; index < value.ArgumentCount(); ++index) inputs[index] = Read(value.Argument(index));
++        const auto& [first, second, third] = inputs;
++        const auto lanes = graph.program.WaveSize();
++        Cell result;
++        const auto words = [&](auto operation) {
++            for (std::uint32_t lane = 0; lane < lanes; ++lane) result.words[lane] = operation(lane);
++        };
++        const auto compare = [&](auto operation) {
++            for (std::uint32_t lane = 0; lane < lanes; ++lane) result.mask |= std::uint64_t{operation(lane)} << lane;
++        };
++        switch (value.Opcode()) {
++            case IrOpcode::LaneId: words([](std::uint32_t lane) { return lane; }); break;
++            case IrOpcode::UndefU32: {
++                const auto style = Pick(4u);
++                const auto shared = Pick(3u);
++                words([&](std::uint32_t) { return style == 0u ? shared : style == 1u ? Pick(2u) * 0xffffffffu : style == 2u ? Pick(3u) : static_cast<std::uint32_t>(random()); });
++                break;
++            }
++            case IrOpcode::LogicalNot: result.mask = ~first.mask; break;
++            case IrOpcode::LogicalAnd: result.mask = first.mask & second.mask; break;
++            case IrOpcode::LogicalOr: result.mask = first.mask | second.mask; break;
++            case IrOpcode::LogicalXor: result.mask = first.mask ^ second.mask; break;
++            case IrOpcode::SelectU1: result.mask = (first.mask & second.mask) | (~first.mask & third.mask); break;
++            case IrOpcode::SelectU32: words([&](std::uint32_t lane) { return (first.mask >> lane & 1u) != 0u ? second.words[lane] : third.words[lane]; }); break;
++            case IrOpcode::Ballot: result.mask = lanes == 32u ? first.mask & 0xffffffffu : first.mask; break;
++            case IrOpcode::CompositeExtractU32x4: result.words.fill(static_cast<std::uint32_t>(first.mask >> (32u * second.words[0]))); break;
++            case IrOpcode::BitwiseAnd32: words([&](std::uint32_t lane) { return first.words[lane] & second.words[lane]; }); break;
++            case IrOpcode::BitwiseOr32: words([&](std::uint32_t lane) { return first.words[lane] | second.words[lane]; }); break;
++            case IrOpcode::BitwiseXor32: words([&](std::uint32_t lane) { return first.words[lane] ^ second.words[lane]; }); break;
++            case IrOpcode::ShiftRightLogical32: words([&](std::uint32_t lane) { return first.words[lane] >> second.words[lane]; }); break;
++            case IrOpcode::IEqual32: compare([&](std::uint32_t lane) { return first.words[lane] == second.words[lane]; }); break;
++            case IrOpcode::INotEqual32: compare([&](std::uint32_t lane) { return first.words[lane] != second.words[lane]; }); break;
++            case IrOpcode::ULessThan32: compare([&](std::uint32_t lane) { return first.words[lane] < second.words[lane]; }); break;
++            case IrOpcode::ReadFirstLane: {
++                const auto active = lanes == 32u ? second.mask & 0xffffffffu : second.mask;
++                result.words.fill(first.words[active == 0u ? 0u : static_cast<std::size_t>(std::countr_zero(active))]);
++                break;
++            }
++            default: throw std::logic_error("the simulation has no " + std::string(IrOpcodeName(value.Opcode())));
++        }
++        return result;
++    }
++
++    void Walk(std::vector<Claim>& claims) {
++        const auto lanes = graph.program.WaveSize() == 32u ? std::uint64_t{0xffffffffu} : ~std::uint64_t{0};
++        std::size_t block = 0;
++        const IrBlock* previous = nullptr;
++        for (std::uint32_t step = 0; step < 24u; ++step) {
++            std::vector<Cell> incoming;
++            for (const IrValue* phi : phis[block]) {
++                for (std::size_t edge = 0; edge < phi->PhiBlockCount(); ++edge) {
++                    if (phi->PhiBlock(edge) == previous) incoming.push_back(Read(phi->Argument(edge)));
++                }
++            }
++            for (std::size_t index = 0; index < incoming.size(); ++index) cells[slots.at(phis[block][index])] = incoming[index];
++            for (const IrValue* value : code[block]) cells[slots.at(value)] = Evaluate(*value);
++            for (Claim& claim : claims) {
++                if (claim.block == block && !claim.broken) claim.broken = (Read(claim.condition).mask & ~Read(claim.consequence).mask & lanes) != 0u;
++            }
++            const auto& successors = graph.blocks[block]->Successors();
++            if (successors.empty()) return;
++            previous = graph.blocks[block];
++            block = Position(successors[Pick(static_cast<std::uint32_t>(successors.size()))]);
++        }
++    }
++
++    std::mt19937 random;
++    bool oddities;
++    std::uint32_t count;
++    std::vector<std::uint32_t> dominators;
++    Graph graph;
++    std::vector<std::vector<IrValue*>> phis;
++    std::vector<std::vector<IrValue*>> code;
++    std::vector<Value> masks;
++    std::vector<Value> words;
++    std::unordered_map<const IrValue*, std::size_t> slots;
++    std::vector<Cell> cells;
++};
++
++}
++
++int main() {
++    try {
++        for (const std::uint32_t waveSize : {32u, 64u}) {
++            NarrowedLoops(waveSize);
++            Joins(waveSize, 1u);
++            Joins(waveSize, 200u);
++        }
++        SwappedMasks();
++        WaveHalves();
++        OtherBits();
++        RepeatedCompare();
++        RepeatedReads();
++        HugeMask();
++        NestedConditions(100u, true);
++        NestedConditions(200u, false);
++        NestedConditions(50000u, false);
++        for (std::uint32_t seed = 1; seed <= 150u; ++seed) RandomMasks(seed, false).Check(400u, "masks " + std::to_string(seed));
++        for (std::uint32_t seed = 1; seed <= 150u; ++seed) RandomMasks(seed, true).Check(100u, "oddities " + std::to_string(seed));
++    } catch (const std::exception& error) {
++        std::fprintf(stderr, "lane implication: %s\n", error.what());
++        return EXIT_FAILURE;
++    }
++    std::puts("lane implication: ok");
++    return EXIT_SUCCESS;
++}

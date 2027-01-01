@@ -19,10 +19,10 @@ Treat every line as a dated snapshot; re-check live before acting. Results and h
 - **#28476**: oneandonlydean asked the author for an NVIDIA-only memory rule. **#22944**: head 97edeec (6 Dec: 5-line runtime fix in BdaResources.cpp; codegen unchanged since Stan's 30 Nov measurement).
 - **#13538**: Stan posted NIR vs ACO memory + nir-pass-rss patch (7416017778); waiting on Tamalero.
 
-## Next (rewritten 2027-01-01 20:37 UTC; gaps per item in GAPS.md, links in map/CONNECTIONS.md)
+## Next (rewritten 2027-01-01 22:08 UTC; gaps per item in GAPS.md, links in map/CONNECTIONS.md)
 Main: 4df08c4153e. Stan's open PRs: #35212, #35184, #35094, #35010, #33977, #34931, #28866. Nobody is waiting for a reply from Stan.
 1. Per-lane texture choice without a branch (GAPS I): on top of #34602, local/pick-v2. Tests, controls, cost, overlap, then the page.
-2. Lane masks: general proof on local/lanes-llvm (on top of #28866, GAPS J). Scrambled programs, plan tests with negative twins, cost, pixel and 64-lane cases, then decide: PR with "Depends on #28866", replacing PR 9.
+2. Lane masks: general check written and measured (GAPS J, LOG 1 Jan late). Left: register the unit test, tracker mutations, same output for shaders accepted before, three Mesa versions, pixel shaders, debt text, overlap search. Then a PR with "Depends on #28866", replacing PR 9.
 3. #35212 and #35184: read comments, labels, CI. #32535 edits the same functions as #35212.
 4. #28866: maintainers merge main; hands off. Then compare with local/28866-on-main and rerun the lane tests.
 5. After #35010: PR 12 and the rounding fix. After #28866: PR 9 (Watch Dogs).
