@@ -652,3 +652,12 @@ Everything below is the general lane-mask check (data/lanes/, private branch loc
 - **Final random run on the GPU path** (32 lanes, scrambled programs): 3,200: 1,954 right, 1,180 refused, 66 stop loudly, 0 wrong.
 - **Shapes still refused although every lane had loaded** (ptshape.py, 400 valid programs, all our PRs joined: 12; #28866's own check: 152): the T# picked per lane from two loads (9), and a load inside a loop inside an if (3, the older T# is from an earlier pass).
 - On #28866's tree WITHOUT the other PRs more valid programs are refused (111 of 400), because #35184 and #35094 accept other parts of the same programs. Numbers from the joined tree and from #28866's tree must not be mixed.
+
+## 2027-01-01 23:05 UTC - 24,000 programs, old check against new one; threads read again
+
+- **A mistake in my truth rule, found and fixed:** it called a lane "skipped" when the latest load ran with no lane on at all. Such a load changes nothing, so the load before it is still the right one. Two programs looked unsound for that reason; both were accepted by #28866's own check too, and both are right on the GPU path for five inputs. New rule: there must be ONE load whose latest execution gave every reading lane its T#. Controls repeated with the new rule: same 19, 19 and 5 catches as before.
+- **24,000 random programs** (20 seeds, 200 each, lane-mask / waterfall / valid, wave32 and wave64, 5 inputs each, joined tree): nothing #28866's own check accepts is refused by the general one (0 lost), 0 accepted with a lane that had not loaded, 6,332 more accepted.
+- Debt entry for the check written (894 characters) and a first PR text (data/lanes/pr_body_draft.md). Both wait for #28866.
+- **Threads read:** #34350: David-cmrg has 4 commits on a fork since 31 Dec, leave it. #7459: needs counting live descriptors in a title, nothing here. #35167 (BG3) and #35178: see WATCH.
+- **Decision:** next independent work is a coverage map of the recompiler: which translator and emitter lines does no test ever run? That gives an objective list of where to aim random tests.
+- Removed four old builds of mine (tool test of 31 Dec) to free 17 GB; `tools/performance_pair.py` can rebuild them.

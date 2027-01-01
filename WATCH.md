@@ -71,7 +71,10 @@ How to check (cheap first):
 | #32146 (maxcurzi) | tests that need /dev/udmabuf imports: buffer_whole_window_store, recorder and others skip or leave out one check | 2026-12-23 15:35 | open, head f9fb009; explains 2 of our 3 new sweep failures, same messages |
 | #32148 (maxcurzi) | readfirstlane exchange across narrow subgroups in fault-reporting programs | 2026-12-24 09:40 | MERGED into main 07e1aab | none |
 | #28761 (Stan) | 2026-12-24 15:28 | closed via #29202; d16 test still needs fork PR 7 (Stan's note 7466548653) | PR slot |
-| #34350 (loydmathis2004-source, PPSA03671, table call with LDS) | 2026-12-31 11:36 | open; Nawid3333 analysed it, David-cmrg has a fork commit 7b26ac40bdc (continue table calls that use LDS), no PR yet; could test it on lavapipe |
+| #35167 (BG3, black 3D scene) | rubens-lopes + Nawid3333, active today. Cause narrowed to FSR 2 auto exposure: the pass averages 16x16 texels of level 5 (960x540 R16F, 10 levels) but writes only rows 0-14; row 15 holds leftovers. Two tests asked for (APS5_NO_GUEST_NEWER_KEEP=1; who_wrote_memory.py). Nobody has announced a PR. Could offer a lavapipe reproducer once the writer of row 15 is known | 2027-01-01 23:05 |
+| #35178 (read after a DCC key clear by compute) | Nawid3333, found with random draws/clears/reads against a CPU model (so the resource cache side is being random-tested by them; we do the recompiler). No PR on purpose, needs to know who wrote the keys last | 2027-01-01 23:05 |
+| #35256 / #35257 (Remi-Bon: shared span lookup on AMD; spilled lanes after a continued table call) | merge cleanly with #33977 and #35212; #35256 names both. Test its new form with our memory random tests (forced on lavapipe) | 2027-01-01 23:05 |
+| #34350 (loydmathis2004-source, PPSA03671, table call with LDS) | 2026-12-31 11:36 | 2027-01-01 23:05: David-cmrg pushed 4 commits on their fork 31 Dec ("continue table calls in programs that use LDS"), so it is being worked on; no PR yet |
 | #28515 (PPSA01859) | 2026-12-31 11:36 | open, 13 comments, unchanged |
 | #7345 (RE4) | 2026-12-31 11:36 | open, 21 comments, unchanged since 17 Dec |
 | #12089 (table image_store compile time, Mafia family) | 2026-12-31 11:36 | open, unchanged |
