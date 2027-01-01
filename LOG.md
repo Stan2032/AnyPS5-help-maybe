@@ -639,3 +639,16 @@ Why it faults: no proof holds, so the older route (#22767) guesses the one sourc
 **Still loud, on purpose:** a pass where some lanes keep the T# of the pass before (valid on the console). All builds guess and fault. Could be done by carrying the KEY instead of the T#.
 **Tests written** in WaterfallImages.cpp: PR 9's four, plus BranchesWave32/64, LayersWave32/64 and two stale twins. At 8 lanes they check the plan, at 32 they run. New check: pass. #28866's own proof and main: fail on the first one.
 **My own mistakes on the way:** a stale twin that held one scalar T# was accepted by the guess route, not by the check (five attempts to write a twin that is refused on every build: the registers must hold a T# from a table load).
+
+## 2027-01-01 22:42 UTC - lane masks: controls, plan-only truth checks, fingerprints, final random runs
+
+Everything below is the general lane-mask check (data/lanes/, private branch local/lanes-llvm on top of #28866 + main b8ea0822214).
+- **Waterfall tests with the final check** (#28866's tree): 32 lanes: both variants pass, 0 validation errors. 8 lanes: the new programs are planned, then the test skips as it always did there. #28866's own check and plain main both fail at the first new program, at 8 and at 32 lanes.
+- **Unit test** is registered in the root CMakeLists.txt and runs through ctest (about 1-2 s). check_test_registration.py is clean.
+- **Breaks at the place that calls the check** (data/lanes/tmut.sh): always yes, always no, arguments swapped, entry block instead of the read's block. Each fails the waterfall test at 8 and at 32 lanes.
+- **Shader stage makes no difference**: 600 random programs planned as compute, pixel, pixel with s_wqm, pixel with s_wqm and a sample. With the guess route off, 1,800 comparisons agree except one program whose read is dead code as a pixel shader.
+- **Plan against truth, without a GPU** (data/fuzz/plantruth.py): the plan verdict of a program against an interpreter that knows which lanes loaded the T# they read. Control (ptmut.sh, 600 programs for each break): always_yes, entry_ignored, forget_low and one_step_back give 19 wrong tables each, all_equal 5; the real check 0. Ten subtler breaks give 0 here, so this method does NOT see them; the unit test catches those.
+- **Fingerprints** (hbuild.sh, hrun.sh): final SPIR-V of the same programs with #28866's own check and with the general one. 792 programs compiled before: 758 byte for byte the same, 34 different, 0 lost, 52 compile for the first time. All 361 shaders of upstream's own plan tests are identical.
+- **Final random run on the GPU path** (32 lanes, scrambled programs): 3,200: 1,954 right, 1,180 refused, 66 stop loudly, 0 wrong.
+- **Shapes still refused although every lane had loaded** (ptshape.py, 400 valid programs, all our PRs joined: 12; #28866's own check: 152): the T# picked per lane from two loads (9), and a load inside a loop inside an if (3, the older T# is from an earlier pass).
+- On #28866's tree WITHOUT the other PRs more valid programs are refused (111 of 400), because #35184 and #35094 accept other parts of the same programs. Numbers from the joined tree and from #28866's tree must not be mixed.

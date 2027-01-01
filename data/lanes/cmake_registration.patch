@@ -1,0 +1,28 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 7f96b79aa2b..6142a469842 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -441,6 +441,23 @@ if(BUILD_TESTING)
+         core/shader/recompiler/ControlFlow/include)
+     add_test(NAME shader_image_overwrite_proof COMMAND shader_image_overwrite_proof_tests)
+     set_tests_properties(shader_image_overwrite_proof PROPERTIES TIMEOUT 20)
++    add_test_executable(shader_lane_implication_tests
++        core/shader/recompiler/tests/LaneImplication.cpp
++        core/shader/recompiler/Optimization/src/LaneImplication.cpp
++        core/shader/recompiler/IntermediateRepresentation/src/IrProgram.cpp
++        core/shader/recompiler/IntermediateRepresentation/src/IrValue.cpp
++        core/shader/recompiler/IntermediateRepresentation/src/IrBlock.cpp
++        core/shader/recompiler/IntermediateRepresentation/src/IrOpcode.cpp
++        core/shader/recompiler/IntermediateRepresentation/src/IrType.cpp
++        core/shader/recompiler/IntermediateRepresentation/src/GuestRegister.cpp)
++    target_include_directories(shader_lane_implication_tests PRIVATE
++        core/shader/recompiler
++        core/shader/recompiler/IntermediateRepresentation/include
++        core/shader/recompiler/Optimization/include
++        core/shader/recompiler/RdnaDecoder/include
++        core/shader/recompiler/ControlFlow/include)
++    add_test(NAME shader_lane_implication COMMAND shader_lane_implication_tests)
++    set_tests_properties(shader_lane_implication PROPERTIES TIMEOUT 20)
+     file(GLOB shaderDecoderSources CONFIGURE_DEPENDS core/shader/recompiler/RdnaDecoder/src/*.cpp)
+     add_test_executable(shader_decoder_llvm_reference_tests
+         core/shader/recompiler/tests/DecoderLlvmReference.cpp

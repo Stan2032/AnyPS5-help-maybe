@@ -1,0 +1,38 @@
+        if (argc == 3 && std::string_view(argv[1]) == "--plan-programs") {
+            using namespace ShaderRecompiler;
+            std::ifstream file(argv[2]);
+            std::string line;
+            static std::array<std::uint32_t, 20> userData{};
+            alignas(4096) static std::array<std::uint32_t, 4096> memory{};
+            const auto put = [&](std::size_t at, std::uint32_t stride, std::uint32_t count) { const auto v = TableV(memory.data(), stride, count); std::copy(v.begin(), v.end(), userData.begin() + static_cast<std::ptrdiff_t>(at)); };
+            put(0u, 4u, 1024u); put(4u, 4u, 1024u); put(8u, 32u, 64u); put(12u, 16u, 64u);
+            const std::array<std::uint32_t, 4> sampler{0x00000092u, 0x00fff000u, 0u, 0u};
+            std::copy(sampler.begin(), sampler.end(), userData.begin() + 16);
+            while (std::getline(file, line)) {
+                std::istringstream in(line);
+                std::string name; std::uint32_t wave = 0; in >> name >> std::dec >> wave >> std::hex;
+                std::vector<std::uint32_t> code; for (std::uint32_t word = 0; in >> word;) code.push_back(word);
+                auto request = TableRequest(code, {0u, 0u});
+                request.context.userData = userData;
+                request.context.waveSize = wave;
+                if (name.ends_with(":cs")) request.context.compute = ShaderComputeStageInfo{{wave, 1u, 1u}, 0u, {false, false, false}, false, 1u};
+                else {
+                    request.shader.stage = ShaderStage::Fragment;
+                    request.context.compute.reset();
+                    ShaderPixelStageInfo pixel{};
+                    pixel.interpolatorCount = 1u;
+                    pixel.inputAddr = PixelInputBit(PixelInput::PerspectiveCenter);
+                    pixel.hasPerspectiveCenterVgpr = true;
+                    pixel.targetOutputMode[0] = 9u;
+                    pixel.targetExportMapping.fill(0xe4u);
+                    request.context.pixel = pixel;
+                }
+                try {
+                    const auto plan = GetResourcePlan(request);
+                    std::size_t tables = 0;
+                    for (const auto& image : plan->info.images) tables += image.table != NoTable ? 1u : 0u;
+                    std::cout << name << " images " << plan->info.images.size() << " tables " << tables << "\n";
+                } catch (const std::exception& error) { std::cout << name << " refused " << std::string(error.what()).substr(0, 90) << "\n"; }
+            }
+            return 0;
+        }
