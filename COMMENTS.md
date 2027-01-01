@@ -435,3 +435,5 @@ Comment on https://github.com/boykopovar/AnyPS5/issues/28515. Short: what fails,
 - 31 Dec, #33977 reply to videogamer10293 (header test f879e02), text data/hdrtest/comment.md. POSTED by Stan 18:30 UTC (issuecomment-8262310303; key lines match the draft, table rendering not checked).
 
 - 2027-01-01 01:02 UTC: new PR "test(agc): run the bindless heap tests on lavapipe again", text data/blskip/pr_body.md. OPENED by Stan 1 Jan 11:12 UTC as PR 35094, head 0b918c88752, live text identical to the prepared text.
+
+- 1 Jan, #35010 description edited by Stan (bindless-lookup line removed). Verified live 11:30 UTC.

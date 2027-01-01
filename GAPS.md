@@ -37,14 +37,14 @@ Would be wrong if: a lane outside the proven set reads a table entry it did not 
 ## C. PR 9, nested joins (Watch Dogs; dc0af8b20e7, waits for #28866)
 Same rows as B. Private merge onto #28866 + main b8ea0822214 (no conflict): the same counts as B at 8 lanes, and at 32 lanes `waterfall_images`, which holds the nested-join case and the one that must be refused, passes (1 Jan). Open: its shader file was lost too, and the pushed branch does not contain #28866's current head.
 
-At 32 lanes two tests go over their time limits on my 4 cores: `image_table` (30 s; main does it too, at 8 lanes) and `split_table_call_run` (200 s; gdb shows LLVM compiling the whole time, and #34605 made that test bigger on 31 Dec). Not checked: whether plain main also times out on the second one at 32 lanes.
+At 32 lanes two tests go over their time limits on my 4 cores: `image_table` (30 s; main does it too, at 8 lanes) and `split_table_call_run` (200 s; gdb shows LLVM compiling the whole time, and #34605 made that test bigger on 31 Dec). Plain main 84064b08c32 takes 353 s on the second one at 32 lanes and passes (27 s at 8 lanes, 1 Jan; other builds were running), so the 200 s limit, not #28866, explains that timeout.
 
-## D. #35010, table store channels (250ceb0a1fa, open upstream)
+## D. #35010, table store channels (1e63fb390fe = 250ceb0a1fa + a docs-only correction, open upstream)
 Would be wrong if: a store through a table writes other channels than a direct store of the same T#.
 
 | Variable | Tested | Open |
 |---|---|---|
-| Formats, DST_SEL, DMASK, D16 | 26 formats, 4 swizzles, 2 masks | the other DMASKs |
+| Formats, DST_SEL, DMASK, D16 | committed test: 26 formats, 2 masks. Private probe 1 Jan (data/tablesel/mask_probe_patch.py) on main 84064b08c32: all 15 masks, 26 formats, 14 channel orders (+1 per format), 32- and 16-bit data: 4 x 5940 comparisons with a direct store on 26.2.6 and 25.2.8, none differ. Without the shader fix 1883 of 5940 differ (32-bit data) | compares with a direct store, so an error shared by both would not show; the 1296 channel orders are not all run; W=1 on three-channel formats is refused by the recompiler |
 | Bindless path | does not exist for stores: `BindlessCandidate` (ResourceMaterializer.cpp:3610) takes only sampled images. Seen in a run too: with every heap entry at slot 0 the 260 and 52 store comparisons still match. The 20 bindless tests pass with this PR merged in (1 Jan) | - |
 | Hardware GPU | - | can't here |
 
@@ -58,4 +58,5 @@ Open: a real game, a hardware GPU, Windows with a real console, macOS.
 Open: no title shader known that gains. Both real shaders I had showed no change, and both files are lost (see B).
 
 ## H. PR 12 and the rounding fix (local, wait for #35010)
+Both together (local/combined31, older main) pass the same wide probe: 6 x 6180 comparisons on 3 renderers, none differ (1 Jan). Rehearsed: both merge without conflict onto main 84064b08c32 + #35010, and the corrected debt note survives.
 Open: main after #35010; PR 12's gain on a real shader. The bindless path is not open: stores never take it (see D).

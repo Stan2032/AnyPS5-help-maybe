@@ -517,3 +517,6 @@ Newest first. One entry per decision or result. Keep each short.
   - #29679 + ours: 45 bindless tests, 42 pass, 3 skip on three renderers. Four first showed "Not Run" (programs not built) and were built and run; 3 pass, 1 skip.
   - **Wrong statement of mine found:** #35010's description and debt note said table stores through the bindless lookup stay on the old mapping. BindlessCandidate requires resourceClass Sampled, so no store reaches it. Debt note fixed (1e63fb390fe, docs only); description text on the page; rounding draft fixed. The rounding and PR 12 local branches still carry the old note: merge #35010 into them before use.
   - #35035 (truncating 10_10_10_2 render targets) is a different path from our rounding fix and merges cleanly with it.
+- 2027-01-01 12:09 UTC. **Two gaps closed.** #35010 with all 15 DMASKs (probe + control, numbers in GAPS D); split_table_call_run at 32 lanes is slow on plain main too (353 s).
+  - First probe stopped on "selects a channel the converted image format does not have": my probe dropped the test's own exclusion for three-channel formats. Fixed the probe, not a bug.
+  - Lead followed and dropped: #35024's D16 upper half. Real, but Nawid3333 has offered the fix. Reading the thread before writing code saved duplicate work.

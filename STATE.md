@@ -20,10 +20,10 @@ Treat every line as a dated snapshot; re-check live before acting. Results and h
 - **#13538**: Stan posted NIR vs ACO memory + nir-pass-rss patch (7416017778); waiting on Tamalero.
 
 ## Next (rewritten 2027-01-01 02:26 UTC; gaps per item in GAPS.md, links in map/CONNECTIONS.md)
-Main: d14480c8535. Stan's open PRs: #28866, #33977, #34931, #35010. Nobody is waiting for a reply from Stan.
-1. Bindless skip PR (0b918c88752): on the page, Stan's choice to open. Once open: watch CI, above all agc_driver_bindless_images_heap (crashed on other machines in December) and runtime_address_sync's time.
+Main: 84064b08c32. Stan's open PRs: #28866, #33977, #34931, #35010, #35094. Nobody is waiting for a reply from Stan.
+1. #35094 (bindless skip PR, 0b918c88752), opened 1 Jan: watch CI, above all agc_driver_bindless_images_heap (crashed on other machines in December) and runtime_address_sync's time.
 2. #28866: wait for the maintainers' merge of main, then compare it with local/28866-on-main and rerun the lane tests. Stay silent unless a run finds a fault.
-3. Open gaps worth a run: whether the heap tests added by #29101, #29121, #29123, #29679, #30801 pass on lavapipe without the skip; whether plain main also times out in split_table_call_run at 32 lanes.
+3. Open gaps worth a run: the heap tests of #29101, #29121, #29123, #30801 without the skip, once their authors rebase (#29679 passes).
 4. After #35010 merges: PR 12 and the rounding fix on that main.
 5. PR 9 (Watch Dogs): after #28866. Private merge local/pr9-on-main passes.
 6. The two game shader files (28515, Watch Dogs) are gone with the old container: ask Stan for them when a result depends on it.
