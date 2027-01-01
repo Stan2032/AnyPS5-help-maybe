@@ -18,6 +18,9 @@ Tool: `python3 map/impact.py REPO OLDMAIN..NEWMAIN BASE..HEAD` ranks new main co
 
 | A texture chosen per lane is planned as one image per choice | #3401 (branch form, Ghost of Yotei), #34602 (two EXECs), our branch-free form, #28866 (each lane's own table entry) | a change to WebSelector or LaneSelector: rerun pickf.py and pick2.py, above all the shapes whose halves come from two lanes |
 
+| A lane mask is built by LLVM with XOR and OR at joins, and carried round loops | #28866 (AND only, wave32 only), PR 9 (Watch Dogs, two special rules), the general proof in GAPS J | one proof covers all three; a change to how EXEC is represented (#21199 style) hits them all |
+| A barrier or exchange inside an `if` that a whole host group skips | 8-lane LDS loss, upstream's fix-shader-flat-lds-wave-barrier.md, the "wrong" memory fuzz results of 1 Jan | 8-lane hosts only; compare with a 32-lane run before calling anything a bug |
+
 ## Our work against itself (merge test, main b8ea0822214)
 #28866 conflicts with the bindless PR, #35010, PR 12 and the rounding fix, each time only in that test list. All other pairs merge cleanly.
 

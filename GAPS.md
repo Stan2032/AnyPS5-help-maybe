@@ -74,3 +74,14 @@ To settle, each with a run:
 - samplers chosen per lane, sampled reads, pixel shaders, 8-lane and 16-lane devices, wave64;
 - a null T# as one choice; more than 64 choices; compile cost.
 Not covered by design, for now: image stores and atomics, buffers (V#), a per-lane table read as one of the choices (vu, vv, ifvu).
+
+## J. Lane masks that are nested, joined or 64 lanes wide (local, on top of #28866; started 1 Jan)
+What it is: a stronger version of #28866's "every lane that reads also loaded" proof. Would replace PR 9's two special rules.
+Known before any claim:
+1. One real game needs part of it: Watch Dogs: Legion `e001c80100` (the joined form). Nested, looped and 64-lane forms: no game known. They are how compilers write ordinary code, so likely, not shown.
+2. The Watch Dogs file itself is gone with the old container. Only the synthetic copy of its shape (NestedJoinWave32) can be tested here.
+3. A wrong "yes" is silent: a lane that reads without having loaded gets a null texture (zeros), no error. So the proof must never say yes wrongly. Scrambled programs are the check.
+4. It relies on "a running lane's own bit is set in a ballot of true", as upstream's EntryLaneWalk does. Helper lanes in pixel shaders could break that; only derivatives could be affected. Not tested.
+5. Not yet: cost on big shaders, pixel shaders, 8-lane hosts, hardware, plan tests and negative twins in upstream's suite, unchanged output for shaders accepted before.
+6. Still refused on purpose: a T# picked per lane from two table loads (older T# kept by lanes that skipped). Could become a choice of KEY instead; no game known.
+7. Blocked by #28866: it edits the same functions. Dependent PRs are allowed ("Depends on"), or wait.
