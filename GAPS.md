@@ -2,7 +2,7 @@
 
 Started 1 Jan 2027 (Stan: "never say ready, work out the gaps via files and mental breakdowns and ever single possible variable to any given thing"). For each piece of work: every variable that could change the result, what was tested, and what would prove it wrong. A row is closed only by a run with a log. "Can't here" means this machine can't answer it. Nothing in this file is called finished.
 
-## A. Bindless tests back on lavapipe (`fix/agc-tests-bindless-skip-lavapipe`, 0b918c88752 = the tested merge with main b8ea0822214, not opened)
+## A. Bindless tests back on lavapipe (`fix/agc-tests-bindless-skip-lavapipe`, 0b918c88752 = the tested merge with main b8ea0822214; opened 1 Jan as #35094)
 Would be wrong if: any of the 14 re-enabled tests crashes or fails on upstream's CI, or a re-enabled test passes without using the bindless path.
 
 | Variable | Tested | Open |
