@@ -15,16 +15,16 @@ How to check (cheap first):
 |---|---|---|---|---|
 | #32972 (Stan) | d16_depth_copy fix (fork PR 7) | 2026-12-31 11:36 | merged, done |
 | #33737 (Stan) | draws can reuse an old copy of game memory; topic/agc-draw-snapshot-epoch-zero 716486ad2ca | 2026-12-31 11:36 | merged 28 Dec, done |
-| #35010 (Stan) | table store DST_SEL channel rule; PR 12 and the rounding fix build on it | 2026-12-31 16:14 | open, head 250ceb0a1fa, text identical to prepared, no comments yet 2026-12-31 18:29: RTX 4080 SUPER run by B-Howell passes, CodeRabbit clean. |
-| #34931 (Stan) | capture-pair tool; watch Windows/macOS test results, CodeRabbit | 2026-12-31 14:47 | open, head b465f79d456, no labels, 1 bot comment 2026-12-31 15:52: head 498dad30795, CodeRabbit's 4 findings fixed. |
-| #33977 (Stan) | header check once; perf numbers missing expected; watch for title captures | 2026-12-31 13:00 | open, head a2c46de9488 (main 1a5365d358d merged in, pushed 31 Dec; old base did not build with GCC 13). 247 focused tests: 230 pass, 17 skip, same on main; perf numbers missing 2026-12-31 16:46: head f879e021bba, header test added, reply ready. |
+| #35010 (Stan) | table store DST_SEL channel rule; PR 12 and the rounding fix build on it | 2027-01-01 00:20 | open, head 250ceb0a1fa, text identical to prepared, no comments yet 2026-12-31 18:29: RTX 4080 SUPER run by B-Howell passes, CodeRabbit clean. |
+| #34931 (Stan) | capture-pair tool; watch Windows/macOS test results, CodeRabbit | 2027-01-01 00:20 | open, head b465f79d456, no labels, 1 bot comment 2026-12-31 15:52: head 498dad30795, CodeRabbit's 4 findings fixed. |
+| #33977 (Stan) | header check once; perf numbers missing expected; watch for title captures | 2027-01-01 00:20 | open, head a2c46de9488 (main 1a5365d358d merged in, pushed 31 Dec; old base did not build with GCC 13). 247 focused tests: 230 pass, 17 skip, same on main; perf numbers missing 2026-12-31 16:46: head f879e021bba, header test added, reply ready. |
 | #33738 (Stan) | three tests that can fail on a busy machine; fix/agc-tests-idle-store-race 0766d635071 | 2026-12-31 11:36 | merged, done |
 | #33739 (Stan) | stop skipping four tests that work again; fix/agc-flat-lds-bounds-run-on-lavapipe 8f3899aa029 | 2026-12-31 11:36 | merged, done |
 | #33740 (Stan) | three tests that fail at random on main; fix/agc-tests-dma-queue-empty 33fdf8721dc | 2026-12-31 11:36 | merged, done |
-| #28866 (Stan) | our 28515 fix, on 21776 | 2026-12-31 11:36 | open, head 27b2255ab55; eudaryon 31 Dec: 68 of 68 on RX 6700 XT, Mesa 26.3.2 (1 skipped, same on main), no VUID; hands off until 21776 is in 2026-12-31 18:29: no new ask, conflicts with main, hands off. |
+| #28866 (Stan) | our 28515 fix, on 21776 | 2027-01-01 00:20 | open, head 27b2255ab55; eudaryon 31 Dec: 68 of 68 on RX 6700 XT, Mesa 26.3.2 (1 skipped, same on main), no VUID; hands off until 21776 is in 2026-12-31 18:29: no new ask, conflicts with main, hands off. |
 | #33522 (Stan) | kept-owner try_emplace | 2026-12-31 11:36 | closed as duplicate; #33465 merged |
 | #32219 (DannyOppenheimer, merged) | 2026-12-24 15:20 | merged 24 Dec 14:43 | its test agc_driver_image_resinfo_dimension fails on lavapipe 26.0.8 (one MIN_LOD row) and 25.2.8 (old Mesa bug), passes 26.2.6; unreported | held note data/resinfo/held_note.md | second look 26 Dec |
-| #21776 (relativespace2K) | base of 28866 | 2026-12-31 11:36 | open, head dbf77480851 (oneandonlydean pushes 31 Dec), needs rebase label 2026-12-31 18:29: head 98dbb806ffb, conflicts with main. |
+| #21776 (relativespace2K) | base of 28866 | 2027-01-01 00:20 | open, head dbf77480851 (oneandonlydean pushes 31 Dec), needs rebase label 2026-12-31 18:29: head 98dbb806ffb, conflicts with main. |
 | #19821 (c1b3r-p3d1a) | covers fork PR 3 (draw key) | 2026-12-31 11:36 | open, needs rebase |
 | #29015 / #29025 (brajankw) | overlap with lane-table code | 2026-12-31 11:36 | both merged (29025 30 Dec) |
 | #21669 / #32445 | idle-store fix / formatted_buffer_once | 2026-12-31 11:36 | both merged |
@@ -56,7 +56,7 @@ How to check (cheap first):
 | Item | Last checked | State at last check | Waiting on / next |
 |---|---|---|---|
 | #30095 (Stan, flat_apertures since #28861) | 2026-12-11 11:48 | CLOSED by oneandonlydean (7618401555): fixed by #30107; "If the segfault still shows on a build with that commit, please reopen." | full-suite A/B on main with 30107 (main-health row) |
-| #29543 (Stan, bindless lavapipe segfault) | 2026-12-31 11:36 | open, waits for Mesa |
+| #29543 (Stan, bindless lavapipe segfault) | 2026-12-31 11:36 | 2027-01-01 00:20 |
 | #32136 (Stan: f64 div_scale test fails on lavapipe 26.1+) | test from #30890; one-line skip fix in the issue | 2026-12-31 11:36 | closed 23 Dec |
 | #32241 (LeandroLP23) | embedded vertex fetch keeps a plan after a write to V# words 1-3 | 2026-12-24 15:28 | open; author has PR #32371 |
 | #32245 (kratagit) | Layer behind a mesh shader stale on AMD Windows driver | 2026-12-24 15:28 | open; Ketz7 has PRs #32390 and #32464 |
