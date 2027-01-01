@@ -565,3 +565,10 @@ Stan: "Don't feel the need to hold fixes, if they emeperically and logically fix
 Second look: whole diff read; no open PR on this gap (#6488 has the same limit); compile cost on 1, 250, 1000, 2000 reads into one sum: main 2.59/2.62/2.60/2.76 s, change 2.53/2.55/2.75/2.82 s (median of 3, whole runner); joined build with #28866 passes waterfall_images at 32 lanes, 0 VUID. Main 9576b38e3cf: no driver/recompiler change since 3a1e7586c0e, merges clean.
 Random maths soak on the combined build: 16 batches of 120 (32 and 64 lanes), 0 refused, 0 wrong. This closes the 32-lane wfuzz gap from the morning.
 **Re-examine under the new rule:** PR 5 (held only for a stronger case). PR 12 and rounding really do depend on #35010.
+
+## 2027-01-01 16:12 UTC: PR 5 re-measured on main 9576b38e3cf and put on the page
+
+Branch perf/shader-bda-store-one-lookup fast-forwarded to 9c060de42b9 (main merged in, no conflict). 235 related tests: 201 pass, 34 skip, 0 fail, 0 VUID on 26.2.6 and 25.2.8; main's recompiler: only agc_driver_bda_device fails. Sizes identical to 31 Dec; a no-store program is byte-identical. RADV shim, alternated, medians: 2.2->1.7, 3.2->2.2, 9.8->6.5, 49.8->29.8 s; 239->220, 300->254, 746->592, 2893->2287 MiB; no overlap. Latency estimate +0.9/+1.4/+1.1%. Hashes equal in 3 programs. Raw: data/pr5/meas_9576b38e3cf.txt.
+**Found in old notes:** GTX 1050, 1 Dec, p22944 vs p22944_5 (the change on top of #22944, merged since): 257->214, 507->386, 1389->909 ms. Real driver, compile only. It was missing from the draft.
+Overlap: only #32535 (head unchanged 649701072a4, needs rebase).
+**Gaps:** no title, no GPU run time, RADV estimate says about 1% slower; run-time check on lavapipe is from main c2c6d6dda49.

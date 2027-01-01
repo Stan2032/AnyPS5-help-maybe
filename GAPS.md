@@ -54,7 +54,7 @@ Open: a title measurement (the label asks for it); its effect on shaders that ne
 ## F. #34931, capture tool (498dad30795, open upstream)
 Open: a real game, a hardware GPU, Windows with a real console, macOS.
 
-## G. PR 5, one BDA store lookup (4b93525e284, held)
+## G. PR 5, one BDA store lookup (9c060de42b9, on the page since 1 Jan)
 Open: no title shader known that gains. Both real shaders I had showed no change, and both files are lost (see B).
 
 ## H. PR 12 and the rounding fix (local, wait for #35010)

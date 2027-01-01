@@ -51,11 +51,67 @@ textarea{display:block;width:100%;border:0;margin:0;padding:18px 22px;font:13.5p
 </style>
 <div class="band"><div class="wrap">
 <h1>Comments to post</h1>
-<p class="lead">Nothing to post right now. Last checked: 1 Jan, 15:43 UTC.</p>
+<p class="lead">One new PR to open when you like. Last checked: 1 Jan, 16:12 UTC.</p>
 
 <section class="now" id="now">
-<h2 class="gh">Do now (0)</h2>
-<p class="empty">Nothing to post or do right now.</p>
+<h2 class="gh">Do now (1)</h2>
+<div class="queue">
+<section class="ticket own" id="ppr5">
+ <div class="head"><div class="num">1</div><div>
+  <span class="stamp">Checked, gaps below</span>
+  <h2>New PR: make shaders with many memory writes compile faster (PR 5)</h2>
+  <p class="who"><b>What it does:</b> each 32-bit memory write in a shader is currently sent to the graphics driver twice. This sends it once, so shaders with many writes are smaller.</p>
+  <p class="who"><b>Measured again on today&#x27;s main:</b> compile time drops 20 to 40% and peak memory 8 to 21% on four made-up shaders. Your GTX 1050 also compiled an earlier version faster in every run.</p>
+  <p class="who"><b>The trade-off:</b> the AMD driver estimates the finished shaders run about 1% slower. The two game shaders I had didn&#x27;t change at all.</p>
+  <p class="who"><b>Not tested, and I can&#x27;t here:</b> a real game, or running speed on a graphics card. Expect a <code>perf numbers missing</code> label, like #33977 has.</p>
+ </div></div>
+ <ol class="steps"><li>Press <b>Open PR form</b>. Check that it says base <code>main</code> and head <code>perf/shader-bda-store-one-lookup</code>, then press <b>Create pull request</b>.</li><li>If the form is empty, copy the title and text from below.</li><li>Tell me, and I&#x27;ll watch it.</li></ol>
+ <div class="actions"><a class="btn" href="https://github.com/boykopovar/AnyPS5/compare/main...Stan2032:AnyPS5-help-maybe:perf/shader-bda-store-one-lookup?quick_pull=1&amp;title=perf%28shader%29%3A%20give%20a%2032-bit%20BDA%20store%20one%20write%20lookup&amp;body=%23%23%23%20What%0AA%2032-bit%20store%20through%20a%20buffer%20address%20%28%60EmitBdaStore%60%2C%20%60EmitBdaWrite%60%29%20is%20emitted%20twice%3A%20once%20for%20an%20aligned%20address%2C%20and%20once%20through%20%60write_bda_bytes%60%20for%20an%20unaligned%20one.%20Each%20copy%20looks%20the%20address%20up%20in%20the%20page%20table%2C%20and%20drivers%20inline%20both.%0A%0A%60write_bda_bytes%60%20now%20also%20stores%20an%20aligned%20dword%2C%20in%20one%20pass%20of%20its%20loop%2C%20so%20each%20store%20site%20has%20one%20lookup%20and%20one%20call.%20Unaligned%20dwords%20still%20go%20byte%20by%20byte.%20Faults%2C%20overflow%20checks%20and%20both%20byte%20forms%20from%20%2316571%20are%20unchanged.%20The%20dword-by-dword%20fallback%20of%20a%20multi-dword%20store%20goes%20through%20the%20same%20call.%0A%0A%2A%2AThe%20trade-off%3A%2A%2A%20shaders%20with%20many%20such%20stores%20compile%20faster%20and%20with%20less%20memory%2C%20but%20RADV%20estimates%20that%20the%20finished%20shader%20runs%200.9%20to%201.4%25%20slower.%0A%0A%23%23%23%20Tested%0A%2A%2ANot%20tested%20in%20a%20title%2A%2A%2C%20so%20the%20summary%20lines%20for%20a%20performance%20change%20are%20missing.%20A%20comparison%20from%20a%20game%20would%20help%20before%20merging.%20A%20shader%20without%20these%20stores%20compiles%20to%20the%20same%20module%20as%20before.%20The%20two%20title%20shaders%20I%20had%20%28%2328515%20and%20one%20from%20Watch%20Dogs%3A%20Legion%29%20were%20also%20unchanged%2C%20on%20an%20older%20%60main%60.%20In%20%2313538%2C%20dantdmdarealguy%20tried%20an%20earlier%20version%20on%20that%20title%27s%20shaders%2C%20which%20have%20six%20such%20stores%3A%20about%205%25%2C%20within%20the%20noise.%0A%0ALinux%2C%20%60main%60%209576b38e3cf%2C%20Khronos%20validation%20layer%20loaded%2C%20no%20messages%3A%0A-%20%2A%2A235%20related%20tests%2A%2A%2C%20on%20Mesa%20lavapipe%2025.2.8%20and%2026.2.6%3A%20201%20pass%2C%2034%20skip.%20With%20%60main%60%27s%20recompiler%2C%20%60agc_driver_bda_device%60%20fails%2C%20as%20it%20should.%0A-%20%2A%2ASame%20results%3A%2A%2A%20three%20generated%20programs%20write%20the%20same%20memory%20with%20and%20without%20the%20change.%0A%0A%2A%2ACompile%20cost.%2A%2A%20The%20shaders%20are%20synthetic%3A%20the%20table%20call%20from%20the%20%60SplitTableCallRun%60%20tests%2C%20with%208%20loads%20and%204%20or%208%20stores%20per%20callee.%20RADV%20for%20RDNA2%20through%20Mesa%27s%20no-op%20driver%20shim%2C%20runs%20alternated%2C%20medians%20of%205%20%283%20for%20the%20last%20row%29.%20No%20run%20of%20one%20side%20overlaps%20the%20other.%0A%0A%7C%20Callees%20x%20stores%20%7C%20Pipeline%20creation%2C%20%60main%60%20%7C%20This%20PR%20%7C%20Peak%20memory%2C%20%60main%60%20%7C%20This%20PR%20%7C%0A%7C---%7C---%7C---%7C---%7C---%7C%0A%7C%204%20x%204%20%7C%202.2%20s%20%7C%201.7%20s%20%7C%20239%20MiB%20%7C%20220%20MiB%20%7C%0A%7C%204%20x%208%20%7C%203.2%20s%20%7C%202.2%20s%20%7C%20300%20MiB%20%7C%20254%20MiB%20%7C%0A%7C%208%20x%208%20%7C%209.8%20s%20%7C%206.5%20s%20%7C%20746%20MiB%20%7C%20592%20MiB%20%7C%0A%7C%2016%20x%208%20%7C%2049.8%20s%20%7C%2029.8%20s%20%7C%202%2C893%20MiB%20%7C%202%2C287%20MiB%20%7C%0A%0A%2A%2AA%20real%20card%2C%20compile%20time%20only%3A%2A%2A%20an%20earlier%20version%20of%20this%20change%20on%20top%20of%20%2322944%20%28merged%20since%29%2C%20on%20a%20GTX%201050%20under%20Windows%2C%20four%20runs%20each.%204%20x%208%3A%20255-262%20ms%20to%20213-216%20ms.%208%20x%208%3A%20498-530%20ms%20to%20385-411%20ms.%2016%20x%208%3A%201%2C362-1%2C536%20ms%20to%20892-927%20ms.%0A%0A%2A%2ARun%20time%3A%2A%2A%20on%20lavapipe%2C%2020%2C000%20groups%20of%20a%20shader%20with%208%20loads%20and%208%20stores%20took%20the%20same%20time%20within%20the%20noise%20%28on%20%60main%60%20c2c6d6dda49%29.%20Not%20measured%20on%20a%20GPU.%0A%0A%2332535%20edits%20the%20same%20functions%20to%20make%20stores%20run%20faster%2C%20and%20keeps%20both%20copies%20of%20a%2032-bit%20store.%20Whichever%20merges%20second%20needs%20a%20rebase.%0A%0A%23%23%23%20Checklist%0A-%20%5Bx%5D%20Based%20on%20current%20%60main%60%3B%20no%20other%20open%20PR%20implements%20the%20same%20functions%0A-%20%5Bx%5D%20One%20topic%20per%20PR%3B%20follow-ups%20go%20in%20a%20new%20PR%0A-%20%5Bx%5D%20No%20comments%20in%20code%20except%20%5Btechnical%20debt%5D%28https%3A%2F%2Fgithub.com%2Fboykopovar%2FAnyPS5%2Fblob%2Fmain%2Fdocs%2Fdev%2FCONVENTIONS.md%29%20and%20the%20licence%20notice%20of%20code%20adapted%20from%20upstream%20%28see%20AGENTS.md%29%0A-%20%5Bx%5D%20Unimplemented%20paths%20throw%20%28%60NotImplemented_nid_no_patch%60%29%3B%20silent%20stubs%20are%20listed%20under%20Silent%20stubs%20in%20their%20library%27s%20%5Btechnical%20debt%5D%28https%3A%2F%2Fgithub.com%2Fboykopovar%2FAnyPS5%2Ftree%2Fmain%2Fdocs%2Fdev%2Fdebt%29%20file%0A-%20%5Bx%5D%20No%20notes%2C%20investigation%20%60.md%60%20files%20or%20images%20added%20to%20the%20repository%20%28attach%20them%20to%20this%20PR%29%0A-%20%5Bx%5D%20New%20third-party%20code%20is%20a%20submodule%20built%20from%20source%0A-%20%5Bx%5D%20Generic%20behaviour%2C%20not%20specific%20to%20one%20title%0A-%20%5Bx%5D%20Depends%20on%3A%20none%0A-%20%5Bx%5D%20Fixes%3A%20none%0A-%20%5Bx%5D%20Unblocks%3A%20none%0A-%20%5Bx%5D%20GPUs%20tested%3A%20Mesa%20lavapipe%2025.2.8%20and%2026.2.6%20%28software%29%20on%20Linux%3B%20GTX%201050%20on%20Windows%20for%20compile%20time%20only%2C%20with%20an%20earlier%20version%0A-%20%5Bx%5D%20AI-assisted%3A%20yes" target="_blank" rel="noopener">Open PR form</a><button class="btn ghost" data-copy="p5t">Copy title</button><button class="btn ghost" data-copy="p5b">Copy text</button><span class="copied" role="status"></span></div>
+ <textarea id="p5t" readonly rows="2" aria-label="PR title">perf(shader): give a 32-bit BDA store one write lookup</textarea>
+ <textarea id="p5b" readonly rows="18" aria-label="PR text">### What
+A 32-bit store through a buffer address (`EmitBdaStore`, `EmitBdaWrite`) is emitted twice: once for an aligned address, and once through `write_bda_bytes` for an unaligned one. Each copy looks the address up in the page table, and drivers inline both.
+
+`write_bda_bytes` now also stores an aligned dword, in one pass of its loop, so each store site has one lookup and one call. Unaligned dwords still go byte by byte. Faults, overflow checks and both byte forms from #16571 are unchanged. The dword-by-dword fallback of a multi-dword store goes through the same call.
+
+**The trade-off:** shaders with many such stores compile faster and with less memory, but RADV estimates that the finished shader runs 0.9 to 1.4% slower.
+
+### Tested
+**Not tested in a title**, so the summary lines for a performance change are missing. A comparison from a game would help before merging. A shader without these stores compiles to the same module as before. The two title shaders I had (#28515 and one from Watch Dogs: Legion) were also unchanged, on an older `main`. In #13538, dantdmdarealguy tried an earlier version on that title&#x27;s shaders, which have six such stores: about 5%, within the noise.
+
+Linux, `main` 9576b38e3cf, Khronos validation layer loaded, no messages:
+- **235 related tests**, on Mesa lavapipe 25.2.8 and 26.2.6: 201 pass, 34 skip. With `main`&#x27;s recompiler, `agc_driver_bda_device` fails, as it should.
+- **Same results:** three generated programs write the same memory with and without the change.
+
+**Compile cost.** The shaders are synthetic: the table call from the `SplitTableCallRun` tests, with 8 loads and 4 or 8 stores per callee. RADV for RDNA2 through Mesa&#x27;s no-op driver shim, runs alternated, medians of 5 (3 for the last row). No run of one side overlaps the other.
+
+| Callees x stores | Pipeline creation, `main` | This PR | Peak memory, `main` | This PR |
+|---|---|---|---|---|
+| 4 x 4 | 2.2 s | 1.7 s | 239 MiB | 220 MiB |
+| 4 x 8 | 3.2 s | 2.2 s | 300 MiB | 254 MiB |
+| 8 x 8 | 9.8 s | 6.5 s | 746 MiB | 592 MiB |
+| 16 x 8 | 49.8 s | 29.8 s | 2,893 MiB | 2,287 MiB |
+
+**A real card, compile time only:** an earlier version of this change on top of #22944 (merged since), on a GTX 1050 under Windows, four runs each. 4 x 8: 255-262 ms to 213-216 ms. 8 x 8: 498-530 ms to 385-411 ms. 16 x 8: 1,362-1,536 ms to 892-927 ms.
+
+**Run time:** on lavapipe, 20,000 groups of a shader with 8 loads and 8 stores took the same time within the noise (on `main` c2c6d6dda49). Not measured on a GPU.
+
+#32535 edits the same functions to make stores run faster, and keeps both copies of a 32-bit store. Whichever merges second needs a rebase.
+
+### Checklist
+- [x] Based on current `main`; no other open PR implements the same functions
+- [x] One topic per PR; follow-ups go in a new PR
+- [x] No comments in code except [technical debt](https://github.com/boykopovar/AnyPS5/blob/main/docs/dev/CONVENTIONS.md) and the licence notice of code adapted from upstream (see AGENTS.md)
+- [x] Unimplemented paths throw (`NotImplemented_nid_no_patch`); silent stubs are listed under Silent stubs in their library&#x27;s [technical debt](https://github.com/boykopovar/AnyPS5/tree/main/docs/dev/debt) file
+- [x] No notes, investigation `.md` files or images added to the repository (attach them to this PR)
+- [x] New third-party code is a submodule built from source
+- [x] Generic behaviour, not specific to one title
+- [x] Depends on: none
+- [x] Fixes: none
+- [x] Unblocks: none
+- [x] GPUs tested: Mesa lavapipe 25.2.8 and 26.2.6 (software) on Linux; GTX 1050 on Windows for compile time only, with an earlier version
+- [x] AI-assisted: yes</textarea>
+</section>
+</div>
 
 </section>
 <details class="group" id="waiting">

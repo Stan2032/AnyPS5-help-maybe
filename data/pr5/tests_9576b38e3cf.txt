@@ -1,0 +1,9 @@
+built pr5 9c060de42b9 15:46
+pr5_2626 tests=235 pass=201 skip=34 fail=0  | VUID=0 layer=433
+pr5_2528 tests=235 pass=201 skip=34 fail=0  | VUID=0 layer=433
+built ctl 9c060de42b9 15:54
+ctl_2626 tests=235 pass=200 skip=34 fail=1 agc_driver_bda_device | VUID=0 layer=432
+TESTS DONE 15:57
+built pr5 at 9c060de42b9 Merge remote-tracking branch 'upstream/main' into local/pr5-now
+built main at 9576b38e3cf Merge pull request #35126 from discordbarca/fix/freetypeot-glyph-slot-guest-copies
+HARNESS DONE 15:59

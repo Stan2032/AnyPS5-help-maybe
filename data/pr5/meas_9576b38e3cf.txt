@@ -1,0 +1,67 @@
+main 4_8_9 RESULT callees=4 spirv_words=11534 recompile_ms=15.6
+main 4_8_2 RESULT callees=4 spirv_words=18538 recompile_ms=21.6
+main 4_8_1 RESULT callees=4 spirv_words=21487 recompile_ms=24.0
+main 8_8_1 RESULT callees=8 spirv_words=37824 recompile_ms=87.7
+main 16_8_1 RESULT callees=16 spirv_words=64839 recompile_ms=234.6
+pr5 4_8_9 RESULT callees=4 spirv_words=11534 recompile_ms=16.9
+pr5 4_8_2 RESULT callees=4 spirv_words=17416 recompile_ms=21.0
+pr5 4_8_1 RESULT callees=4 spirv_words=19181 recompile_ms=31.9
+pr5 8_8_1 RESULT callees=8 spirv_words=33150 recompile_ms=80.3
+pr5 16_8_1 RESULT callees=16 spirv_words=55429 recompile_ms=222.1
+4_8_9 words 11534 -> 11534 inlined 30790 -> 30790 IDENTICAL valid
+4_8_2 words 18538 -> 17416 inlined 47287 -> 40886  valid
+4_8_1 words 21487 -> 19181 inlined 61934 -> 49135  valid
+8_8_1 words 37824 -> 33150 inlined 124644 -> 99046  valid
+./inlined_size.sh: line 10: 26967 Segmentation fault      spirv-opt --set-spec-const-default-value "8239:${2:-0}" --freeze-spec-const -O "$tmp/ni.spv" -o "$tmp/o.spv"
+16_8_1 words 64839 -> 55429 inlined  -> 198356  valid
+SIZES DONE 16:02
+cfg=1_8_1 label=main CHECK out=87b68faf block=9a52b117 out0=d26bbe95 out31=433284d6
+cfg=1_8_1 label=pr5 CHECK out=87b68faf block=9a52b117 out0=d26bbe95 out31=433284d6
+cfg=2_8_1 label=main CHECK out=95a9e8e8 block=1d0577b6 out0=d26bbe95 out31=3f6c0650
+cfg=2_8_1 label=pr5 CHECK out=95a9e8e8 block=1d0577b6 out0=d26bbe95 out31=3f6c0650
+cfg=4_8_2 label=main CHECK out=a4aac384 block=417376f9 out0=d26bbe95 out31=c4c8d730
+cfg=4_8_2 label=pr5 CHECK out=a4aac384 block=417376f9 out0=d26bbe95 out31=c4c8d730
+HASHES DONE 16:04
+RADV 1 4_8_2 main create_ms=2414.7 rss_peak_mib=239.0 
+RADV 1 4_8_2 pr5 create_ms=1768.4 rss_peak_mib=219.4 
+RADV 1 4_8_1 main create_ms=3271.7 rss_peak_mib=300.4 
+RADV 1 4_8_1 pr5 create_ms=2233.2 rss_peak_mib=254.3 
+RADV 1 8_8_1 main create_ms=9822.1 rss_peak_mib=745.8 
+RADV 1 8_8_1 pr5 create_ms=5971.8 rss_peak_mib=591.7 
+RADV 2 4_8_2 pr5 create_ms=1747.5 rss_peak_mib=219.4 
+RADV 2 4_8_2 main create_ms=2176.3 rss_peak_mib=239.4 
+RADV 2 4_8_1 pr5 create_ms=2134.4 rss_peak_mib=254.3 
+RADV 2 4_8_1 main create_ms=2920.2 rss_peak_mib=300.4 
+RADV 2 8_8_1 pr5 create_ms=6476.4 rss_peak_mib=591.7 
+RADV 2 8_8_1 main create_ms=9785.5 rss_peak_mib=745.9 
+RADV 3 4_8_2 main create_ms=2179.0 rss_peak_mib=239.3 
+RADV 3 4_8_2 pr5 create_ms=1753.2 rss_peak_mib=219.5 
+RADV 3 4_8_1 main create_ms=3176.2 rss_peak_mib=300.4 
+RADV 3 4_8_1 pr5 create_ms=2196.0 rss_peak_mib=254.3 
+RADV 3 8_8_1 main create_ms=10463.0 rss_peak_mib=745.9 
+RADV 3 8_8_1 pr5 create_ms=6584.6 rss_peak_mib=591.7 
+RADV 4 4_8_2 pr5 create_ms=1644.0 rss_peak_mib=219.5 
+RADV 4 4_8_2 main create_ms=2171.9 rss_peak_mib=239.4 
+RADV 4 4_8_1 pr5 create_ms=2247.6 rss_peak_mib=254.1 
+RADV 4 4_8_1 main create_ms=3234.1 rss_peak_mib=300.4 
+RADV 4 8_8_1 pr5 create_ms=6238.9 rss_peak_mib=591.7 
+RADV 4 8_8_1 main create_ms=9752.6 rss_peak_mib=746.0 
+RADV 5 4_8_2 main create_ms=2182.6 rss_peak_mib=239.4 
+RADV 5 4_8_2 pr5 create_ms=1592.8 rss_peak_mib=219.5 
+RADV 5 4_8_1 main create_ms=2915.9 rss_peak_mib=300.4 
+RADV 5 4_8_1 pr5 create_ms=2308.9 rss_peak_mib=254.2 
+RADV 5 8_8_1 main create_ms=9741.0 rss_peak_mib=745.9 
+RADV 5 8_8_1 pr5 create_ms=6789.9 rss_peak_mib=599.6 
+RADV 1 16_8_1 main create_ms=57764.2 rss_peak_mib=2892.6 
+RADV 1 16_8_1 pr5 create_ms=32257.1 rss_peak_mib=2287.0 
+RADV 2 16_8_1 pr5 create_ms=27981.5 rss_peak_mib=2287.1 
+RADV 2 16_8_1 main create_ms=49780.4 rss_peak_mib=2892.6 
+RADV 3 16_8_1 main create_ms=49628.8 rss_peak_mib=2892.5 
+RADV 3 16_8_1 pr5 create_ms=29764.8 rss_peak_mib=2287.0 
+STATS 4_8_2 main STAT SGPRs=128;STAT VGPRs=144;STAT Spilled SGPRs=14;STAT Spilled VGPRs=0;STAT Code size=211236;STAT Instructions=36740;STAT Latency=228700;STAT Inverse Throughput=65343;STAT Pre-Sched SGPRs=119;STAT Pre-Sched VGPRs=135;
+STATS 4_8_2 pr5 STAT SGPRs=128;STAT VGPRs=144;STAT Spilled SGPRs=14;STAT Spilled VGPRs=0;STAT Code size=178540;STAT Instructions=31283;STAT Latency=230760;STAT Inverse Throughput=65931;STAT Pre-Sched SGPRs=119;STAT Pre-Sched VGPRs=134;
+STATS 4_8_1 main STAT SGPRs=128;STAT VGPRs=144;STAT Spilled SGPRs=14;STAT Spilled VGPRs=0;STAT Code size=287724;STAT Instructions=49507;STAT Latency=290104;STAT Inverse Throughput=82887;STAT Pre-Sched SGPRs=119;STAT Pre-Sched VGPRs=135;
+STATS 4_8_1 pr5 STAT SGPRs=128;STAT VGPRs=144;STAT Spilled SGPRs=14;STAT Spilled VGPRs=0;STAT Code size=222332;STAT Instructions=38594;STAT Latency=294267;STAT Inverse Throughput=84076;STAT Pre-Sched SGPRs=119;STAT Pre-Sched VGPRs=134;
+STATS 8_8_1 main STAT SGPRs=128;STAT VGPRs=256;STAT Spilled SGPRs=7412;STAT Spilled VGPRs=0;STAT Code size=738000;STAT Instructions=123789;STAT Latency=319094;STAT Inverse Throughput=159547;STAT Pre-Sched SGPRs=191;STAT Pre-Sched VGPRs=231;
+STATS 8_8_1 pr5 STAT SGPRs=128;STAT VGPRs=256;STAT Spilled SGPRs=5000;STAT Spilled VGPRs=0;STAT Code size=557100;STAT Instructions=95121;STAT Latency=322475;STAT Inverse Throughput=161238;STAT Pre-Sched SGPRs=191;STAT Pre-Sched VGPRs=230;
+MEAS DONE 16:11
