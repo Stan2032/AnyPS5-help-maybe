@@ -1,0 +1,66 @@
+"""More texture choices: null T#s, choices under partial EXEC, scalar selects, uniform branches, fixed lanes, and T#s whose halves come from different lanes (must be right or refused, never wrong)."""
+import sys; import pickf, wf; from pickf import *
+class Q_(P):
+    def first(self, m): return int(np.flatnonzero(m)[0]) if m.any() else 0
+    def resource(self, tag):
+        src = self.pick('src', SHAPES2)
+        if src in pickf.SHAPES: return super().resource(tag)
+        r = self.r; n = 8; tab = 's[8:11]'; R = {'kind': 'image', 'n': n, 'src': src, 'k': None}; d = R['d'] = self.vr(n); c = r.choice([11, 12, 15]); bit = 1 << r.randrange(3); full = lambda k: np.full(self.w, k, dtype=np.int64); a, b = r.sample(range(8), 2)
+        def pick(sa, sb, cc=None, bb=None):
+            t = self.cond(cc or c, bb or bit)
+            for i in range(n): self.o(f'v_mov_b32 v{d + i}, {f"s{sb + i}" if sb is not None else 0}', f'v_cndmask_b32 v{d + i}, {f"s{sa + i}" if sa is not None else 0}, v{d + i}, {self.VC}')
+            return t
+        if src in ('uz', 'zu'):    # a fixed T# or a null one
+            sa = self.fixed(n, tab, a); t = pick(sa, None) if src == 'uz' else pick(None, sa); R['key'] = np.where(t, full(-1), full(a)) if src == 'uz' else np.where(t, full(a), full(-1))
+        elif src == 'd0':          # only the address words are chosen
+            sa, sb = self.fixed(n, tab, a), self.fixed(n, tab, b); t = self.cond(c, bit); self.o(*[f'v_mov_b32 v{d + i}, s{sb + i}' for i in range(n)], *[f'v_cndmask_b32 v{d + i}, s{sa + i}, v{d + i}, {self.VC}' for i in range(2)]); R['key'] = np.where(t, full(b), full(a))
+        elif src == 'u4':          # a tree of choices
+            q = [self.fixed(n, tab, k) for k in r.sample(range(8), 4)]; ks = None
+            ks = [None] * 4; self.a = self.a; a1, a2 = self.vr(n), self.vr(n); K = []
+            for dst, (x, y), cc, bb in ((a1, (0, 1), 11, 1), (a2, (2, 3), 12, 2)):
+                t = self.cond(cc, bb)
+                for i in range(n): self.o(f'v_mov_b32 v{dst + i}, s{q[y] + i}', f'v_cndmask_b32 v{dst + i}, s{q[x] + i}, v{dst + i}, {self.VC}')
+                K.append((t, x, y))
+            t = self.cond(15, 4)
+            for i in range(n): self.o(f'v_cndmask_b32 v{d + i}, v{a1 + i}, v{a2 + i}, {self.VC}')
+            kk = [int(re.search(r'(0x[0-9a-f]+)$', l).group(1), 16) // 32 for l in self.a if l.startswith('s_buffer_load_dwordx8')][-4:]; f = lambda z: np.where(z[0], full(kk[z[2]]), full(kk[z[1]])); R['key'] = np.where(t, f(K[1]), f(K[0]))
+        elif src == 'br':          # a uniform branch fills the VGPRs
+            sa, sb = self.fixed(n, tab, a), self.fixed(n, tab, b); s_ = self.sr(1); rec, wd = r.randrange(4), r.randrange(1, 8); L = self.lab(); self.o(f's_buffer_load_dword s{s_}, s[0:3], {rec * 32 + wd * 4:#x}', 's_waitcnt 0', *[f'v_mov_b32 v{d + i}, s{sa + i}' for i in range(n)], f's_bitcmp1_b32 s{s_}, 1', f's_cbranch_scc0 {L}', *[f'v_mov_b32 v{d + i}, s{sb + i}' for i in range(n)], f'{L}:'); R['key'] = full(b if int(self.inp[rec, wd]) >> 1 & 1 else a)
+        elif src in ('scs', 'sc64'):   # s_cselect on "any lane"
+            sa, sb = self.fixed(n, tab, a), self.fixed(n, tab, b); t = self.cond(c, r.choice([1, 2, 4, 64])); R['s'] = self.sr(n, 4); self.o(f's_cmp_lg_u32 {self.VC}, 0' if self.b32 else f's_cmp_lg_u64 {self.VC}, 0'); R['direct'] = 1
+            if src == 'scs': self.o(*[f's_cselect_b32 s{R["s"] + i}, s{sa + i}, s{sb + i}' for i in range(n)])
+            else: self.o(*[f's_cselect_b64 s[{R["s"] + i}:{R["s"] + i + 1}], s[{sa + i}:{sa + i + 1}], s[{sb + i}:{sb + i + 1}]' for i in range(0, n, 2)])
+            R['key'] = full(a if (t & self.ex).any() else b)
+        elif src in ('rl', 'rfl1'):    # one lane's choice for the whole wave, no loop
+            sa, sb = self.fixed(n, tab, a), self.fixed(n, tab, b); t = pick(sa, sb); R['s'] = self.sr(n, 4); R['direct'] = 1; l = r.randrange(self.w) if src == 'rl' else self.first(self.ex)
+            self.o(*[(f'v_readlane_b32 s{R["s"] + i}, v{d + i}, {l}' if src == 'rl' else f'v_readfirstlane_b32 s{R["s"] + i}, v{d + i}') for i in range(n)]); R['key'] = full(b if t[l] else a)
+        elif src in ('hzf', 'hzl', 'hzm'):   # the address words come from one lane, the rest from another
+            sa, sb = self.fixed(n, tab, a), self.fixed(n, tab, b); t = pick(sa, sb); R['s'] = self.sr(n, 4); R['direct'] = 1
+            if src == 'hzl': l, l2 = r.sample(range(self.w), 2); self.o(*[f'v_readlane_b32 s{R["s"] + i}, v{d + i}, {l if i < 2 else l2}' for i in range(n)])
+            else:
+                l = self.first(self.ex); u = self.cond(r.choice([10, 13, 14]), 1 << r.randrange(3)); m = self.mk(); lo = [f'v_readfirstlane_b32 s{R["s"] + i}, v{d + i}' for i in range(2)] if src == 'hzf' else [f'v_readlane_b32 s{R["s"] + i}, v{d + i}, {l}' for i in range(2)]
+                self.o(*lo, f's_and_saveexec_{self.t} {m}, {self.VC}', *[f'v_readfirstlane_b32 s{R["s"] + i}, v{d + i}' for i in range(2, n)], f's_mov_{self.t} {self.EX}, {m}')
+            R['key'] = full(b if t[l] else a)
+        return R
+    def waterfall(self, Rs, body): return body() if all(R.get('direct') for R in Rs) else super().waterfall(Rs, body)
+def _tex(k, x): return np.where(np.asarray(k) < 0, 0, 0x1000 * (np.asarray(k) + 1) + x)
+wf.TEX = _tex; pickf.TEX = _tex
+NEW = ['uz', 'zu', 'd0', 'u4', 'br', 'scs', 'sc64', 'rl', 'rfl1', 'hzf', 'hzl', 'hzm']; SHAPES2 = pickf.SHAPES + NEW
+if __name__ == '__main__':
+    binary, icd, wave, seed, per = sys.argv[1], sys.argv[2], int(sys.argv[3]), int(sys.argv[4]), int(sys.argv[5]); force = json.loads(sys.argv[6]) if len(sys.argv) > 6 and sys.argv[6][0] == '{' else {}; r = random.Random(seed); inp = inputs(r); Q_.inp = inp; Q = []; t0 = time.time(); shapes = force.pop('shapes', NEW)
+    for src in shapes:
+        n = tries = 0
+        while n < per and tries < 400:
+            tries += 1
+            try: Q.append((src, Q_(r, inp, wave, dict({'kind': 'image', 'src': src, 'drop': 0, 'inner': 'plain', 'wrap': 'none', 'count': 1}, **force)))); n += 1
+            except AssertionError: pass
+    R = batch(binary, inp, [p for _, p in Q], icd, f'pt{os.getpid()}'); T = collections.defaultdict(collections.Counter); M_ = {}
+    for (src, p), x in zip(Q, R):
+        T[src][x[0]] += 1
+        if x[0] != 'ok': M_.setdefault((src, x[0]), (p.sh, x[1][:600]))
+    print(f'wave{wave} seed {seed} {force}', f'{time.time() - t0:.0f}s', 'total', dict(collections.Counter(x[0] for x in R)))
+    print('  ', '; '.join(f'{src} ' + ' '.join(f'{k}={v}' for k, v in T[src].items()) for src in shapes))
+    if '-m' in sys.argv:
+        for k, v in M_.items(): print('   first', k, {q: v[0].get(q) for q in ('sel', 'cmp', 'upd', 'order')}, v[1])
+    if '-j' in sys.argv: json.dump([[s_, p.sh, x, p.text()] for (s_, p), x in zip(Q, R)], open(sys.argv[sys.argv.index('-j') + 1], 'w'))
+    for x in ('in', 'out'): os.path.exists(f'{S}/fz/pt{os.getpid()}.{x}') and os.unlink(f'{S}/fz/pt{os.getpid()}.{x}')

@@ -19,14 +19,15 @@ Treat every line as a dated snapshot; re-check live before acting. Results and h
 - **#28476**: oneandonlydean asked the author for an NVIDIA-only memory rule. **#22944**: head 97edeec (6 Dec: 5-line runtime fix in BdaResources.cpp; codegen unchanged since Stan's 30 Nov measurement).
 - **#13538**: Stan posted NIR vs ACO memory + nir-pass-rss patch (7416017778); waiting on Tamalero.
 
-## Next (rewritten 2027-01-01 02:26 UTC; gaps per item in GAPS.md, links in map/CONNECTIONS.md)
-Main: 84064b08c32. Stan's open PRs: #28866, #33977, #34931, #35010, #35094. Nobody is waiting for a reply from Stan.
-1. #35094 (bindless skip PR, 0b918c88752), opened 1 Jan: watch CI, above all agc_driver_bindless_images_heap (crashed on other machines in December) and runtime_address_sync's time.
-2. #28866: wait for the maintainers' merge of main, then compare it with local/28866-on-main and rerun the lane tests. Stay silent unless a run finds a fault.
-3. Open gaps worth a run: the heap tests of #29101, #29121, #29123, #30801 without the skip, once their authors rebase (#29679 passes).
-4. After #35010 merges: PR 12 and the rounding fix on that main.
-5. PR 9 (Watch Dogs): after #28866. Private merge local/pr9-on-main passes.
-6. The two game shader files (28515, Watch Dogs) are gone with the old container: ask Stan for them when a result depends on it.
+## Next (rewritten 2027-01-01 18:38 UTC; gaps per item in GAPS.md, links in map/CONNECTIONS.md)
+Main: 4df08c4153e. Stan's open PRs: #35212, #35184, #35094, #35010, #33977, #34931, #28866. Nobody is waiting for a reply from Stan.
+1. Per-lane texture choice without a branch (GAPS I): on top of #34602, local/pick-v2. Tests, controls, cost, overlap, then the page.
+2. Full graphics run of local/c0101b (main de056c8d7ef + all our changes) on Mesa 26.2.6.
+3. #35212 and #35184: read comments, labels, CI. #32535 edits the same functions as #35212.
+4. #28866: maintainers merge main; hands off. Then compare with local/28866-on-main and rerun the lane tests.
+5. After #35010: PR 12 and the rounding fix. After #28866: PR 9 (Watch Dogs).
+6. #35094: watch agc_driver_bindless_images_heap and runtime_address_sync in CI.
+7. The two game shader files (28515, Watch Dogs) are gone with the old container: ask Stan for them when a result depends on it.
 
 Older plans and states are in LOG.md.
 

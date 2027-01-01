@@ -16,11 +16,13 @@ Tool: `python3 map/impact.py REPO OLDMAIN..NEWMAIN BASE..HEAD` ranks new main co
 | Two branches raise one version number to the same value | #28866 and main, 20 Dec (blocked): a clean merge, wrong result | compare version constants before any merge |
 | A skip hides whether a change works | the bindless tests, skipped on lavapipe since December; while skipped, 15 of 19 heap tests said nothing about any change to the heap | when a skip goes, rerun every open PR that changes the code behind it, and first check the PR can reach that code at all |
 
+| A texture chosen per lane is planned as one image per choice | #3401 (branch form, Ghost of Yotei), #34602 (two EXECs), our branch-free form, #28866 (each lane's own table entry) | a change to WebSelector or LaneSelector: rerun pickf.py and pick2.py, above all the shapes whose halves come from two lanes |
+
 ## Our work against itself (merge test, main b8ea0822214)
 #28866 conflicts with the bindless PR, #35010, PR 12 and the rounding fix, each time only in that test list. All other pairs merge cleanly.
 
 ## Waiting on each other
-#21776 (merged 1 Jan) -> #28866 -> PR 9. #35010 -> PR 12 and the rounding fix. Mesa MR 45970 -> the last #29543 skip. A title capture -> #33977, and PR 5's case; #34931 is the tool for it.
+#21776 (merged 1 Jan) -> #28866 -> PR 9. #35010 -> PR 12 and the rounding fix. Mesa MR 45970 -> the last #29543 skip. #34602 -> the per-lane texture choice. A title capture -> #33977, and #35212 (PR 5)'s case; #34931 is the tool for it.
 
 ## Checked, no link
 - #35010 and #28866 both touch ImageTableAbi.hpp: #28866 only rewords a message, so the version numbers do not clash (1 Jan).

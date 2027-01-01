@@ -572,3 +572,11 @@ Branch perf/shader-bda-store-one-lookup fast-forwarded to 9c060de42b9 (main merg
 **Found in old notes:** GTX 1050, 1 Dec, p22944 vs p22944_5 (the change on top of #22944, merged since): 257->214, 507->386, 1389->909 ms. Real driver, compile only. It was missing from the draft.
 Overlap: only #32535 (head unchanged 649701072a4, needs rebase).
 **Gaps:** no title, no GPU run time, RADV estimate says about 1% slower; run-time check on lavapipe is from main c2c6d6dda49.
+
+## 2027-01-01 18:38 UTC - each lane picks its own texture, without a branch
+**Gap found with random shaders (main de056c8d7ef):** a texture loop whose T# each lane picks with `v_cndmask` (or under EXEC) is refused: "GetImageResource dword 0 is not a valid runtime value". Shapes: two fixed T#s, three, if/else under EXEC. 42 of 54 such programs per wave size refused; the 2 control shapes pass.
+**A real title does this:** Ghost of Yotei (PPSA26344), compute 0x800037f200 picks per lane with `v_cndmask_b32` and reads it back with `v_readfirstlane_b32`. #3401 (merged 11 Oct) handles it, but only when a branch (a Phi) is also in the chain. No title is known with the branch-free form.
+**Neighbour:** #34602 (oneandonlydean, open, no human review yet) changes the same two functions (WebSelector, LaneSelector) and fixes a silent wrong texture when two lane reads use different EXECs. My change sends more shaders through that code, so it is built ON TOP of #34602 (local branch `local/pick-v2` = main 4df08c4153e + #34602). #28242 (ReadLane as a table key) touches other functions of the file.
+**First version** (on main alone, `local/pick-per-lane`): uu, uuu, ifuu, ifuuz 24 of 24 right, wave32 and wave64. Shapes with a per-lane table read as one choice (vu, vv, ifvu) still refused.
+**Rule kept:** the new step only runs for a handle the final check would refuse (same check, same arguments); what main already accepts keeps main's path. Read for this: table planning takes only plain memory reads, and the guarded fallback never looks through a lane read.
+**Also running:** joined tree `local/c0101b` (main de056c8d7ef + all our changes) building for a full run.

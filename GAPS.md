@@ -54,9 +54,21 @@ Open: a title measurement (the label asks for it); its effect on shaders that ne
 ## F. #34931, capture tool (498dad30795, open upstream)
 Open: a real game, a hardware GPU, Windows with a real console, macOS.
 
-## G. PR 5, one BDA store lookup (9c060de42b9, on the page since 1 Jan)
+## G. #35212 (PR 5), one BDA store lookup (9c060de42b9, open upstream since 1 Jan 18:08 UTC)
 Open: no title shader known that gains. Both real shaders I had showed no change, and both files are lost (see B).
 
 ## H. PR 12 and the rounding fix (local, wait for #35010)
 Both together (local/combined31, older main) pass the same wide probe: 6 x 6180 comparisons on 3 renderers, none differ (1 Jan). Rehearsed: both merge without conflict onto main 84064b08c32 + #35010, and the corrected debt note survives.
 Open: main after #35010; PR 12's gain on a real shader. The bindless path is not open: stores never take it (see D).
+
+## I. Per-lane texture choice without a branch (local, on top of #34602; started 1 Jan)
+Known before any claim:
+1. No title is known to need the branch-free form. Ghost of Yotei has the form with a branch, which already works.
+2. Depends on #34602, which is open. If it is closed or changed, redo the base.
+To settle, each with a run:
+- shaders main compiles must give the same SPIR-V (compare over the tests' shaders and the random sets);
+- T# halves read from different lanes: right or refused, never wrong (pick2.py hzf, hzl, hzm);
+- choice made under partial EXEC (undefined value in the other lanes);
+- samplers chosen per lane, sampled reads, pixel shaders, 8-lane and 16-lane devices, wave64;
+- a null T# as one choice; more than 64 choices; compile cost.
+Not covered by design, for now: image stores and atomics, buffers (V#), a per-lane table read as one of the choices (vu, vv, ifvu).
