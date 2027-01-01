@@ -2,20 +2,22 @@
 
 Started 1 Jan 2027 (Stan: "never say ready, work out the gaps via files and mental breakdowns and ever single possible variable to any given thing"). For each piece of work: every variable that could change the result, what was tested, and what would prove it wrong. A row is closed only by a run with a log. "Can't here" means this machine can't answer it. Nothing in this file is called finished.
 
-## A. Bindless tests back on lavapipe (`fix/agc-tests-bindless-skip-lavapipe`, dea70d4790a, not opened)
+## A. Bindless tests back on lavapipe (`fix/agc-tests-bindless-skip-lavapipe`, 0b918c88752 = the tested merge with main b8ea0822214, not opened)
 Would be wrong if: any of the 14 re-enabled tests crashes or fails on upstream's CI, or a re-enabled test passes without using the bindless path.
 
 | Variable | Tested | Open |
 |---|---|---|
 | Main version | 64cfe5f7e26; merged with b8ea0822214 (after #28291's recorder rewrite, 1 Jan): 20 pass, 2 skip, none fail on all three Mesas | main moves daily: d14480c8535 merges cleanly, not run |
 | Mesa version | 25.2.8, 26.0.8, 26.2.6 | later Mesa |
-| LLVM under 26.2.6 | 20.1.2 (CI's), 23 on an earlier commit of the branch | 23 on the exact commit |
-| CPU features | `avx` cap on all three Mesas; native AVX-512 on 26.2.6; the tripwire with both | avx2 cap; native on 25.2.8 and 26.0.8 |
+| LLVM under 26.2.6 | 20.1.2 (CI's) and 23, both on the exact files (1 Jan) | - |
+| CPU features | `avx` cap on all three Mesas; native AVX-512 on 26.2.6; the tripwire with both | avx2 on 26.2.6 and native on all three Mesas are in too (1 Jan); a CPU without AVX |
 | Crash hidden on this machine | tripwire renderer traps the faulting load with no active lane: 20 tests never trap, the skipped one does | other faulting operations with no active lane (texel fetch, store, atomic) are not trapped |
-| SPIRV-Tools | on | off |
-| Repeats | single runs per Mesa | flakiness: 10 repeats |
+| SPIRV-Tools | on and off (1 Jan) | - |
+| Repeats | 19 runs over all settings, each 20 pass and 2 skip (1 Jan) | rarer flakes than 1 in 19 |
 | Load | -j1, -j2 under 30 s; -j4 up to 36.5 s | CI's load is unknown |
 | The path is really used | control: every heap entry stored at slot 0 fails all 14 re-enabled tests and both new ones, by reading the wrong picture (1 Jan). Image mode forced to 0 fails only 9 of 20, because mode 0 is the normal mode for the rest | - |
+| Other open PRs | 306 open PRs found by search: #29101, #29121, #29123, #29679, #30801 conflict next to the removed skip, none removes it; #28866 in the test list | PRs the search did not return; whether the new heap tests those five add pass on lavapipe once the skip is gone |
+| With #28866 merged in | its bindless_pixel_lanes runs for the first time: 22 pass, 2 skip on 25.2.8, 26.2.6 and the tripwire (local/28866-plus-bl) | - |
 | `lazy_alias` skip | fails on lavapipe for a reason of its own | whether it passes on any Linux GPU: can't here |
 | Hardware GPU, Windows, macOS | - | can't here |
 

@@ -509,4 +509,7 @@ Newest first. One entry per decision or result. Keep each short.
   - **Wrong link, caught by the control:** I thought #35010's stores had never run through the heap. The heap runs passed with the heap broken, and the code says only sampled images go there. Nothing to test.
   - #35040 (Remi-Bon, revalidation) with the bindless PR: 34 pass, 2 skip, none fail on 25.2.8 and 26.2.6. Nobody asked; no comment.
   - Found by the wrong lead: #28866 adds image_table_bindless_pixel_lanes, which skips until the bindless PR is in. Whoever merges second runs it on lavapipe for the first time (local/28866-plus-bl dba9289fd88, result below).
+- 2027-01-01 02:26 UTC. **Bindless PR, closing round.** Pushed 0b918c88752 (the tested merge, same tree). 19 runs: 25.2.8, 26.0.8, 26.2.6; avx, avx2, native; LLVM 20 and 23; SPIRV-Tools on and off; 20 pass and 2 skip every time. runtime_address_sync over 30 s in 4 of 19 (38 s at most). check_conventions, check_skips, check_test_registration pass on it.
+  - With #28866 merged in: 22 pass, 2 skip on three renderers; bindless_pixel_lanes passes.
+  - **My text was wrong:** it said two open PRs touch the same lines. A scan of 306 open PRs (script ovl1/cmp.sh: conflict with us but not with main) found five around the skip in BindlessImages.cpp, plus #28866. Text fixed before it reached the page. Lesson: recount overlaps right before handing over, never from memory.
 

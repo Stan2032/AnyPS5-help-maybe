@@ -21,7 +21,9 @@ How to check (cheap first):
 | #33738 (Stan) | three tests that can fail on a busy machine; fix/agc-tests-idle-store-race 0766d635071 | 2026-12-31 11:36 | merged, done |
 | #33739 (Stan) | stop skipping four tests that work again; fix/agc-flat-lds-bounds-run-on-lavapipe 8f3899aa029 | 2026-12-31 11:36 | merged, done |
 | #33740 (Stan) | three tests that fail at random on main; fix/agc-tests-dma-queue-empty 33fdf8721dc | 2026-12-31 11:36 | merged, done |
-| #28866 (Stan) | our 28515 fix, on 21776 | 2027-01-01 01:23 | open, head 27b2255ab55, no new comment since eudaryon 31 Dec. Base #21776 is merged, so maintainers merge main in next; do not push. Private merge with main b8ea0822214: one conflict, a test list. | maintainers |
+| #28866 (Stan) | our 28515 fix, on 21776 | 2027-01-01 02:26 | open, head 27b2255ab55, no new comment since eudaryon 31 Dec. Base #21776 is merged, so maintainers merge main in next; do not push. Private merge with main b8ea0822214: one conflict, a test list. | maintainers Private merge tested 1 Jan: 173 tests, none fail at 8 lanes on two Mesas; waterfall_images passes at 32. PR 9 on top: same. |
+| #29101, #29121, #29123 (brajankw), #29679 (17bryen), #30801 (IvanFogel) | conflict next to the skip our bindless PR removes | 2027-01-01 02:26 | all open, all "needs rebase"; none removes the skip |
+| #35040 (Remi-Bon, bindless revalidation) | same heap code our bindless tests run | 2027-01-01 02:26 | open, 538346ca8a6; with our branch 34 pass, 2 skip on two Mesas; nobody asked, no comment |
 | #33522 (Stan) | kept-owner try_emplace | 2026-12-31 11:36 | closed as duplicate; #33465 merged |
 | #32219 (DannyOppenheimer, merged) | 2026-12-24 15:20 | merged 24 Dec 14:43 | its test agc_driver_image_resinfo_dimension fails on lavapipe 26.0.8 (one MIN_LOD row) and 25.2.8 (old Mesa bug), passes 26.2.6; unreported | held note data/resinfo/held_note.md | second look 26 Dec |
 | #21776 (relativespace2K) | base of 28866 | 2027-01-01 01:23 | MERGED 1 Jan 00:18 UTC (21c51a994ca, oneandonlydean) | done; watch for follow-up breakage |
@@ -56,7 +58,7 @@ How to check (cheap first):
 | Item | Last checked | State at last check | Waiting on / next |
 |---|---|---|---|
 | #30095 (Stan, flat_apertures since #28861) | 2026-12-11 11:48 | CLOSED by oneandonlydean (7618401555): fixed by #30107; "If the segfault still shows on a build with that commit, please reopen." | full-suite A/B on main with 30107 (main-health row) |
-| #29543 (Stan, bindless lavapipe segfault) | 2026-12-31 11:36 | 2027-01-01 00:20 |
+| #29543 (Stan, bindless lavapipe segfault) | 2026-12-31 11:36 | 2027-01-01 02:26 |
 | #32136 (Stan: f64 div_scale test fails on lavapipe 26.1+) | test from #30890; one-line skip fix in the issue | 2026-12-31 11:36 | closed 23 Dec |
 | #32241 (LeandroLP23) | embedded vertex fetch keeps a plan after a write to V# words 1-3 | 2026-12-24 15:28 | open; author has PR #32371 |
 | #32245 (kratagit) | Layer behind a mesh shader stale on AMD Windows driver | 2026-12-24 15:28 | open; Ketz7 has PRs #32390 and #32464 |
