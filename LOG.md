@@ -745,3 +745,12 @@ Everything below is the general lane-mask check (data/lanes/, private branch loc
 - **Overlap search for Choice (2027-01-02 12:24):** no open PR starts a web from a pick without a branch. Trial merges: clean with #32030 and #35264; #28866, #28242, #6488 and #31928 conflict in exactly the files where they already conflict with main 30c88dff335. #34602 still open at 224e155b2a2, last change 08:38. RE4 (#7345) has a per-lane table read as one of the picks, so this change does not help it; that case needs #28866's prover.
 - **2027-01-02 12:32: Pointers control (main 848cce6735e, Mesa 26.2.6, 8 lanes).** descriptor_web_faults without the fix: exit 1, "path 0 of 2, each loading its T# through its own pointer, faulted or did not read its texture while the pointers of the paths it does not take are null" (BDA fault at address 0). With the fix: passes. Libraries differ (32849637da10 main, 2d73d0dce3c5 fix), tree restored to the fix. Generated programs on both, then the full run, follow by themselves.
 - Choice related tests (886) started in ts, lavapipe 26.2.6, layer on.
+- **2027-01-02 12:46: Choice, related tests** (main 30c88dff335 + 34602 + the change, lavapipe 26.2.6, 8 lanes, layer on): 886 tests, 801 pass, 84 skip, 0 fail, 1 over its 30 s limit (agc_driver_image_table, as on main here; rerun alone follows), 0 VUID, 0 Not Run.
+- **Pointers, generated programs on today's main** (848cce6735e; the same 9 seeds on both builds, 37,996 runs per build; small seeds 11-13, padded 21-23 and 41-43). Counted by what the shader does with its null pointers:
+  - **no null at all** (10,459): same on both, 10,284 right, 175 refused.
+  - **null only where the shader never goes** (15,044): main 9,970 right, 4,836 stopped (1,961 faults, 2,875 with nothing stored), 238 refused. Fix: 14,806 right, 0 stopped, the same 238 refused.
+  - **a null pointer is loaded through but its texture is never used** (3,954): main 2,080 right; fix 2,451 right; the rest fault, store nothing or are refused (140 each).
+  - **a null pointer's texture is used** (8,539): none finished as if the pointer were good, on either build.
+  - No wrong value and no device error in any run. Refusals are the same messages and counts on both builds.
+  - These are this fix alone; the older counts (3,469 of 10,540) were on main d851e6531fd. Full run full_pt_2626 started 12:40.
+- **2027-01-02 12:46: agc_driver_image_table alone with Choice: passes in 33.8 s** (limit 30 s), 0 VUID. ch_hash.sh started: SPIR-V fingerprints, main + 34602 against the change.
