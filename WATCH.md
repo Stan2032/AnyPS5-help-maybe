@@ -112,7 +112,7 @@ How to check (cheap first):
 | fix/agc-tests-lavapipe-limits (NEW) | 2026-12-24 16:40 | 0fe8391 (on main 2ed5421) | skips the resinfo MIN_LOD row and the two-sample layered cases where the device cannot run them; both failures are on main and unreported | second look 26 Dec (data/lavapipe-limits), then decide: report or PR |
 | prep/21776-nonuniform-chain | 2026-12-24 15:28 | 3b0a175 | CONFLICT | redo after #21776 merges, offer only if not taken |
 | bench/compute-shader-cost | 2026-12-24 15:28 | 1cca01a | clean | measurement tools |
-| ccr-a0f6b9a2-wgezat (= closed #28235) | 2026-12-24 15:28 | 47a3184 | clean | reopen after #28866 |
+| ccr-a0f6b9a2-wgezat (= closed #28235) | 2027-01-02 00:55 | 47a3184 | clean | not needed any more: #29050 fixed the race on main; do not reopen |
 | superseded, kept: topic/shader-bda-store-one-lookup, ...-on-22944, topic/shader-lane-table-wave64-halves, topic/lane-table-span-bound (PR 10), topic/agc-draw-key-point-registers (PR 3), topic/shader-flat-lds-wave-order, base/pr21776-a18f8b8, prep/21776-lane-tables-off-bindless, prep/21776-merge-main-ff62088, prep/28866-pr9-on-main-ff62088, prep/31669-*, test/table-call-merge-*, test/two-site-table-call-dispatch | 2026-12-24 15:28 | - | CONFLICT | no longer needed; deleting them needs Stan's OK |
 - Note: after the 11 Dec worker restart this session can't reach upstream's GitHub API or pages (403 'not enabled'); search/issues and git fetch still work; thread text via the web-fetch reader.
 | fork fix/agc-kept-owner-lookup | draw_allocations regression from #27343; held draft | 26 Dec 21:14 | re-check main line and new PRs before use |

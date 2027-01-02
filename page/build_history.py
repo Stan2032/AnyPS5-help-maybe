@@ -51,7 +51,7 @@ t(MINE, TEST, 'pull', 35094, '', 'merged 1 Jan', 'Switch 14 skipped graphics tes
 t(MINE, TEST, 'pull', 33740, '', 'merged 28 Dec', 'Three tests that failed at random on main', [('27 Dec', 'Opened', '')])
 t(MINE, TEST, 'pull', 33739, '', 'merged 28 Dec', 'Stop skipping four tests that work again', [('27 Dec', 'Opened', '')])
 t(MINE, TEST, 'pull', 33738, '', 'merged 28 Dec', 'Three tests that can fail on a busy machine', [('27 Dec', 'Opened', '')])
-t(MINE, TEST, 'pull', 28235, '', 'closed 4 Dec', 'Draw recipe test clean-up (closed to free your one PR slot)', [('4 Dec', 'Closed', '')])
+t(MINE, TEST, 'pull', 28235, '', 'closed 4 Dec', 'Draw recipe test fails on a busy machine (no longer needed: #29050 fixed it on 6 Dec)', [('4 Dec', 'Closed', ''), ('29 Nov', 'Opened', '')])
 t(MINE, TOOL, 'pull', 34931, '', 'merged 1 Jan', 'A tool that compares main and a PR in a real game', [('31 Dec', 'Opened', '')])
 
 t(OTHER, TEX, 'pull', 31953, 'DannyOppenheimer', 'merged 23 Dec', 'Nested texture tables share one size limit', [('23 Dec', 'Linux test results and the merge note', c+'7990221495')])
