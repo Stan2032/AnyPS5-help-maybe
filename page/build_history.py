@@ -1,11 +1,12 @@
-"""Rebuild the three posted groups of page/comments.html from the data below.
+"""Rebuild the page's generated parts (title line, Waiting, Posted, detail sheets) from the data below.
 
-Add a thread to THREADS or a (date, text, link) entry to an existing one, newest first, then run
-    python3 page/build_history.py
-It replaces everything between the HISTORY markers and nothing else.
+After something is posted: add a thread with t(...) or a (date, text, link) entry, newest first; give a new
+thread ONE word in WORD; update LANES and NOW when what it waits for changes. Then run
+    python3 page/build_history.py "2 Jan, 01:10 UTC"      (the time everything was last checked)
+Tickets to post are written by hand between the POST markers in comments.html; the title counts them.
 state: open | merged | closed, with the date. link: path under the repository; '' = the thread itself.
 """
-import html, os, re
+import html, os, re, sys
 P = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'comments.html')
 R = 'https://github.com/boykopovar/AnyPS5/'
 c = '#issuecomment-'
@@ -13,15 +14,15 @@ c = '#issuecomment-'
 T = []
 def t(*a): T.append(a)
 MINE, OTHER, ISSUE = 'mine', 'other', 'issue'
-TEX = 'Textures chosen while a shader runs'
-FAST = 'Faster shader compiling'
-IMG = 'Image formats and copies'
-MEM = 'Game and driver memory'
-TEST = 'Graphics tests'
+TEX = 'Textures'
+FAST = 'Speed'
+IMG = 'Images'
+MEM = 'Memory'
+TEST = 'Tests'
 TOOL = 'Tools'
-CALL = 'Function calls inside shaders'
-GAME = "Games that don't run properly yet"
-SOFT = 'Tests on the software renderer'
+CALL = 'Calls'
+GAME = 'Games'
+SOFT = 'Renderer'
 
 t(MINE, TEX, 'pull', 35184, '', 'open', 'Stop refusing some texture-picking loops', [('1 Jan', 'Opened', '')])
 t(MINE, TEX, 'pull', 28866, '', 'open', 'Compile texture-table loops that some lanes skip (the fix for #28515)', [
@@ -114,42 +115,101 @@ t(ISSUE, SOFT, 'issues', 28761, 'you', 'closed 6 Dec', 'Six tests fail from Mesa
   ('3 Dec', 'Correction for d16_depth_copy', c+'7376929144'),
   ('3 Dec', 'Opened', '')])
 
-GROUPS = [(MINE, 'Your pull requests', [TEX, FAST, IMG, MEM, TEST, TOOL]),
-          (OTHER, "Other people's pull requests", [TEX, FAST, MEM, CALL, TEST]),
-          (ISSUE, 'Issues and discussions', [GAME, IMG, SOFT])]
+WORD = {35184: 'Loops', 28866: 'Lanes', 35212: 'Writes', 33977: 'Headers', 35010: 'Channels', 32972: 'Depth',
+        33737: 'Snapshots', 33522: 'Allocations', 35094: 'Unskip', 33740: 'Queue', 33739: 'Bounds', 33738: 'Busy',
+        28235: 'Recipe', 34931: 'Compare',
+        31953: 'Nesting', 21776: 'Tables', 28861: 'Rolling', 28476: 'Budget', 28469: 'Reads', 22944: 'Tracking',
+        33465: 'Allocations', 28316: 'Ordering', 29281: 'Merging', 32147: 'Division', 29202: 'Flushing', 28967: 'Skips',
+        28515: 'PPSA01859', 21176: 'Watch Dogs', 13538: 'Ratchet', 7345: 'Resident Evil', 28200: 'Dumps',
+        32136: 'Division', 30095: 'Apertures', 29543: 'Bindless', 28761: 'Mesa'}
+NOW = {28866: 'The maintainers will merge main into it. Nothing for you to do.',
+       35184: "Waiting for a review. B-Howell's test on an RTX 4080 SUPER passed.",
+       35010: "Waiting for a review. B-Howell's test on an RTX 4080 SUPER passed.",
+       35212: 'Needs before-and-after numbers from a real game, then a review.',
+       33977: 'Needs before-and-after numbers from a real game, then a review.',
+       28515: 'Lanes should fix it once that merges. eudaryon already reached the game with it.',
+       7345: 'Needs someone with the game to try it with Lanes.',
+       13538: 'Still open. No news since 9 December.',
+       29543: 'One test stays skipped until a Mesa fix (MR 45970) is released.',
+       21176: 'The shader fix is written and waits for Lanes.'}
+LINKED = [(28866, 21776), (28866, 28515), (28866, 7345), (28866, 21176), (21776, 21176), (33522, 33465), (32147, 32136),
+          (32972, 28761), (28967, 28316), (28967, 33739), (28316, 33739), (28861, 30095), (34931, 33977), (34931, 35212),
+          (35212, 13538), (13538, 28469)]
+# work that is not posted yet: key -> one word, plain title, where it stands
+SOON = {'rounding': ('Rounding', 'Writes through an image table round colours the same way direct writes do', 'Written and tested here. It builds on Channels, so it goes up after that merges.'),
+        'stores': ('Stores', 'Image writes through a table compile to less code', 'Written and tested here. It builds on Channels, so it goes up after that merges.'),
+        'pointers': ('Pointers', 'A shader no longer stops because of a texture it never uses', 'Written. All the graphics tests are being built with it, then they run.'),
+        'evergate': ('Evergate', 'Shaders that choose between very many textures compile (the limit Evergate hits)', 'Started. It builds on Pointers, and nobody has tried it on the game.')}
+# (thread or SOON key, what it needs, 'then' = builds on the step above it); dashed = not posted yet
+LANES = [('Textures', [(35184, 'Needs a review', ''), (28866, 'Maintainers merge main', ''), (21176, 'Held for Lanes', 'then')]),
+         ('Images', [(35010, 'Needs a review', ''), ('rounding', 'Held for Channels', 'then'), ('stores', 'Held for Channels', '')]),
+         ('Speed', [(33977, 'Needs game numbers', ''), (35212, 'Needs game numbers', '')]),
+         ('Coming', [('pointers', 'Testing now', ''), ('evergate', 'Held for Pointers', 'then')])]
+GROUPS = [(MINE, 'Yours', 'Your pull request', [TEX, FAST, IMG, MEM, TEST, TOOL]),
+          (OTHER, 'Others', 'Pull request by ', [TEX, MEM, FAST, CALL, TEST]),
+          (ISSUE, 'Issues', 'Issue by ', [GAME, IMG, SOFT])]
 e = lambda x: html.escape(x, quote=True)
 A = 'target="_blank" rel="noopener"'
+BY = {x[3]: x for x in T}
+word = lambda x: x[5].split()[0]
+live = lambda x: word(x) in ('open', 'discussion')
 
-def thread(x):
+def row(x):
+    w = 'open' if live(x) else word(x)
+    return f'<button class="row" type="button" data-open="{x[3]}"><b>{e(WORD[x[3]])}</b><span class="st {w}">#{x[3]} {w}</span></button>'
+
+def sheet(x):
     g, topic, kind, n, who, state, title, entries = x
-    url = f'{R}{kind}/{n}'; word = state.split()[0]
-    by = {'': '', 'you': 'Your issue'}.get(who, 'by ' + who)
-    li = '\n'.join(f'   <li><span class="d">{e(d)}</span><a href="{url}{link}" {A}>{e(text)}</a></li>' for d, text, link in entries)
-    return f'''  <article class="thr" id="t{n}">
-   <p class="tl"><a href="{url}" {A}>#{n}</a><span class="st {word}">{e(state[0].upper() + state[1:])}</span>{f'<span class="by">{e(by)}</span>' if by else ''}</p>
-   <h4>{e(title)}</h4>
-   <ul class="links">
-{li}
-   </ul>
-  </article>'''
+    url = f'{R}{kind}/{n}'
+    role = 'Your pull request' if g == MINE else f'Pull request by {who}' if g == OTHER else 'Discussion' if kind == 'discussions' else 'Your issue' if who == 'you' else f'Issue by {who}'
+    meta = ' · '.join([role] + ([] if kind == 'discussions' else [state[0].upper() + state[1:]]))
+    li = ''.join(f'<li><span>{e(d)}</span><a href="{url}{link}" {A}>{e(text)}</a></li>' for d, text, link in entries)
+    near = sorted({b if a == n else a for a, b in LINKED if n in (a, b)}, reverse=True)
+    chips = f'<h4>Connected</h4><p class="chips">{"".join(f"""<button type="button" data-open="{m}">{e(WORD[m])} <span>#{m}</span></button>""" for m in near)}</p>' if near else ''
+    now = f'<p class="nowline"><b>Now</b>{e(NOW[n])}</p>' if n in NOW else ''
+    return (f'<dialog id="t{n}" aria-labelledby="h{n}"><div class="sheet"><div class="top"><h3 id="h{n}">{e(WORD[n])}</h3><button class="x" type="button" aria-label="Close">Close</button></div>'
+            f'<p class="full">{e(title)}</p><p class="meta">{e(meta)}</p>{now}<a class="btn" href="{url}" {A}>Open #{n} on GitHub</a>'
+            f'<h4>Comments and changes</h4><ul>{li}</ul>{chips}</div></dialog>')
+
+def soon(k):
+    name, title, now = SOON[k]
+    return (f'<dialog id="t{k}" aria-labelledby="h{k}"><div class="sheet"><div class="top"><h3 id="h{k}">{e(name)}</h3><button class="x" type="button" aria-label="Close">Close</button></div>'
+            f'<p class="full">{e(title)}</p><p class="meta">Not posted yet</p><p class="nowline"><b>Now</b>{e(now)}</p></div></dialog>')
+
+def step(k, need, then):
+    name = SOON[k][0] if k in SOON else WORD[k]
+    own = k in SOON or BY[k][0] != MINE
+    return ('<p class="then">↓ then</p>' if then else '') + f'<button class="step{" own" if own else ""}" type="button" data-open="{k}"><b>{e(name)}</b><span>{e(need)}</span></button>'
 
 def build():
-    out = []
-    for g, name, topics in GROUPS:
+    out = ['<section class="wait"><div class="wrap">', f'<h2>Waiting</h2>', '<div class="lanes">']
+    out += [f'<div class="lane"><h3>{e(t_)}</h3>{"".join(step(*s_) for s_ in steps)}</div>' for t_, steps in LANES]
+    out += ['</div></div></section>', '<section class="posted"><div class="wrap">', '<h2>Posted</h2><p class="hint">Tap any name for its details and links.</p>', '<div class="board">']
+    for g, name, _, topics in GROUPS:
         mine = [x for x in T if x[0] == g]
         assert {x[1] for x in mine} == set(topics), (g, {x[1] for x in mine} ^ set(topics))
-        opened = sum(x[5] == 'open' for x in mine)
-        out.append(f'<details class="group hist" id="h-{g}">\n<summary>{e(name)} ({len(mine)}, {opened} open)</summary>')
+        out.append(f'<div class="col" id="h-{g}"><h3>{name}<span>{sum(map(live, mine))} open of {len(mine)}</span></h3><div class="boxes">')
         for topic in topics:
-            rows = sorted((x for x in mine if x[1] == topic), key=lambda x: -x[3])
-            out.append(f' <section class="topic">\n  <h3>{e(topic)}</h3>\n' + '\n'.join(map(thread, rows)) + '\n </section>')
-        out.append('</details>')
+            rows = sorted((x for x in mine if x[1] == topic), key=lambda x: (not live(x), -x[3]))
+            out.append(f'<div class="box"><h4>{e(topic)}</h4>{"".join(map(row, rows))}</div>')
+        out.append('</div></div>')
+    out += ['</div></div></section>'] + [sheet(x) for x in T] + [soon(k) for k in SOON]
     return '\n'.join(out)
 
+def between(s, a, b, new):
+    assert s.count(a) == s.count(b) == 1, a
+    return s[:s.index(a) + len(a)] + new + s[s.index(b):]
+
 if __name__ == '__main__':
-    assert len({x[3] for x in T}) == len(T)
-    s = open(P).read(); a, b = '<!-- HISTORY START -->', '<!-- HISTORY END -->'
-    assert s.count(a) == s.count(b) == 1
-    s = s[:s.index(a) + len(a)] + '\n' + build() + '\n' + s[s.index(b):]
+    assert len(BY) == len(T) and set(WORD) == set(BY)
+    assert set(NOW) == {n for n, x in BY.items() if live(x)}, set(NOW) ^ {n for n, x in BY.items() if live(x)}
+    assert all(a in BY and b in BY for a, b in LINKED)
+    assert {n for n, x in BY.items() if x[0] == MINE and live(x)} <= {s_[0] for _, st in LANES for s_ in st}
+    assert set(SOON) == {s_[0] for _, st in LANES for s_ in st if isinstance(s_[0], str)}
+    s = open(P).read()
+    post = s[s.index('<!-- POST START -->'):s.index('<!-- POST END -->')].count('<section class="ticket')
+    s = between(s, '<!-- TITLE START -->', '<!-- TITLE END -->', 'Nothing to post' if not post else f'{post} to post')
+    if len(sys.argv) > 1: s = between(s, '<!-- CHECKED START -->', '<!-- CHECKED END -->', e(sys.argv[1]))
+    s = between(s, '<!-- HISTORY START -->', '<!-- HISTORY END -->', '\n' + build() + '\n')
     open(P, 'w').write(s)
-    print(len(T), 'threads,', sum(len(x[7]) for x in T), 'links')
+    print(post, 'to post,', len(T), 'threads,', sum(len(x[7]) for x in T), 'links')

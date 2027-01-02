@@ -1,426 +1,154 @@
 <title>Comments to post</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE work
-   IDEA a posting queue: each item is a ticket with where it goes, what to do, and the text
-   PICTURE the queue itself, one ticket per comment with status stamp and big actions
-   COLOUR pale pink ground, ink, teal for go, claret for "write it yourself"
-   TYPE Libre Franklin 800 + Libre Franklin
-   LAYOUT title and summary on top, tickets in one column; actions sticky at ticket top on phones */
-:root{color-scheme:light dark;--bg:light-dark(#ffe3dc,#1c1512);--card:light-dark(#fff,#261d19);--ink:light-dark(#1a1817,#f3ebe7);--mute:light-dark(#5d5450,#b9aca6);--rule:light-dark(#e7c9c0,#3b2e29);--go:light-dark(#0d7680,#3fb3bd);--own:light-dark(#990f3d,#ff6b97);--done:light-dark(#6b6460,#9c918c)}
+:root{color-scheme:light dark;--bg:light-dark(#ffe3dc,#1c1512);--card:light-dark(#fff,#261d19);--ink:light-dark(#1a1817,#f3ebe7);--mute:light-dark(#5d5450,#b9aca6);--rule:light-dark(#efd3ca,#3b2e29);--go:light-dark(#0d7680,#4fbdc7);--own:light-dark(#990f3d,#ff8fac);--deep:light-dark(#0b4f57,#0e3237);--deepmute:#b9dfe2;--step:light-dark(#fff,#1b4a50);--stepmute:light-dark(#4a5a5c,#c3dcde);--btn:light-dark(#fff,#10181a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
-.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:980px;margin:0 auto}
-h1{font-weight:800;font-size:clamp(32px,5vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px}
-.lead{font-size:17px;max-width:62ch;margin:0;color:var(--mute)}
-.queue{display:grid;gap:20px;margin-top:28px}
-.ticket{background:var(--card);border:1px solid var(--rule);border-radius:10px;overflow:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+html:has(dialog[open]){overflow:hidden}
+header,.post,.wait,.posted{padding:clamp(22px,3.5vw,44px) max(4vw,16px,env(safe-area-inset-right,0px)) clamp(22px,3.5vw,44px) max(4vw,16px,env(safe-area-inset-left,0px))}
+.wrap{max-width:1160px;margin:0 auto}
+button{font:inherit;color:inherit;cursor:pointer;text-align:start}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+h1{font-weight:800;font-size:clamp(34px,6vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0}
+.lead{margin:8px 0 0;color:var(--mute)}
+h2{font-weight:800;font-size:clamp(24px,3.4vw,32px);line-height:1.1;letter-spacing:-.01em;margin:0}
+.post{padding-top:0}.post:not(:has(.ticket)){display:none}
+.wait{background:var(--deep);color:#fff}
+.lanes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px;margin-top:16px}
+.lane h3{margin:0 0 8px;font-weight:600;font-size:16px;color:var(--deepmute)}
+.step{display:block;width:100%;min-height:64px;padding:10px 12px;border:0;border-radius:8px;background:var(--step);color:var(--ink)}
+.step+.step{margin-top:8px}
+.step b,.step span{display:block}.step b{font-weight:800;font-size:17px;line-height:1.25}
+.step span{font-size:14px;line-height:1.3;color:var(--stepmute);margin-top:2px}
+.step.own{background:transparent;color:#fff;border:1.5px dashed var(--deepmute)}.step.own span{color:var(--deepmute)}
+.then{margin:3px 0 3px 12px;font-size:14px;line-height:1.5;color:var(--deepmute)}
+button.step:hover{box-shadow:0 0 0 2px var(--deepmute)}
+.wait button:focus-visible{outline-color:#fff}
+.hint{margin:4px 0 0;color:var(--mute);font-size:15px}
+.board{display:grid;gap:30px;margin-top:20px}
+.col h3{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0 0 10px;font-weight:800;font-size:21px}
+.col h3 span{font-weight:400;font-size:14px;color:var(--mute)}
+.boxes{columns:2;column-gap:12px}
+.box{break-inside:avoid;display:inline-block;width:100%;margin:0 0 12px;background:var(--card);border-radius:10px;overflow:hidden;vertical-align:top}
+.box h4{margin:0;padding:9px 12px 7px;font-weight:600;font-size:14px;color:var(--mute)}
+.row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 10px;width:100%;min-height:46px;padding:9px 12px;border:0;border-top:1px solid var(--rule);background:transparent;line-height:1.3}
+.row b{font-weight:600;font-size:16px}.row:hover{background:light-dark(#fff5f2,#30251f)}
+.st{font-size:13.5px;color:var(--mute);font-variant-numeric:tabular-nums}.st.open{color:var(--own);font-weight:600}.st.merged{color:var(--go)}
+dialog{border:0;padding:0;background:var(--card);color:var(--ink);width:100%;max-width:100%;max-height:86dvh;margin:auto 0 0;border-radius:16px 16px 0 0;overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:rgba(20,10,8,.55)}
+.sheet{padding:18px max(18px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px))}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.sheet h3{margin:0;font-weight:800;font-size:28px;line-height:1.1;letter-spacing:-.01em}
+.x{min-height:44px;padding:0 14px;border:1.5px solid var(--rule);border-radius:8px;background:transparent;font-weight:600;font-size:15px}
+.full{margin:8px 0 0;font-size:17px;line-height:1.4;text-wrap:pretty}.meta{margin:4px 0 0;font-size:14.5px;color:var(--mute);overflow-wrap:anywhere}
+.nowline{margin:14px 0 0;padding:10px 12px;border-radius:8px;background:var(--bg);font-size:15.5px;line-height:1.4}.nowline b{display:block;font-size:14px;font-weight:600;color:var(--own)}
+.sheet>.btn{margin-top:14px}
+.sheet h4{margin:20px 0 4px;font-weight:600;font-size:14.5px;color:var(--mute)}
+.sheet ul{list-style:none;margin:0;padding:0}.sheet li{display:grid;grid-template-columns:60px minmax(0,1fr);gap:10px;padding:9px 0;border-top:1px solid var(--rule);font-size:15.5px;line-height:1.4}
+.sheet li span{color:var(--mute);font-variant-numeric:tabular-nums}.sheet li a{color:var(--ink);text-decoration-color:var(--go);text-underline-offset:3px;overflow-wrap:anywhere}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 0}.chips button{min-height:44px;padding:0 14px;border:1.5px solid var(--go);border-radius:8px;background:transparent;font-weight:600;font-size:15px}.chips span{font-weight:400;color:var(--mute)}
+@media(min-width:640px){.lanes{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.board{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.boxes{columns:auto}dialog{width:min(580px,92vw);margin:auto;border-radius:14px}.sheet{padding:24px}}
+.btn{font:600 16px/1 "Libre Franklin",sans-serif;min-height:44px;padding:0 18px;border-radius:8px;border:1.5px solid var(--go);display:inline-flex;align-items:center;gap:8px;text-decoration:none;cursor:pointer;background:var(--go);color:var(--btn)}
+.btn.ghost{background:transparent;color:var(--go)}.btn:hover{filter:brightness(1.08)}
+.queue{display:grid;gap:20px}
+.ticket{background:var(--card);border-radius:10px;overflow:clip}
 .head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start;padding:20px 22px;border-bottom:1px solid var(--rule)}
-.num{font-weight:800;font-size:34px;line-height:1;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#fff;background:var(--go)}
-.ticket.own .num{background:var(--own)}.ticket.done .num{background:var(--done)}
-h2{font-weight:800;font-size:22px;line-height:1.15;letter-spacing:-.01em;margin:2px 0 6px}
-.where{margin:0;color:var(--mute);font-size:15px;overflow-wrap:anywhere}
-.stamp{display:inline-block;font-weight:600;font-size:13px;padding:2px 10px;border-radius:999px;border:1.5px solid currentColor;margin-bottom:8px;color:var(--go)}
-.ticket.own .stamp{color:var(--own)}.ticket.done .stamp{color:var(--done)}
-.steps{margin:0;padding:16px 22px 4px 44px;font-size:15px}
-.steps li{margin-bottom:6px}
+.num{font-weight:800;font-size:30px;line-height:1;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:var(--btn);background:var(--own)}
+.ticket h2{font-size:22px;line-height:1.15;margin:2px 0 6px}
+.stamp{display:inline-block;font-weight:600;font-size:13.5px;padding:2px 10px;border-radius:999px;border:1.5px solid currentColor;margin-bottom:8px;color:var(--own)}
+.who{margin:6px 0 0;font-size:15.5px}
+.steps{margin:0;padding:16px 22px 4px 44px;font-size:15.5px}.steps li{margin-bottom:6px}
 .actions{display:flex;flex-wrap:wrap;gap:10px;padding:14px 22px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--card);z-index:1;border-bottom:1px solid var(--rule)}
-.btn{font:600 16px/1 "Libre Franklin",sans-serif;min-height:44px;padding:0 18px;border-radius:8px;border:1.5px solid var(--go);display:inline-flex;align-items:center;gap:8px;text-decoration:none;cursor:pointer;background:var(--go);color:#fff}
-.btn.ghost{background:transparent;color:var(--go)}
-.ticket.own .btn{border-color:var(--own);background:var(--own)}.ticket.own .btn.ghost{background:transparent;color:var(--own)}
-.btn:hover{filter:brightness(1.08)}.btn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .copied{font-size:14px;color:var(--mute);align-self:center}
-textarea{display:block;width:100%;border:0;margin:0;padding:18px 22px;font:13.5px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink);background:transparent;resize:vertical;min-height:260px}
-.note{margin:0;padding:14px 22px;font-size:15px;border-top:1px solid var(--rule)}
-.foot{font-size:14px;color:var(--mute);margin-top:22px}
-@media(max-width:600px){.head{grid-template-columns:minmax(0,1fr)}.num{width:40px;height:40px;font-size:24px}textarea{min-height:340px}}
-.clinks{margin:6px 0 0;font-size:15px;font-weight:600}.clinks a{color:var(--go)}
-.who{margin:6px 0 0;font-size:15.5px}.wait{flex-basis:100%;margin:0 0 4px;font-weight:600;color:var(--own)}
-.ticket .btn.later,.ticket.own .btn.later{background:transparent;color:var(--mute);border-color:var(--mute);border-style:dashed}
-.more{padding:10px 22px 14px;border-top:1px solid var(--rule);font-size:15px}.more summary{cursor:pointer;color:var(--mute);font-weight:600}
-.group{margin-top:22px;border:1px solid var(--rule);border-radius:10px;background:var(--card)}
-.group>summary{cursor:pointer;padding:16px 22px;font:700 19px/1.3 "Libre Franklin",sans-serif;list-style-position:inside}
-.group[open]>summary{border-bottom:1px solid var(--rule)}
-.group>.queue,.group>.gnote{margin:0 14px 14px}.group>.gnote{padding-top:12px;font-size:15px;color:var(--mute)}
-.now{margin-top:18px}.gh{margin:0 0 4px}.now>.queue{margin-top:8px!important}.now .ticket:first-child,.now .empty{margin-top:0}.empty{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:18px 22px;margin:10px 0 0;font-size:16px}
-.past{margin-top:34px}.pastnote{margin:0;color:var(--mute);font-size:15px}
-.topic{padding:18px 22px 6px;border-top:1px solid var(--rule)}.hist>summary+.topic{border-top:0}
-.topic h3{font-weight:800;font-size:17px;line-height:1.25;margin:0 0 4px;color:var(--go)}
-.thr{padding:12px 0 14px}.thr+.thr{border-top:1px solid var(--rule)}
-.tl{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;margin:0;font-size:14px}.tl a{font-weight:700;font-size:16px;color:var(--go)}
-.st{font-weight:600;font-size:13px;color:var(--mute)}.st.open{color:var(--own)}.by{color:var(--mute);overflow-wrap:anywhere}
-.thr h4{font-weight:600;font-size:16.5px;line-height:1.35;margin:2px 0 6px;text-wrap:pretty}
-.links{list-style:none;margin:0;padding:0;font-size:15px}.links li{display:grid;grid-template-columns:58px minmax(0,1fr);gap:10px;padding:5px 0}
-.links a{color:var(--ink);text-decoration-color:var(--go);text-underline-offset:3px;overflow-wrap:anywhere}.links .d{color:var(--mute);font-variant-numeric:tabular-nums}
+textarea{display:block;width:100%;border:0;margin:0;padding:18px 22px;font:16px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink);background:transparent;resize:vertical;min-height:260px}
+@media(max-width:639px){.row{display:block}.row b,.row .st{display:block}}
+@media(max-width:600px){.head{grid-template-columns:minmax(0,1fr)}.num{width:40px;height:40px;font-size:24px}}
 </style>
-<div class="band"><div class="wrap">
-<h1>Comments to post</h1>
-<p class="lead">Nothing to post right now. Last checked: 2 Jan, 00:35 UTC.</p>
-
-<section class="now" id="now">
-<h2 class="gh">Do now (0)</h2>
-<p class="empty">Nothing to post or do right now.</p>
-
-</section>
-<details class="group" id="waiting">
-<summary>Waiting on something (0)</summary>
-<p class="gnote">Nothing is waiting here right now.</p>
-<div class="queue">
-
-</div>
-</details>
-<h2 class="gh past">Posted so far</h2>
-<p class="pastnote">Sorted by pull request or issue, then by topic. Each line opens the comment, or the thread where there is no direct link.</p>
+<header><div class="wrap">
+<h1><!-- TITLE START -->Nothing to post<!-- TITLE END --></h1>
+<p class="lead">Checked <!-- CHECKED START -->2 Jan, 00:49 UTC<!-- CHECKED END --></p>
+</div></header>
+<section class="post"><div class="wrap"><div class="queue">
+<!-- POST START -->
+<!-- POST END -->
+</div></div></section>
 <!-- HISTORY START -->
-<details class="group hist" id="h-mine">
-<summary>Your pull requests (14, 5 open)</summary>
- <section class="topic">
-  <h3>Textures chosen while a shader runs</h3>
-  <article class="thr" id="t35184">
-   <p class="tl"><a href="https://github.com/boykopovar/AnyPS5/pull/35184" target="_blank" rel="noopener">#35184</a><span class="st open">Open</span></p>
-   <h4>Stop refusing some texture-picking loops</h4>
-   <ul class="links">
-   <li><span class="d">1 Jan</span><a href="https://github.com/boykopovar/AnyPS5/pull/35184" target="_blank" rel="noopener">Opened</a></li>
-   </ul>
-  </article>
-  <article class="thr" id="t28866">
-   <p class="tl"><a href="https://github.com/boykopovar/AnyPS5/pull/28866" target="_blank" rel="noopener">#28866</a><span class="st open">Open</span></p>
-   <h4>Compile texture-table loops that some lanes skip (the fix for #28515)</h4>
-   <ul class="links">
-   <li><span class="d">28 Dec</span><a href="https://github.com/boykopovar/AnyPS5/pull/28866#issuecomment-8152193710" target="_blank" rel="noopener">Reply to IvanFogel on the merge order</a></li>
-   <li><span class="d">27 Dec</span><a href="https://github.com/boykopovar/AnyPS5/pull/28866" target="_blank" rel="noopener">Reopened</a></li>
-   <li><span class="d">26 Dec</span><a href="https://github.com/boykopovar/AnyPS5/pull/28866" target="_blank" rel="noopener">Closed for now, with a comment</a></li>
-   <li><span class="d">21 Dec</span><a href="https://github.com/boykopovar/AnyPS5/pull/28866#issuecomment-7911490030" target="_blank" rel="noopener">Reply to oneandonlydean&#x27;s cache-format blocker</a></li>
-   <li><span class="d">19 Dec</span><a href="https://github.com/boykopovar/AnyPS5/pull/28866#issuecomment-7865813979" target="_blank" rel="noopener">Conflict cleared, thanks to B-Howell</a></li>
-   <li><span class="d">18 Dec</span><a href="https://github.com/boykopovar/AnyPS5/pull/28866#issuecomment-7839474357" target="_blank" rel="noopener">One-mode commit, thanks to B-Howell</a></li>
-   <li><span class="d">17 Dec</span><a href="https://github.com/boykopovar/AnyPS5/pull/28866#issuecomment-7818333891" target="_blank" rel="noopener">Rebase done, wave64 commit added</a></li>
-   <li><span class="d">11 Dec</span><a href="https://github.com/boykopovar/AnyPS5/pull/28866" target="_blank" rel="noopener">Update after merging #21776&#x27;s new version (no direct link)</a></li>
-   <li><span class="d">6 Dec</span><a href="https://github.com/boykopovar/AnyPS5/pull/28866#issuecomment-7457724744" target="_blank" rel="noopener">Partial-quad answer and a gather note</a></li>
-   <li><span class="d">6 Dec</span><a href="https://github.com/boykopovar/AnyPS5/pull/28866#issuecomment-7456334281" target="_blank" rel="noopener">CodeRabbit&#x27;s four Major findings are in #21776&#x27;s code</a></li>
-   <li><span class="d">6 Dec</span><a href="https://github.com/boykopovar/AnyPS5/pull/28866#issuecomment-7455028655" target="_blank" rel="noopener">Updated to #21776&#x27;s new version</a></li>
-   <li><span class="d">5 Dec</span><a href="https://github.com/boykopovar/AnyPS5/pull/28866#issuecomment-7447989310" target="_blank" rel="noopener">Check that the test fails without the fix, for matiasblancor</a></li>
-   <li><span class="d">5 Dec</span><a href="https://github.com/boykopovar/AnyPS5/pull/28866#issuecomment-7445470115" target="_blank" rel="noopener">Asked for its CI run to be approved</a></li>
-   <li><span class="d">4 Dec</span><a href="https://github.com/boykopovar/AnyPS5/pull/28866" target="_blank" rel="noopener">Opened</a></li>
-   </ul>
-  </article>
- </section>
- <section class="topic">
-  <h3>Faster shader compiling</h3>
-  <article class="thr" id="t35212">
-   <p class="tl"><a href="https://github.com/boykopovar/AnyPS5/pull/35212" target="_blank" rel="noopener">#35212</a><span class="st open">Open</span></p>
-   <h4>Shaders with many memory writes compile faster</h4>
-   <ul class="links">
-   <li><span class="d">1 Jan</span><a href="https://github.com/boykopovar/AnyPS5/pull/35212" target="_blank" rel="noopener">Opened</a></li>
-   </ul>
-  </article>
-  <article class="thr" id="t33977">
-   <p class="tl"><a href="https://github.com/boykopovar/AnyPS5/pull/33977" target="_blank" rel="noopener">#33977</a><span class="st open">Open</span></p>
-   <h4>Large shaders compile with less work and memory</h4>
-   <ul class="links">
-   <li><span class="d">31 Dec</span><a href="https://github.com/boykopovar/AnyPS5/pull/33977#issuecomment-8262310303" target="_blank" rel="noopener">Reply to videogamer10293&#x27;s test report</a></li>
-   <li><span class="d">28 Dec</span><a href="https://github.com/boykopovar/AnyPS5/pull/33977" target="_blank" rel="noopener">Opened</a></li>
-   </ul>
-  </article>
- </section>
- <section class="topic">
-  <h3>Image formats and copies</h3>
-  <article class="thr" id="t35010">
-   <p class="tl"><a href="https://github.com/boykopovar/AnyPS5/pull/35010" target="_blank" rel="noopener">#35010</a><span class="st open">Open</span></p>
-   <h4>Table image writes put the wrong value in some colour channels</h4>
-   <ul class="links">
-   <li><span class="d">1 Jan</span><a href="https://github.com/boykopovar/AnyPS5/pull/35010" target="_blank" rel="noopener">One line in the description corrected</a></li>
-   <li><span class="d">31 Dec</span><a href="https://github.com/boykopovar/AnyPS5/pull/35010" target="_blank" rel="noopener">Opened</a></li>
-   </ul>
-  </article>
-  <article class="thr" id="t32972">
-   <p class="tl"><a href="https://github.com/boykopovar/AnyPS5/pull/32972" target="_blank" rel="noopener">#32972</a><span class="st merged">Merged 27 Dec</span></p>
-   <h4>The d16_depth_copy fix</h4>
-   <ul class="links">
-   <li><span class="d">26 Dec</span><a href="https://github.com/boykopovar/AnyPS5/pull/32972" target="_blank" rel="noopener">Opened</a></li>
-   </ul>
-  </article>
- </section>
- <section class="topic">
-  <h3>Game and driver memory</h3>
-  <article class="thr" id="t33737">
-   <p class="tl"><a href="https://github.com/boykopovar/AnyPS5/pull/33737" target="_blank" rel="noopener">#33737</a><span class="st merged">Merged 28 Dec</span></p>
-   <h4>Draws can reuse an old copy of game memory</h4>
-   <ul class="links">
-   <li><span class="d">27 Dec</span><a href="https://github.com/boykopovar/AnyPS5/pull/33737" target="_blank" rel="noopener">Opened</a></li>
-   </ul>
-  </article>
-  <article class="thr" id="t33522">
-   <p class="tl"><a href="https://github.com/boykopovar/AnyPS5/pull/33522" target="_blank" rel="noopener">#33522</a><span class="st closed">Closed 27 Dec</span></p>
-   <h4>Fewer memory allocations per draw (duplicate of #33465, which merged)</h4>
-   <ul class="links">
-   <li><span class="d">27 Dec</span><a href="https://github.com/boykopovar/AnyPS5/pull/33522" target="_blank" rel="noopener">Opened</a></li>
-   </ul>
-  </article>
- </section>
- <section class="topic">
-  <h3>Graphics tests</h3>
-  <article class="thr" id="t35094">
-   <p class="tl"><a href="https://github.com/boykopovar/AnyPS5/pull/35094" target="_blank" rel="noopener">#35094</a><span class="st merged">Merged 1 Jan</span></p>
-   <h4>Switch 14 skipped graphics tests back on</h4>
-   <ul class="links">
-   <li><span class="d">1 Jan</span><a href="https://github.com/boykopovar/AnyPS5/pull/35094" target="_blank" rel="noopener">Opened</a></li>
-   </ul>
-  </article>
-  <article class="thr" id="t33740">
-   <p class="tl"><a href="https://github.com/boykopovar/AnyPS5/pull/33740" target="_blank" rel="noopener">#33740</a><span class="st merged">Merged 28 Dec</span></p>
-   <h4>Three tests that failed at random on main</h4>
-   <ul class="links">
-   <li><span class="d">27 Dec</span><a href="https://github.com/boykopovar/AnyPS5/pull/33740" target="_blank" rel="noopener">Opened</a></li>
-   </ul>
-  </article>
-  <article class="thr" id="t33739">
-   <p class="tl"><a href="https://github.com/boykopovar/AnyPS5/pull/33739" target="_blank" rel="noopener">#33739</a><span class="st merged">Merged 28 Dec</span></p>
-   <h4>Stop skipping four tests that work again</h4>
-   <ul class="links">
-   <li><span class="d">27 Dec</span><a href="https://github.com/boykopovar/AnyPS5/pull/33739" target="_blank" rel="noopener">Opened</a></li>
-   </ul>
-  </article>
-  <article class="thr" id="t33738">
-   <p class="tl"><a href="https://github.com/boykopovar/AnyPS5/pull/33738" target="_blank" rel="noopener">#33738</a><span class="st merged">Merged 28 Dec</span></p>
-   <h4>Three tests that can fail on a busy machine</h4>
-   <ul class="links">
-   <li><span class="d">27 Dec</span><a href="https://github.com/boykopovar/AnyPS5/pull/33738" target="_blank" rel="noopener">Opened</a></li>
-   </ul>
-  </article>
-  <article class="thr" id="t28235">
-   <p class="tl"><a href="https://github.com/boykopovar/AnyPS5/pull/28235" target="_blank" rel="noopener">#28235</a><span class="st closed">Closed 4 Dec</span></p>
-   <h4>Draw recipe test fails on a busy machine (no longer needed: #29050 fixed it on 6 Dec)</h4>
-   <ul class="links">
-   <li><span class="d">4 Dec</span><a href="https://github.com/boykopovar/AnyPS5/pull/28235" target="_blank" rel="noopener">Closed</a></li>
-   <li><span class="d">29 Nov</span><a href="https://github.com/boykopovar/AnyPS5/pull/28235" target="_blank" rel="noopener">Opened</a></li>
-   </ul>
-  </article>
- </section>
- <section class="topic">
-  <h3>Tools</h3>
-  <article class="thr" id="t34931">
-   <p class="tl"><a href="https://github.com/boykopovar/AnyPS5/pull/34931" target="_blank" rel="noopener">#34931</a><span class="st merged">Merged 1 Jan</span></p>
-   <h4>A tool that compares main and a PR in a real game</h4>
-   <ul class="links">
-   <li><span class="d">31 Dec</span><a href="https://github.com/boykopovar/AnyPS5/pull/34931" target="_blank" rel="noopener">Opened</a></li>
-   </ul>
-  </article>
- </section>
-</details>
-<details class="group hist" id="h-other">
-<summary>Other people&#x27;s pull requests (12, 0 open)</summary>
- <section class="topic">
-  <h3>Textures chosen while a shader runs</h3>
-  <article class="thr" id="t31953">
-   <p class="tl"><a href="https://github.com/boykopovar/AnyPS5/pull/31953" target="_blank" rel="noopener">#31953</a><span class="st merged">Merged 23 Dec</span><span class="by">by DannyOppenheimer</span></p>
-   <h4>Nested texture tables share one size limit</h4>
-   <ul class="links">
-   <li><span class="d">23 Dec</span><a href="https://github.com/boykopovar/AnyPS5/pull/31953#issuecomment-7990221495" target="_blank" rel="noopener">Linux test results and the merge note</a></li>
-   </ul>
-  </article>
-  <article class="thr" id="t21776">
-   <p class="tl"><a href="https://github.com/boykopovar/AnyPS5/pull/21776" target="_blank" rel="noopener">#21776</a><span class="st merged">Merged 1 Jan</span><span class="by">by relativespace2K</span></p>
-   <h4>Texture-picking loops run through image tables</h4>
-   <ul class="links">
-   <li><span class="d">23 Dec</span><a href="https://github.com/boykopovar/AnyPS5/pull/21776#issuecomment-7987192524" target="_blank" rel="noopener">The NonUniform check THEMANnt asked for (skip count corrected later)</a></li>
-   <li><span class="d">17 Dec</span><a href="https://github.com/boykopovar/AnyPS5/pull/21776#issuecomment-7818369312" target="_blank" rel="noopener">Question on the one-image rule</a></li>
-   <li><span class="d">10 Dec</span><a href="https://github.com/boykopovar/AnyPS5/pull/21776" target="_blank" rel="noopener">Lane tables fail to compile with main&#x27;s bindless heap on (no direct link)</a></li>
-   <li><span class="d">4 Dec</span><a href="https://github.com/boykopovar/AnyPS5/pull/21776#issuecomment-7424313447" target="_blank" rel="noopener">CodeRabbit&#x27;s note checked, with a tested fix</a></li>
-   <li><span class="d">3 Dec</span><a href="https://github.com/boykopovar/AnyPS5/pull/21776#issuecomment-7387599712" target="_blank" rel="noopener">Pointer to the Watch Dogs discussion</a></li>
-   </ul>
-  </article>
- </section>
- <section class="topic">
-  <h3>Faster shader compiling</h3>
-  <article class="thr" id="t28861">
-   <p class="tl"><a href="https://github.com/boykopovar/AnyPS5/pull/28861" target="_blank" rel="noopener">#28861</a><span class="st merged">Merged 9 Dec</span><span class="by">by JJenkx</span></p>
-   <h4>Keep one memory-lookup loop rolled</h4>
-   <ul class="links">
-   <li><span class="d">4 Dec</span><a href="https://github.com/boykopovar/AnyPS5/pull/28861#issuecomment-7426436620" target="_blank" rel="noopener">The Mesa fix behind the crash, and what the runner would need</a></li>
-   <li><span class="d">4 Dec</span><a href="https://github.com/boykopovar/AnyPS5/pull/28861#issuecomment-7424884361" target="_blank" rel="noopener">The crash also happens on CI&#x27;s Mesa 26.0.8</a></li>
-   <li><span class="d">4 Dec</span><a href="https://github.com/boykopovar/AnyPS5/pull/28861#issuecomment-7424307733" target="_blank" rel="noopener">Its one-line change crashes 4 tests on lavapipe 25.2.8</a></li>
-   </ul>
-  </article>
-  <article class="thr" id="t28476">
-   <p class="tl"><a href="https://github.com/boykopovar/AnyPS5/pull/28476" target="_blank" rel="noopener">#28476</a><span class="st merged">Merged 11 Dec</span><span class="by">by 17bryen</span></p>
-   <h4>Limit background compiling by free memory</h4>
-   <ul class="links">
-   <li><span class="d">3 Dec</span><a href="https://github.com/boykopovar/AnyPS5/pull/28476#issuecomment-7363520105" target="_blank" rel="noopener">RADV numbers for its memory estimate</a></li>
-   </ul>
-  </article>
-  <article class="thr" id="t28469">
-   <p class="tl"><a href="https://github.com/boykopovar/AnyPS5/pull/28469" target="_blank" rel="noopener">#28469</a><span class="st merged">Merged 11 Dec</span><span class="by">by 17bryen</span></p>
-   <h4>Smaller texture-table reads</h4>
-   <ul class="links">
-   <li><span class="d">6 Dec</span><a href="https://github.com/boykopovar/AnyPS5/pull/28469#issuecomment-7464498699" target="_blank" rel="noopener">Where the dst_sel compares come from</a></li>
-   <li><span class="d">2 Dec</span><a href="https://github.com/boykopovar/AnyPS5/pull/28469#issuecomment-7347430848" target="_blank" rel="noopener">The write side and RADV compile time</a></li>
-   </ul>
-  </article>
-  <article class="thr" id="t22944">
-   <p class="tl"><a href="https://github.com/boykopovar/AnyPS5/pull/22944" target="_blank" rel="noopener">#22944</a><span class="st merged">Merged 20 Dec</span><span class="by">by Ketz7</span></p>
-   <h4>Track memory writes without a hash table</h4>
-   <ul class="links">
-   <li><span class="d">30 Nov</span><a href="https://github.com/boykopovar/AnyPS5/pull/22944" target="_blank" rel="noopener">RADV numbers (no direct link)</a></li>
-   </ul>
-  </article>
- </section>
- <section class="topic">
-  <h3>Game and driver memory</h3>
-  <article class="thr" id="t33465">
-   <p class="tl"><a href="https://github.com/boykopovar/AnyPS5/pull/33465" target="_blank" rel="noopener">#33465</a><span class="st merged">Merged 27 Dec</span><span class="by">by ciurlaro</span></p>
-   <h4>Fewer memory allocations per draw</h4>
-   <ul class="links">
-   <li><span class="d">28 Dec</span><a href="https://github.com/boykopovar/AnyPS5/pull/33465#issuecomment-8154202904" target="_blank" rel="noopener">Evidence from your closed #33522</a></li>
-   </ul>
-  </article>
-  <article class="thr" id="t28316">
-   <p class="tl"><a href="https://github.com/boykopovar/AnyPS5/pull/28316" target="_blank" rel="noopener">#28316</a><span class="st merged">Merged 8 Dec</span><span class="by">by peacocksir</span></p>
-   <h4>Order some shared-memory accesses correctly</h4>
-   <ul class="links">
-   <li><span class="d">5 Dec</span><a href="https://github.com/boykopovar/AnyPS5/pull/28316#issuecomment-7437349890" target="_blank" rel="noopener">Its test is skipped on lavapipe after #28967</a></li>
-   </ul>
-  </article>
- </section>
- <section class="topic">
-  <h3>Function calls inside shaders</h3>
-  <article class="thr" id="t29281">
-   <p class="tl"><a href="https://github.com/boykopovar/AnyPS5/pull/29281" target="_blank" rel="noopener">#29281</a><span class="st merged">Merged 24 Dec</span><span class="by">by Remi-Bon</span></p>
-   <h4>Merge several table calls in one shader</h4>
-   <ul class="links">
-   <li><span class="d">21 Dec</span><a href="https://github.com/boykopovar/AnyPS5/pull/29281#issuecomment-7913427362" target="_blank" rel="noopener">Fix for CodeRabbit&#x27;s callee-SCC finding</a></li>
-   <li><span class="d">19 Dec</span><a href="https://github.com/boykopovar/AnyPS5/pull/29281#issuecomment-7864434753" target="_blank" rel="noopener">Call-site check before the table read</a></li>
-   <li><span class="d">19 Dec</span><a href="https://github.com/boykopovar/AnyPS5/pull/29281#issuecomment-7858875957" target="_blank" rel="noopener">SCC refusal fix</a></li>
-   <li><span class="d">18 Dec</span><a href="https://github.com/boykopovar/AnyPS5/pull/29281#issuecomment-7847994746" target="_blank" rel="noopener">Refuse instead of throw for the branch range</a></li>
-   <li><span class="d">18 Dec</span><a href="https://github.com/boykopovar/AnyPS5/pull/29281#issuecomment-7846558932" target="_blank" rel="noopener">Lavapipe test of the merged path</a></li>
-   </ul>
-  </article>
- </section>
- <section class="topic">
-  <h3>Graphics tests</h3>
-  <article class="thr" id="t32147">
-   <p class="tl"><a href="https://github.com/boykopovar/AnyPS5/pull/32147" target="_blank" rel="noopener">#32147</a><span class="st merged">Merged 23 Dec</span><span class="by">by maxcurzi</span></p>
-   <h4>The fix for your issue #32136</h4>
-   <ul class="links">
-   <li><span class="d">23 Dec</span><a href="https://github.com/boykopovar/AnyPS5/pull/32147#issuecomment-7988314042" target="_blank" rel="noopener">Confirmed on four lavapipe versions</a></li>
-   </ul>
-  </article>
-  <article class="thr" id="t29202">
-   <p class="tl"><a href="https://github.com/boykopovar/AnyPS5/pull/29202" target="_blank" rel="noopener">#29202</a><span class="st merged">Merged 6 Dec</span><span class="by">by maxcurzi</span></p>
-   <h4>Skip 64-bit float rows the device flushes</h4>
-   <ul class="links">
-   <li><span class="d">6 Dec</span><a href="https://github.com/boykopovar/AnyPS5/pull/29202#issuecomment-7454113325" target="_blank" rel="noopener">Lavapipe results and the check_skips catch</a></li>
-   </ul>
-  </article>
-  <article class="thr" id="t28967">
-   <p class="tl"><a href="https://github.com/boykopovar/AnyPS5/pull/28967" target="_blank" rel="noopener">#28967</a><span class="st merged">Merged 5 Dec</span><span class="by">by oneandonlydean</span></p>
-   <h4>Skip five tests where the device lacks a feature</h4>
-   <ul class="links">
-   <li><span class="d">4 Dec</span><a href="https://github.com/boykopovar/AnyPS5/pull/28967#issuecomment-7424893587" target="_blank" rel="noopener">One of the skips would hide a real bug</a></li>
-   </ul>
-  </article>
- </section>
-</details>
-<details class="group hist" id="h-issue">
-<summary>Issues and discussions (9, 4 open)</summary>
- <section class="topic">
-  <h3>Games that don&#x27;t run properly yet</h3>
-  <article class="thr" id="t28515">
-   <p class="tl"><a href="https://github.com/boykopovar/AnyPS5/issues/28515" target="_blank" rel="noopener">#28515</a><span class="st open">Open</span><span class="by">by keksimusmaximus</span></p>
-   <h4>PPSA01859: shader error &quot;GetImageResource dword 0&quot;</h4>
-   <ul class="links">
-   <li><span class="d">3 Dec</span><a href="https://github.com/boykopovar/AnyPS5/issues/28515#issuecomment-7395120331" target="_blank" rel="noopener">Reply to eudaryon and oneandonlydean</a></li>
-   <li><span class="d">3 Dec</span><a href="https://github.com/boykopovar/AnyPS5/issues/28515#issuecomment-7393674050" target="_blank" rel="noopener">oneandonlydean&#x27;s request (theirs)</a></li>
-   <li><span class="d">3 Dec</span><a href="https://github.com/boykopovar/AnyPS5/issues/28515#issuecomment-7393089970" target="_blank" rel="noopener">eudaryon&#x27;s result (theirs)</a></li>
-   <li><span class="d">3 Dec</span><a href="https://github.com/boykopovar/AnyPS5/issues/28515#issuecomment-7387160360" target="_blank" rel="noopener">What fails, and the branch to test</a></li>
-   <li><span class="d">2 Dec</span><a href="https://github.com/boykopovar/AnyPS5/issues/28515#issuecomment-7360879252" target="_blank" rel="noopener">Asked for the .req file</a></li>
-   <li><span class="d">2 Dec</span><a href="https://github.com/boykopovar/AnyPS5/issues/28515#issuecomment-7345237249" target="_blank" rel="noopener">Asked for the failing shader</a></li>
-   </ul>
-  </article>
-  <article class="thr" id="t21176">
-   <p class="tl"><a href="https://github.com/boykopovar/AnyPS5/discussions/21176" target="_blank" rel="noopener">#21176</a><span class="st discussion">Discussion</span></p>
-   <h4>Watch Dogs: Legion</h4>
-   <ul class="links">
-   <li><span class="d">4 Dec</span><a href="https://github.com/boykopovar/AnyPS5/discussions/21176#discussioncomment-20134793" target="_blank" rel="noopener">The shader gets through; asked Pinos4uro to try the game</a></li>
-   <li><span class="d">3 Dec</span><a href="https://github.com/boykopovar/AnyPS5/discussions/21176#discussioncomment-20115874" target="_blank" rel="noopener">Follow-up after replaying the shader</a></li>
-   <li><span class="d">3 Dec</span><a href="https://github.com/boykopovar/AnyPS5/discussions/21176#discussioncomment-20115590" target="_blank" rel="noopener">Heads-up for #21776&#x27;s author</a></li>
-   </ul>
-  </article>
-  <article class="thr" id="t13538">
-   <p class="tl"><a href="https://github.com/boykopovar/AnyPS5/issues/13538" target="_blank" rel="noopener">#13538</a><span class="st open">Open</span><span class="by">by Tamalero</span></p>
-   <h4>Ratchet &amp; Clank: a shader RADV cannot compile</h4>
-   <ul class="links">
-   <li><span class="d">4 Dec</span><a href="https://github.com/boykopovar/AnyPS5/issues/13538#issuecomment-7416017778" target="_blank" rel="noopener">Where RADV&#x27;s memory goes, and a patch for Tamalero</a></li>
-   <li><span class="d">2 Dec</span><a href="https://github.com/boykopovar/AnyPS5/issues/13538#issuecomment-7360743247" target="_blank" rel="noopener">Reply to Tamalero and dantdmdarealguy</a></li>
-   <li><span class="d">1 Dec</span><a href="https://github.com/boykopovar/AnyPS5/issues/13538#issuecomment-7317119543" target="_blank" rel="noopener">The same shaders on your GTX 1050</a></li>
-   <li><span class="d">1 Dec</span><a href="https://github.com/boykopovar/AnyPS5/issues/13538#issuecomment-7312094575" target="_blank" rel="noopener">Getting past the crash on today&#x27;s Mesa (edited the same day)</a></li>
-   <li><span class="d">1 Dec</span><a href="https://github.com/boykopovar/AnyPS5/issues/13538#issuecomment-7311086629" target="_blank" rel="noopener">The one-line RADV fix and the Mesa re-test</a></li>
-   </ul>
-  </article>
-  <article class="thr" id="t7345">
-   <p class="tl"><a href="https://github.com/boykopovar/AnyPS5/issues/7345" target="_blank" rel="noopener">#7345</a><span class="st open">Open</span><span class="by">by medazizmakni2010-ctrl</span></p>
-   <h4>Resident Evil 4 (PPSA07412): shader error</h4>
-   <ul class="links">
-   <li><span class="d">17 Dec</span><a href="https://github.com/boykopovar/AnyPS5/issues/7345#issuecomment-7818346998" target="_blank" rel="noopener">Test request for #28866</a></li>
-   <li><span class="d">4 Dec</span><a href="https://github.com/boykopovar/AnyPS5/issues/7345#issuecomment-7408188078" target="_blank" rel="noopener">Asked for the failed shader</a></li>
-   </ul>
-  </article>
- </section>
- <section class="topic">
-  <h3>Image formats and copies</h3>
-  <article class="thr" id="t28200">
-   <p class="tl"><a href="https://github.com/boykopovar/AnyPS5/issues/28200" target="_blank" rel="noopener">#28200</a><span class="st closed">Closed 30 Nov</span><span class="by">by akkadbakkad89</span></p>
-   <h4>Frame dumps came out black</h4>
-   <ul class="links">
-   <li><span class="d">29 Nov</span><a href="https://github.com/boykopovar/AnyPS5/issues/28200#issuecomment-7264466703" target="_blank" rel="noopener">What the other fix doesn&#x27;t cover</a></li>
-   </ul>
-  </article>
- </section>
- <section class="topic">
-  <h3>Tests on the software renderer</h3>
-  <article class="thr" id="t32136">
-   <p class="tl"><a href="https://github.com/boykopovar/AnyPS5/issues/32136" target="_blank" rel="noopener">#32136</a><span class="st closed">Closed 23 Dec</span><span class="by">Your issue</span></p>
-   <h4>The f64 div_scale test fails from Mesa 26.1 on</h4>
-   <ul class="links">
-   <li><span class="d">23 Dec</span><a href="https://github.com/boykopovar/AnyPS5/issues/32136" target="_blank" rel="noopener">Opened</a></li>
-   </ul>
-  </article>
-  <article class="thr" id="t30095">
-   <p class="tl"><a href="https://github.com/boykopovar/AnyPS5/issues/30095" target="_blank" rel="noopener">#30095</a><span class="st closed">Closed 11 Dec</span><span class="by">Your issue</span></p>
-   <h4>Three flat_apertures tests crash before Mesa 26.2</h4>
-   <ul class="links">
-   <li><span class="d">11 Dec</span><a href="https://github.com/boykopovar/AnyPS5/issues/30095#issuecomment-7626108210" target="_blank" rel="noopener">The skip is no longer needed</a></li>
-   <li><span class="d">10 Dec</span><a href="https://github.com/boykopovar/AnyPS5/issues/30095" target="_blank" rel="noopener">Opened</a></li>
-   </ul>
-  </article>
-  <article class="thr" id="t29543">
-   <p class="tl"><a href="https://github.com/boykopovar/AnyPS5/issues/29543" target="_blank" rel="noopener">#29543</a><span class="st open">Open</span><span class="by">Your issue</span></p>
-   <h4>A bindless table test crashes on lavapipe</h4>
-   <ul class="links">
-   <li><span class="d">15 Dec</span><a href="https://github.com/boykopovar/AnyPS5/issues/29543#issuecomment-7710697353" target="_blank" rel="noopener">Answer to oneandonlydean&#x27;s &quot;any update?&quot;</a></li>
-   <li><span class="d">7 Dec</span><a href="https://github.com/boykopovar/AnyPS5/issues/29543" target="_blank" rel="noopener">Opened</a></li>
-   </ul>
-  </article>
-  <article class="thr" id="t28761">
-   <p class="tl"><a href="https://github.com/boykopovar/AnyPS5/issues/28761" target="_blank" rel="noopener">#28761</a><span class="st closed">Closed 6 Dec</span><span class="by">Your issue</span></p>
-   <h4>Six tests fail from Mesa 26.1 on</h4>
-   <ul class="links">
-   <li><span class="d">6 Dec</span><a href="https://github.com/boykopovar/AnyPS5/issues/28761#issuecomment-7466548653" target="_blank" rel="noopener">The d16 test is still broken after the issue closed</a></li>
-   <li><span class="d">4 Dec</span><a href="https://github.com/boykopovar/AnyPS5/issues/28761#issuecomment-7424876182" target="_blank" rel="noopener">Reply to Plyxen: the 13 failures have another cause</a></li>
-   <li><span class="d">3 Dec</span><a href="https://github.com/boykopovar/AnyPS5/issues/28761#issuecomment-7384996297" target="_blank" rel="noopener">oneandonlydean&#x27;s answer (theirs)</a></li>
-   <li><span class="d">3 Dec</span><a href="https://github.com/boykopovar/AnyPS5/issues/28761#issuecomment-7384642338" target="_blank" rel="noopener">Branch ready, PR after #28235</a></li>
-   <li><span class="d">3 Dec</span><a href="https://github.com/boykopovar/AnyPS5/issues/28761#issuecomment-7376929144" target="_blank" rel="noopener">Correction for d16_depth_copy</a></li>
-   <li><span class="d">3 Dec</span><a href="https://github.com/boykopovar/AnyPS5/issues/28761" target="_blank" rel="noopener">Opened</a></li>
-   </ul>
-  </article>
- </section>
-</details>
-<!-- HISTORY END -->
-<p class="foot">Drafts and their history live on the notes branch of your fork (COMMENTS.md). Patches and tools: the bench/compute-shader-cost branch.</p>
+<section class="wait"><div class="wrap">
+<h2>Waiting</h2>
+<div class="lanes">
+<div class="lane"><h3>Textures</h3><button class="step" type="button" data-open="35184"><b>Loops</b><span>Needs a review</span></button><button class="step" type="button" data-open="28866"><b>Lanes</b><span>Maintainers merge main</span></button><p class="then">↓ then</p><button class="step own" type="button" data-open="21176"><b>Watch Dogs</b><span>Held for Lanes</span></button></div>
+<div class="lane"><h3>Images</h3><button class="step" type="button" data-open="35010"><b>Channels</b><span>Needs a review</span></button><p class="then">↓ then</p><button class="step own" type="button" data-open="rounding"><b>Rounding</b><span>Held for Channels</span></button><button class="step own" type="button" data-open="stores"><b>Stores</b><span>Held for Channels</span></button></div>
+<div class="lane"><h3>Speed</h3><button class="step" type="button" data-open="33977"><b>Headers</b><span>Needs game numbers</span></button><button class="step" type="button" data-open="35212"><b>Writes</b><span>Needs game numbers</span></button></div>
+<div class="lane"><h3>Coming</h3><button class="step own" type="button" data-open="pointers"><b>Pointers</b><span>Testing now</span></button><p class="then">↓ then</p><button class="step own" type="button" data-open="evergate"><b>Evergate</b><span>Held for Pointers</span></button></div>
+</div></div></section>
+<section class="posted"><div class="wrap">
+<h2>Posted</h2><p class="hint">Tap any name for its details and links.</p>
+<div class="board">
+<div class="col" id="h-mine"><h3>Yours<span>5 open of 14</span></h3><div class="boxes">
+<div class="box"><h4>Textures</h4><button class="row" type="button" data-open="35184"><b>Loops</b><span class="st open">#35184 open</span></button><button class="row" type="button" data-open="28866"><b>Lanes</b><span class="st open">#28866 open</span></button></div>
+<div class="box"><h4>Speed</h4><button class="row" type="button" data-open="35212"><b>Writes</b><span class="st open">#35212 open</span></button><button class="row" type="button" data-open="33977"><b>Headers</b><span class="st open">#33977 open</span></button></div>
+<div class="box"><h4>Images</h4><button class="row" type="button" data-open="35010"><b>Channels</b><span class="st open">#35010 open</span></button><button class="row" type="button" data-open="32972"><b>Depth</b><span class="st merged">#32972 merged</span></button></div>
+<div class="box"><h4>Memory</h4><button class="row" type="button" data-open="33737"><b>Snapshots</b><span class="st merged">#33737 merged</span></button><button class="row" type="button" data-open="33522"><b>Allocations</b><span class="st closed">#33522 closed</span></button></div>
+<div class="box"><h4>Tests</h4><button class="row" type="button" data-open="35094"><b>Unskip</b><span class="st merged">#35094 merged</span></button><button class="row" type="button" data-open="33740"><b>Queue</b><span class="st merged">#33740 merged</span></button><button class="row" type="button" data-open="33739"><b>Bounds</b><span class="st merged">#33739 merged</span></button><button class="row" type="button" data-open="33738"><b>Busy</b><span class="st merged">#33738 merged</span></button><button class="row" type="button" data-open="28235"><b>Recipe</b><span class="st closed">#28235 closed</span></button></div>
+<div class="box"><h4>Tools</h4><button class="row" type="button" data-open="34931"><b>Compare</b><span class="st merged">#34931 merged</span></button></div>
 </div></div>
+<div class="col" id="h-other"><h3>Others<span>0 open of 12</span></h3><div class="boxes">
+<div class="box"><h4>Textures</h4><button class="row" type="button" data-open="31953"><b>Nesting</b><span class="st merged">#31953 merged</span></button><button class="row" type="button" data-open="21776"><b>Tables</b><span class="st merged">#21776 merged</span></button></div>
+<div class="box"><h4>Memory</h4><button class="row" type="button" data-open="33465"><b>Allocations</b><span class="st merged">#33465 merged</span></button><button class="row" type="button" data-open="28316"><b>Ordering</b><span class="st merged">#28316 merged</span></button></div>
+<div class="box"><h4>Speed</h4><button class="row" type="button" data-open="28861"><b>Rolling</b><span class="st merged">#28861 merged</span></button><button class="row" type="button" data-open="28476"><b>Budget</b><span class="st merged">#28476 merged</span></button><button class="row" type="button" data-open="28469"><b>Reads</b><span class="st merged">#28469 merged</span></button><button class="row" type="button" data-open="22944"><b>Tracking</b><span class="st merged">#22944 merged</span></button></div>
+<div class="box"><h4>Calls</h4><button class="row" type="button" data-open="29281"><b>Merging</b><span class="st merged">#29281 merged</span></button></div>
+<div class="box"><h4>Tests</h4><button class="row" type="button" data-open="32147"><b>Division</b><span class="st merged">#32147 merged</span></button><button class="row" type="button" data-open="29202"><b>Flushing</b><span class="st merged">#29202 merged</span></button><button class="row" type="button" data-open="28967"><b>Skips</b><span class="st merged">#28967 merged</span></button></div>
+</div></div>
+<div class="col" id="h-issue"><h3>Issues<span>5 open of 9</span></h3><div class="boxes">
+<div class="box"><h4>Games</h4><button class="row" type="button" data-open="28515"><b>PPSA01859</b><span class="st open">#28515 open</span></button><button class="row" type="button" data-open="21176"><b>Watch Dogs</b><span class="st open">#21176 open</span></button><button class="row" type="button" data-open="13538"><b>Ratchet</b><span class="st open">#13538 open</span></button><button class="row" type="button" data-open="7345"><b>Resident Evil</b><span class="st open">#7345 open</span></button></div>
+<div class="box"><h4>Images</h4><button class="row" type="button" data-open="28200"><b>Dumps</b><span class="st closed">#28200 closed</span></button></div>
+<div class="box"><h4>Renderer</h4><button class="row" type="button" data-open="29543"><b>Bindless</b><span class="st open">#29543 open</span></button><button class="row" type="button" data-open="32136"><b>Division</b><span class="st closed">#32136 closed</span></button><button class="row" type="button" data-open="30095"><b>Apertures</b><span class="st closed">#30095 closed</span></button><button class="row" type="button" data-open="28761"><b>Mesa</b><span class="st closed">#28761 closed</span></button></div>
+</div></div>
+</div></div></section>
+<dialog id="t35184" aria-labelledby="h35184"><div class="sheet"><div class="top"><h3 id="h35184">Loops</h3><button class="x" type="button" aria-label="Close">Close</button></div><p class="full">Stop refusing some texture-picking loops</p><p class="meta">Your pull request · Open</p><p class="nowline"><b>Now</b>Waiting for a review. B-Howell&#x27;s test on an RTX 4080 SUPER passed.</p><a class="btn" href="https://github.com/boykopovar/AnyPS5/pull/35184" target="_blank" rel="noopener">Open #35184 on GitHub</a><h4>Comments and changes</h4><ul><li><span>1 Jan</span><a href="https://github.com/boykopovar/AnyPS5/pull/35184" target="_blank" rel="noopener">Opened</a></li></ul></div></dialog>
+<dialog id="t28866" aria-labelledby="h28866"><div class="sheet"><div class="top"><h3 id="h28866">Lanes</h3><button class="x" type="button" aria-label="Close">Close</button></div><p class="full">Compile texture-table loops that some lanes skip (the fix for #28515)</p><p class="meta">Your pull request · Open</p><p class="nowline"><b>Now</b>The maintainers will merge main into it. Nothing for you to do.</p><a class="btn" href="https://github.com/boykopovar/AnyPS5/pull/28866" target="_blank" rel="noopener">Open #28866 on GitHub</a><h4>Comments and changes</h4><ul><li><span>28 Dec</span><a href="https://github.com/boykopovar/AnyPS5/pull/28866#issuecomment-8152193710" target="_blank" rel="noopener">Reply to IvanFogel on the merge order</a></li><li><span>27 Dec</span><a href="https://github.com/boykopovar/AnyPS5/pull/28866" target="_blank" rel="noopener">Reopened</a></li><li><span>26 Dec</span><a href="https://github.com/boykopovar/AnyPS5/pull/28866" target="_blank" rel="noopener">Closed for now, with a comment</a></li><li><span>21 Dec</span><a href="https://github.com/boykopovar/AnyPS5/pull/28866#issuecomment-7911490030" target="_blank" rel="noopener">Reply to oneandonlydean&#x27;s cache-format blocker</a></li><li><span>19 Dec</span><a href="https://github.com/boykopovar/AnyPS5/pull/28866#issuecomment-7865813979" target="_blank" rel="noopener">Conflict cleared, thanks to B-Howell</a></li><li><span>18 Dec</span><a href="https://github.com/boykopovar/AnyPS5/pull/28866#issuecomment-7839474357" target="_blank" rel="noopener">One-mode commit, thanks to B-Howell</a></li><li><span>17 Dec</span><a href="https://github.com/boykopovar/AnyPS5/pull/28866#issuecomment-7818333891" target="_blank" rel="noopener">Rebase done, wave64 commit added</a></li><li><span>11 Dec</span><a href="https://github.com/boykopovar/AnyPS5/pull/28866" target="_blank" rel="noopener">Update after merging #21776&#x27;s new version (no direct link)</a></li><li><span>6 Dec</span><a href="https://github.com/boykopovar/AnyPS5/pull/28866#issuecomment-7457724744" target="_blank" rel="noopener">Partial-quad answer and a gather note</a></li><li><span>6 Dec</span><a href="https://github.com/boykopovar/AnyPS5/pull/28866#issuecomment-7456334281" target="_blank" rel="noopener">CodeRabbit&#x27;s four Major findings are in #21776&#x27;s code</a></li><li><span>6 Dec</span><a href="https://github.com/boykopovar/AnyPS5/pull/28866#issuecomment-7455028655" target="_blank" rel="noopener">Updated to #21776&#x27;s new version</a></li><li><span>5 Dec</span><a href="https://github.com/boykopovar/AnyPS5/pull/28866#issuecomment-7447989310" target="_blank" rel="noopener">Check that the test fails without the fix, for matiasblancor</a></li><li><span>5 Dec</span><a href="https://github.com/boykopovar/AnyPS5/pull/28866#issuecomment-7445470115" target="_blank" rel="noopener">Asked for its CI run to be approved</a></li><li><span>4 Dec</span><a href="https://github.com/boykopovar/AnyPS5/pull/28866" target="_blank" rel="noopener">Opened</a></li></ul><h4>Connected</h4><p class="chips"><button type="button" data-open="28515">PPSA01859 <span>#28515</span></button><button type="button" data-open="21776">Tables <span>#21776</span></button><button type="button" data-open="21176">Watch Dogs <span>#21176</span></button><button type="button" data-open="7345">Resident Evil <span>#7345</span></button></p></div></dialog>
+<dialog id="t35212" aria-labelledby="h35212"><div class="sheet"><div class="top"><h3 id="h35212">Writes</h3><button class="x" type="button" aria-label="Close">Close</button></div><p class="full">Shaders with many memory writes compile faster</p><p class="meta">Your pull request · Open</p><p class="nowline"><b>Now</b>Needs before-and-after numbers from a real game, then a review.</p><a class="btn" href="https://github.com/boykopovar/AnyPS5/pull/35212" target="_blank" rel="noopener">Open #35212 on GitHub</a><h4>Comments and changes</h4><ul><li><span>1 Jan</span><a href="https://github.com/boykopovar/AnyPS5/pull/35212" target="_blank" rel="noopener">Opened</a></li></ul><h4>Connected</h4><p class="chips"><button type="button" data-open="34931">Compare <span>#34931</span></button><button type="button" data-open="13538">Ratchet <span>#13538</span></button></p></div></dialog>
+<dialog id="t33977" aria-labelledby="h33977"><div class="sheet"><div class="top"><h3 id="h33977">Headers</h3><button class="x" type="button" aria-label="Close">Close</button></div><p class="full">Large shaders compile with less work and memory</p><p class="meta">Your pull request · Open</p><p class="nowline"><b>Now</b>Needs before-and-after numbers from a real game, then a review.</p><a class="btn" href="https://github.com/boykopovar/AnyPS5/pull/33977" target="_blank" rel="noopener">Open #33977 on GitHub</a><h4>Comments and changes</h4><ul><li><span>31 Dec</span><a href="https://github.com/boykopovar/AnyPS5/pull/33977#issuecomment-8262310303" target="_blank" rel="noopener">Reply to videogamer10293&#x27;s test report</a></li><li><span>28 Dec</span><a href="https://github.com/boykopovar/AnyPS5/pull/33977" target="_blank" rel="noopener">Opened</a></li></ul><h4>Connected</h4><p class="chips"><button type="button" data-open="34931">Compare <span>#34931</span></button></p></div></dialog>
+<dialog id="t35010" aria-labelledby="h35010"><div class="sheet"><div class="top"><h3 id="h35010">Channels</h3><button class="x" type="button" aria-label="Close">Close</button></div><p class="full">Table image writes put the wrong value in some colour channels</p><p class="meta">Your pull request · Open</p><p class="nowline"><b>Now</b>Waiting for a review. B-Howell&#x27;s test on an RTX 4080 SUPER passed.</p><a class="btn" href="https://github.com/boykopovar/AnyPS5/pull/35010" target="_blank" rel="noopener">Open #35010 on GitHub</a><h4>Comments and changes</h4><ul><li><span>1 Jan</span><a href="https://github.com/boykopovar/AnyPS5/pull/35010" target="_blank" rel="noopener">One line in the description corrected</a></li><li><span>31 Dec</span><a href="https://github.com/boykopovar/AnyPS5/pull/35010" target="_blank" rel="noopener">Opened</a></li></ul></div></dialog>
+<dialog id="t32972" aria-labelledby="h32972"><div class="sheet"><div class="top"><h3 id="h32972">Depth</h3><button class="x" type="button" aria-label="Close">Close</button></div><p class="full">The d16_depth_copy fix</p><p class="meta">Your pull request · Merged 27 Dec</p><a class="btn" href="https://github.com/boykopovar/AnyPS5/pull/32972" target="_blank" rel="noopener">Open #32972 on GitHub</a><h4>Comments and changes</h4><ul><li><span>26 Dec</span><a href="https://github.com/boykopovar/AnyPS5/pull/32972" target="_blank" rel="noopener">Opened</a></li></ul><h4>Connected</h4><p class="chips"><button type="button" data-open="28761">Mesa <span>#28761</span></button></p></div></dialog>
+<dialog id="t33737" aria-labelledby="h33737"><div class="sheet"><div class="top"><h3 id="h33737">Snapshots</h3><button class="x" type="button" aria-label="Close">Close</button></div><p class="full">Draws can reuse an old copy of game memory</p><p class="meta">Your pull request · Merged 28 Dec</p><a class="btn" href="https://github.com/boykopovar/AnyPS5/pull/33737" target="_blank" rel="noopener">Open #33737 on GitHub</a><h4>Comments and changes</h4><ul><li><span>27 Dec</span><a href="https://github.com/boykopovar/AnyPS5/pull/33737" target="_blank" rel="noopener">Opened</a></li></ul></div></dialog>
+<dialog id="t33522" aria-labelledby="h33522"><div class="sheet"><div class="top"><h3 id="h33522">Allocations</h3><button class="x" type="button" aria-label="Close">Close</button></div><p class="full">Fewer memory allocations per draw (duplicate of #33465, which merged)</p><p class="meta">Your pull request · Closed 27 Dec</p><a class="btn" href="https://github.com/boykopovar/AnyPS5/pull/33522" target="_blank" rel="noopener">Open #33522 on GitHub</a><h4>Comments and changes</h4><ul><li><span>27 Dec</span><a href="https://github.com/boykopovar/AnyPS5/pull/33522" target="_blank" rel="noopener">Opened</a></li></ul><h4>Connected</h4><p class="chips"><button type="button" data-open="33465">Allocations <span>#33465</span></button></p></div></dialog>
+<dialog id="t35094" aria-labelledby="h35094"><div class="sheet"><div class="top"><h3 id="h35094">Unskip</h3><button class="x" type="button" aria-label="Close">Close</button></div><p class="full">Switch 14 skipped graphics tests back on</p><p class="meta">Your pull request · Merged 1 Jan</p><a class="btn" href="https://github.com/boykopovar/AnyPS5/pull/35094" target="_blank" rel="noopener">Open #35094 on GitHub</a><h4>Comments and changes</h4><ul><li><span>1 Jan</span><a href="https://github.com/boykopovar/AnyPS5/pull/35094" target="_blank" rel="noopener">Opened</a></li></ul></div></dialog>
+<dialog id="t33740" aria-labelledby="h33740"><div class="sheet"><div class="top"><h3 id="h33740">Queue</h3><button class="x" type="button" aria-label="Close">Close</button></div><p class="full">Three tests that failed at random on main</p><p class="meta">Your pull request · Merged 28 Dec</p><a class="btn" href="https://github.com/boykopovar/AnyPS5/pull/33740" target="_blank" rel="noopener">Open #33740 on GitHub</a><h4>Comments and changes</h4><ul><li><span>27 Dec</span><a href="https://github.com/boykopovar/AnyPS5/pull/33740" target="_blank" rel="noopener">Opened</a></li></ul></div></dialog>
+<dialog id="t33739" aria-labelledby="h33739"><div class="sheet"><div class="top"><h3 id="h33739">Bounds</h3><button class="x" type="button" aria-label="Close">Close</button></div><p class="full">Stop skipping four tests that work again</p><p class="meta">Your pull request · Merged 28 Dec</p><a class="btn" href="https://github.com/boykopovar/AnyPS5/pull/33739" target="_blank" rel="noopener">Open #33739 on GitHub</a><h4>Comments and changes</h4><ul><li><span>27 Dec</span><a href="https://github.com/boykopovar/AnyPS5/pull/33739" target="_blank" rel="noopener">Opened</a></li></ul><h4>Connected</h4><p class="chips"><button type="button" data-open="28967">Skips <span>#28967</span></button><button type="button" data-open="28316">Ordering <span>#28316</span></button></p></div></dialog>
+<dialog id="t33738" aria-labelledby="h33738"><div class="sheet"><div class="top"><h3 id="h33738">Busy</h3><button class="x" type="button" aria-label="Close">Close</button></div><p class="full">Three tests that can fail on a busy machine</p><p class="meta">Your pull request · Merged 28 Dec</p><a class="btn" href="https://github.com/boykopovar/AnyPS5/pull/33738" target="_blank" rel="noopener">Open #33738 on GitHub</a><h4>Comments and changes</h4><ul><li><span>27 Dec</span><a href="https://github.com/boykopovar/AnyPS5/pull/33738" target="_blank" rel="noopener">Opened</a></li></ul></div></dialog>
+<dialog id="t28235" aria-labelledby="h28235"><div class="sheet"><div class="top"><h3 id="h28235">Recipe</h3><button class="x" type="button" aria-label="Close">Close</button></div><p class="full">Draw recipe test fails on a busy machine (no longer needed: #29050 fixed it on 6 Dec)</p><p class="meta">Your pull request · Closed 4 Dec</p><a class="btn" href="https://github.com/boykopovar/AnyPS5/pull/28235" target="_blank" rel="noopener">Open #28235 on GitHub</a><h4>Comments and changes</h4><ul><li><span>4 Dec</span><a href="https://github.com/boykopovar/AnyPS5/pull/28235" target="_blank" rel="noopener">Closed</a></li><li><span>29 Nov</span><a href="https://github.com/boykopovar/AnyPS5/pull/28235" target="_blank" rel="noopener">Opened</a></li></ul></div></dialog>
+<dialog id="t34931" aria-labelledby="h34931"><div class="sheet"><div class="top"><h3 id="h34931">Compare</h3><button class="x" type="button" aria-label="Close">Close</button></div><p class="full">A tool that compares main and a PR in a real game</p><p class="meta">Your pull request · Merged 1 Jan</p><a class="btn" href="https://github.com/boykopovar/AnyPS5/pull/34931" target="_blank" rel="noopener">Open #34931 on GitHub</a><h4>Comments and changes</h4><ul><li><span>31 Dec</span><a href="https://github.com/boykopovar/AnyPS5/pull/34931" target="_blank" rel="noopener">Opened</a></li></ul><h4>Connected</h4><p class="chips"><button type="button" data-open="35212">Writes <span>#35212</span></button><button type="button" data-open="33977">Headers <span>#33977</span></button></p></div></dialog>
+<dialog id="t31953" aria-labelledby="h31953"><div class="sheet"><div class="top"><h3 id="h31953">Nesting</h3><button class="x" type="button" aria-label="Close">Close</button></div><p class="full">Nested texture tables share one size limit</p><p class="meta">Pull request by DannyOppenheimer · Merged 23 Dec</p><a class="btn" href="https://github.com/boykopovar/AnyPS5/pull/31953" target="_blank" rel="noopener">Open #31953 on GitHub</a><h4>Comments and changes</h4><ul><li><span>23 Dec</span><a href="https://github.com/boykopovar/AnyPS5/pull/31953#issuecomment-7990221495" target="_blank" rel="noopener">Linux test results and the merge note</a></li></ul></div></dialog>
+<dialog id="t21776" aria-labelledby="h21776"><div class="sheet"><div class="top"><h3 id="h21776">Tables</h3><button class="x" type="button" aria-label="Close">Close</button></div><p class="full">Texture-picking loops run through image tables</p><p class="meta">Pull request by relativespace2K · Merged 1 Jan</p><a class="btn" href="https://github.com/boykopovar/AnyPS5/pull/21776" target="_blank" rel="noopener">Open #21776 on GitHub</a><h4>Comments and changes</h4><ul><li><span>23 Dec</span><a href="https://github.com/boykopovar/AnyPS5/pull/21776#issuecomment-7987192524" target="_blank" rel="noopener">The NonUniform check THEMANnt asked for (skip count corrected later)</a></li><li><span>17 Dec</span><a href="https://github.com/boykopovar/AnyPS5/pull/21776#issuecomment-7818369312" target="_blank" rel="noopener">Question on the one-image rule</a></li><li><span>10 Dec</span><a href="https://github.com/boykopovar/AnyPS5/pull/21776" target="_blank" rel="noopener">Lane tables fail to compile with main&#x27;s bindless heap on (no direct link)</a></li><li><span>4 Dec</span><a href="https://github.com/boykopovar/AnyPS5/pull/21776#issuecomment-7424313447" target="_blank" rel="noopener">CodeRabbit&#x27;s note checked, with a tested fix</a></li><li><span>3 Dec</span><a href="https://github.com/boykopovar/AnyPS5/pull/21776#issuecomment-7387599712" target="_blank" rel="noopener">Pointer to the Watch Dogs discussion</a></li></ul><h4>Connected</h4><p class="chips"><button type="button" data-open="28866">Lanes <span>#28866</span></button><button type="button" data-open="21176">Watch Dogs <span>#21176</span></button></p></div></dialog>
+<dialog id="t28861" aria-labelledby="h28861"><div class="sheet"><div class="top"><h3 id="h28861">Rolling</h3><button class="x" type="button" aria-label="Close">Close</button></div><p class="full">Keep one memory-lookup loop rolled</p><p class="meta">Pull request by JJenkx · Merged 9 Dec</p><a class="btn" href="https://github.com/boykopovar/AnyPS5/pull/28861" target="_blank" rel="noopener">Open #28861 on GitHub</a><h4>Comments and changes</h4><ul><li><span>4 Dec</span><a href="https://github.com/boykopovar/AnyPS5/pull/28861#issuecomment-7426436620" target="_blank" rel="noopener">The Mesa fix behind the crash, and what the runner would need</a></li><li><span>4 Dec</span><a href="https://github.com/boykopovar/AnyPS5/pull/28861#issuecomment-7424884361" target="_blank" rel="noopener">The crash also happens on CI&#x27;s Mesa 26.0.8</a></li><li><span>4 Dec</span><a href="https://github.com/boykopovar/AnyPS5/pull/28861#issuecomment-7424307733" target="_blank" rel="noopener">Its one-line change crashes 4 tests on lavapipe 25.2.8</a></li></ul><h4>Connected</h4><p class="chips"><button type="button" data-open="30095">Apertures <span>#30095</span></button></p></div></dialog>
+<dialog id="t28476" aria-labelledby="h28476"><div class="sheet"><div class="top"><h3 id="h28476">Budget</h3><button class="x" type="button" aria-label="Close">Close</button></div><p class="full">Limit background compiling by free memory</p><p class="meta">Pull request by 17bryen · Merged 11 Dec</p><a class="btn" href="https://github.com/boykopovar/AnyPS5/pull/28476" target="_blank" rel="noopener">Open #28476 on GitHub</a><h4>Comments and changes</h4><ul><li><span>3 Dec</span><a href="https://github.com/boykopovar/AnyPS5/pull/28476#issuecomment-7363520105" target="_blank" rel="noopener">RADV numbers for its memory estimate</a></li></ul></div></dialog>
+<dialog id="t28469" aria-labelledby="h28469"><div class="sheet"><div class="top"><h3 id="h28469">Reads</h3><button class="x" type="button" aria-label="Close">Close</button></div><p class="full">Smaller texture-table reads</p><p class="meta">Pull request by 17bryen · Merged 11 Dec</p><a class="btn" href="https://github.com/boykopovar/AnyPS5/pull/28469" target="_blank" rel="noopener">Open #28469 on GitHub</a><h4>Comments and changes</h4><ul><li><span>6 Dec</span><a href="https://github.com/boykopovar/AnyPS5/pull/28469#issuecomment-7464498699" target="_blank" rel="noopener">Where the dst_sel compares come from</a></li><li><span>2 Dec</span><a href="https://github.com/boykopovar/AnyPS5/pull/28469#issuecomment-7347430848" target="_blank" rel="noopener">The write side and RADV compile time</a></li></ul><h4>Connected</h4><p class="chips"><button type="button" data-open="13538">Ratchet <span>#13538</span></button></p></div></dialog>
+<dialog id="t22944" aria-labelledby="h22944"><div class="sheet"><div class="top"><h3 id="h22944">Tracking</h3><button class="x" type="button" aria-label="Close">Close</button></div><p class="full">Track memory writes without a hash table</p><p class="meta">Pull request by Ketz7 · Merged 20 Dec</p><a class="btn" href="https://github.com/boykopovar/AnyPS5/pull/22944" target="_blank" rel="noopener">Open #22944 on GitHub</a><h4>Comments and changes</h4><ul><li><span>30 Nov</span><a href="https://github.com/boykopovar/AnyPS5/pull/22944" target="_blank" rel="noopener">RADV numbers (no direct link)</a></li></ul></div></dialog>
+<dialog id="t33465" aria-labelledby="h33465"><div class="sheet"><div class="top"><h3 id="h33465">Allocations</h3><button class="x" type="button" aria-label="Close">Close</button></div><p class="full">Fewer memory allocations per draw</p><p class="meta">Pull request by ciurlaro · Merged 27 Dec</p><a class="btn" href="https://github.com/boykopovar/AnyPS5/pull/33465" target="_blank" rel="noopener">Open #33465 on GitHub</a><h4>Comments and changes</h4><ul><li><span>28 Dec</span><a href="https://github.com/boykopovar/AnyPS5/pull/33465#issuecomment-8154202904" target="_blank" rel="noopener">Evidence from your closed #33522</a></li></ul><h4>Connected</h4><p class="chips"><button type="button" data-open="33522">Allocations <span>#33522</span></button></p></div></dialog>
+<dialog id="t28316" aria-labelledby="h28316"><div class="sheet"><div class="top"><h3 id="h28316">Ordering</h3><button class="x" type="button" aria-label="Close">Close</button></div><p class="full">Order some shared-memory accesses correctly</p><p class="meta">Pull request by peacocksir · Merged 8 Dec</p><a class="btn" href="https://github.com/boykopovar/AnyPS5/pull/28316" target="_blank" rel="noopener">Open #28316 on GitHub</a><h4>Comments and changes</h4><ul><li><span>5 Dec</span><a href="https://github.com/boykopovar/AnyPS5/pull/28316#issuecomment-7437349890" target="_blank" rel="noopener">Its test is skipped on lavapipe after #28967</a></li></ul><h4>Connected</h4><p class="chips"><button type="button" data-open="33739">Bounds <span>#33739</span></button><button type="button" data-open="28967">Skips <span>#28967</span></button></p></div></dialog>
+<dialog id="t29281" aria-labelledby="h29281"><div class="sheet"><div class="top"><h3 id="h29281">Merging</h3><button class="x" type="button" aria-label="Close">Close</button></div><p class="full">Merge several table calls in one shader</p><p class="meta">Pull request by Remi-Bon · Merged 24 Dec</p><a class="btn" href="https://github.com/boykopovar/AnyPS5/pull/29281" target="_blank" rel="noopener">Open #29281 on GitHub</a><h4>Comments and changes</h4><ul><li><span>21 Dec</span><a href="https://github.com/boykopovar/AnyPS5/pull/29281#issuecomment-7913427362" target="_blank" rel="noopener">Fix for CodeRabbit&#x27;s callee-SCC finding</a></li><li><span>19 Dec</span><a href="https://github.com/boykopovar/AnyPS5/pull/29281#issuecomment-7864434753" target="_blank" rel="noopener">Call-site check before the table read</a></li><li><span>19 Dec</span><a href="https://github.com/boykopovar/AnyPS5/pull/29281#issuecomment-7858875957" target="_blank" rel="noopener">SCC refusal fix</a></li><li><span>18 Dec</span><a href="https://github.com/boykopovar/AnyPS5/pull/29281#issuecomment-7847994746" target="_blank" rel="noopener">Refuse instead of throw for the branch range</a></li><li><span>18 Dec</span><a href="https://github.com/boykopovar/AnyPS5/pull/29281#issuecomment-7846558932" target="_blank" rel="noopener">Lavapipe test of the merged path</a></li></ul></div></dialog>
+<dialog id="t32147" aria-labelledby="h32147"><div class="sheet"><div class="top"><h3 id="h32147">Division</h3><button class="x" type="button" aria-label="Close">Close</button></div><p class="full">The fix for your issue #32136</p><p class="meta">Pull request by maxcurzi · Merged 23 Dec</p><a class="btn" href="https://github.com/boykopovar/AnyPS5/pull/32147" target="_blank" rel="noopener">Open #32147 on GitHub</a><h4>Comments and changes</h4><ul><li><span>23 Dec</span><a href="https://github.com/boykopovar/AnyPS5/pull/32147#issuecomment-7988314042" target="_blank" rel="noopener">Confirmed on four lavapipe versions</a></li></ul><h4>Connected</h4><p class="chips"><button type="button" data-open="32136">Division <span>#32136</span></button></p></div></dialog>
+<dialog id="t29202" aria-labelledby="h29202"><div class="sheet"><div class="top"><h3 id="h29202">Flushing</h3><button class="x" type="button" aria-label="Close">Close</button></div><p class="full">Skip 64-bit float rows the device flushes</p><p class="meta">Pull request by maxcurzi · Merged 6 Dec</p><a class="btn" href="https://github.com/boykopovar/AnyPS5/pull/29202" target="_blank" rel="noopener">Open #29202 on GitHub</a><h4>Comments and changes</h4><ul><li><span>6 Dec</span><a href="https://github.com/boykopovar/AnyPS5/pull/29202#issuecomment-7454113325" target="_blank" rel="noopener">Lavapipe results and the check_skips catch</a></li></ul></div></dialog>
+<dialog id="t28967" aria-labelledby="h28967"><div class="sheet"><div class="top"><h3 id="h28967">Skips</h3><button class="x" type="button" aria-label="Close">Close</button></div><p class="full">Skip five tests where the device lacks a feature</p><p class="meta">Pull request by oneandonlydean · Merged 5 Dec</p><a class="btn" href="https://github.com/boykopovar/AnyPS5/pull/28967" target="_blank" rel="noopener">Open #28967 on GitHub</a><h4>Comments and changes</h4><ul><li><span>4 Dec</span><a href="https://github.com/boykopovar/AnyPS5/pull/28967#issuecomment-7424893587" target="_blank" rel="noopener">One of the skips would hide a real bug</a></li></ul><h4>Connected</h4><p class="chips"><button type="button" data-open="33739">Bounds <span>#33739</span></button><button type="button" data-open="28316">Ordering <span>#28316</span></button></p></div></dialog>
+<dialog id="t28515" aria-labelledby="h28515"><div class="sheet"><div class="top"><h3 id="h28515">PPSA01859</h3><button class="x" type="button" aria-label="Close">Close</button></div><p class="full">PPSA01859: shader error &quot;GetImageResource dword 0&quot;</p><p class="meta">Issue by keksimusmaximus · Open</p><p class="nowline"><b>Now</b>Lanes should fix it once that merges. eudaryon already reached the game with it.</p><a class="btn" href="https://github.com/boykopovar/AnyPS5/issues/28515" target="_blank" rel="noopener">Open #28515 on GitHub</a><h4>Comments and changes</h4><ul><li><span>3 Dec</span><a href="https://github.com/boykopovar/AnyPS5/issues/28515#issuecomment-7395120331" target="_blank" rel="noopener">Reply to eudaryon and oneandonlydean</a></li><li><span>3 Dec</span><a href="https://github.com/boykopovar/AnyPS5/issues/28515#issuecomment-7393674050" target="_blank" rel="noopener">oneandonlydean&#x27;s request (theirs)</a></li><li><span>3 Dec</span><a href="https://github.com/boykopovar/AnyPS5/issues/28515#issuecomment-7393089970" target="_blank" rel="noopener">eudaryon&#x27;s result (theirs)</a></li><li><span>3 Dec</span><a href="https://github.com/boykopovar/AnyPS5/issues/28515#issuecomment-7387160360" target="_blank" rel="noopener">What fails, and the branch to test</a></li><li><span>2 Dec</span><a href="https://github.com/boykopovar/AnyPS5/issues/28515#issuecomment-7360879252" target="_blank" rel="noopener">Asked for the .req file</a></li><li><span>2 Dec</span><a href="https://github.com/boykopovar/AnyPS5/issues/28515#issuecomment-7345237249" target="_blank" rel="noopener">Asked for the failing shader</a></li></ul><h4>Connected</h4><p class="chips"><button type="button" data-open="28866">Lanes <span>#28866</span></button></p></div></dialog>
+<dialog id="t21176" aria-labelledby="h21176"><div class="sheet"><div class="top"><h3 id="h21176">Watch Dogs</h3><button class="x" type="button" aria-label="Close">Close</button></div><p class="full">Watch Dogs: Legion</p><p class="meta">Discussion</p><p class="nowline"><b>Now</b>The shader fix is written and waits for Lanes.</p><a class="btn" href="https://github.com/boykopovar/AnyPS5/discussions/21176" target="_blank" rel="noopener">Open #21176 on GitHub</a><h4>Comments and changes</h4><ul><li><span>4 Dec</span><a href="https://github.com/boykopovar/AnyPS5/discussions/21176#discussioncomment-20134793" target="_blank" rel="noopener">The shader gets through; asked Pinos4uro to try the game</a></li><li><span>3 Dec</span><a href="https://github.com/boykopovar/AnyPS5/discussions/21176#discussioncomment-20115874" target="_blank" rel="noopener">Follow-up after replaying the shader</a></li><li><span>3 Dec</span><a href="https://github.com/boykopovar/AnyPS5/discussions/21176#discussioncomment-20115590" target="_blank" rel="noopener">Heads-up for #21776&#x27;s author</a></li></ul><h4>Connected</h4><p class="chips"><button type="button" data-open="28866">Lanes <span>#28866</span></button><button type="button" data-open="21776">Tables <span>#21776</span></button></p></div></dialog>
+<dialog id="t13538" aria-labelledby="h13538"><div class="sheet"><div class="top"><h3 id="h13538">Ratchet</h3><button class="x" type="button" aria-label="Close">Close</button></div><p class="full">Ratchet &amp; Clank: a shader RADV cannot compile</p><p class="meta">Issue by Tamalero · Open</p><p class="nowline"><b>Now</b>Still open. No news since 9 December.</p><a class="btn" href="https://github.com/boykopovar/AnyPS5/issues/13538" target="_blank" rel="noopener">Open #13538 on GitHub</a><h4>Comments and changes</h4><ul><li><span>4 Dec</span><a href="https://github.com/boykopovar/AnyPS5/issues/13538#issuecomment-7416017778" target="_blank" rel="noopener">Where RADV&#x27;s memory goes, and a patch for Tamalero</a></li><li><span>2 Dec</span><a href="https://github.com/boykopovar/AnyPS5/issues/13538#issuecomment-7360743247" target="_blank" rel="noopener">Reply to Tamalero and dantdmdarealguy</a></li><li><span>1 Dec</span><a href="https://github.com/boykopovar/AnyPS5/issues/13538#issuecomment-7317119543" target="_blank" rel="noopener">The same shaders on your GTX 1050</a></li><li><span>1 Dec</span><a href="https://github.com/boykopovar/AnyPS5/issues/13538#issuecomment-7312094575" target="_blank" rel="noopener">Getting past the crash on today&#x27;s Mesa (edited the same day)</a></li><li><span>1 Dec</span><a href="https://github.com/boykopovar/AnyPS5/issues/13538#issuecomment-7311086629" target="_blank" rel="noopener">The one-line RADV fix and the Mesa re-test</a></li></ul><h4>Connected</h4><p class="chips"><button type="button" data-open="35212">Writes <span>#35212</span></button><button type="button" data-open="28469">Reads <span>#28469</span></button></p></div></dialog>
+<dialog id="t7345" aria-labelledby="h7345"><div class="sheet"><div class="top"><h3 id="h7345">Resident Evil</h3><button class="x" type="button" aria-label="Close">Close</button></div><p class="full">Resident Evil 4 (PPSA07412): shader error</p><p class="meta">Issue by medazizmakni2010-ctrl · Open</p><p class="nowline"><b>Now</b>Needs someone with the game to try it with Lanes.</p><a class="btn" href="https://github.com/boykopovar/AnyPS5/issues/7345" target="_blank" rel="noopener">Open #7345 on GitHub</a><h4>Comments and changes</h4><ul><li><span>17 Dec</span><a href="https://github.com/boykopovar/AnyPS5/issues/7345#issuecomment-7818346998" target="_blank" rel="noopener">Test request for #28866</a></li><li><span>4 Dec</span><a href="https://github.com/boykopovar/AnyPS5/issues/7345#issuecomment-7408188078" target="_blank" rel="noopener">Asked for the failed shader</a></li></ul><h4>Connected</h4><p class="chips"><button type="button" data-open="28866">Lanes <span>#28866</span></button></p></div></dialog>
+<dialog id="t28200" aria-labelledby="h28200"><div class="sheet"><div class="top"><h3 id="h28200">Dumps</h3><button class="x" type="button" aria-label="Close">Close</button></div><p class="full">Frame dumps came out black</p><p class="meta">Issue by akkadbakkad89 · Closed 30 Nov</p><a class="btn" href="https://github.com/boykopovar/AnyPS5/issues/28200" target="_blank" rel="noopener">Open #28200 on GitHub</a><h4>Comments and changes</h4><ul><li><span>29 Nov</span><a href="https://github.com/boykopovar/AnyPS5/issues/28200#issuecomment-7264466703" target="_blank" rel="noopener">What the other fix doesn&#x27;t cover</a></li></ul></div></dialog>
+<dialog id="t32136" aria-labelledby="h32136"><div class="sheet"><div class="top"><h3 id="h32136">Division</h3><button class="x" type="button" aria-label="Close">Close</button></div><p class="full">The f64 div_scale test fails from Mesa 26.1 on</p><p class="meta">Your issue · Closed 23 Dec</p><a class="btn" href="https://github.com/boykopovar/AnyPS5/issues/32136" target="_blank" rel="noopener">Open #32136 on GitHub</a><h4>Comments and changes</h4><ul><li><span>23 Dec</span><a href="https://github.com/boykopovar/AnyPS5/issues/32136" target="_blank" rel="noopener">Opened</a></li></ul><h4>Connected</h4><p class="chips"><button type="button" data-open="32147">Division <span>#32147</span></button></p></div></dialog>
+<dialog id="t30095" aria-labelledby="h30095"><div class="sheet"><div class="top"><h3 id="h30095">Apertures</h3><button class="x" type="button" aria-label="Close">Close</button></div><p class="full">Three flat_apertures tests crash before Mesa 26.2</p><p class="meta">Your issue · Closed 11 Dec</p><a class="btn" href="https://github.com/boykopovar/AnyPS5/issues/30095" target="_blank" rel="noopener">Open #30095 on GitHub</a><h4>Comments and changes</h4><ul><li><span>11 Dec</span><a href="https://github.com/boykopovar/AnyPS5/issues/30095#issuecomment-7626108210" target="_blank" rel="noopener">The skip is no longer needed</a></li><li><span>10 Dec</span><a href="https://github.com/boykopovar/AnyPS5/issues/30095" target="_blank" rel="noopener">Opened</a></li></ul><h4>Connected</h4><p class="chips"><button type="button" data-open="28861">Rolling <span>#28861</span></button></p></div></dialog>
+<dialog id="t29543" aria-labelledby="h29543"><div class="sheet"><div class="top"><h3 id="h29543">Bindless</h3><button class="x" type="button" aria-label="Close">Close</button></div><p class="full">A bindless table test crashes on lavapipe</p><p class="meta">Your issue · Open</p><p class="nowline"><b>Now</b>One test stays skipped until a Mesa fix (MR 45970) is released.</p><a class="btn" href="https://github.com/boykopovar/AnyPS5/issues/29543" target="_blank" rel="noopener">Open #29543 on GitHub</a><h4>Comments and changes</h4><ul><li><span>15 Dec</span><a href="https://github.com/boykopovar/AnyPS5/issues/29543#issuecomment-7710697353" target="_blank" rel="noopener">Answer to oneandonlydean&#x27;s &quot;any update?&quot;</a></li><li><span>7 Dec</span><a href="https://github.com/boykopovar/AnyPS5/issues/29543" target="_blank" rel="noopener">Opened</a></li></ul></div></dialog>
+<dialog id="t28761" aria-labelledby="h28761"><div class="sheet"><div class="top"><h3 id="h28761">Mesa</h3><button class="x" type="button" aria-label="Close">Close</button></div><p class="full">Six tests fail from Mesa 26.1 on</p><p class="meta">Your issue · Closed 6 Dec</p><a class="btn" href="https://github.com/boykopovar/AnyPS5/issues/28761" target="_blank" rel="noopener">Open #28761 on GitHub</a><h4>Comments and changes</h4><ul><li><span>6 Dec</span><a href="https://github.com/boykopovar/AnyPS5/issues/28761#issuecomment-7466548653" target="_blank" rel="noopener">The d16 test is still broken after the issue closed</a></li><li><span>4 Dec</span><a href="https://github.com/boykopovar/AnyPS5/issues/28761#issuecomment-7424876182" target="_blank" rel="noopener">Reply to Plyxen: the 13 failures have another cause</a></li><li><span>3 Dec</span><a href="https://github.com/boykopovar/AnyPS5/issues/28761#issuecomment-7384996297" target="_blank" rel="noopener">oneandonlydean&#x27;s answer (theirs)</a></li><li><span>3 Dec</span><a href="https://github.com/boykopovar/AnyPS5/issues/28761#issuecomment-7384642338" target="_blank" rel="noopener">Branch ready, PR after #28235</a></li><li><span>3 Dec</span><a href="https://github.com/boykopovar/AnyPS5/issues/28761#issuecomment-7376929144" target="_blank" rel="noopener">Correction for d16_depth_copy</a></li><li><span>3 Dec</span><a href="https://github.com/boykopovar/AnyPS5/issues/28761" target="_blank" rel="noopener">Opened</a></li></ul><h4>Connected</h4><p class="chips"><button type="button" data-open="32972">Depth <span>#32972</span></button></p></div></dialog>
+<dialog id="trounding" aria-labelledby="hrounding"><div class="sheet"><div class="top"><h3 id="hrounding">Rounding</h3><button class="x" type="button" aria-label="Close">Close</button></div><p class="full">Writes through an image table round colours the same way direct writes do</p><p class="meta">Not posted yet</p><p class="nowline"><b>Now</b>Written and tested here. It builds on Channels, so it goes up after that merges.</p></div></dialog>
+<dialog id="tstores" aria-labelledby="hstores"><div class="sheet"><div class="top"><h3 id="hstores">Stores</h3><button class="x" type="button" aria-label="Close">Close</button></div><p class="full">Image writes through a table compile to less code</p><p class="meta">Not posted yet</p><p class="nowline"><b>Now</b>Written and tested here. It builds on Channels, so it goes up after that merges.</p></div></dialog>
+<dialog id="tpointers" aria-labelledby="hpointers"><div class="sheet"><div class="top"><h3 id="hpointers">Pointers</h3><button class="x" type="button" aria-label="Close">Close</button></div><p class="full">A shader no longer stops because of a texture it never uses</p><p class="meta">Not posted yet</p><p class="nowline"><b>Now</b>Written. All the graphics tests are being built with it, then they run.</p></div></dialog>
+<dialog id="tevergate" aria-labelledby="hevergate"><div class="sheet"><div class="top"><h3 id="hevergate">Evergate</h3><button class="x" type="button" aria-label="Close">Close</button></div><p class="full">Shaders that choose between very many textures compile (the limit Evergate hits)</p><p class="meta">Not posted yet</p><p class="nowline"><b>Now</b>Started. It builds on Pointers, and nobody has tried it on the game.</p></div></dialog>
+<!-- HISTORY END -->
 <script>
 {
 const msg=(b,t,keep)=>{const s=b.parentElement.querySelector('.copied');s.textContent=t;if(!keep)setTimeout(()=>{s.textContent=''},5000)};
@@ -433,5 +161,10 @@ document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',a
  if(viaSelection(ta)){msg(b,'Copied. Now open the page and paste.');return}
  selectAll(ta);msg(b,'This page cannot copy here. The text is selected: long-press it and choose Copy.',true);
 }));
+const show=n=>{const d=document.getElementById('t'+n);if(!d)return;document.querySelectorAll('dialog[open]').forEach(o=>o.close());d.showModal();d.scrollTop=0};
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-open]');if(b){show(b.dataset.open);return}
+ if(ev.target.closest('.x'))ev.target.closest('dialog').close();else if(ev.target.tagName==='DIALOG')ev.target.close()});
+const m=/^#t(\w+)$/.exec(location.hash);if(m)show(m[1]);
 }
 </script>
+<meta name="claude:search" content="A personal board for one contributor's GitHub comments and pull requests. The top says whether there is anything to post and holds tickets with copy buttons, a teal band shows what each open pull request is waiting for, and one-word boxes group everything already posted into yours, others and issues. Tapping a name opens its comments, links and related threads.">

@@ -9,7 +9,7 @@ Notes that keep Claude's AnyPS5 work going across sessions. Cloud containers are
 | [FINDINGS.md](FINDINGS.md) | Measured results and how they were measured, so nothing has to be rerun to be quoted |
 | [LOG.md](LOG.md) | Dated history: what was done, decided or dropped, and why |
 
-Stan's copy-ready comment queue (private page): https://claude.ai/artifact/5dwtgX2ohM9439ZDDNMJ9y. Do now / Waiting tickets are edited in `page/comments.html`; everything already posted lives in `page/build_history.py` (yours / others' / issues, then topic, then thread): add the entry there, run `python3 page/build_history.py`, then publish `page/comments.html` to that artifact. (`page/refresh.py` is from the old layout.)
+Stan's copy-ready comment queue (private page): https://claude.ai/artifact/5dwtgX2ohM9439ZDDNMJ9y. Layout since 2 Jan 2027, asked for by Stan (easy to scan, one word per thing, boxes side by side): the title says how much there is to post; **Post** holds the tickets, written by hand between the POST markers of `page/comments.html`; **Waiting** shows what each open PR needs and what builds on it; **Posted** has three columns (Yours, Others, Issues) with one-word topic boxes; tapping a name opens its details. All but the tickets comes from `page/build_history.py`: `t(...)` per thread, `WORD` (one word each), `NOW` (every open thread), `LANES` and `SOON` (waiting and unposted work), `LINKED` (connections). Edit there, run `python3 page/build_history.py "2 Jan, 01:10 UTC"`, check with `node data/page-tools/shot.js $PWD/page/comments.html <folder>`, then publish `page/comments.html` to that artifact.
 
 Watch list: WATCH.md (read it before every update check).
 
