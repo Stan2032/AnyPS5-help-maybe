@@ -24,7 +24,17 @@ A load at a register offset on one branch, or on both sides of an if/else, alrea
 
 **Hand-written compute shaders**, lavapipe 26.2.6, without the validation layer. 16 shapes with one to three branches, each run with every combination of branches. On `main`, 7 fail with the pipeline error, 1 samples the wrong texture (two branches reload the second half of one T#) and 8 are right. With this PR all 16 are right.
 
-**Generated compute shaders**, same setup: TO FILL random runs.
+**Generated compute shaders**, same setup. 230 shaders that reload T#s and S#s on branches, whole or in part, about half of the loads at register offsets. The table counts the 1,164 runs in which the sampled T# and S# are each loaded whole through valid pointers, so a sampled value is the only right answer:
+
+| | Right | Wrong texture or sampler | Pipeline error | Fault, no sample | Refused |
+|---|---|---|---|---|---|
+| `main` | 295 | 2 | 472 | 195 | 200 |
+| This PR | 662 | 0 | 0 | 254 | 248 |
+
+- Every run that is right on `main` is still right.
+- The runs that fault are a separate bug, which `main` also has for loads at fixed offsets: the check also follows pointers that only skipped branches load. With my fix for that one added as well, all 254 are right. It is a separate PR.
+- 9 of the 230 shaders go from the pipeline error to "more than 64 distinct descriptors", because paths that used to be merged now count separately.
+- I also ran 150 of the shaders with a descriptor list that is null, unmapped, out of range or filled with rubbish. No run that is right on `main` stops being right.
 
 **Shaders `main` already compiles:** I compared the final SPIR-V of every program in five existing tests, with and without this PR. All 487 are identical (`agc_shader_memory` 363, `agc_driver_image_table` 76, `agc_driver_waterfall_images` 18, `agc_driver_descriptor_web_faults` 19, `agc_driver_guarded_descriptor_source` 11).
 

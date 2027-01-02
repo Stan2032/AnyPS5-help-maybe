@@ -128,6 +128,7 @@ if __name__=='__main__':
             elif clean: res='right'
             elif untouched: res='nothing stored'
             elif kind=='junk': res='wrote (any value is legal)'
+            elif None not in out.values() and all(x==0xdeadbeef or (s in out and abs(y-out[s])<1e-3) for s,(x,y) in enumerate(zip(w,f))): res='stopped part-way'
             else: res='WRONG'
             C[(kind,res)]+=1
             if os.environ.get('EACH'): print('EACH',i,k,kind.replace(' ','_'),res.replace(' ','_'),','.join('%08x'%x for x in w),sep='|')
