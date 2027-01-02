@@ -11,7 +11,8 @@ A descriptor read through a skipped load is now zero and leaves no fault. A load
 Linux, Mesa lavapipe 26.2.6, Khronos validation layer loaded, no messages.
 - **New cases:** `agc_srt_failed_values` (a skipped and a taken load, each recorded and not recorded by its slot) and `agc_shader_memory` (a feature branch with its own sampler pointer). Both fail without the change.
 - [TO FILL: full graphics run]
-- **Generated programs:** [TO FILL: padded runs, main / this PR]. 51 generated programs that main refuses, 8 settings each: main refuses 223 of the 408 runs, this PR none, and no value is wrong.
+- **Generated programs**, compute, on `main` d851e6531fd: 1,500 random programs with up to 8 pointers, branches and loops, some of the pointers null, 27,042 runs. Main refuses 27 runs with this message, this PR none. 51 programs picked because main refuses them, 8 settings each: main refuses 223 of the 408 runs, this PR none. No run gave a wrong value. Both still stop shaders for a null pointer on a path they did not take; that is a separate fault on `main` and not changed here.
+- **Other renderers:** the five capture tests (`agc_srt_failed_values`, `agc_srt_tape_operations`, `agc_shader_memory`, `agc_shader_memory_coherent_atomic_loads`, `agc_driver_descriptor_web_faults`) also pass on lavapipe 26.0.8 and 25.2.8.
 
 It only happens in programs of a middling size, where the structurizer can afford some copies but not all: the new test program is refused from about 170 to at least 500 instructions, not at 120 or 1,000.
 
