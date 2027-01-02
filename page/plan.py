@@ -23,7 +23,7 @@ p('pointers', 'now', 'Pointers', 'A shader no longer stops because of a texture 
   wrong='A bad address the shader really uses goes unreported.')
 p('skipped', 'now', 'Skipped', 'A job is no longer refused because of a load that was skipped',
   'A second bug in main, next to Pointers: the whole job is refused before it runs. It happens in programs of a certain size, when the compiler copies the texture read onto each path. Found by the same random tests. No game is known to hit it.',
-  'Both permanent tests and the random tests hold up. The full graphics run is going now. Next: other renderer versions, then a ticket.',
+  'Checked on 2 Jan and on the Board to open. The full graphics run, two older renderer versions and the random tests hold up.',
   wrong='The job runs, but reads a texture that should have been loaded.')
 p('evergate', 'next', 'Evergate', 'Shaders that choose between very many textures compile',
   'The game Evergate stops at a fixed limit in the shader code. Nobody has a pull request for it.',

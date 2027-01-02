@@ -6,7 +6,7 @@ Made from `page/plan.py` by `page/build_history.py`; edit that file, not this on
 Being worked on.
 
 - **Pointers** (checked 2 Jan): A shader no longer stops because of a texture it never uses. Main stops a whole shader when a texture address on a path it did not take is empty. Random tests found it. No game is known to hit it. *Next step:* The random tests and a full graphics run held up on an older main. It is being built on today's main now. Next: repeat the checks there, then a ticket. *Wrong if:* A bad address the shader really uses goes unreported.
-- **Skipped** (checked 2 Jan): A job is no longer refused because of a load that was skipped. A second bug in main, next to Pointers: the whole job is refused before it runs. It happens in programs of a certain size, when the compiler copies the texture read onto each path. Found by the same random tests. No game is known to hit it. *Next step:* Both permanent tests and the random tests hold up. The full graphics run is going now. Next: other renderer versions, then a ticket. *Wrong if:* The job runs, but reads a texture that should have been loaded.
+- **Skipped** (checked 2 Jan): A job is no longer refused because of a load that was skipped. A second bug in main, next to Pointers: the whole job is refused before it runs. It happens in programs of a certain size, when the compiler copies the texture read onto each path. Found by the same random tests. No game is known to hit it. *Next step:* Checked on 2 Jan and on the Board to open. The full graphics run, two older renderer versions and the random tests hold up. *Wrong if:* The job runs, but reads a texture that should have been loaded.
 
 ## Next
 In this order, more or less.
