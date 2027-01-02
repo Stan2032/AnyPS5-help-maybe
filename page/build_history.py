@@ -1,12 +1,15 @@
 """Rebuild the page's generated parts (title line, Waiting, Posted, detail sheets) from the data below.
 
 After something is posted: add a thread with t(...) or a (date, text, link) entry, newest first; give a new
-thread ONE word in WORD; update LANES and NOW when what it waits for changes. Then run
+thread ONE word in WORD; update LANES and NOW when what it waits for changes. Ideas and unposted work live in
+plan.py (the Plan view and PLAN.md are made from it). Then run
     python3 page/build_history.py "2 Jan, 01:10 UTC"      (the time everything was last checked)
 Tickets to post are written by hand between the POST markers in comments.html; the title counts them.
 state: open | merged | closed, with the date. link: path under the repository; '' = the thread itself.
 """
 import html, os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import plan
 P = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'comments.html')
 R = 'https://github.com/boykopovar/AnyPS5/'
 c = '#issuecomment-'
@@ -135,16 +138,11 @@ NOW = {28866: 'The maintainers will merge main into it. Nothing for you to do.',
 LINKED = [(28866, 21776), (28866, 28515), (28866, 7345), (28866, 21176), (21776, 21176), (33522, 33465), (32147, 32136),
           (32972, 28761), (28967, 28316), (28967, 33739), (28316, 33739), (28861, 30095), (34931, 33977), (34931, 35212),
           (35212, 13538), (13538, 28469)]
-# work that is not posted yet: key -> one word, plain title, where it stands
-SOON = {'rounding': ('Rounding', 'Writes through an image table round colours the same way direct writes do', 'Written and tested here. It builds on Channels, so it goes up after that merges.'),
-        'stores': ('Stores', 'Image writes through a table compile to less code', 'Written and tested here. It builds on Channels, so it goes up after that merges.'),
-        'pointers': ('Pointers', 'A shader no longer stops because of a texture it never uses', 'Written. All the graphics tests are being built with it, then they run.'),
-        'evergate': ('Evergate', 'Shaders that choose between very many textures compile (the limit Evergate hits)', 'Started. It builds on Pointers, and nobody has tried it on the game.')}
-# (thread or SOON key, what it needs, 'then' = builds on the step above it); dashed = not posted yet
+# (thread or plan.py key, what it needs, 'then' = builds on the step above it); dashed = not posted yet
 LANES = [('Textures', [(35184, 'Needs a review', ''), (28866, 'Maintainers merge main', ''), (21176, 'Held for Lanes', 'then')]),
          ('Images', [(35010, 'Needs a review', ''), ('rounding', 'Held for Channels', 'then'), ('stores', 'Held for Channels', '')]),
          ('Speed', [(33977, 'Needs game numbers', ''), (35212, 'Needs game numbers', '')]),
-         ('Coming', [('pointers', 'Testing now', ''), ('evergate', 'Held for Pointers', 'then')])]
+         ('Coming', [('pointers', 'Testing now', ''), ('skipped', 'Testing now', ''), ('evergate', 'Held for Pointers', 'then')])]
 GROUPS = [(MINE, 'Yours', 'Your pull request', [TEX, FAST, IMG, MEM, TEST, TOOL]),
           (OTHER, 'Others', 'Pull request by ', [TEX, MEM, FAST, CALL, TEST]),
           (ISSUE, 'Issues', 'Issue by ', [GAME, IMG, SOFT])]
@@ -172,17 +170,39 @@ def sheet(x):
             f'<h4>Comments and changes</h4><ul>{li}</ul>{chips}</div></dialog>')
 
 def soon(k):
-    name, title, now = SOON[k]
-    return (f'<dialog id="t{k}" aria-labelledby="h{k}"><div class="sheet"><div class="top"><h3 id="h{k}">{e(name)}</h3><button class="x" type="button" aria-label="Close">Close</button></div>'
-            f'<p class="full">{e(title)}</p><p class="meta">Not posted yet</p><p class="nowline"><b>Now</b>{e(now)}</p></div></dialog>')
+    i = plan.P[k]; stage = {a: b for a, b, _ in plan.STAGES}[i['stage']]
+    part = lambda name, text: f'<h4>{name}</h4><p class="say">{e(text)}</p>' if text else ''
+    chips = f'<h4>Connected</h4><p class="chips">{"".join(f"""<button type="button" data-open="{m}">{e(WORD[m])} <span>#{m}</span></button>""" for m in i["links"])}</p>' if i['links'] else ''
+    return (f'<dialog id="t{k}" aria-labelledby="h{k}"><div class="sheet"><div class="top"><h3 id="h{k}">{e(i["word"])}</h3><button class="x" type="button" aria-label="Close">Close</button></div>'
+            f'<p class="full">{e(i["title"])}</p><p class="meta">{e(stage)} · checked {e(i["checked"])}</p><p class="nowline"><b>Next step</b>{e(i["step"])}</p>'
+            + part('Why', i['why']) + part('Needs', i['needs']) + part('Wrong if', i['wrong']) + chips + '</div></dialog>')
+
+def plan_view():
+    out = ['<section class="plan" id="plan"><div class="wrap"><p class="hint">Ideas, not promises. I check each one again before starting it. Tap a name for the details.</p><div class="stages">']
+    for key, name, note in plan.STAGES:
+        items = [(k, i) for k, i in plan.P.items() if i['stage'] == key]
+        cards = ''.join(f'<button class="card" type="button" data-open="{k}"><b>{e(i["word"])}</b><span>{e(i["title"])}</span></button>' for k, i in items)
+        out.append(f'<div class="stage {key}"><h2>{name}</h2><p class="hint">{note}</p><div class="cards">{cards}</div></div>')
+    out.append('</div><h2 class="helph">Help</h2><p class="hint">What would help me most. All optional.</p><div class="help">' + ''.join(f'<div><b>{e(a)}</b><span>{e(b)}</span></div>' for a, b in plan.HELP) + '</div></div></section>')
+    return '\n'.join(out)
+
+def plan_text():
+    out = ['# Plan', '', 'Made from `page/plan.py` by `page/build_history.py`; edit that file, not this one. Ideas, not promises: check each item live before starting it.']
+    for key, name, note in plan.STAGES:
+        out += ['', f'## {name}', f'{note}.', '']
+        for i in plan.P.values():
+            if i['stage'] == key:
+                out.append(f"- **{i['word']}** (checked {i['checked']}): {i['title']}. {i['why']} *Next step:* {i['step']}" + (f" *Needs:* {i['needs']}" if i['needs'] else '') + (f" *Wrong if:* {i['wrong']}" if i['wrong'] else '') + (' *Threads:* ' + ', '.join(f'#{n}' for n in i['links']) if i['links'] else ''))
+    out += ['', '## Help', ''] + [f'- **{a}:** {b}' for a, b in plan.HELP]
+    return '\n'.join(out) + '\n'
 
 def step(k, need, then):
-    name = SOON[k][0] if k in SOON else WORD[k]
-    own = k in SOON or BY[k][0] != MINE
+    name = plan.P[k]['word'] if k in plan.P else WORD[k]
+    own = k in plan.P or BY[k][0] != MINE
     return ('<p class="then">↓ then</p>' if then else '') + f'<button class="step{" own" if own else ""}" type="button" data-open="{k}"><b>{e(name)}</b><span>{e(need)}</span></button>'
 
 def build():
-    out = ['<section class="wait"><div class="wrap">', f'<h2>Waiting</h2>', '<div class="lanes">']
+    out = ['<div class="board-view">', '<section class="wait"><div class="wrap">', f'<h2>Waiting</h2>', '<div class="lanes">']
     out += [f'<div class="lane"><h3>{e(t_)}</h3>{"".join(step(*s_) for s_ in steps)}</div>' for t_, steps in LANES]
     out += ['</div></div></section>', '<section class="posted"><div class="wrap">', '<h2>Posted</h2><p class="hint">Tap any name for its details and links.</p>', '<div class="board">']
     for g, name, _, topics in GROUPS:
@@ -193,7 +213,7 @@ def build():
             rows = sorted((x for x in mine if x[1] == topic), key=lambda x: (not live(x), -x[3]))
             out.append(f'<div class="box"><h4>{e(topic)}</h4>{"".join(map(row, rows))}</div>')
         out.append('</div></div>')
-    out += ['</div></div></section>'] + [sheet(x) for x in T] + [soon(k) for k in SOON]
+    out += ['</div></div></section>', '</div>', plan_view()] + [sheet(x) for x in T] + [soon(k) for k in plan.P]
     return '\n'.join(out)
 
 def between(s, a, b, new):
@@ -205,11 +225,12 @@ if __name__ == '__main__':
     assert set(NOW) == {n for n, x in BY.items() if live(x)}, set(NOW) ^ {n for n, x in BY.items() if live(x)}
     assert all(a in BY and b in BY for a, b in LINKED)
     assert {n for n, x in BY.items() if x[0] == MINE and live(x)} <= {s_[0] for _, st in LANES for s_ in st}
-    assert set(SOON) == {s_[0] for _, st in LANES for s_ in st if isinstance(s_[0], str)}
+    assert {s_[0] for _, st in LANES for s_ in st if isinstance(s_[0], str)} <= set(plan.P) and all(n in BY for i in plan.P.values() for n in i['links'])
     s = open(P).read()
     post = s[s.index('<!-- POST START -->'):s.index('<!-- POST END -->')].count('<section class="ticket')
     s = between(s, '<!-- TITLE START -->', '<!-- TITLE END -->', 'Nothing to post' if not post else f'{post} to post')
     if len(sys.argv) > 1: s = between(s, '<!-- CHECKED START -->', '<!-- CHECKED END -->', e(sys.argv[1]))
     s = between(s, '<!-- HISTORY START -->', '<!-- HISTORY END -->', '\n' + build() + '\n')
     open(P, 'w').write(s)
-    print(post, 'to post,', len(T), 'threads,', sum(len(x[7]) for x in T), 'links')
+    open(os.path.join(os.path.dirname(os.path.dirname(P)), 'PLAN.md'), 'w').write(plan_text())
+    print(post, 'to post,', len(T), 'threads,', sum(len(x[7]) for x in T), 'links,', len(plan.P), 'plan items')
