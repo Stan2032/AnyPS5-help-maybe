@@ -1,0 +1,4 @@
+#!/bin/bash
+# one.sh BINARY [ICD] : run one test program directly
+S=/tmp/claude-0/s/148478877255/scratchpad
+env GALLIUM_OVERRIDE_CPU_CAPS=avx LP_NATIVE_VECTOR_WIDTH=256 MESA_SHADER_CACHE_DISABLE=true ANYPS5_REQUIRE_VULKAN=1 ANYPS5_NO_SHADER_CACHE=1 APS5_NO_PIPELINE_JOURNAL=1 XDG_RUNTIME_DIR=$S/flip/xdg VK_ICD_FILENAMES=${2:-$S/mesa/lvp26.2.6.json} timeout 100 $1 2>&1

@@ -1,3 +1,144 @@
+diff --git a/core/libs/prx/libSceAgcDriver/tests/execution/DescriptorWebFaults.cpp b/core/libs/prx/libSceAgcDriver/tests/execution/DescriptorWebFaults.cpp
+index 5262db0a310..1db08b4866b 100644
+--- a/core/libs/prx/libSceAgcDriver/tests/execution/DescriptorWebFaults.cpp
++++ b/core/libs/prx/libSceAgcDriver/tests/execution/DescriptorWebFaults.cpp
+@@ -1,5 +1,6 @@
+ #include "prx/libSceAgcDriver/Execution/include/ShaderMemory.hpp"
+ #include "prx/libSceAgcDriver/Execution/include/VulkanDevice.hpp"
++#include "prx/libc/include/GuestAllocations.hpp"
+ #include "Recompiler.hpp"
+ #include "VulkanTestDevice.hpp"
+ #include "tests/TemporaryFile.hpp"
+@@ -28,6 +29,8 @@ constexpr std::uint32_t Lanes = 32;
+ constexpr std::uint32_t Format8888UNorm = 56;
+ constexpr std::uint32_t UndefinedFormat = 300;
+ constexpr std::uint32_t Type2D = 9;
++constexpr std::uint32_t ThirdDword = 32;
++constexpr std::uint32_t SamplerDword = 40;
+ constexpr std::uint32_t ValidSelector = 0;
+ constexpr std::uint32_t FoldedSelector = 1;
+ constexpr std::uint32_t BufferDataSelector = 4;
+@@ -35,9 +38,12 @@ constexpr std::uint32_t SecondSelector = 2;
+ constexpr std::uint32_t Untouched = 0xdeadbeefu;
+ constexpr std::uint32_t FirstTexel = 0xffu;
+ constexpr std::uint32_t SecondTexel = 0x80u;
++constexpr std::uint32_t RegisterTexel = 0x40u;
++constexpr std::uint32_t BorderTexel = 0u;
+ 
+ alignas(256) std::array<std::uint8_t, 256> FirstTexture{};
+ alignas(256) std::array<std::uint8_t, 256> SecondTexture{};
++alignas(256) std::array<std::uint8_t, 256> RegisterTexture{};
+ alignas(256) std::array<std::uint32_t, 4> Output{};
+ alignas(256) std::array<std::uint32_t, 64> Root{};
+ 
+@@ -49,6 +55,27 @@ alignas(256) std::array<std::uint32_t, 64 * 4> TableTexels{};
+ alignas(256) std::array<std::uint32_t, TableStride / 4> Table{};
+ alignas(256) std::array<std::uint32_t, 8> Keys{};
+ 
++alignas(256) constexpr std::array<std::uint32_t, 28> RegisterSameCode{
++    0xf4000400u, 0xfa000050u, 0xf40c0200u, 0xfa000000u, 0xf4080500u, 0xfa000020u, 0xf4080600u, 0xfa000040u,
++    0xbf8c0000u, 0xbf0d8010u, 0xbf840003u, 0xf40c0200u, 0x04000000u, 0xbf8c0000u, 0xbf0d8110u, 0xbf840003u,
++    0xf40c0200u, 0x04000000u, 0xbf8c0000u, 0x7e1402ffu, 0x3fc00000u, 0x7e160280u, 0xf09c0f08u, 0x00a2000au,
++    0xbf8c0000u, 0xe0700000u, 0x80060000u, 0xbf810000u,
++};
++
++alignas(256) constexpr std::array<std::uint32_t, 28> RegisterTwoCode{
++    0xf4000400u, 0xfa000050u, 0xf40c0200u, 0xfa000000u, 0xf4080500u, 0xfa000020u, 0xf4080600u, 0xfa000040u,
++    0xbf8c0000u, 0xbf0d8010u, 0xbf840003u, 0xf40c0200u, 0x04000000u, 0xbf8c0000u, 0xbf0d8110u, 0xbf840003u,
++    0xf40c0200u, 0x06000000u, 0xbf8c0000u, 0x7e1402ffu, 0x3fc00000u, 0x7e160280u, 0xf09c0f08u, 0x00a2000au,
++    0xbf8c0000u, 0xe0700000u, 0x80060000u, 0xbf810000u,
++};
++
++alignas(256) constexpr std::array<std::uint32_t, 28> RegisterSamplerCode{
++    0xf4000400u, 0xfa000050u, 0xf40c0200u, 0xfa000000u, 0xf4080500u, 0xfa000020u, 0xf4080600u, 0xfa000040u,
++    0xbf8c0000u, 0xbf0d8010u, 0xbf840003u, 0xf4080500u, 0x06000000u, 0xbf8c0000u, 0xbf0d8110u, 0xbf840003u,
++    0xf4080500u, 0x06000000u, 0xbf8c0000u, 0x7e1402ffu, 0x3fc00000u, 0x7e160280u, 0xf09c0f08u, 0x00a2000au,
++    0xbf8c0000u, 0xe0700000u, 0x80060000u, 0xbf810000u,
++};
++
+ alignas(256) constexpr std::array<std::uint32_t, 24> WebCode{
+     0xf4000400u, 0xfa000050u, 0xf4080500u, 0xfa000020u, 0xf4080600u, 0xfa000040u, 0xf40c0200u, 0xfa000000u,
+     0xbf8cc07fu, 0xbf068010u, 0xbf850007u, 0xbf068110u, 0xbf850004u, 0xf40c0200u, 0xfa000060u, 0xbf8cc07fu,
+@@ -269,6 +296,71 @@ bool Clean(const std::string& log) {
+     return log.find("BDA access failed") == std::string::npos && log.find("write-back failed") == std::string::npos;
+ }
+ 
++Outcome RunRegisterLoads(AgcDriver::VulkanDevice& device, std::span<const std::uint32_t> code, std::uint32_t second, std::uint32_t selector, std::uint32_t otherDword) {
++    constexpr std::uint32_t SecondDword = 24;
++    constexpr std::array<std::uint32_t, 4> BorderSampler{0x1b6u, 0u, 0u, 0u};
++    Root = {};
++    FillWeb(0u, second, selector);
++    RegisterTexture.fill(static_cast<std::uint8_t>(RegisterTexel));
++    const auto third = ImageDescriptor(RegisterTexture, Format8888UNorm);
++    std::copy(third.begin(), third.end(), Root.begin() + ThirdDword);
++    std::copy(BorderSampler.begin(), BorderSampler.end(), Root.begin() + SamplerDword);
++    const auto root = static_cast<std::uint64_t>(reinterpret_cast<std::uintptr_t>(Root.data()));
++    const std::array<std::uint32_t, 4> userData{static_cast<std::uint32_t>(root), static_cast<std::uint32_t>(root >> 32u), SecondDword * 4u, otherDword * 4u};
++    const ShaderRecompiler::ShaderComputeStageInfo compute{{Lanes, 1, 1}, 0u, {false, false, false}, false, 1};
++    ShaderRecompiler::RecompileRequest request{
++        {ShaderStage::Compute, reinterpret_cast<std::uintptr_t>(code.data()), code, 0, {}},
++        {32, 0, userData, compute, std::nullopt, std::nullopt, {}},
++        device.Target(),
++        {0, 0, 0, 128}
++    };
++    AgcDriver::ShaderMemory memory({});
++    const auto capture = memory.Capture(request);
++    const auto regions = memory.Regions();
++    request.context.memory = regions;
++    const auto result = ShaderRecompiler::Recompile(request, *capture);
++    Outcome outcome;
++    StderrCapture log;
++    try {
++        device.Dispatch(*result, 1, 1, 1, {}, reinterpret_cast<std::uintptr_t>(code.data()));
++        device.WaitIdle();
++    } catch (...) {
++        static_cast<void>(log.Finish());
++        throw;
++    }
++    outcome.log = log.Finish();
++    outcome.word = Output[0];
++    return outcome;
++}
++
++void RunRegisterTests(AgcDriver::VulkanDevice& device) {
++    GuestAllocations::Mutation().Add(Root.data(), sizeof(Root), true, true, true);
++    constexpr std::uint32_t SamplePc = 0x58u;
++    constexpr std::uint32_t Selectors = 4;
++    struct Case {
++        const char* name;
++        std::span<const std::uint32_t> code;
++        std::uint32_t otherDword;
++        std::array<std::uint32_t, Selectors> texels;
++    };
++    const std::array<Case, 3> cases{{
++        {"one T# on two branches", RegisterSameCode, ThirdDword, {FirstTexel, SecondTexel, SecondTexel, SecondTexel}},
++        {"two T#s on two branches", RegisterTwoCode, ThirdDword, {FirstTexel, SecondTexel, RegisterTexel, RegisterTexel}},
++        {"one S# on two branches", RegisterSamplerCode, SamplerDword, {FirstTexel, BorderTexel, BorderTexel, BorderTexel}},
++    }};
++    for (const auto& test : cases) {
++        for (std::uint32_t selector = 0; selector < Selectors; selector++) {
++            const auto outcome = RunRegisterLoads(device, test.code, Format8888UNorm, selector, test.otherDword);
++            Require(Clean(outcome.log) && Reads(outcome.word, test.texels[selector]), "descriptor web faults: " + std::string(test.name) + " at a register offset faulted or read another descriptor, branches " + std::to_string(selector) + ":\n" + outcome.log);
++        }
++    }
++    const auto skipped = RunRegisterLoads(device, RegisterTwoCode, UndefinedFormat, 2u, ThirdDword);
++    Require(Clean(skipped.log) && Reads(skipped.word, RegisterTexel), "descriptor web faults: an undefined T# at a register offset changed the read on another branch:\n" + skipped.log);
++    const auto taken = RunRegisterLoads(device, RegisterTwoCode, UndefinedFormat, 1u, ThirdDword);
++    Require(Faulted(taken.log, SamplePc), "descriptor web faults: an undefined T# at a register offset did not fault at the read:\n" + taken.log);
++    GuestAllocations::Mutation().Remove(Root.data());
++}
++
+ void RunTests(AgcDriver::VulkanDevice& device) {
+     constexpr std::uint32_t SamplePc = 0x48u;
+     const auto valid = Run(device, WebCode, Format8888UNorm, ValidSelector);
+@@ -347,6 +439,7 @@ int main() {
+         const auto device = OpenVulkanTestDevice();
+         if (!device) return VulkanTestSkipped;
+         RunTests(*device);
++        RunRegisterTests(*device);
+         std::puts("descriptor web fault tests passed");
+         return 0;
+     } catch (const std::exception& error) {
 diff --git a/core/shader/recompiler/Optimization/src/ResourceTracker.cpp b/core/shader/recompiler/Optimization/src/ResourceTracker.cpp
 index b5b7f4ef88b..058ce7e5c44 100644
 --- a/core/shader/recompiler/Optimization/src/ResourceTracker.cpp

@@ -832,3 +832,12 @@ Everything below is the general lane-mask check (data/lanes/, private branch loc
   - Search for existing reports or PRs: none found (12 searches, 2 Jan ~14:52).
   - To check: a sampler alone on two branches has no run-time check, so fault 2 may already give a wrong sampler on main, silently. What a build without SPIRV-Tools does with fault 1.
 - **2027-01-02 14:56: Computed, removal of each safeguard:** caught: origin, partial, whole, copyorigin, fallback (no output: crash or timeout, look). NOT caught: sameblock (each read has its own slot, so arms never merge: remove the code), checked, guards, offset, dropped: each needs a test or must go.
+- **2027-01-02 15:06: Registers (descriptors loaded at a register offset on two branches), measured.**
+  - Main, default build (SPIRV-Tools off): vkCreateComputePipelines returns -13 on lavapipe 26.2.6 and 25.2.8, the dispatch is lost. Build with SPIRV-Tools on: refused, undefined ID.
+  - SILENT on main today: the same S# loaded on two branches: when only the second runs the shader gets a blank sampler (0.055 instead of 0.086 in samp.py; the repository test uses a border sampler). Samplers have no run-time check, so nothing is reported.
+  - Random pairs (pairr.sh, RAW=1, STEPS 1,6, seeds 50-52): 872 runs, 583 same, 164 gained, 0 lost, 125 changed (refused to fault or nothing: mixed descriptors or folded paths). Without the merge rule: 12 runs read a WRONG texture; with it none.
+  - Bad data (327 runs each, null/unmapped/range/rubbish/random/dangling): 0 lost in every mode; 18-77 gained.
+  - Repository test added to DescriptorWebFaults.cpp (RunRegisterTests): passes with the fix; fails on main, without the live words, and without the merge rule.
+  - Trap: the test crashed in lavapipe until Root was registered with GuestAllocations (the GPU really reads it at the register offset). Same lesson as before.
+  - CORRECTION: I wrote above that #29015 added these copies. Not verified (history here is shallow); don't put a PR number in the text.
+- **2027-01-02 15:06: Computed with the three new rules, paired on Pointers (691 runs per mode, seeds 41 42):** none/null/range/dangling +14, 0 lost; float 0 lost; unmapped 2 lost (known: 41/25); rubbish 2 lost (42/22, a mixed T# now refused: look); random 2 "lost" are runs the base already got wrong (random words that look like a T#).
