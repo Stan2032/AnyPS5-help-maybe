@@ -461,12 +461,14 @@ void TestReloadedPointer(AgcDriver::VulkanDevice& device) {
     constexpr std::uint32_t ReloadSelector = 3;
     constexpr std::uint32_t DefaultNull = 1;
     constexpr std::uint32_t OthersNull = 6;
+    constexpr std::uint32_t FirstLoadPc = 0x2cu;
+    constexpr std::uint32_t RepeatedLoadPc = 0x44u;
     for (const auto selector : {DefaultSelector, ReloadSelector}) {
         const auto name = "descriptor web faults: a T# loaded before the paths" + std::string(selector == ReloadSelector ? " and again in one" : "");
         const auto kept = RunPointers(device, TwoReadPointerCode, selector, OthersNull);
         Require(Clean(kept.log) && Reads(kept.word, FirstTexel), name + " faulted or did not read its texture while the pointers of the other paths are null:\n" + kept.log);
         const auto unmapped = RunPointers(device, TwoReadPointerCode, selector, DefaultNull);
-        Require(!Clean(unmapped.log) && unmapped.word == Untouched, name + " did not fault through a null pointer, or wrote:\n" + unmapped.log);
+        Require((Faulted(unmapped.log, FirstLoadPc, UnmappedReason) || Faulted(unmapped.log, RepeatedLoadPc, UnmappedReason)) && unmapped.word == Untouched, name + " did not fault at its load through a null pointer, or wrote:\n" + unmapped.log);
     }
 }
 
