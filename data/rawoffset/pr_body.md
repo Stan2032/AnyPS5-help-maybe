@@ -33,12 +33,12 @@ A load at a register offset on one branch, or on both sides of an if/else, alrea
 
 - Every run that is right on `main` is still right.
 - The runs that fault are a separate bug, which `main` also has for loads at fixed offsets: the check also follows pointers that only skipped branches load. With my fix for that one added as well, all 254 are right. It is a separate PR.
-- 9 of the 230 shaders go from the pipeline error to "more than 64 distinct descriptors", because paths that used to be merged now count separately.
+- Every refusal is the existing limit, "more than 64 distinct descriptors". 9 of the 230 shaders newly reach it, after the pipeline error on `main`, because paths that used to be merged now count separately.
 - I also ran 150 of the shaders with a descriptor list that is null, unmapped, out of range or filled with rubbish. No run that is right on `main` stops being right.
 
 **Shaders `main` already compiles:** I compared the final SPIR-V of every program in five existing tests, with and without this PR. All 487 are identical (`agc_shader_memory` 363, `agc_driver_image_table` 76, `agc_driver_waterfall_images` 18, `agc_driver_descriptor_web_faults` 19, `agc_driver_guarded_descriptor_source` 11).
 
-**All graphics and shader tests**, lavapipe 26.2.6, with the validation layer and `ANYPS5_ENABLE_SPIRV_TOOLS=ON`: TO FILL full run.
+**All graphics and shader tests**, lavapipe 26.2.6, with the validation layer and `ANYPS5_ENABLE_SPIRV_TOOLS=ON`: of 4,102 tests, 3,801 pass, 292 skip and none fail. 9 went over their time limits while the machine was busy. All 9 pass when run alone, but `agc_driver_image_table` (55 s) and `agc_driver_image_table_packed_by` (32 s) still need more than their 30 s on this machine.
 
 **Not tested:** a title, or a hardware GPU. I found this with generated shaders and do not know of a title that hits it.
 

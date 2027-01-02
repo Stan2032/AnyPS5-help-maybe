@@ -118,7 +118,7 @@ Would be wrong if: a run that is right on main changes, or any run samples a tex
 ## N. "Evergate": more than 64 descriptors (fix/shader-descriptor-web-limit a3b275f680b on Pointers)
 Would be wrong if: past the limit a lane gets a texture made from two reads.
 Known: 300 programs, 178 refused before and 3 now, none newly refused, 0 wrong; 494 of 494 programs identical. Each mixed run that gave a value uses only a read main accepts by itself (mixsplit.py).
-Missing: how many pairs Evergate's own shader has (limit 64 pairs); a full run (each safeguard was removed once, LOG 2 Jan 17:30); a title.
+Missing: how many pairs Evergate's own shader has (limit 64 pairs); a full run (each safeguard was removed once, LOG 2 Jan 17:19); a title.
 
 ## O. "Computed": a T# read from a buffer at an offset computed in the shader, on one path (fix/shader-computed-descriptor-offset on Pointers, not squashed)
 Would be wrong if: bad data in a list on a skipped path stops the shader, or two halves from two reads count as one T#.

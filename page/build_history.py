@@ -118,7 +118,7 @@ t(ISSUE, SOFT, 'issues', 28761, 'you', 'closed 6 Dec', 'Six tests fail from Mesa
   ('6 Dec', 'The d16 test is still broken after the issue closed', c+'7466548653'),
   ('4 Dec', 'Reply to Plyxen: the 13 failures have another cause', c+'7424876182'),
   ('3 Dec', "oneandonlydean's answer (theirs)", c+'7384996297'),
-  ('3 Dec', 'Branch ready, PR after #28235', c+'7384642338'),
+  ('3 Dec', 'Branch done, PR after #28235', c+'7384642338'),
   ('3 Dec', 'Correction for d16_depth_copy', c+'7376929144'),
   ('3 Dec', 'Opened', '')])
 
@@ -148,7 +148,7 @@ LINKED = [(35407, 28866), (35376, 35010), (28866, 21776), (28866, 28515), (28866
 LANES = [('Textures', [(35408, 'Needs a review', ''), (35407, 'Draft, waits for #34602', ''), (28866, 'Maintainers merge main', ''), (21176, 'Held for Lanes', 'then')]),
          ('Images', [(35010, 'Needs a review', ''), (35376, 'Draft, waits for Channels', 'then'), ('stores', 'Held for Channels', '')]),
          ('Speed', [(33977, 'Needs game numbers', ''), (35212, 'Needs game numbers', '')]),
-         ('Coming', [('branches', 'Last checks', ''), ('pointers', 'On the page, to open', ''), ('evergate', 'Held for Pointers', 'then'), ('computed', 'Held for Pointers', '')])]
+         ('Coming', [('branches', 'On the page, to open', ''), ('pointers', 'On the page, to open', ''), ('evergate', 'Held for Pointers', 'then'), ('computed', 'Held for Pointers', '')])]
 GROUPS = [(MINE, 'Yours', 'Your pull request', [TEX, FAST, IMG, MEM, TEST, TOOL]),
           (OTHER, 'Others', 'Pull request by ', [TEX, MEM, FAST, CALL, TEST]),
           (ISSUE, 'Issues', 'Issue by ', [GAME, IMG, SOFT])]

@@ -27,16 +27,16 @@ p('skipped', 'held', 'Skipped', 'A job is no longer refused because of a load th
   wrong='The job runs, but reads a texture that should have been loaded.')
 p('branches', 'now', 'Branches', 'A sampler or texture loaded on two branches is the right one on both',
   'A third bug in main, and the only one that gives a wrong picture without any error. If two branches load the same sampler and only the second one runs, the shader uses a blank sampler. The same thing with a texture stops the job from being built. Found while testing Computed. No game is known to hit it.',
-  'The fix and its test are written. Every shader main already compiles comes out the same. Next: more random shaders and a full run of every graphics test, then it goes on the page as a normal PR.',
+  'On the page since 2 Jan, after random shaders and a full run of every graphics test. Stan opens it, then I answer the review.',
   wrong='It keeps apart paths that should be one, so a big shader passes the limit on textures.')
 p('evergate', 'now', 'Evergate', 'Shaders that choose between very many textures compile',
   'The game Evergate stops at a fixed limit in the shader code. Nobody has a pull request for it.',
-  'Of 300 random shaders, main refuses 178 and the fix 7, and none read a wrong texture. A full run of every graphics test is next. It opens as a draft once Pointers is open.',
+  'Of 300 random shaders, main refuses 178 and the fix 3, and none read a wrong texture. Each safety check was removed once, which showed three missing tests, now added. A full run of every graphics test is next. It opens as a draft once Pointers is open.',
   needs='Someone with a capture of the game to replay it. JJenkx and ciurlaro have one.',
   wrong='The real shader needs more than 64 textures at one place, or has another shape.')
 p('computed', 'now', 'Computed', 'A branch can pick its texture from a list by a number worked out while running',
   'Main treats such a path as never taken, so the shader stops if it is. Evergate uses reads of this kind. My first version would have broken shaders that work today, which an existing test caught.',
-  'The safer version passes its own tests, and removing any part of it makes one of them fail. Now comparing random shaders run by run, with bad data in the list. It goes on top of Pointers.',
+  'Of 260 random shaders none lost a right result, and 72 more runs come out right. Samplers picked this way still stop. A full run of every graphics test is next. It goes on top of Pointers.',
   wrong='It stops a shader that works today because unused data in the list is bad.')
 p('spans', 'next', 'Spans', "Check Remi-Bon's faster memory reads next to our faster writes",
   'Their #35256 is the reading half of what Writes does. The two should work together.',

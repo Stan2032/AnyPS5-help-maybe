@@ -1,0 +1,34 @@
+299 open PRs
+#35407 2027-01-02 Stan2032 | touches:EquivalentValue | vs main ok vs ours ok | fix(shader): split a T# or S# that each lane picks with no branch
+#35297 2027-01-02 DannyOppenheimer | touches:- | vs main ok vs ours ok | feat(shader): support dynamic storage mip ranges and packed horizontal gathers in image tables
+#34602 2027-01-02 oneandonlydean | touches:EquivalentValue | vs main ok vs ours ok | fix(shader): read a descriptor dword's lane before splitting the paths that join in its block
+#32528 2027-01-02 AlfaRojo | touches:- | vs main CONFLICT vs ours CONFLICT | feat(shader): read a 2D MSAA T# as sample 0 through DIM 2D sample and gather forms
+#32030 2027-01-02 mrfelek | touches:EquivalentValue | vs main ok vs ours ok | fix(shader): index a pointer-loaded V#'s T# array by a word read from the same buffer (recreates #99
+#31928 2027-01-02 slopezjur | touches:- | vs main CONFLICT vs ours CONFLICT | perf(shader): specialize compute partial-group guard instead of compiling duplicate artifacts
+#31589 2027-01-02 Vemast | touches:- | vs main CONFLICT vs ours CONFLICT | perf(shader): span wave64 mesh shaders across full 32-lane subgroups
+#31051 2027-01-02 Nawid3333 | touches:- | vs main ok vs ours ok | fix(shader): filter cube samples across face edges
+#29679 2027-01-02 17bryen | touches:- | vs main ok vs ours ok | fix(agc): bindless heap pointer-keyed reads and depth-surface and pending-store currency
+#28866 2027-01-02 Stan2032 | touches:EquivalentValue | vs main CONFLICT vs ours CONFLICT | fix(shader): plan lane-table waterfalls whose skipped lanes never reach the image
+#28242 2027-01-02 notaxeltv | touches:- | vs main CONFLICT vs ours CONFLICT | fix(shader): accept scalar ReadLane as table key on helper-free stages
+#28176 2027-01-02 cmsierrave-coder | touches:- | vs main CONFLICT vs ours CONFLICT | fix(agc): load single extra mips from their backing images
+#28132 2027-01-02 faycalbaklouti | touches:planningOnly | vs main CONFLICT vs ours CONFLICT | fix(shader): plan a table S# whose dword 3 carries _a adjust values
+#23545 2027-01-02 VicRaster | touches:- | vs main CONFLICT vs ours CONFLICT | fix(agc): support four-fragment compressed FMASK
+#23242 2027-01-02 slopezjur | touches:- | vs main CONFLICT vs ours CONFLICT | perf(agc): note only the ranges table-read V#s can reach as pending reach
+#22602 2027-01-02 JJenkx | touches:- | vs main CONFLICT vs ours CONFLICT | fix(shader): sample a single-texel image with any sampler that keeps X and Y addressing inside
+#22583 2027-01-02 JJenkx | touches:- | vs main CONFLICT vs ours CONFLICT | fix(shader): sample one-slice volumes through plain, level-zero and explicit-LOD 2D accesses
+#20248 2027-01-02 Queuse | touches:- | vs main CONFLICT vs ours CONFLICT | feat(shader): add opt-in native buffer descriptor tables
+#18107 2027-01-02 hugodearaujo | touches:planningOnly,EquivalentValue | vs main CONFLICT vs ours CONFLICT | fix(shader): plan several descriptors read by one load through a re-read nested V#
+#18106 2027-01-02 hugodearaujo | touches:planningOnly,EquivalentValue | vs main CONFLICT vs ours CONFLICT | fix(shader): let a re-read nested V#'s words and keys be spilled to VGPR lanes
+#16814 2027-01-02 mrfelek | touches:EquivalentValue | vs main CONFLICT vs ours CONFLICT | fix(shader): let a word of a V# read again at dispatch feed a pointer
+#16812 2027-01-02 mrfelek | touches:EquivalentValue | vs main CONFLICT vs ours CONFLICT | fix(shader): let a V# read again at dispatch feed plain reads
+#15555 2027-01-02 hugodearaujo | touches:planningOnly,EquivalentValue | vs main CONFLICT vs ours CONFLICT | fix(shader): accept a nested S# whose V# gives the key of a sibling V#'s T# array
+#14853 2027-01-02 liskeee | touches:- | vs main ok vs ours ok | fix(shader): skip a bit-field low word in a pointer-keyed table's Phi
+#14032 2027-01-02 ntamas94 | touches:- | vs main CONFLICT vs ours CONFLICT | perf(agc): bound instance-indexed guest buffers by the draw's instance range
+#9969 2027-01-02 EagleBearerYS | touches:EquivalentValue | vs main CONFLICT vs ours CONFLICT | fix(shader): index a pointer-loaded V#'s T# array by a word read from the same buffer
+#9897 2027-01-02 savvaniss | touches:- | vs main CONFLICT vs ours CONFLICT | perf(agc): bound vertex-indexed guest buffers by the draw's vertex range
+#9852 2027-01-02 EdouardSence | touches:- | vs main ok vs ours ok | perf(agc): draws that only update a buffer atomically continue one render pass
+#7642 2027-01-02 EagleBearerYS | touches:- | vs main CONFLICT vs ours CONFLICT | feat(agc): look up table images at run time through a device image table on the GPU heap (APS5_GPU_P
+#7085 2027-01-02 Amoenus | touches:- | vs main ok vs ours ok | feat(agc): back extra guest mip levels with storage images
+#6488 2027-01-02 fdfawef324 | touches:EquivalentValue | vs main CONFLICT vs ours CONFLICT | feat(recompiler): run waterfall loops over per-lane T#s through image tables
+#6280 2027-01-02 fdfawef324 | touches:- | vs main CONFLICT vs ours CONFLICT | fix(agc): keep texture images inside their extent's mip chain
+32 touch the two files
