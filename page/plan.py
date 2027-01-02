@@ -38,6 +38,10 @@ p('computed', 'now', 'Computed', 'A branch can pick its texture from a list by a
   'Main treats such a path as never taken, so the shader stops if it is. Evergate uses reads of this kind. My first version would have broken shaders that work today, which an existing test caught.',
   'Of 260 random shaders none lost a right result, and 72 more runs come out right. Samplers picked this way still stop. A full run of every graphics test is next. It goes on top of Pointers.',
   wrong='It stops a shader that works today because unused data in the list is bad.')
+p('sums', 'now', 'Sums', 'A shader may step through a texture list with an ordinary add',
+  "Main refuses a shader as soon as the position in its texture list goes through the PS5's ordinary add instruction, and it refuses loops that step through the list. Subtracting from the position can stop the shader while it runs.",
+  'The third version makes 45 of 92 small hand-written shaders right that main refuses or stops, and loses none. Random shaders and a full run of every graphics test are next. It does not wait for another fix.',
+  wrong='A random shader that is right on main and not with the fix, or a shader that works today coming out different.')
 p('spans', 'next', 'Spans', "Check Remi-Bon's faster memory reads next to our faster writes",
   'Their #35256 is the reading half of what Writes does. The two should work together.',
   'Run the memory tests with both. Comment only if it finds a fault.', links=(35212,))

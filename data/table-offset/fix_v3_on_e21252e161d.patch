@@ -1,0 +1,149 @@
+diff --git a/core/shader/recompiler/Optimization/src/ResourceTracker.cpp b/core/shader/recompiler/Optimization/src/ResourceTracker.cpp
+index b5b7f4ef88b..925a3ddb10c 100644
+--- a/core/shader/recompiler/Optimization/src/ResourceTracker.cpp
++++ b/core/shader/recompiler/Optimization/src/ResourceTracker.cpp
+@@ -718,6 +718,28 @@ private:
+         return true;
+     }
+ 
++    static bool SumOperands(IrValue* value, IrValue*& left, IrValue*& right) {
++        value = value->Resolve();
++        if (value->Opcode() == IrOpcode::CompositeExtractU32x2 && value->ArgumentCount() == 2u) {
++            std::uint32_t component = 0;
++            if (!immediateU32(value->Argument(1), component) || component != 0u) {
++                return false;
++            }
++            value = value->Argument(0)->Resolve();
++            if (value->Opcode() != IrOpcode::IAddCarry32) {
++                return false;
++            }
++        } else if (value->Opcode() != IrOpcode::IAdd32) {
++            return false;
++        }
++        if (value->ArgumentCount() != 2u) {
++            return false;
++        }
++        left = value->Argument(0)->Resolve();
++        right = value->Argument(1)->Resolve();
++        return true;
++    }
++
+     static bool MatchScale(IrValue* value, IrValue*& key, std::uint32_t& stride) {
+         value = value->Resolve();
+         if (value->ArgumentCount() != 2u) {
+@@ -757,11 +779,13 @@ private:
+         }
+         addend = 0;
+         bool matched = MatchScale(value, key, stride);
+-        if (!matched && value->Opcode() == IrOpcode::IAdd32 && value->ArgumentCount() == 2u) {
+-            if (immediateU32(value->Argument(0), addend)) {
+-                matched = MatchScale(value->Argument(1), key, stride);
+-            } else if (immediateU32(value->Argument(1), addend)) {
+-                matched = MatchScale(value->Argument(0), key, stride);
++        IrValue* left = nullptr;
++        IrValue* right = nullptr;
++        if (!matched && SumOperands(value, left, right)) {
++            if (immediateU32(left, addend)) {
++                matched = MatchScale(right, key, stride);
++            } else if (immediateU32(right, addend)) {
++                matched = MatchScale(left, key, stride);
+             }
+         }
+         return matched && stride >= 4u && stride % 4u == 0u && key->Type() == IrType::U32;
+@@ -854,16 +878,16 @@ private:
+             IrValue* base = nullptr;
+             const auto scale = ScaledBase(value, search.mask, base);
+             multiple = product(KnownMultiple(base, search, depth - 1u), scale);
+-        } else if (op == IrOpcode::IAdd32 && value->ArgumentCount() == 2u) {
++        } else if (IrValue* leftTerm = nullptr, *rightTerm = nullptr; SumOperands(value, leftTerm, rightTerm)) {
+             IrValue* left = nullptr;
+             IrValue* right = nullptr;
+-            const auto leftScale = ScaledBase(value->Argument(0), search.mask, left);
+-            const auto rightScale = ScaledBase(value->Argument(1), search.mask, right);
++            const auto leftScale = ScaledBase(leftTerm, search.mask, left);
++            const auto rightScale = ScaledBase(rightTerm, search.mask, right);
+             const std::uint64_t sum = static_cast<std::uint64_t>(leftScale) + rightScale;
+-            if (EquivalentValue(m_program.Resources(), left, right) && sum <= std::numeric_limits<std::uint32_t>::max()) {
++            if (EquivalentValue(m_program.Resources(), left, right, RuntimeReadComparison::SameInstruction) && sum <= std::numeric_limits<std::uint32_t>::max()) {
+                 multiple = product(KnownMultiple(left, search, depth - 1u), static_cast<std::uint32_t>(sum));
+             } else {
+-                multiple = std::gcd(KnownMultiple(value->Argument(0), search, depth - 1u), KnownMultiple(value->Argument(1), search, depth - 1u));
++                multiple = std::gcd(KnownMultiple(leftTerm, search, depth - 1u), KnownMultiple(rightTerm, search, depth - 1u));
+             }
+         } else if (Detail::IsRuntimeSelect(op) && value->ArgumentCount() == 3u) {
+             multiple = std::gcd(KnownMultiple(value->Argument(1), search, depth - 1u), KnownMultiple(value->Argument(2), search, depth - 1u));
+@@ -880,13 +904,13 @@ private:
+         return multiple;
+     }
+ 
+-    bool MatchFirstLaneOffset(IrValue* value, IrValue*& key, std::uint32_t& stride) const {
++    bool MatchMultipleOffset(IrValue* value, IrValue*& key, std::uint32_t& stride) const {
+         value = value->Resolve();
+-        if (value->Opcode() != IrOpcode::ReadFirstLane || value->ArgumentCount() != 2u || value->Type() != IrType::U32) {
++        if (value->HasImmediate() || value->Type() != IrType::U32) {
+             return false;
+         }
+         MultipleSearch search;
+-        const auto multiple = KnownMultiple(value, search, firstLaneMultipleDepth);
++        const auto multiple = KnownMultiple(value, search, offsetMultipleDepth);
+         if (multiple < 4u || multiple % 4u != 0u) {
+             return false;
+         }
+@@ -945,14 +969,14 @@ private:
+     static IrValue* SplitImmediateAddend(IrValue* value, std::uint32_t& addend) {
+         value = value->Resolve();
+         addend = 0;
+-        while (value->Opcode() == IrOpcode::IAdd32 && value->ArgumentCount() == 2u) {
++        IrValue* left = nullptr;
++        IrValue* right = nullptr;
++        while (SumOperands(value, left, right)) {
+             std::uint32_t immediate = 0;
+-            IrValue* rest = nullptr;
+-            if (immediateU32(value->Argument(0), immediate)) rest = value->Argument(1)->Resolve();
+-            else if (immediateU32(value->Argument(1), immediate)) rest = value->Argument(0)->Resolve();
++            if (immediateU32(left, immediate)) value = right;
++            else if (immediateU32(right, immediate)) value = left;
+             else break;
+             addend += immediate;
+-            value = rest;
+         }
+         return value;
+     }
+@@ -1182,9 +1206,12 @@ private:
+             key = &m_builder.Constant(0u);
+             stride = width * static_cast<std::uint32_t>(sizeof(std::uint32_t));
+             addend = fixedOffset;
+-        } else if (!MatchAffineOffset(offset, key, stride, addend)) {
+-            if (!MatchMaskedOffset(SplitImmediateAddend(offset, addend), key, stride, recordMask) && (address || !MatchFirstLaneOffset(offset, key, stride))) {
+-                return runtimeAddress();
++        } else if (!MatchAffineOffset(offset, key, stride, addend) || (!address && addend >= 0x80000000u)) {
++            if (!MatchMaskedOffset(SplitImmediateAddend(offset, addend), key, stride, recordMask)) {
++                if ((dynamic && (address || offset->Opcode() != IrOpcode::ReadFirstLane)) || !MatchMultipleOffset(offset, key, stride)) {
++                    return runtimeAddress();
++                }
++                addend = 0;
+             }
+             masked = true;
+         }
+@@ -1199,7 +1226,11 @@ private:
+                 std::uint32_t armStride = 0;
+                 std::uint32_t armAddend = 0;
+                 std::optional<std::uint32_t> armRecordMask;
+-                const bool armMatched = masked ? MatchMaskedOffset(SplitImmediateAddend(armOffset, armAddend), armKey, armStride, armRecordMask) || MatchFirstLaneOffset(armOffset, armKey, armStride) : MatchAffineOffset(armOffset, armKey, armStride, armAddend);
++                bool armMatched = masked ? MatchMaskedOffset(SplitImmediateAddend(armOffset, armAddend), armKey, armStride, armRecordMask) : MatchAffineOffset(armOffset, armKey, armStride, armAddend);
++                if (masked && !armMatched) {
++                    armMatched = MatchMultipleOffset(armOffset, armKey, armStride);
++                    armAddend = 0;
++                }
+                 if (!armMatched || armStride != stride || armAddend != addend) {
+                     return false;
+                 }
+@@ -2148,7 +2179,7 @@ private:
+ 
+     static constexpr std::uint32_t phiSearchDepth = 8u;
+     static constexpr std::uint32_t descriptorDwordDepth = 16u;
+-    static constexpr std::uint32_t firstLaneMultipleDepth = 32u;
++    static constexpr std::uint32_t offsetMultipleDepth = 32u;
+ 
+     struct LaneTableRead {
+         IrValue* written = nullptr;
