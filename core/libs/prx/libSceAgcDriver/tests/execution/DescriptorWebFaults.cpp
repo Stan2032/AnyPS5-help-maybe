@@ -35,9 +35,13 @@ constexpr std::uint32_t SecondSelector = 2;
 constexpr std::uint32_t Untouched = 0xdeadbeefu;
 constexpr std::uint32_t FirstTexel = 0xffu;
 constexpr std::uint32_t SecondTexel = 0x80u;
+constexpr std::uint32_t ThirdTexel = 0x40u;
+constexpr std::uint32_t UnmappedReason = 1;
+constexpr std::uint32_t DescriptorReason = 8;
 
 alignas(256) std::array<std::uint8_t, 256> FirstTexture{};
 alignas(256) std::array<std::uint8_t, 256> SecondTexture{};
+alignas(256) std::array<std::uint8_t, 256> ThirdTexture{};
 alignas(256) std::array<std::uint32_t, 4> Output{};
 alignas(256) std::array<std::uint32_t, 64> Root{};
 
@@ -135,6 +139,70 @@ alignas(256) constexpr std::array<std::uint32_t, 27> SamplerBufferDataNoLaneWebC
     return code;
 }();
 
+alignas(256) constexpr std::array<std::uint32_t, 25> TwoPointerCode{
+    0xf4000400u, 0xfa000050u, 0xf4080500u, 0xfa000020u, 0xf4080600u, 0xfa000040u, 0xf4080100u, 0xfa0000a0u,
+    0xf4040080u, 0xfa0000b0u, 0xbf8c0000u, 0xbf068010u, 0xbf850003u, 0xf40c0203u, 0xfa000000u, 0xbf820002u,
+    0xf40c0202u, 0xfa000000u, 0xbf8c0000u, 0xf09c0f08u, 0x00a20000u, 0xbf8c0000u, 0xe0700000u, 0x80060000u,
+    0xbf810000u,
+};
+
+alignas(256) constexpr std::array<std::uint32_t, 31> ThreePointerCode{
+    0xf4000400u, 0xfa000050u, 0xf4080500u, 0xfa000020u, 0xf4080600u, 0xfa000040u, 0xf4080100u, 0xfa0000a0u,
+    0xf4040080u, 0xfa0000b0u, 0xbf8c0000u, 0xbf068010u, 0xbf850009u, 0xbf068210u, 0xbf850003u, 0xf40c0201u,
+    0xfa000000u, 0xbf820002u, 0xf40c0203u, 0xfa000000u, 0xbe910380u, 0xbf820002u, 0xf40c0202u, 0xfa000000u,
+    0xbf8c0000u, 0xf09c0f08u, 0x00a20000u, 0xbf8c0000u, 0xe0700000u, 0x80060000u, 0xbf810000u,
+};
+
+alignas(256) constexpr std::array<std::uint32_t, 33> LaneSamplerPointerCode{
+    0xf4000400u, 0xfa000050u, 0xf40c0200u, 0xfa000000u, 0xf4080500u, 0xfa000020u, 0xf4080600u, 0xfa000040u,
+    0xf4080100u, 0xfa0000a0u, 0xbf8c0000u, 0x7daa0080u, 0xbf068010u, 0xbf850005u, 0xf4000703u, 0xfa00001cu,
+    0xbf8c0000u, 0x7e0a021cu, 0xbf820004u, 0xf4000702u, 0xfa00001cu, 0xbf8c0000u, 0x7e0a021cu, 0x340c0a88u,
+    0x380c0c15u, 0x7e2a0506u, 0xbf8c0000u, 0xf09c0f08u, 0x00a20000u, 0xbf8c0000u, 0xe0700000u, 0x80060000u,
+    0xbf810000u,
+};
+
+alignas(256) constexpr std::array<std::uint32_t, 79> WaterfallPointerCode{
+    0xf4000400u, 0xfa000050u, 0xf4080500u, 0xfa000020u, 0xf4080600u, 0xfa000040u, 0xf4080100u, 0xfa0000a0u,
+    0xbf8c0000u, 0x7d840080u, 0xbf068010u, 0x856a80c1u, 0xbe913c6au, 0xbf88000bu, 0xf40c0202u, 0xfa000000u,
+    0xbf8c0000u, 0x7e140208u, 0x7e160209u, 0x7e18020au, 0x7e1a020bu, 0x7e1c020cu, 0x7e1e020du, 0x7e20020eu,
+    0x7e22020fu, 0x897e117eu, 0xbf88000bu, 0xf40c0203u, 0xfa000000u, 0xbf8c0000u, 0x7e140208u, 0x7e160209u,
+    0x7e18020au, 0x7e1a020bu, 0x7e1c020cu, 0x7e1e020du, 0x7e20020eu, 0x7e22020fu, 0xbefe0311u, 0x7e10050au,
+    0x7e12050bu, 0x7e14050cu, 0x7e16050du, 0x7e18050eu, 0x7e1a050fu, 0x7e1c0510u, 0x7e1e0511u, 0x7d841408u,
+    0xd4c20012u, 0x00021609u, 0x876a126au, 0xd4c20012u, 0x0002180au, 0x876a126au, 0xd4c20012u, 0x00021a0bu,
+    0x876a126au, 0xd4c20012u, 0x00021c0cu, 0x876a126au, 0xd4c20012u, 0x00021e0du, 0x876a126au, 0xd4c20012u,
+    0x0002200eu, 0x876a126au, 0xd4c20012u, 0x0002220fu, 0x876a126au, 0xbe923c6au, 0xf09c0f08u, 0x00a21400u,
+    0xbf8c0000u, 0x897e127eu, 0xbf89ffdcu, 0xbefe0311u, 0xe0700000u, 0x80061400u, 0xbf810000u,
+};
+
+alignas(256) constexpr std::array<std::uint32_t, 26> DefaultPointerCode{
+    0xf4000400u, 0xfa000050u, 0xf4080500u, 0xfa000020u, 0xf4080600u, 0xfa000040u, 0xf4080100u, 0xfa0000a0u,
+    0xf4040080u, 0xfa0000b0u, 0xbf8c0000u, 0xf40c0202u, 0xfa000000u, 0xbf068210u, 0xbf840002u, 0xf40c0203u,
+    0xfa000000u, 0xbf068010u, 0xbf850006u, 0xbf8c0000u, 0xf09c0f08u, 0x00a20000u, 0xbf8c0000u, 0xe0700000u,
+    0x80060000u, 0xbf810000u,
+};
+
+alignas(256) constexpr std::array<std::uint32_t, 43> TwoReadPointerCode{
+    0xf4000400u, 0xfa000050u, 0xf4080500u, 0xfa000020u, 0xf4080600u, 0xfa000040u, 0xf4080100u, 0xfa0000a0u,
+    0xf4040080u, 0xfa0000b0u, 0xbf8c0000u, 0xf40c0202u, 0xfa000000u, 0xbf0d8010u, 0xbf84000eu, 0xbf0d8110u,
+    0xbf840003u, 0xf40c0202u, 0xfa000000u, 0xbf820002u, 0xf40c0203u, 0xfa000000u, 0xbf8c0000u, 0xf09c0f08u,
+    0x00a20400u, 0xbf8c0000u, 0xe0700000u, 0x84060400u, 0xbf820001u, 0xbe910380u, 0xbf0d8210u, 0xbf840003u,
+    0xf40c0201u, 0xfa000000u, 0xbf820001u, 0xbe910380u, 0xbf8c0000u, 0xf09c0f08u, 0x00a20800u, 0xbf8c0000u,
+    0xe0700000u, 0x80060800u, 0xbf810000u,
+};
+
+alignas(256) constexpr std::array<std::uint32_t, 30> StorePointerCode{
+    0xf4000400u, 0xfa000050u, 0xf4080600u, 0xfa000040u, 0xf4080100u, 0xfa0000a0u, 0xbf8c0000u, 0xbe880480u,
+    0xbe8a0480u, 0xbe8c0480u, 0xbe8e0480u, 0x7e020280u, 0x7e0402f0u, 0x7e0602f0u, 0x7e0802f0u, 0x7e0a02f0u,
+    0x7e0c02f2u, 0xbf068010u, 0xbf840003u, 0xf40c0202u, 0xfa000000u, 0xbf820001u, 0xbefe0380u, 0xbf8c0000u,
+    0xf0201f08u, 0x00020200u, 0xbefe03c1u, 0xe0700000u, 0x80060600u, 0xbf810000u,
+};
+
+struct PointerPath {
+    std::uint32_t selector;
+    std::uint32_t texel;
+    std::uint32_t loadPc;
+};
+
 class StderrCapture {
 public:
     StderrCapture() {
@@ -217,14 +285,9 @@ void FillTable() {
     std::copy(keys.begin(), keys.end(), Root.begin() + 4);
 }
 
-template <std::size_t CodeWords>
-Outcome Run(AgcDriver::VulkanDevice& device, const std::array<std::uint32_t, CodeWords>& code, std::uint32_t second, std::uint32_t selector, bool table = false) {
-    Root = {};
-    if (table) FillTable();
-    FillWeb(table ? 32u : 0u, second, selector);
+Outcome Execute(AgcDriver::VulkanDevice& device, std::span<const std::uint32_t> span, bool table) {
     const auto root = static_cast<std::uint64_t>(reinterpret_cast<std::uintptr_t>(Root.data()));
     const std::array<std::uint32_t, 2> userData{static_cast<std::uint32_t>(root), static_cast<std::uint32_t>(root >> 32u)};
-    const std::span<const std::uint32_t> span(code);
     const ShaderRecompiler::ShaderComputeStageInfo compute{{Lanes, 1, 1}, table ? 64u : 0u, {table, false, false}, false, 1};
     ShaderRecompiler::RecompileRequest request{
         {ShaderStage::Compute, reinterpret_cast<std::uintptr_t>(span.data()), span, 0, {}},
@@ -255,14 +318,37 @@ Outcome Run(AgcDriver::VulkanDevice& device, const std::array<std::uint32_t, Cod
     return outcome;
 }
 
+template <std::size_t CodeWords>
+Outcome Run(AgcDriver::VulkanDevice& device, const std::array<std::uint32_t, CodeWords>& code, std::uint32_t second, std::uint32_t selector, bool table = false) {
+    Root = {};
+    if (table) FillTable();
+    FillWeb(table ? 32u : 0u, second, selector);
+    return Execute(device, code, table);
+}
+
+Outcome RunPointers(AgcDriver::VulkanDevice& device, std::span<const std::uint32_t> code, std::uint32_t selector, std::uint32_t nullPaths) {
+    constexpr std::array<std::uint32_t, 3> records{0u, 24u, 48u};
+    Root = {};
+    FillWeb(0u, Format8888UNorm, selector);
+    ThirdTexture.fill(static_cast<std::uint8_t>(ThirdTexel));
+    const auto third = ImageDescriptor(ThirdTexture, Format8888UNorm);
+    std::copy(third.begin(), third.end(), Root.begin() + records[2]);
+    for (std::uint32_t path = 0; path < records.size(); path++) {
+        const auto address = (nullPaths >> path & 1u) != 0u ? std::uint64_t{0} : static_cast<std::uint64_t>(reinterpret_cast<std::uintptr_t>(Root.data() + records[path]));
+        Root[40u + path * 2u] = static_cast<std::uint32_t>(address);
+        Root[41u + path * 2u] = static_cast<std::uint32_t>(address >> 32u);
+    }
+    return Execute(device, code, false);
+}
+
 bool Reads(std::uint32_t word, std::uint32_t texel) {
     return std::fabs(std::bit_cast<float>(word) - static_cast<float>(texel) / 255.0f) < 0.001f;
 }
 
-bool Faulted(const std::string& log, std::uint32_t pc) {
+bool Faulted(const std::string& log, std::uint32_t pc, std::uint32_t reason = DescriptorReason) {
     char instruction[32];
-    std::snprintf(instruction, sizeof(instruction), "instruction=0x%x", pc);
-    return log.find("BDA access failed") != std::string::npos && log.find("reason=8") != std::string::npos && log.find(instruction) != std::string::npos;
+    std::snprintf(instruction, sizeof(instruction), "instruction=0x%x ", pc);
+    return log.find("BDA access failed") != std::string::npos && log.find("reason=" + std::to_string(reason)) != std::string::npos && log.find(instruction) != std::string::npos;
 }
 
 bool Clean(const std::string& log) {
@@ -340,6 +426,72 @@ void RunTests(AgcDriver::VulkanDevice& device) {
     Require(Clean(laneFoldedNoLanes.log) && laneFoldedNoLanes.word == Untouched, "descriptor web faults: the lane-index path faulted or wrote with no lane enabled:\n" + laneFoldedNoLanes.log);
 }
 
+void TestPointers(AgcDriver::VulkanDevice& device, std::span<const std::uint32_t> code, std::span<const PointerPath> paths) {
+    const std::uint32_t everyPath = (1u << paths.size()) - 1u;
+    for (std::uint32_t path = 0; path < paths.size(); path++) {
+        const auto& taken = paths[path];
+        const auto name = "descriptor web faults: path " + std::to_string(path) + " of " + std::to_string(paths.size()) + ", each loading its T# through its own pointer,";
+        const auto mapped = RunPointers(device, code, taken.selector, 0u);
+        Require(Clean(mapped.log) && Reads(mapped.word, taken.texel), name + " faulted or did not read its texture:\n" + mapped.log);
+        const auto othersNull = RunPointers(device, code, taken.selector, everyPath & ~(1u << path));
+        Require(Clean(othersNull.log) && Reads(othersNull.word, taken.texel), name + " faulted or did not read its texture while the pointers of the paths it does not take are null:\n" + othersNull.log);
+        const auto ownNull = RunPointers(device, code, taken.selector, 1u << path);
+        Require(Faulted(ownNull.log, taken.loadPc, UnmappedReason) && ownNull.word == Untouched, name + " did not fault at its load through a null pointer, or wrote:\n" + ownNull.log);
+    }
+}
+
+void TestDefaultPointer(AgcDriver::VulkanDevice& device) {
+    constexpr std::uint32_t SkipSelector = 0;
+    constexpr std::uint32_t DefaultSelector = 1;
+    constexpr std::uint32_t OverrideSelector = 2;
+    constexpr std::uint32_t DefaultNull = 1;
+    constexpr std::uint32_t OverrideNull = 2;
+    const auto kept = RunPointers(device, DefaultPointerCode, DefaultSelector, OverrideNull);
+    Require(Clean(kept.log) && Reads(kept.word, FirstTexel), "descriptor web faults: a default T# faulted or did not read its texture while the pointer of the skipped override is null:\n" + kept.log);
+    const auto overridden = RunPointers(device, DefaultPointerCode, OverrideSelector, 0u);
+    Require(Clean(overridden.log) && Reads(overridden.word, SecondTexel), "descriptor web faults: an overriding T# faulted or did not read its texture:\n" + overridden.log);
+    const auto skipped = RunPointers(device, DefaultPointerCode, SkipSelector, DefaultNull);
+    Require(Clean(skipped.log) && skipped.word == Untouched, "descriptor web faults: a default T# loaded through a null pointer faulted though its read is skipped:\n" + skipped.log);
+    const auto unmapped = RunPointers(device, DefaultPointerCode, DefaultSelector, DefaultNull);
+    Require(Faulted(unmapped.log, 0x2cu, UnmappedReason) && unmapped.word == Untouched, "descriptor web faults: a default T# did not fault at its load through a null pointer, or wrote:\n" + unmapped.log);
+}
+
+void TestReloadedPointer(AgcDriver::VulkanDevice& device) {
+    constexpr std::uint32_t DefaultSelector = 0;
+    constexpr std::uint32_t ReloadSelector = 3;
+    constexpr std::uint32_t DefaultNull = 1;
+    constexpr std::uint32_t OthersNull = 6;
+    for (const auto selector : {DefaultSelector, ReloadSelector}) {
+        const auto name = "descriptor web faults: a T# loaded before the paths" + std::string(selector == ReloadSelector ? " and again in one" : "");
+        const auto kept = RunPointers(device, TwoReadPointerCode, selector, OthersNull);
+        Require(Clean(kept.log) && Reads(kept.word, FirstTexel), name + " faulted or did not read its texture while the pointers of the other paths are null:\n" + kept.log);
+        const auto unmapped = RunPointers(device, TwoReadPointerCode, selector, DefaultNull);
+        Require(!Clean(unmapped.log) && unmapped.word == Untouched, name + " did not fault through a null pointer, or wrote:\n" + unmapped.log);
+    }
+}
+
+void TestStorePointer(AgcDriver::VulkanDevice& device) {
+    constexpr std::uint32_t StoreSelector = 0;
+    constexpr std::uint32_t NoLaneSelector = 1;
+    constexpr std::uint32_t StoreNull = 1;
+    const auto stored = RunPointers(device, StorePointerCode, StoreSelector, 0u);
+    Require(Clean(stored.log) && Reads(stored.word, FirstTexel), "descriptor web faults: a storage T# loaded on one path faulted:\n" + stored.log);
+    const auto noLanes = RunPointers(device, StorePointerCode, NoLaneSelector, StoreNull);
+    Require(Clean(noLanes.log) && Reads(noLanes.word, FirstTexel), "descriptor web faults: a store with no lane enabled faulted for the null pointer of the path not taken:\n" + noLanes.log);
+    const auto unmapped = RunPointers(device, StorePointerCode, StoreSelector, StoreNull);
+    Require(Faulted(unmapped.log, 0x4cu, UnmappedReason) && unmapped.word == Untouched, "descriptor web faults: a storage T# did not fault at its load through a null pointer, or the shader went on:\n" + unmapped.log);
+}
+
+void RunPointerTests(AgcDriver::VulkanDevice& device) {
+    TestPointers(device, TwoPointerCode, std::array{PointerPath{ValidSelector, FirstTexel, 0x40u}, PointerPath{SecondSelector, SecondTexel, 0x34u}});
+    TestPointers(device, ThreePointerCode, std::array{PointerPath{ValidSelector, FirstTexel, 0x58u}, PointerPath{SecondSelector, SecondTexel, 0x48u}, PointerPath{FoldedSelector, ThirdTexel, 0x3cu}});
+    TestDefaultPointer(device);
+    TestReloadedPointer(device);
+    TestStorePointer(device);
+    TestPointers(device, LaneSamplerPointerCode, std::array{PointerPath{ValidSelector, FirstTexel, 0x4cu}, PointerPath{SecondSelector, FirstTexel, 0x38u}});
+    TestPointers(device, WaterfallPointerCode, std::array{PointerPath{ValidSelector, FirstTexel, 0x38u}, PointerPath{SecondSelector, SecondTexel, 0x6cu}});
+}
+
 }
 
 int main() {
@@ -347,6 +499,7 @@ int main() {
         const auto device = OpenVulkanTestDevice();
         if (!device) return VulkanTestSkipped;
         RunTests(*device);
+        RunPointerTests(*device);
         std::puts("descriptor web fault tests passed");
         return 0;
     } catch (const std::exception& error) {

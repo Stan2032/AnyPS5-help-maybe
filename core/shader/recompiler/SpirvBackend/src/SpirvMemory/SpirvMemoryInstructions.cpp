@@ -2429,7 +2429,7 @@ std::uint32_t EmitReadConst(SpirvValueEmitContext& ctx, const IrValue& inst) {
     }
     const auto& resources = state.program.Resources();
     const auto& guarded = resources.guardedSrtSlots;
-    if (!guarded.empty()) {
+    if (!guarded.empty() && !inst.Flags<SrtReadFlags>().checkedAtLoad) {
         const IrValue* slot = inst.Argument(1)->Resolve();
         if (!slot->HasImmediate()) {
             ctx.Fail(inst, "reads the flattened SRT at a runtime slot while some slots are guarded");

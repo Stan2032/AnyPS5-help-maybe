@@ -5,6 +5,7 @@
 #include "Optimization/ResourceMaterializer.hpp"
 #include "SpirvBackend/SpirvBufferFormat.hpp"
 #include "IntermediateRepresentation/IrBuilder.hpp"
+#include "Optimization/SrtWalker/SrtFlatSlotClasses.hpp"
 #include "Optimization/SrtWalker/SrtInstructionPredicates.hpp"
 #include "RdnaDecoder/RdnaDescriptorFormat.hpp"
 #include "RdnaDecoder/RdnaInstructionDecoder.hpp"
@@ -1912,6 +1913,7 @@ private:
         for (const auto& guard : m_descriptorGuards) {
             IrValue& inst = *guard.inst;
             IrValue* condition = nullptr;
+            KeepPathLoads(guard.live, inst);
             for (std::size_t dword = 0; dword < guard.live.size(); dword++) {
                 IrValue* live = guard.live[dword]->Resolve();
                 if (!LiveBefore(live, inst)) {
@@ -2642,6 +2644,69 @@ private:
         return *emit(IrOpcode::LogicalAnd, IrType::Bool, {emit(IrOpcode::LogicalAnd, IrType::Bool, {address, typed}), undefined});
     }
 
+    bool GuardedSrtRead(const IrValue& value) {
+        if (value.Opcode() != IrOpcode::ReadConst || value.ArgumentCount() != 2u) {
+            return false;
+        }
+        const IrValue* slot = value.Argument(1)->Resolve();
+        if (!slot->HasImmediate() || slot->Type() != IrType::U32) {
+            return false;
+        }
+        if (!m_guardedSlots.has_value()) {
+            m_guardedSlots = Detail::ComputeGuardedFlatSlots(m_program.Resources());
+        }
+        return std::ranges::binary_search(*m_guardedSlots, slot->ImmediateU32());
+    }
+
+    void ReferenceAfter(IrValue& value) {
+        auto& instructions = value.Parent()->Instructions();
+        auto after = std::next(std::ranges::find(instructions, &value));
+        while (after != instructions.end() && (*after)->IsPhi()) ++after;
+        IrValue& reference = m_program.CreateValue(IrOpcode::ReferenceU32, IrType::Void);
+        reference.AddArgument(&value);
+        if (after == instructions.end()) value.Parent()->AppendInstruction(&reference);
+        else value.Parent()->InsertInstructionBefore(*after, &reference);
+    }
+
+    void KeepPathLoads(std::span<IrValue* const> words, const IrValue& position) {
+        std::vector<IrValue*> pending(words.begin(), words.end());
+        std::unordered_set<const IrValue*> visited;
+        std::vector<IrValue*> loads;
+        std::set<std::uint32_t> loadedOnEveryPath;
+        while (!pending.empty()) {
+            IrValue* value = pending.back()->Resolve();
+            pending.pop_back();
+            if (value->HasImmediate() || !visited.insert(value).second) {
+                continue;
+            }
+            if (GuardedSrtRead(*value)) {
+                if (AvailableBefore(*value, position)) {
+                    loadedOnEveryPath.insert(value->Argument(1)->Resolve()->ImmediateU32());
+                } else {
+                    loads.push_back(value);
+                }
+                continue;
+            }
+            const bool firstLane = value->Opcode() == IrOpcode::ReadFirstLane;
+            if (!value->IsPhi() && !firstLane && !Detail::IsRuntimeUniformOp(value->Opcode())) {
+                continue;
+            }
+            for (std::size_t index = 0; index < (firstLane ? 1u : value->ArgumentCount()); index++) {
+                pending.push_back(value->Argument(index));
+            }
+        }
+        m_pathLoads.clear();
+        for (IrValue* load : loads) {
+            if (loadedOnEveryPath.contains(load->Argument(1)->Resolve()->ImmediateU32())) {
+                continue;
+            }
+            m_pathLoads.insert(load);
+            if (m_keptLoads.insert(load).second) {
+                ReferenceAfter(*load);
+            }
+        }
+    }
+
     IrValue* EmitCopy(const IrValue& original, std::span<IrValue* const> arguments, IrValue& position) {
         if (Detail::IsRawRead(m_program.Resources(), original)) {
             auto flags = original.Flags<MemoryFlags>();
@@ -2656,7 +2721,11 @@ private:
             m_readOrigins.emplace(copy, origin != m_readOrigins.end() ? origin->second : original.Parent());
             return copy;
         }
-        return EmitBefore(position, original.Opcode(), original.Type(), arguments, original.Flags<std::uint64_t>());
+        IrValue* copy = EmitBefore(position, original.Opcode(), original.Type(), arguments, original.Flags<std::uint64_t>());
+        if (m_pathLoads.contains(&original)) {
+            copy->SetFlags(SrtReadFlags {true});
+        }
+        return copy;
     }
 
     bool Dominates(const IrBlock* definition, const IrBlock* use) const {
@@ -2888,6 +2957,13 @@ private:
         }
         std::vector<std::array<IrValue*, 3>> armWords;
         const auto memory = m_program.Resources().memoryInfo.at(flags.index);
+        std::vector<IrValue*> words;
+        for (std::uint32_t slot = 0; slot < handleCount; slot++) {
+            if (split[slot]) {
+                words.insert(words.end(), handles[slot]->Arguments().begin(), handles[slot]->Arguments().end());
+            }
+        }
+        KeepPathLoads(words, inst);
         for (std::uint32_t arm = 0; arm <= conditions.size(); arm++) {
             std::vector<IrValue*> arguments(inst.Arguments().begin(), inst.Arguments().end());
             for (std::uint32_t slot = 0; slot < handleCount; slot++) {
@@ -3655,13 +3731,7 @@ private:
                 EmitBefore(position, IrOpcode::ReferenceU32, IrType::Void, arguments);
                 continue;
             }
-            auto& instructions = value->Parent()->Instructions();
-            auto after = std::next(std::ranges::find(instructions, value));
-            while (after != instructions.end() && (*after)->IsPhi()) ++after;
-            IrValue& reference = m_program.CreateValue(IrOpcode::ReferenceU32, IrType::Void);
-            reference.AddArgument(value);
-            if (after == instructions.end()) value->Parent()->AppendInstruction(&reference);
-            else value->Parent()->InsertInstructionBefore(*after, &reference);
+            ReferenceAfter(*value);
         }
     }
 
@@ -4330,6 +4400,9 @@ private:
     std::map<IrValue*, std::vector<IrValue*>> m_directSamplerWords;
     std::vector<DescriptorSource> m_sources;
     std::unordered_map<const IrValue*, const IrBlock*> m_readOrigins;
+    std::optional<std::vector<std::uint32_t>> m_guardedSlots;
+    std::unordered_set<const IrValue*> m_pathLoads;
+    std::unordered_set<const IrValue*> m_keptLoads;
     std::vector<std::vector<std::uint32_t>> m_blockSources;
     std::vector<std::vector<std::uint32_t>> m_blockImages;
     std::uint32_t m_currentBlock = std::numeric_limits<std::uint32_t>::max();

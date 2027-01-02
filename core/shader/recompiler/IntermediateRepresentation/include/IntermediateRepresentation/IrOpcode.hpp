@@ -550,6 +550,10 @@ struct WaitcntFlags {
     bool stores = false;
 };
 
+struct SrtReadFlags {
+    bool checkedAtLoad = false;
+};
+
 struct FloatConvertFlags {
     bool nanPayloadUnused = false;
 };

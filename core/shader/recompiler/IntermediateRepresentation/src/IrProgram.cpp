@@ -132,7 +132,7 @@ bool equivalentValueImpl(const IrResourcePlan& program, const IrValue* left, con
         if (leftIndex >= program.memoryInfo.size() || rightIndex >= program.memoryInfo.size() || !(program.memoryInfo[leftIndex] == program.memoryInfo[rightIndex])) {
             return false;
         }
-    } else if (left->Flags<std::uint64_t>() != right->Flags<std::uint64_t>()) {
+    } else if (left->Opcode() != IrOpcode::ReadConst && left->Flags<std::uint64_t>() != right->Flags<std::uint64_t>()) {
         return false;
     }
     for (std::size_t index = 0; index < left->ArgumentCount(); index++) {
