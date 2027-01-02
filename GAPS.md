@@ -90,3 +90,16 @@ Would be wrong if: it says yes for a lane that reads without having loaded. That
 | Registered unit test, debt text, conventions, overlap search | not yet | do before the page |
 Refused or loud on purpose: a T# kept from an earlier pass, or picked from two table loads; buffers and stores; more than 128 nested conditions; arithmetic on masks.
 Known game for the joined form only: Watch Dogs: Legion `e001c80100`.
+
+## K. "Skipped": a job refused because of a load the shader skipped (local branch fix/shader-skipped-descriptor-load, afecfdcf1c0 on main 9e9091600fc; written 2027-01-02 10:30 UTC)
+- **Known:** cause seen in the IR (a copied image access picked by a structurizer flag). Two permanent tests, both fail on main. Tape evaluator hands any unreadable load to this one, so there is one place to change; APS5_VERIFY_SRT_COMPACT run passes; 66 plan-test modes: same set of non-zero exits as main (they need their own settings).
+- **Checked on paper:** slot sharing. All uses of a load are rewritten to read its slot, so a fault always carries the slot's first load, the one the fix compares. A descriptor whose pointer comes through another bad pointer carries the inner load, which has its own slot.
+- **Why a skipped slot is proof:** a slot is skipped only when no block that loads it was visited, and visiting stops only at branches evaluated from clean memory. A load dominates its uses, so a copy that names it cannot run.
+- **Gaps:** no title known; software renderer only; no game-sized shader seen in the band; cost is a scan of the slots per zeroed descriptor, only after a fault.
+- **What would prove it wrong:** a generated run where a null pointer is used and neither a fault nor "nothing stored" follows, or a wrong value.
+
+## L. "Pointers": a shader stopped because of a texture it never uses (local branch fix/shader-split-descriptor-guards, uncommitted on main d851e6531fd)
+- **Known:** full graphics run without failures; random runs with good pointers all right, seeds 1-3 and 11-13; null used is always stopped or stores nothing.
+- **Checked on paper 2027-01-02 10:30:** two reads count as equal although only one carries the check. EquivalentValue is used only inside the tracker and the plan builder, no later pass merges reads, and a flagged copy always has its original load kept and checked.
+- **Gaps:** one plan-test shader changes size (code hash 663670eb8893b41b, 2,731 to 2,738 words, not looked at); buffer descriptors (buf_gen) not run; per-lane picks, empty EXEC and pixel stage only by hand; Mesa 26.0.8, 25.2.8 and 32 lanes only for the new test; not yet on today's main; not yet with the value-dominance fix (34602).
+

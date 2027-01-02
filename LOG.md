@@ -688,3 +688,8 @@ Everything below is the general lane-mask check (data/lanes/, private branch loc
 - **Permanent tests written:** SkippedReadIsNotMissed in SrtFailedValues.cpp (hand-built plan, no size dependence) and a case at the end of verifyGuardedDescriptorSources in ShaderMemory.cpp (300 padding words). Both fail on main with "which no flat SRT slot records" and pass with the fix.
 - **Mutations on the quick test:** never skipped (main), always skipped, any skipped slot counts: caught. "Active slots count too" passes: an active slot evaluates the same read and records it, so there is no difference unless memory changes in between. Check kept because it is stricter.
 - **Not done:** random runs with real bad pointers on the taken path, full run, other Mesa versions, debt text, overlap search, gate.
+
+## 2027-01-02 10:30 UTC: "Skipped" committed on today's main; its history; random runs with both fixes
+- **History:** issue 8272 and its fix 8295 (21 Oct) set the rule "a load a known branch skips must not stop the capture" for the plain flat slots. The descriptor check after it was left out; that is our case. No open issue or PR has the message.
+- **Random pointer programs, seeds 11-13, 300 each, Mesa 26.2.6, 8 lanes:** both fixes: good pointers 4,415 + 6,411 right, 70 + 82 refused, 0 stopped, 0 wrong. "Skipped" alone: 618 + 1,546 stopped wrongly, as the other bug is still there. None of these small programs hit the "Skipped" refusal, so padded runs (0 to 500 extra instructions) are going.
+- **Debt note** as a change fragment; conventions and debt checks pass. Full graphics build started (1,401 programs).

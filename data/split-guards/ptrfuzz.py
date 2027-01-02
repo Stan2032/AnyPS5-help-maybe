@@ -112,8 +112,8 @@ def model(body,sel,nulls):
     return ran,used,out
 HEAD=['s_load_dwordx4 s[28:31], s[0:1], 0','s_load_dwordx4 s[24:27], s[0:1], 0x10','s_load_dwordx4 s[20:23], s[0:1], 0x20','s_waitcnt 0','v_mov_b32_e32 v10, 0x3fb00000','v_mov_b32_e32 v11, 0']
 def build(seed,i):
-    r=random.Random('%d/%d'%(seed,i)); g=Gen(r); body=g.program(); st={'n':0,'id':str(i)}
-    lines=HEAD+([] if g.inline else ['s_load_dwordx16 s[40:55], s[0:1], 0x60','s_waitcnt 0'])+emit(g,body,st)+['done%d:'%i,'s_endpgm']
+    r=random.Random('%d/%d'%(seed,i)); r2=random.Random('pad%d/%d'%(seed,i)); g=Gen(r); body=g.program(); st={'n':0,'id':str(i)}
+    lines=['s_mov_b32 s70, 0']*(r2.choice((0,60,120,180,240,300,400,500)) if os.environ.get('PAD') else 0)+HEAD+([] if g.inline else ['s_load_dwordx16 s[40:55], s[0:1], 0x60','s_waitcnt 0'])+emit(g,body,st)+['done%d:'%i,'s_endpgm']
     runs=[]; seen=set()
     for _ in range(5):
         sel=[r.randrange(3),r.randrange(3),r.randrange(64),0]
