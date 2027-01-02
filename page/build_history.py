@@ -27,7 +27,7 @@ CALL = 'Calls'
 GAME = 'Games'
 SOFT = 'Renderer'
 
-t(MINE, TEX, 'pull', 35184, '', 'open', 'Stop refusing some texture-picking loops', [('1 Jan', 'Opened', '')])
+t(MINE, TEX, 'pull', 35184, '', 'merged 2 Jan', 'Stop refusing some texture-picking loops', [('1 Jan', 'Opened', '')])
 t(MINE, TEX, 'pull', 28866, '', 'open', 'Compile texture-table loops that some lanes skip (the fix for #28515)', [
   ('28 Dec', 'Reply to IvanFogel on the merge order', c+'8152193710'),
   ('27 Dec', 'Reopened', ''),
@@ -126,9 +126,8 @@ WORD = {35184: 'Loops', 28866: 'Lanes', 35212: 'Writes', 33977: 'Headers', 35010
         28515: 'PPSA01859', 21176: 'Watch Dogs', 13538: 'Ratchet', 7345: 'Resident Evil', 28200: 'Dumps',
         32136: 'Division', 30095: 'Apertures', 29543: 'Bindless', 28761: 'Mesa'}
 NOW = {28866: 'The maintainers will merge main into it. Nothing for you to do.',
-       35184: "Waiting for a review. B-Howell's test on an RTX 4080 SUPER passed.",
        35010: "Waiting for a review. B-Howell's test on an RTX 4080 SUPER passed.",
-       35212: 'Needs before-and-after numbers from a real game, then a review.',
+       35212: 'fromthemoonx looked at it and found no fault. It still needs before-and-after numbers from a real game.',
        33977: 'Needs before-and-after numbers from a real game, then a review.',
        28515: 'Lanes should fix it once that merges. eudaryon already reached the game with it.',
        7345: 'Needs someone with the game to try it with Lanes.',
@@ -139,10 +138,10 @@ LINKED = [(28866, 21776), (28866, 28515), (28866, 7345), (28866, 21176), (21776,
           (32972, 28761), (28967, 28316), (28967, 33739), (28316, 33739), (28861, 30095), (34931, 33977), (34931, 35212),
           (35212, 13538), (13538, 28469)]
 # (thread or plan.py key, what it needs, 'then' = builds on the step above it); dashed = not posted yet
-LANES = [('Textures', [(35184, 'Needs a review', ''), (28866, 'Maintainers merge main', ''), (21176, 'Held for Lanes', 'then')]),
+LANES = [('Textures', [(28866, 'Maintainers merge main', ''), (21176, 'Held for Lanes', 'then')]),
          ('Images', [(35010, 'Needs a review', ''), ('rounding', 'Held for Channels', 'then'), ('stores', 'Held for Channels', '')]),
          ('Speed', [(33977, 'Needs game numbers', ''), (35212, 'Needs game numbers', '')]),
-         ('Coming', [('pointers', 'Testing now', ''), ('skipped', 'Testing now', ''), ('evergate', 'Held for Pointers', 'then')])]
+         ('Coming', [('pointers', 'Last checks', ''), ('skipped', 'Writing its test', ''), ('evergate', 'Held for Pointers', 'then')])]
 GROUPS = [(MINE, 'Yours', 'Your pull request', [TEX, FAST, IMG, MEM, TEST, TOOL]),
           (OTHER, 'Others', 'Pull request by ', [TEX, MEM, FAST, CALL, TEST]),
           (ISSUE, 'Issues', 'Issue by ', [GAME, IMG, SOFT])]

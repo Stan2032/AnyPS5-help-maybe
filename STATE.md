@@ -19,15 +19,13 @@ Treat every line as a dated snapshot; re-check live before acting. Results and h
 - **#28476**: oneandonlydean asked the author for an NVIDIA-only memory rule. **#22944**: head 97edeec (6 Dec: 5-line runtime fix in BdaResources.cpp; codegen unchanged since Stan's 30 Nov measurement).
 - **#13538**: Stan posted NIR vs ACO memory + nir-pass-rss patch (7416017778); waiting on Tamalero.
 
-## Next (rewritten 2027-01-01 22:08 UTC; gaps per item in GAPS.md, links in map/CONNECTIONS.md)
-Main: 4df08c4153e. Stan's open PRs: #35212, #35184, #35094, #35010, #33977, #34931, #28866. Nobody is waiting for a reply from Stan.
-1. Per-lane texture choice without a branch (GAPS I): on top of #34602, local/pick-v2. Tests, controls, cost, overlap, then the page.
-2. Lane masks: general check written and measured (GAPS J, LOG 1 Jan late). Left: register the unit test, tracker mutations, same output for shaders accepted before, three Mesa versions, pixel shaders, debt text, overlap search. Then a PR with "Depends on #28866", replacing PR 9.
-3. #35212 and #35184: read comments, labels, CI. #32535 edits the same functions as #35212.
-4. #28866: maintainers merge main; hands off. Then compare with local/28866-on-main and rerun the lane tests.
-5. After #35010: PR 12 and the rounding fix. After #28866: PR 9 (Watch Dogs).
-6. #35094: watch agc_driver_bindless_images_heap and runtime_address_sync in CI.
-7. The two game shader files (28515, Watch Dogs) are gone with the old container: ask Stan for them when a result depends on it.
+## Next (rewritten 2027-01-02 10:20 UTC; the full list is PLAN.md, made from page/plan.py; gaps in GAPS.md, links in map/CONNECTIONS.md)
+Main: 273b365bdce. Fork main synced to it. Stan's open PRs: #35212, #35010, #33977, #28866. Nobody is waiting for a reply from Stan (every thread read to its end 2 Jan 09:55).
+1. "Skipped" fix: $S/wbase, branch fix/shader-skipped-descriptor-load (uncommitted, patch in data/split-guards/cap_v1.patch). Two permanent tests, mutations, random tests, full run, debt text, gate, ticket.
+2. "Pointers" fix: $S/wmain, branch fix/shader-split-descriptor-guards (uncommitted, patch in data/split-guards/). Newest main, other Mesa versions, 32 lanes, more random seeds, buffer case, debt text, gate, ticket.
+3. #28866: maintainers merge main; hands off. Private merge passes. Open question: does it change the output for shaders main already compiles? If so its cache version must go up when main is merged.
+4. Evergate (descriptor web limits) on top of Pointers.
+5. After #35010: PR 12 and the rounding fix. After #28866: lane masks, PR 9 (Watch Dogs). After #34602: local/pick-v2.
 
 Older plans and states are in LOG.md.
 

@@ -15,19 +15,19 @@ How to check (cheap first):
 |---|---|---|---|---|
 | #32972 (Stan) | d16_depth_copy fix (fork PR 7) | 2026-12-31 11:36 | merged, done |
 | #33737 (Stan) | draws can reuse an old copy of game memory; topic/agc-draw-snapshot-epoch-zero 716486ad2ca | 2026-12-31 11:36 | merged 28 Dec, done |
-| #35010 (Stan) | table store DST_SEL channel rule; PR 12 and the rounding fix build on it | 2027-01-01 00:20 | open, head 250ceb0a1fa, text identical to prepared, no comments yet 2026-12-31 18:29: RTX 4080 SUPER run by B-Howell passes, CodeRabbit clean. |
+| #35010 (Stan) | table store DST_SEL channel rule; PR 12 and the rounding fix build on it | 2027-01-02 09:55 | open, head 1e63fb390fe, clean with main 273b365bdce, 3 comments (B-Howell RTX 4080 SUPER pass, two bots); nobody asks anything |
 | #34931 (Stan) | capture-pair tool; watch Windows/macOS test results, CodeRabbit | 2027-01-02 01:00 | merged 1 Jan; nothing to watch unless someone reports a fault in the tool |
-| #33977 (Stan) | header check once; perf numbers missing expected; watch for title captures | 2027-01-01 00:20 | open, head a2c46de9488 (main 1a5365d358d merged in, pushed 31 Dec; old base did not build with GCC 13). 247 focused tests: 230 pass, 17 skip, same on main; perf numbers missing 2026-12-31 16:46: head f879e021bba, header test added, reply ready. |
+| #33977 (Stan) | header check once; perf numbers missing expected; watch for title captures | 2027-01-02 09:55 | open, head f879e021bba, clean with main 273b365bdce; no reply since our 31 Dec comment; perf numbers missing |
 | #33738 (Stan) | three tests that can fail on a busy machine; fix/agc-tests-idle-store-race 0766d635071 | 2026-12-31 11:36 | merged, done |
 | #33739 (Stan) | stop skipping four tests that work again; fix/agc-flat-lds-bounds-run-on-lavapipe 8f3899aa029 | 2026-12-31 11:36 | merged, done |
 | #33740 (Stan) | three tests that fail at random on main; fix/agc-tests-dma-queue-empty 33fdf8721dc | 2026-12-31 11:36 | merged, done |
-| #35212 (Stan, PR 5, one BDA write lookup) | tested on main 9576b38e3cf; overlaps #32535 | 2027-01-01 19:00 | open, head 9c060de42b9, text matches the draft | 1 Jan: CodeRabbit, nothing actionable; no person has replied.
+| #35212 (Stan, PR 5, one BDA write lookup) | tested on main 9576b38e3cf; overlaps #32535 | 2027-01-02 09:55 | open, head 9c060de42b9, clean with main 273b365bdce; 2 Jan fromthemoonx: no fault found, 261 tests pass on an RTX 3060, their three titles do not use the code; perf numbers missing; github-actions lists #33865 as overlapping |
 | #34602 (oneandonlydean, descriptor webs under one EXEC) | my per-lane texture choice builds on it | 2027-01-01 19:00 | open, head 224e155b2a2, merges cleanly with main, no human approval yet |
 | #28242 (notaxeltv, ReadLane as a table key) | neighbour of the same work, other functions | 2027-01-01 19:00 | open, head 2a9077ef246, needs rebase |
-| #35184 (Stan, in-place texel waterfalls) | tested on main 3a1e7586c0e, driver unchanged to 9576b38e3cf; merges and passes with #28866 locally | 2027-01-01 15:43 | open, head 1cfbe45054e. 1 Jan 19:41 B-Howell ran it on an RTX 4080 SUPER (Windows): new tests pass, nothing else changed, no question asked. No approval seen |
+| #35184 (Stan, in-place texel waterfalls) | tested on main 3a1e7586c0e, driver unchanged to 9576b38e3cf; merges and passes with #28866 locally | 2027-01-02 09:55 | MERGED 2 Jan 05:14 UTC by oneandonlydean (1cfbe45054e) | done; watch for follow-up breakage |
 | #35094 (Stan, bindless tests back on lavapipe) | passes on main 84064b08c32; test files only; watch agc_driver_bindless_images_heap and runtime_address_sync in CI | 2027-01-02 01:00 | merged 1 Jan; nothing to watch unless CI skips or fails the tests |
 | #35024 (bt-rs, D16 reads keep the upper half on PS5) | whether Nawid3333 or bt-rs sends the code fix; offer a lavapipe run then | 2027-01-01 12:09 | open, docs only, fix not written yet |
-| #28866 (Stan) | our 28515 fix, on 21776 | 2027-01-01 02:26 | open, head 27b2255ab55, no new comment since eudaryon 31 Dec. Base #21776 is merged, so maintainers merge main in next; do not push. Private merge with main b8ea0822214: one conflict, a test list. | maintainers Private merge tested 1 Jan: 173 tests, none fail at 8 lanes on two Mesas; waterfall_images passes at 32. PR 9 on top: same. |
+| #28866 (Stan) | our 28515 fix, on 21776 | 2027-01-02 09:55 | open, head 27b2255ab55; nothing new since eudaryon 31 Dec; maintainers will merge main (30 Dec: "You do not need to do anything"); do not push. Private merge with main 273b365bdce: one conflict, two test lists; lane tests pass at 8 and 32 lanes |
 | #29101, #29121, #29123 (brajankw), #29679 (17bryen), #30801 (IvanFogel) | conflict next to the skip our bindless PR removes | 2027-01-01 02:26 | all open, all "needs rebase"; none removes the skip |
 | #35040 (Remi-Bon, bindless revalidation) | same heap code our bindless tests run | 2027-01-01 02:26 | open, 538346ca8a6; with our branch 34 pass, 2 skip on two Mesas; nobody asked, no comment |
 | #33522 (Stan) | kept-owner try_emplace | 2026-12-31 11:36 | closed as duplicate; #33465 merged |
@@ -75,7 +75,7 @@ How to check (cheap first):
 | #35178 (read after a DCC key clear by compute) | Nawid3333, found with random draws/clears/reads against a CPU model (so the resource cache side is being random-tested by them; we do the recompiler). No PR on purpose, needs to know who wrote the keys last | 2027-01-01 23:05 |
 | #35256 / #35257 (Remi-Bon: shared span lookup on AMD; spilled lanes after a continued table call) | merge cleanly with #33977 and #35212; #35256 names both. Test its new form with our memory random tests (forced on lavapipe) | 2027-01-01 23:05 |
 | #34350 (loydmathis2004-source, PPSA03671, table call with LDS) | 2026-12-31 11:36 | 2027-01-01 23:05: David-cmrg pushed 4 commits on their fork 31 Dec ("continue table calls in programs that use LDS"), so it is being worked on; no PR yet |
-| #28515 (PPSA01859) | 2026-12-31 11:36 | open, 13 comments, unchanged |
+| #28515 (PPSA01859) | 2027-01-02 09:55 | open, 15 comments; 2 Jan oneandonlydean asked for our PR, then withdrew it ("No action needed on my side."); no reply needed |
 | #7345 (RE4) | 2026-12-31 11:36 | open, 21 comments, unchanged since 17 Dec |
 | #12089 (table image_store compile time, Mafia family) | 2026-12-31 11:36 | open, unchanged |
 | #13538 (Tamalero) | 2026-12-31 11:36 | open, unchanged |

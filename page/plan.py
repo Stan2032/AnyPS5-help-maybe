@@ -19,11 +19,11 @@ def p(key, stage, word, title, why, step, needs='', wrong='', links=(), checked=
 
 p('pointers', 'now', 'Pointers', 'A shader no longer stops because of a texture it never uses',
   'Main stops a whole shader when a texture address on a path it did not take is empty. Random tests found it. No game is known to hit it.',
-  'The full graphics test run is going. Then more random tests, other renderer versions and a ticket.',
+  'The full graphics run found no failures. Next: more random tests, other renderer versions, the newest main, then a ticket.',
   wrong='A bad address the shader really uses goes unreported.')
 p('skipped', 'now', 'Skipped', 'A job is no longer refused because of a load that was skipped',
-  'A second bug in main, next to Pointers: the whole job is refused before it runs. Found by the same random tests.',
-  'The code is written and fixes the first example. Next: a permanent test, random tests and the full run.',
+  'A second bug in main, next to Pointers: the whole job is refused before it runs. It happens in programs of a certain size, when the compiler copies the texture read onto each path. Found by the same random tests. No game is known to hit it.',
+  'The cause is known and the fix works on every example so far. Next: its two permanent tests, random tests and the full run.',
   wrong='The job runs, but reads a texture that should have been loaded.')
 p('evergate', 'next', 'Evergate', 'Shaders that choose between very many textures compile',
   'The game Evergate stops at a fixed limit in the shader code. Nobody has a pull request for it.',
