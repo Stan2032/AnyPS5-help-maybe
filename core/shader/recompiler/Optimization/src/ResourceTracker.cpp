@@ -2878,6 +2878,33 @@ private:
         return phis.empty() || SplitDescriptorEdges(inst, handles, split, handleCount, phis, lane);
     }
 
+    std::vector<const IrValue*> RawReads(std::span<IrValue* const> words) const {
+        std::vector<const IrValue*> reads;
+        std::vector<const IrValue*> pending(words.begin(), words.end());
+        std::unordered_set<const IrValue*> visited;
+        while (!pending.empty()) {
+            const IrValue* value = pending.back()->Resolve();
+            pending.pop_back();
+            if (!visited.insert(value).second) {
+                continue;
+            }
+            if (Detail::IsRawRead(m_program.Resources(), *value)) {
+                reads.push_back(value);
+            }
+            pending.insert(pending.end(), value->Arguments().begin(), value->Arguments().end());
+        }
+        return reads;
+    }
+
+    std::set<const IrBlock*> RawReadBlocks(std::span<IrValue* const> words) const {
+        std::set<const IrBlock*> blocks;
+        for (const IrValue* read : RawReads(words)) {
+            const auto origin = m_readOrigins.find(read);
+            blocks.insert(origin != m_readOrigins.end() ? origin->second : read->Parent());
+        }
+        return blocks;
+    }
+
     template <typename Dword>
     void ReplaceWithArmCopies(IrValue& inst, const std::array<IrValue*, 2>& handles, const std::array<bool, 2>& split, std::uint32_t handleCount, std::span<IrValue* const> conditions, bool optionalArms, Dword&& dword) {
         std::vector<IrValue*> copies;
@@ -2886,6 +2913,7 @@ private:
         if (optional) {
             m_program.Resources().memoryInfo.at(flags.index).descriptorWebArm = true;
         }
+        constexpr std::array<std::size_t, 3> checkedWords {0u, 1u, 3u};
         std::vector<std::array<IrValue*, 3>> armWords;
         const auto memory = m_program.Resources().memoryInfo.at(flags.index);
         for (std::uint32_t arm = 0; arm <= conditions.size(); arm++) {
@@ -2899,7 +2927,7 @@ private:
                     dwords.push_back(dword(arm, slot, index));
                 }
                 if (slot == 0u && optional) {
-                    armWords.push_back({dwords[0], dwords[1], dwords[3]});
+                    armWords.push_back({dwords[checkedWords[0]], dwords[checkedWords[1]], dwords[checkedWords[2]]});
                 }
                 arguments[slot] = EmitCopy(*handles[slot], dwords, inst);
             }
@@ -2919,6 +2947,12 @@ private:
                 for (std::size_t word = 0; word < selected.size(); word++) {
                     const std::array<IrValue*, 3> arguments {conditions[arm], armWords[arm][word], selected[word]};
                     selected[word] = EmitBefore(inst, IrOpcode::SelectU32, IrType::U32, arguments);
+                }
+            }
+            for (std::size_t word = 0; word < selected.size(); word++) {
+                const auto planningOnly = [&](const IrValue* read) { return m_program.Resources().memoryInfo[read->Flags<MemoryFlags>().index].planningOnly; };
+                if (std::ranges::any_of(armWords, [&](const auto& arm) { return std::ranges::any_of(RawReads(std::span(arm).subspan(word, 1u)), planningOnly); })) {
+                    selected[word] = handles[0]->Argument(checkedWords[word]);
                 }
             }
             EmitDescriptorFault(inst, UndefinedImageWords(inst, selected), *selected[0], *selected[1]);
@@ -3071,7 +3105,7 @@ private:
                 }
             }
             const auto same = std::ranges::find_if(web.arms, [&](const std::vector<IrValue*>& arm) {
-                return std::ranges::equal(tuple, arm, [&](IrValue* left, IrValue* right) { return EquivalentValue(m_program.Resources(), left, right); });
+                return std::ranges::equal(tuple, arm, [&](IrValue* left, IrValue* right) { return EquivalentValue(m_program.Resources(), left, right); }) && RawReadBlocks(tuple) == RawReadBlocks(arm);
             });
             if (same != web.arms.end()) {
                 return &m_builder.Constant(static_cast<std::uint32_t>(same - web.arms.begin()));

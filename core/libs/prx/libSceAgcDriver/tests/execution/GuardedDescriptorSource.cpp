@@ -55,6 +55,14 @@ constexpr std::uint32_t OtherTableDword = 20u;
 constexpr std::uint32_t StorageDword = 24u;
 constexpr std::uint32_t SecondStorageDword = 32u;
 constexpr std::uint32_t EqualStorageDword = 40u;
+constexpr std::uint32_t BranchSamplePc = 0x58u;
+constexpr std::uint32_t BranchSamplerDword = 8u;
+constexpr std::uint32_t BranchOutputDword = 16u;
+constexpr std::uint32_t BranchSelectorDword = 20u;
+constexpr std::uint32_t SecondImageDword = 24u;
+constexpr std::uint32_t ThirdImageDword = 32u;
+constexpr std::uint32_t BorderSamplerDword = 40u;
+constexpr std::uint32_t UndefinedFormat = 300;
 constexpr std::size_t BlockBytes = 65536;
 constexpr std::size_t SrtOffset = 16384;
 
@@ -118,6 +126,28 @@ alignas(256) constexpr std::array<std::uint32_t, 23> NoSrtArmCode{
     0x4a0800ffu, 0x00001000u, 0x360200bfu, 0x7e040280u, 0xf0201108u, 0x00110401u, 0xbf810000u,
 };
 
+alignas(256) constexpr std::array<std::uint32_t, 28> SameImageCode{
+    0xf4000400u, 0xfa000050u, 0xf40c0200u, 0xfa000000u, 0xf4080500u, 0xfa000020u, 0xf4080600u, 0xfa000040u,
+    0xbf8c0000u, 0xbf0d8010u, 0xbf840003u, 0xf40c0200u, 0x04000000u, 0xbf8c0000u, 0xbf0d8110u, 0xbf840003u,
+    0xf40c0200u, 0x04000000u, 0xbf8c0000u, 0x7e1402ffu, 0x3fc00000u, 0x7e160280u, 0xf09c0f08u, 0x00a2000au,
+    0xbf8c0000u, 0xe0700000u, 0x80060000u, 0xbf810000u,
+};
+
+alignas(256) constexpr std::array<std::uint32_t, 28> TwoImagesCode{
+    0xf4000400u, 0xfa000050u, 0xf40c0200u, 0xfa000000u, 0xf4080500u, 0xfa000020u, 0xf4080600u, 0xfa000040u,
+    0xbf8c0000u, 0xbf0d8010u, 0xbf840003u, 0xf40c0200u, 0x04000000u, 0xbf8c0000u, 0xbf0d8110u, 0xbf840003u,
+    0xf40c0200u, 0x06000000u, 0xbf8c0000u, 0x7e1402ffu, 0x3fc00000u, 0x7e160280u, 0xf09c0f08u, 0x00a2000au,
+    0xbf8c0000u, 0xe0700000u, 0x80060000u, 0xbf810000u,
+};
+
+alignas(256) constexpr std::array<std::uint32_t, 28> SameSamplerCode{
+    0xf4000400u, 0xfa000050u, 0xf40c0200u, 0xfa000000u, 0xf4080500u, 0xfa000020u, 0xf4080600u, 0xfa000040u,
+    0xbf8c0000u, 0xbf0d8010u, 0xbf840003u, 0xf4080500u, 0x06000000u, 0xbf8c0000u, 0xbf0d8110u, 0xbf840003u,
+    0xf4080500u, 0x06000000u, 0xbf8c0000u, 0x7e1402ffu, 0x3fc00000u, 0x7e160280u, 0xf09c0f08u, 0x00a2000au,
+    0xbf8c0000u, 0xe0700000u, 0x80060000u, 0xbf810000u,
+};
+
+alignas(256) std::array<std::array<float, Width * Height>, 3> BranchTexels{};
 alignas(256) std::array<float, Width * Height> FloatTexels{};
 alignas(256) std::array<std::uint32_t, Width * Height> UintTexels{};
 alignas(256) std::array<std::int32_t, Width * Height> SintTexels{};
@@ -129,6 +159,7 @@ alignas(256) std::array<std::uint32_t, Groups * Lanes * 4> Output{};
 std::span<std::uint32_t> Srt;
 
 constexpr std::array<std::uint32_t, 4> PointClamp{0x92u, (4u * 256u) << 12u, 0u, 0u};
+constexpr std::array<std::uint32_t, 4> PointBorder{0x1b6u, (4u * 256u) << 12u, 0u, 0u};
 
 class StderrCapture {
 public:
@@ -228,9 +259,10 @@ bool Clean(const std::string& log) {
     return log.find("BDA access failed") == std::string::npos && log.find("write-back failed") == std::string::npos;
 }
 
-std::string Recompiled(std::span<const std::uint32_t> code, std::uint32_t waveSize, bool groupIds, std::span<const ShaderRecompiler::MemoryRegion> memory, AgcDriver::VulkanDevice& device, ShaderRecompiler::RecompileResult* result) {
+std::string Recompiled(std::span<const std::uint32_t> code, std::uint32_t waveSize, bool groupIds, std::span<const ShaderRecompiler::MemoryRegion> memory, AgcDriver::VulkanDevice& device, ShaderRecompiler::RecompileResult* result, std::span<const std::uint32_t> offsets = {}) {
     const auto root = reinterpret_cast<std::uintptr_t>(Srt.data());
-    const std::array<std::uint32_t, 2> userData{static_cast<std::uint32_t>(root), static_cast<std::uint32_t>(root >> 32u)};
+    std::vector<std::uint32_t> userData{static_cast<std::uint32_t>(root), static_cast<std::uint32_t>(root >> 32u)};
+    userData.insert(userData.end(), offsets.begin(), offsets.end());
     const ShaderRecompiler::ShaderComputeStageInfo compute{{Lanes, 1, 1}, 0u, {groupIds, false, false}, false, 1};
     ShaderRecompiler::RecompileRequest request{
         {ShaderStage::Compute, reinterpret_cast<std::uintptr_t>(code.data()), code, 0, {}},
@@ -431,6 +463,73 @@ void RunSpillTests(AgcDriver::VulkanDevice& device, std::uint8_t* texels, std::u
     Require(noArm.refusal.find("GetImageResource dword 0 is not a valid runtime value") != std::string::npos, "a T# merged from immediates and a register-offset read was not refused" + wave + ": " + noArm.refusal);
 }
 
+struct BranchOutcome {
+    std::string refusal;
+    std::string log;
+    float texel = 0.0f;
+};
+
+BranchOutcome RunBranches(AgcDriver::VulkanDevice& device, std::span<const std::uint32_t> code, std::uint32_t waveSize, std::uint32_t selector, std::uint32_t secondFormat, std::uint32_t otherDword) {
+    for (std::size_t texture = 0; texture < BranchTexels.size(); ++texture) BranchTexels[texture].fill(static_cast<float>(texture + 1u));
+    std::fill(Srt.begin(), Srt.end(), 0u);
+    const auto first = Image(BranchTexels[0].data(), Format32Float);
+    const auto second = Image(BranchTexels[1].data(), secondFormat);
+    const auto third = Image(BranchTexels[2].data(), Format32Float);
+    const auto output = Buffer(Output.data(), static_cast<std::uint32_t>(sizeof(Output)));
+    std::copy(first.begin(), first.end(), Srt.begin());
+    std::copy(PointClamp.begin(), PointClamp.end(), Srt.begin() + BranchSamplerDword);
+    std::copy(output.begin(), output.end(), Srt.begin() + BranchOutputDword);
+    Srt[BranchSelectorDword] = selector;
+    std::copy(second.begin(), second.end(), Srt.begin() + SecondImageDword);
+    std::copy(third.begin(), third.end(), Srt.begin() + ThirdImageDword);
+    std::copy(PointBorder.begin(), PointBorder.end(), Srt.begin() + BorderSamplerDword);
+    Output.fill(Untouched);
+    const std::array<ShaderRecompiler::MemoryRegion, 2> memory{{
+        {reinterpret_cast<std::uintptr_t>(code.data()), std::as_bytes(code)},
+        {reinterpret_cast<std::uintptr_t>(Srt.data()), std::as_bytes(std::span<const std::uint32_t>(Srt))},
+    }};
+    const std::array<std::uint32_t, 2> offsets{SecondImageDword * 4u, otherDword * 4u};
+    ShaderRecompiler::RecompileResult result;
+    BranchOutcome outcome;
+    outcome.refusal = Recompiled(code, waveSize, false, memory, device, &result, offsets);
+    if (!outcome.refusal.empty()) return outcome;
+    outcome.log = Dispatch(device, result, code, 1u);
+    outcome.texel = std::bit_cast<float>(Output[0]);
+    return outcome;
+}
+
+void RunBranchTests(AgcDriver::VulkanDevice& device, std::uint32_t waveSize) {
+    constexpr std::uint32_t FirstBranch = 1;
+    constexpr std::uint32_t SecondBranch = 2;
+    constexpr std::uint32_t Selectors = 4;
+    constexpr float Border = 0.0f;
+    struct BranchCase {
+        const char* name;
+        std::span<const std::uint32_t> code;
+        std::uint32_t otherDword;
+        std::array<float, Selectors> texels;
+    };
+    const std::string wave = " (wave" + std::to_string(waveSize) + ")";
+    const std::array<BranchCase, 3> cases{{
+        {"one S#", SameSamplerCode, BorderSamplerDword, {1.0f, Border, Border, Border}},
+        {"one T#", SameImageCode, ThirdImageDword, {1.0f, 2.0f, 2.0f, 2.0f}},
+        {"two T#s", TwoImagesCode, ThirdImageDword, {1.0f, 2.0f, 3.0f, 3.0f}},
+    }};
+    for (const auto& test : cases) {
+        for (std::uint32_t selector = 0; selector < Selectors; ++selector) {
+            const std::string what = std::string(test.name) + " read at a register offset on two branches, branches " + std::to_string(selector) + wave;
+            const auto outcome = RunBranches(device, test.code, waveSize, selector, Format32Float, test.otherDword);
+            Require(outcome.refusal.empty(), what + ": refused: " + outcome.refusal);
+            Require(Clean(outcome.log), what + ": faulted:\n" + outcome.log);
+            Require(outcome.texel == test.texels[selector], what + ": sampled " + std::to_string(outcome.texel) + ", expected " + std::to_string(test.texels[selector]));
+        }
+    }
+    const auto skipped = RunBranches(device, TwoImagesCode, waveSize, SecondBranch, UndefinedFormat, ThirdImageDword);
+    Require(skipped.refusal.empty() && Clean(skipped.log) && skipped.texel == 3.0f, "an undefined T# on a branch not taken changed the other branch's sample" + wave + ": " + skipped.refusal + skipped.log);
+    const auto taken = RunBranches(device, TwoImagesCode, waveSize, FirstBranch, UndefinedFormat, ThirdImageDword);
+    Require(Faulted(taken.log, BranchSamplePc), "an undefined T# read at a register offset did not fault at the sample" + wave + ": " + taken.refusal + taken.log);
+}
+
 }
 
 int main() {
@@ -442,6 +541,7 @@ int main() {
         for (const std::uint32_t waveSize : {32u, 64u}) {
             RunColumnTests(*device, waveSize);
             RunSpillTests(*device, block.Data(), waveSize);
+            RunBranchTests(*device, waveSize);
         }
         std::puts("guarded descriptor source tests passed");
         return 0;
