@@ -15,7 +15,7 @@ How to check (cheap first):
 |---|---|---|---|---|
 | #32972 (Stan) | d16_depth_copy fix (fork PR 7) | 2026-12-31 11:36 | merged, done |
 | #33737 (Stan) | draws can reuse an old copy of game memory; topic/agc-draw-snapshot-epoch-zero 716486ad2ca | 2026-12-31 11:36 | merged 28 Dec, done |
-| #35376 (Stan) | Rounding, DRAFT, depends on #35010; update, re-test and tell Stan to press Ready for review when #35010 merges | 2027-01-02 11:42 | open draft, head efe50843bed, c=1 (CodeRabbit: skips drafts), clean with main 30c88dff335 |
+| #35376 (Stan) | Rounding, DRAFT, depends on #35010; update, re-test and tell Stan to press Ready for review when #35010 merges | 2027-01-02 12:19 | open draft, head efe50843bed, c=2 (Stan asked CodeRabbit for a review, 11:56: no actionable comments, risk 1 of 5), clean with main 30c88dff335 |
 | #35010 (Stan) | table store DST_SEL channel rule; PR 12 and the rounding fix build on it | 2027-01-02 09:55 | open, head 1e63fb390fe, clean with main 273b365bdce, 3 comments (B-Howell RTX 4080 SUPER pass, two bots); nobody asks anything |
 | #34931 (Stan) | capture-pair tool; watch Windows/macOS test results, CodeRabbit | 2027-01-02 01:00 | merged 1 Jan; nothing to watch unless someone reports a fault in the tool |
 | #33977 (Stan) | header check once; perf numbers missing expected; watch for title captures | 2027-01-02 11:34 | open, head f879e021bba, clean with main 273b365bdce; no reply since our 31 Dec comment (c=5); perf numbers missing; 2 Jan 11:03 only got the labels shader and agc |
