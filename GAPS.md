@@ -104,3 +104,28 @@ Known game for the joined form only: Watch Dogs: Legion `e001c80100`.
 - **Checked on paper 2027-01-02 10:30:** two reads count as equal although only one carries the check. EquivalentValue is used only inside the tracker and the plan builder, no later pass merges reads, and a flagged copy always has its original load kept and checked. The one plan-test shader that changes (2,731 to 2,738 words) differs only in where the check stands: moved from the image read to the load, plus one phi.
 - **Gaps:** per-lane picks, empty EXEC and pixel stage only by hand; Mesa 26.0.8, 25.2.8 and 32 lanes only for the new test; not yet on today's main; not yet with the value-dominance fix (34602).
 
+## M. "Registers" (page: Branches): a T# or S# that two branches load at a register offset (fix/shader-web-check-live-words ce4d8a15fc4 on main 4e4f7ecbfc1; written 2027-01-02)
+Would be wrong if: a run that is right on main changes, or any run samples a texture its lanes did not load.
+| Part | Evidence | What is missing |
+|---|---|---|
+| Right or refused, never wrong | 1,164 runs with complete descriptors: 662 right, 254 fault (Pointers bug, all right with both fixes), 248 refused, 0 wrong; main 295 right, 2 wrong | only T# and S# of sampled reads; image stores and buffers checked by hand |
+| Both halves of the fix are needed | each removed once: the test fails | - |
+| Existing shaders | 487 of 487 programs identical | a big real shader |
+| Limit of 64 | 9 of 230 long shaders now stop there after main's pipeline error | Evergate's fix lifts it; not run together |
+| Offsets | user-data registers only. An offset the shader loads itself faults when the path is taken, on main too (offs.py) | - |
+| Renderers | own test on 26.2.6, 26.0.8, 25.2.8 at 8 lanes and at 32 lanes | hardware, a title |
+
+## N. "Evergate": more than 64 descriptors (fix/shader-descriptor-web-limit 2f8c48fc18c on Pointers)
+Would be wrong if: past the limit a lane gets a texture made from two reads.
+Known: 300 programs, 178 refused before and 3 now, none newly refused, 0 wrong; 494 of 494 programs identical. Each mixed run that gave a value uses only a read main accepts by itself (mixsplit.py).
+Missing: how many pairs Evergate's own shader has (limit 64 pairs); each safeguard removed once (running); a full run; a title.
+
+## O. "Computed": a T# read from a buffer at an offset computed in the shader, on one path (fix/shader-computed-descriptor-offset on Pointers, not squashed)
+Would be wrong if: bad data in a list on a skipped path stops the shader, or two halves from two reads count as one T#.
+Known: every safeguard removal is caught; pairs against Pointers lose nothing but the unmapped case (a list behind an unmapped pointer faults at the load); 494 of 494 programs identical.
+Missing: compile cost, a full run, a title, S# (still faults).
+
+## P. What my testers can't see
+- Halves of two T#s: every test record has the same size and format, so a T# made from two records samples like the first one. A check that such a mixture is *refused* needs the plan, not the picture.
+- webfuzz with RAW=1 was wrong until 2027-01-02 16:30 (offset registers reused). Every number before that is void.
+- The driver prints a fault only about three times per process, so "fault" and "nothing stored" are one category.

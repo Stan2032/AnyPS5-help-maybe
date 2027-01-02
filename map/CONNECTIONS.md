@@ -22,6 +22,10 @@ Tool: `python3 map/impact.py REPO OLDMAIN..NEWMAIN BASE..HEAD` ranks new main co
 | When no proof holds, the tracker guesses one descriptor source and checks it at run time (#22767); a wrong guess is a loud stop, `BDA access failed: address=0x0 ... reason=8` | The Last of Us Part I (298 times in one run, #34569), the "new T# every pass" loop (GAPS J), any issue that quotes reason=8 | a "compiles" result says nothing until the plan is known and the shader has run |
 | A barrier or exchange inside an `if` that a whole host group skips | 8-lane LDS loss, upstream's fix-shader-flat-lds-wave-barrier.md, the "wrong" memory fuzz results of 1 Jan | 8-lane hosts only; compare with a 32-lane run before calling anything a bug |
 
+| Two memory loads with the same operands count as the same value (`EquivalentValue`, mode ByOperands); only s_load, s_buffer_load and global/flat loads are compared this loosely, buffer_load is not | the wrong sampler in #35407 (CodeRabbit, 2 Jan); main's own lane and branch comparisons | any new comparison of two values that decide *which* descriptor: use `SameInstruction`, and test with a global load overwritten in between (reload.py) |
+| A descriptor read copied for planning has no value on the GPU (`planningOnly`) | Registers (undefined SPIR-V ID), Computed (its run-time check) | never let a run-time check use a planning copy; use the word the shader loaded |
+| The sampled value is right but the next one is missing | Pointers: the check follows pointers of skipped branches; seen as "stopped" in every web test | rerun with Pointers merged before calling a stop a limit |
+
 ## Our work against itself (merge test, main b8ea0822214)
 #28866 conflicts with the bindless PR, #35010, PR 12 and the rounding fix, each time only in that test list. All other pairs merge cleanly.
 

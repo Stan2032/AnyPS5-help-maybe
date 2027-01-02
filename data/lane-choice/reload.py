@@ -35,7 +35,17 @@ P=['v_mbcnt_lo_u32_b32 v33, -1, 0','v_mbcnt_hi_u32_b32 v33, -1, v33','v_and_b32_
 B['readlane, s_buffer_load']=BASE+P+store('1')+sload(84)+store('0')+sload(85)+rl(8,8,40,'s84')+rl(20,4,50,'s85')+T,(1,5)
 B['readlane, not overwritten']=BASE+P+store('1')+sload(84)+sload(85)+rl(8,8,40,'s84')+rl(20,4,50,'s85')+T,(1,6)
 B['readlane, global load']=BASE+G+P+store('1')+gload(20)+['v_readfirstlane_b32 s84, v20']+store('0')+gload(21)+['v_readfirstlane_b32 s85, v21']+rl(8,8,40,'s84')+rl(20,4,50,'s85')+T,(1,5)
-names=[n for n in B if not os.environ.get('ONE') or os.environ['ONE'] in n]; codes=assemble([(32,B[n][0]) for n in names]); tag='%s/wl/rl_%d'%(w.S,os.getpid())
+LANE=['v_mbcnt_lo_u32_b32 v33, -1, 0','v_mbcnt_hi_u32_b32 v33, -1, v33','v_and_b32_e32 v34, 1, v33','v_cmp_eq_u32_e64 s86, 1, v34']
+mv=lambda t,a,n: ['v_mov_b32_e32 v%d, s%d'%(t+d,a+d) for d in range(n)]
+# odd lanes take the second T# and S#, written under EXEC behind a branch: the web starts from Phis, as main wants it
+BR=LANE+mv(40,8,8)+mv(50,20,4)+['s_and_saveexec_b32 s87, s86','s_cbranch_execz skipID']+mv(40,56,8)+mv(50,64,4)+['skipID:','s_mov_b32 exec_lo, s87']
+def under(load,v,dst,n,t): return load+['v_cmp_ge_u32_e64 s88, v33, v%d'%v,'s_mov_b32 exec_lo, s88']+first(dst,n,t)+['s_mov_b32 exec_lo, s87']
+def under2(s,dst,n,t): return sload(s)+['v_cmp_ge_u32_e64 s88, v33, s%d'%s,'s_mov_b32 exec_lo, s88']+first(dst,n,t)+['s_mov_b32 exec_lo, s87']
+B['branch, first lane, same EXEC']=BASE+G+BR+store('1')+under(gload(20),20,8,8,40)+under(gload(20),20,20,4,50)+T,(1,6)
+B['branch, first lane, EXEC reloaded']=BASE+G+BR+store('1')+under(gload(20),20,8,8,40)+store('0')+under(gload(21),21,20,4,50)+T,(1,5)
+B['branch, EXEC reloaded, other way']=BASE+G+BR+store('0')+under(gload(20),20,8,8,40)+store('1')+under(gload(21),21,20,4,50)+T,(0,6)
+B['branch, readlane reloaded']=BASE+G+BR+store('1')+gload(20)+['v_readfirstlane_b32 s84, v20']+store('0')+gload(21)+['v_readfirstlane_b32 s85, v21']+rl(8,8,40,'s84')+rl(20,4,50,'s85')+T,(1,5)
+names=[n for n in B if not os.environ.get('ONE') or os.environ['ONE'] in n]; codes=assemble([(32,[l.replace('skipID','skip%d'%i) for l in B[n][0]]) for i,n in enumerate(names)]); tag='%s/wl/rl_%d'%(w.S,os.getpid())
 with open(tag+'.in','wb') as h:
     h.write(struct.pack('<I',len(names)))
     for c in codes: h.write(struct.pack('<I',len(c))); h.write(c.tobytes()); h.write(struct.pack('<I',1)); h.write(struct.pack('<5I',0,0,0,0,0))
