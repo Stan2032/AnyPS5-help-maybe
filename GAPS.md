@@ -99,7 +99,7 @@ Known game for the joined form only: Watch Dogs: Legion `e001c80100`.
 - **What would prove it wrong:** a generated run where a null pointer is used and neither a fault nor "nothing stored" follows, or a wrong value.
 
 ## L. "Pointers": a shader stopped because of a texture it never uses (local branch fix/shader-split-descriptor-guards, uncommitted on main d851e6531fd)
-- **Known:** full graphics run without failures; random runs with good pointers all right, seeds 1-3 and 11-13; null used is always stopped or stores nothing.
-- **Checked on paper 2027-01-02 10:30:** two reads count as equal although only one carries the check. EquivalentValue is used only inside the tracker and the plan builder, no later pass merges reads, and a flagged copy always has its original load kept and checked.
-- **Gaps:** one plan-test shader changes size (code hash 663670eb8893b41b, 2,731 to 2,738 words, not looked at); buffer descriptors (buf_gen) not run; per-lane picks, empty EXEC and pixel stage only by hand; Mesa 26.0.8, 25.2.8 and 32 lanes only for the new test; not yet on today's main; not yet with the value-dominance fix (34602).
+- **Known:** full graphics run without failures; random runs with good pointers all right, seeds 1-3 and 11-13; null used is always stopped or stores nothing. Buffers chosen by path are right on main and unchanged by the fix (rawbuf.py, four sizes).
+- **Checked on paper 2027-01-02 10:30:** two reads count as equal although only one carries the check. EquivalentValue is used only inside the tracker and the plan builder, no later pass merges reads, and a flagged copy always has its original load kept and checked. The one plan-test shader that changes (2,731 to 2,738 words) differs only in where the check stands: moved from the image read to the load, plus one phi.
+- **Gaps:** per-lane picks, empty EXEC and pixel stage only by hand; Mesa 26.0.8, 25.2.8 and 32 lanes only for the new test; not yet on today's main; not yet with the value-dominance fix (34602).
 

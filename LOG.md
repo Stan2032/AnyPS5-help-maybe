@@ -691,5 +691,12 @@ Everything below is the general lane-mask check (data/lanes/, private branch loc
 
 ## 2027-01-02 10:30 UTC: "Skipped" committed on today's main; its history; random runs with both fixes
 - **History:** issue 8272 and its fix 8295 (21 Oct) set the rule "a load a known branch skips must not stop the capture" for the plain flat slots. The descriptor check after it was left out; that is our case. No open issue or PR has the message.
-- **Random pointer programs, seeds 11-13, 300 each, Mesa 26.2.6, 8 lanes:** both fixes: good pointers 4,415 + 6,411 right, 70 + 82 refused, 0 stopped, 0 wrong. "Skipped" alone: 618 + 1,546 stopped wrongly, as the other bug is still there. None of these small programs hit the "Skipped" refusal, so padded runs (0 to 500 extra instructions) are going.
+- **Random pointer programs, seeds 11-13, 300 each, Mesa 26.2.6, 8 lanes:** both fixes: good pointers 4,415 + 6,411 right, 70 + 82 refused, 0 stopped, 0 wrong. "Skipped" alone: 618 + 1,546 stopped wrongly, as the other bug is still there. Plain main, same programs: 635 + 1,527 stopped wrongly and 14 runs refused with the "Skipped" message; none of those 14 with the fix. Padded runs (0 to 500 extra instructions) are going, because the refusal depends on program size.
 - **Debt note** as a change fragment; conventions and debt checks pass. Full graphics build started (1,401 programs).
+
+## 2027-01-02 10:42 UTC: mid-size random runs, buffers, the changed plan-test shader, PR draft for "Pointers"
+- **Padded random programs (0-500 extra instructions), seeds 21-23, 200 each, 10,826 runs, Mesa 26.2.6, 8 lanes:** good pointers, not refused: main 2,825 right and 1,307 stopped wrongly; "Skipped" alone 2,836 right, 1,309 stopped; both 4,145 right, 0 stopped. "Skipped" refusals: main 13, with the fix 0. 40 refusals are the value-dominance bug (34602). Empty pointer followed: always stopped, nothing stored, or refused; never a value.
+- **Buffers (V# chosen by path, rawbuf.py):** 6 programs x 5 runs, sizes +0, 60, 180, 300: main is already right, and both fixes give the same table. First version of the harness was invalid (buffers not registered with GuestAllocations; even all-good runs faulted).
+- **The one plan-test shader "Pointers" changes:** same check, moved from the image read to the load, plus one OpPhi.
+- **The rule "Pointers" restores is already written down:** debt shader.md, "A flat SRT read through a null or unmapped pointer loaded from memory raises a BDA fault only if the program executes it".
+- **Drafts:** data/skipped-load/pr_body_draft.md, data/pointers/pr_body_draft.md, both with TO FILL marks.
