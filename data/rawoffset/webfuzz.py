@@ -45,7 +45,7 @@ def emit(g,body,st):
         if t in 'LS' and t!='LOOP':
             first=8 if t=='L' else 20
             if n[1]=='d': p,off='s[0:1]',0x40
-            elif g.inline: L+=['s_load_dwordx2 s[2:3], s[0:1], 0x%x'%(0x60+8*n[1]),'s_waitcnt 0']; p,off='s[2:3]',0
+            elif g.inline: q='s[60:61]' if os.environ.get('RAW') else 's[2:3]'; L+=['s_load_dwordx2 %s, s[0:1], 0x%x'%(q,0x60+8*n[1]),'s_waitcnt 0']; p,off=q,0  # s2 and s3 hold the offsets with RAW
             else: p,off='s[%d:%d]'%(40+2*n[1],41+2*n[1]),0
             a=first+n[2]; L+=['s_load_dword%s %s, %s, 0x%x'%('' if n[3]==1 else 'x%d'%n[3],'s%d'%a if n[3]==1 else 's[%d:%d]'%(a,a+n[3]-1),p,off+4*n[2]),'s_waitcnt 0']
         elif t in 'BV':

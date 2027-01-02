@@ -2,8 +2,8 @@
 
 A shader that loads a texture or sampler on two or more branches gets the wrong one, or is not drawn at all, when the load takes its offset from a user-data register.
 
-- **Wrong sampler, no error.** When two branches load the same S#, they share one path, and that path counts as active only if the first branch runs. If only the second one runs, the shader samples with a blank S#. Nothing is logged.
-- **Not drawn.** For a T#, the run-time check reads its words from the copies the tracker makes for planning. A copy of a load at a register offset has no GPU value, so the SPIR-V uses an ID that is never defined. lavapipe then fails `vkCreateComputePipelines` with -13, and a build with SPIRV-Tools refuses the shader.
+- **Wrong sampler or texture, no error.** When two branches load the same S#, they share one path, and that path counts as active only if the first branch runs. If only the second one runs, the shader samples with a blank S#. The same happens when two branches reload only the second half of a T#. Nothing is logged.
+- **Not drawn.** For a whole T#, the run-time check reads its words from the copies the tracker makes for planning. A copy of a load at a register offset has no GPU value, so the SPIR-V uses an ID that is never defined. lavapipe then fails `vkCreateComputePipelines` with -13, and a build with SPIRV-Tools refuses the shader.
 
 The check now takes the words the shader itself loaded whenever a copy is for planning only. Paths whose loads sit in different blocks are no longer merged. Without the second part, the first would turn the failed pipeline into a texture that silently reads black.
 
@@ -22,9 +22,11 @@ A load at a register offset on one branch, or on both sides of an if/else, alrea
 | Only the merging changed | `vkCreateComputePipelines: Vulkan result -13` |
 | This PR | passes |
 
-**Generated compute shaders**, lavapipe 26.2.6, without the validation layer: TO FILL random runs.
+**Hand-written compute shaders**, lavapipe 26.2.6, without the validation layer. 16 shapes with one to three branches, each run with every combination of branches. On `main`, 7 fail with the pipeline error, 1 samples the wrong texture (two branches reload the second half of one T#) and 8 are right. With this PR all 16 are right.
 
-**Shaders `main` already compiles:** TO FILL fingerprints.
+**Generated compute shaders**, same setup: TO FILL random runs.
+
+**Shaders `main` already compiles:** I compared the final SPIR-V of every program in five existing tests, with and without this PR. All 487 are identical (`agc_shader_memory` 363, `agc_driver_image_table` 76, `agc_driver_waterfall_images` 18, `agc_driver_descriptor_web_faults` 19, `agc_driver_guarded_descriptor_source` 11).
 
 **All graphics and shader tests**, lavapipe 26.2.6, with the validation layer and `ANYPS5_ENABLE_SPIRV_TOOLS=ON`: TO FILL full run.
 
