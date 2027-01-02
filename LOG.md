@@ -787,3 +787,9 @@ Everything below is the general lane-mask check (data/lanes/, private branch loc
   - **Dead end:** "at least one per slot" makes the existing test "a web over more than 512 descriptor tuples was accepted" fail. There a shader builds one T# from two places on purpose; accepting it would turn a clear refusal into a fault at run time.
   - **Rule now:** at least two complete candidates over T# and S# together (commit on local/web-values-now). Plan test passes with 8 T#s and one S# reused in part, and still refuses one T# with one S#.
   - Queue (third.sh): same seeds, new seeds 21-23 on both builds, longer programs (30 to 50 reloads).
+- **2027-01-02 13:46: Evergate, final rule** (one commit 2f8c48fc18c, branch fix/shader-descriptor-web-limit, local, on Pointers bf7349324ee):
+  - Same 300 programs: 7 refused (178 without the change, 51 with the first rule); whole descriptors 2,126 right of 2,146, 0 wrong, none of them stopped.
+  - Compile cost, whole process with lavapipe's own compile: 8 reloads and 1 sample 0.5 s; 40 and 8, 2.9 s (57,461 SPIR-V words); 150 and 8, 6.7 s (147,595 words). Shaders under the limit never reach the new code: it runs only where main throws.
+  - Debt: entry "Descriptor web paths" changed (it said such webs fail to compile), new entry for the split and its limits; APS5_STRICT_DESCRIPTOR_WEBS row in ENVIRONMENT.md says it turns the split off. Conventions and debt checks pass.
+  - **Open doubt:** nobody has counted how many complete descriptors Evergate's shader can reach. Over 64 pairs it is still refused. Needs a capture (#7459).
+  - Running: new seeds 21-23 on both builds, longer programs, then full.sh (build in wmain, own tests on 4 renderers, full run, late tests alone).

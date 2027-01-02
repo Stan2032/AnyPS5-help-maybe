@@ -25,7 +25,7 @@ Main: 4e4f7ecbfc1 (4 tool commits over 30c88dff335, 13:25). Fork main synced to 
 2. "Skipped" fix: #35408, open, needs a review. Branch fix/shader-skipped-descriptor-load 80b7b701a44 on origin; text data/skipped-load/pr_body.md.
 3. "Pointers" fix: ON THE PAGE since 13:41 (ticket ppointers, normal PR), all checks done. Branch fix/shader-split-descriptor-guards bf7349324ee on origin, on main 848cce6735e; text data/pointers/pr_body.md. When Stan opens it: verify, move to Posted, watch.
 4. Choice: #35407, open as a draft (Depends on #34602). Branch fix/shader-lane-descriptor-choice 9e2aea87cb6 on origin; text data/lane-choice/pr_body.md. When #34602 merges: merge main in, test again, Ready for review.
-5. Evergate (descriptor web limits): $S/ts, local/web-values-now 00f918242bd on top of Pointers. Done: own tests on 4 renderers, control, 300 random programs (refused 178 to 51, 0 wrong). Next: what the 51 share (data/web-limit/each.sh), fingerprints, compile time, 32 lanes, full run, overlap, text. Draft PR only once Pointers is open.
+5. Evergate (descriptor web limits): one commit 2f8c48fc18c, branch fix/shader-descriptor-web-limit (local, ts tree) on Pointers bf7349324ee. 300 random programs: 7 refused (178 before), 0 wrong. full.sh runs the full suite in wmain (detached at that commit; go back to the Pointers branch afterwards). Next: 32 lanes random, overlap, text data/web-limit/pr_body.md. Draft PR only once Pointers is open.
 6. #28866: maintainers merge main; hands off. After it: lane masks, PR 9 (Watch Dogs). After #35010: PR 12.
 
 Older plans and states are in LOG.md.
