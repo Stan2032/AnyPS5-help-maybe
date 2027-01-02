@@ -19,11 +19,11 @@ def p(key, stage, word, title, why, step, needs='', wrong='', links=(), checked=
 
 p('pointers', 'now', 'Pointers', 'A shader no longer stops because of a texture it never uses',
   'Main stops a whole shader when a texture address on a path it did not take is empty. Random tests found it. No game is known to hit it.',
-  'The full graphics run found no failures. Next: more random tests, other renderer versions, the newest main, then a ticket.',
+  'The random tests and a full graphics run held up on an older main. It is being built on today\'s main now. Next: repeat the checks there, then a ticket.',
   wrong='A bad address the shader really uses goes unreported.')
 p('skipped', 'now', 'Skipped', 'A job is no longer refused because of a load that was skipped',
   'A second bug in main, next to Pointers: the whole job is refused before it runs. It happens in programs of a certain size, when the compiler copies the texture read onto each path. Found by the same random tests. No game is known to hit it.',
-  'The cause is known and the fix works on every example so far. Next: its two permanent tests, random tests and the full run.',
+  'Both permanent tests and the random tests hold up. The full graphics run is going now. Next: other renderer versions, then a ticket.',
   wrong='The job runs, but reads a texture that should have been loaded.')
 p('evergate', 'next', 'Evergate', 'Shaders that choose between very many textures compile',
   'The game Evergate stops at a fixed limit in the shader code. Nobody has a pull request for it.',
@@ -51,13 +51,14 @@ p('masks', 'held', 'Masks', 'One proof for which lanes loaded a texture, in plac
 p('watchdogs', 'held', 'Watch Dogs', 'The shader that stops Watch Dogs: Legion',
   'A small fix is written. Masks would cover it too, so only one of the two will go up.',
   'Decide between them once Lanes has merged.', needs='Lanes (#28866) to merge, and the shader file again if it still exists.', links=(28866, 21176))
-p('choice', 'held', 'Choice', 'Each lane picks its own texture without a branch',
+p('choice', 'next', 'Choice', 'Each lane picks its own texture without a branch',
   'Main refuses these shaders. No game is known to need it.',
-  'Test again on top of #34602, then a ticket.', needs="oneandonlydean's #34602 to merge.",
+  'Test again on top of #34602 and on the newest main. Then it can go up as a draft, like Rounding.', needs="oneandonlydean's #34602 to merge before this one can.",
   wrong='It picks a texture made of two halves from different lanes.')
-p('rounding', 'held', 'Rounding', 'Writes through an image table round colours the same way direct writes do',
-  'Without it, some colours are stored wrong. Written and tested.',
-  'After Channels merges: test again on the newest main, then a ticket.', needs='Channels (#35010) to merge.', links=(35010,))
+p('rounding', 'now', 'Rounding', 'Writes through an image table round colours the same way direct writes do',
+  'Without it, some colours are stored one step too low. No game is known to show it.',
+  'Checked on 2 Jan and on the Board to open as a draft. When Channels merges: update it, test again, then press Ready for review.', needs='You to open the draft. Then Channels (#35010) to merge.',
+  wrong='A real graphics card already rounds these the right way, so nothing changes there.', links=(35010,))
 p('stores', 'held', 'Stores', 'Image writes through a table compile to less code',
   'Much smaller on shaders I made up. It changed nothing in the two game shaders I had.',
   'After Channels merges: check again that it is worth having.', needs='Channels (#35010) to merge.',

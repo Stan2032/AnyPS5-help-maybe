@@ -57,7 +57,8 @@ Open: a real game, a hardware GPU, Windows with a real console, macOS.
 ## G. #35212 (PR 5), one BDA store lookup (9c060de42b9, open upstream since 1 Jan 18:08 UTC)
 Open: no title shader known that gains. Both real shaders I had showed no change, and both files are lost (see B).
 
-## H. PR 12 and the rounding fix (local, wait for #35010)
+## H. PR 12 and the rounding fix (wait for #35010; rounding is on the page as a draft since 2 Jan)
+Rounding, open: no title and no hardware GPU; Windows and macOS not built; the reference is our own bound store, not a console. Settled 2 Jan: 12 formats, 3 Mesa versions, 8 and 32 lanes, 872 related tests, module size +4%.
 Both together (local/combined31, older main) pass the same wide probe: 6 x 6180 comparisons on 3 renderers, none differ (1 Jan). Rehearsed: both merge without conflict onto main 84064b08c32 + #35010, and the corrected debt note survives.
 Open: main after #35010; PR 12's gain on a real shader. The bindless path is not open: stores never take it (see D).
 

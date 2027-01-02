@@ -2,13 +2,13 @@
 
 ### What
 
-A float stored to an 8- or 16-bit UNORM or SNORM image is rounded in the shader when the T# is bound directly (#22604, #32272). A store through an image table skips that and leaves the conversion to the driver, because a table's module does not know the format. All three PRs list this as not covered. This change gives table stores the same rounding.
+A float stored to an 8- or 16-bit UNORM or SNORM image is rounded in the shader when the T# is bound directly (#22604, #32272). A store through an image table skips that and leaves the conversion to the driver, because a table's module does not know the format. #22604 and #35010 both list this as not covered. This change gives table stores the same rounding.
 
 What a table store got wrong:
 - **Values just above half a step:** 0.3 in an 8_UNORM image is 76.500003 steps, so the bound store writes `0x4d`. Through a table, lavapipe writes `0x4c`.
 - **NaN:** the bound store writes 0. Through a table, lavapipe writes the largest value (`0xff` in 8_UNORM).
 
-How another driver converts these values is up to that driver, so the difference can be larger, smaller or absent on a GPU.
+How a GPU driver converts these values is up to that driver, so the difference can vary. #22604 saw an RTX 3070 store `0x19` for 0.1 in 8_UNORM, where rounding to nearest gives `0x1a`.
 
 The change:
 - **Where the format comes from:** the flags word that #35010 uses for the channel class also names the kind in three more bits: none, UNORM8, SNORM8, UNORM16 or SNORM16. `ImageTableAbi::Version` goes from 7 to 8.
@@ -27,9 +27,9 @@ The change:
 
 The ones that differ are every comparison of a rounded format. The test itself stops at the first one. No validation messages (`VUID-`) in any run.
 
-TOFILL-RELATED
+**Related tests**, lavapipe 26.2.6: of the 872 tests whose names contain image, table, bindless, store, shader_memory, texture, swizzle, disk_cache or _by, 803 pass, 68 skip and 1 runs into its 30 s limit on this machine. That one is `agc_driver_image_table`. It passes in 39 s when run alone without the limit, and it runs into the limit without this change too. No validation messages.
 
-TOFILL-SIZE
+**Module size:** the finished module of the `image_store` in `agc_shader_memory`'s table registration test goes from 31,956 to 33,269 words (4%), because the store now picks the kind's constants and rounds.
 
 **Not tested:** a title, or a hardware GPU. The reference is this project's bound store, not a PS5. I do not know of a title that shows the difference.
 
@@ -44,5 +44,5 @@ TOFILL-SIZE
 - [x] Depends on: #35010
 - [x] Fixes: none
 - [x] Unblocks: none
-- [x] GPUs tested: Mesa lavapipe TOFILL (software) on Linux
+- [x] GPUs tested: Mesa lavapipe 26.2.6, 26.0.8 and 25.2.8 (software) on Linux
 - [x] AI-assisted: yes

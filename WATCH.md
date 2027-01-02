@@ -17,7 +17,7 @@ How to check (cheap first):
 | #33737 (Stan) | draws can reuse an old copy of game memory; topic/agc-draw-snapshot-epoch-zero 716486ad2ca | 2026-12-31 11:36 | merged 28 Dec, done |
 | #35010 (Stan) | table store DST_SEL channel rule; PR 12 and the rounding fix build on it | 2027-01-02 09:55 | open, head 1e63fb390fe, clean with main 273b365bdce, 3 comments (B-Howell RTX 4080 SUPER pass, two bots); nobody asks anything |
 | #34931 (Stan) | capture-pair tool; watch Windows/macOS test results, CodeRabbit | 2027-01-02 01:00 | merged 1 Jan; nothing to watch unless someone reports a fault in the tool |
-| #33977 (Stan) | header check once; perf numbers missing expected; watch for title captures | 2027-01-02 09:55 | open, head f879e021bba, clean with main 273b365bdce; no reply since our 31 Dec comment; perf numbers missing |
+| #33977 (Stan) | header check once; perf numbers missing expected; watch for title captures | 2027-01-02 11:34 | open, head f879e021bba, clean with main 273b365bdce; no reply since our 31 Dec comment (c=5); perf numbers missing; 2 Jan 11:03 only got the labels shader and agc |
 | #33738 (Stan) | three tests that can fail on a busy machine; fix/agc-tests-idle-store-race 0766d635071 | 2026-12-31 11:36 | merged, done |
 | #33739 (Stan) | stop skipping four tests that work again; fix/agc-flat-lds-bounds-run-on-lavapipe 8f3899aa029 | 2026-12-31 11:36 | merged, done |
 | #33740 (Stan) | three tests that fail at random on main; fix/agc-tests-dma-queue-empty 33fdf8721dc | 2026-12-31 11:36 | merged, done |
@@ -27,7 +27,7 @@ How to check (cheap first):
 | #35184 (Stan, in-place texel waterfalls) | tested on main 3a1e7586c0e, driver unchanged to 9576b38e3cf; merges and passes with #28866 locally | 2027-01-02 09:55 | MERGED 2 Jan 05:14 UTC by oneandonlydean (1cfbe45054e) | done; watch for follow-up breakage |
 | #35094 (Stan, bindless tests back on lavapipe) | passes on main 84064b08c32; test files only; watch agc_driver_bindless_images_heap and runtime_address_sync in CI | 2027-01-02 01:00 | merged 1 Jan; nothing to watch unless CI skips or fails the tests |
 | #35024 (bt-rs, D16 reads keep the upper half on PS5) | whether Nawid3333 or bt-rs sends the code fix; offer a lavapipe run then | 2027-01-01 12:09 | open, docs only, fix not written yet |
-| #28866 (Stan) | our 28515 fix, on 21776 | 2027-01-02 09:55 | open, head 27b2255ab55; nothing new since eudaryon 31 Dec; maintainers will merge main (30 Dec: "You do not need to do anything"); do not push. Private merge with main 273b365bdce: one conflict, two test lists; lane tests pass at 8 and 32 lanes |
+| #28866 (Stan) | our 28515 fix, on 21776 | 2027-01-02 11:34 | open, head 27b2255ab55; nothing new since eudaryon 31 Dec; maintainers will merge main (30 Dec: "You do not need to do anything"); do not push. Private merge with main 273b365bdce: one conflict, two test lists; lane tests pass at 8 and 32 lanes |
 | #29101, #29121, #29123 (brajankw), #29679 (17bryen), #30801 (IvanFogel) | conflict next to the skip our bindless PR removes | 2027-01-01 02:26 | all open, all "needs rebase"; none removes the skip |
 | #35040 (Remi-Bon, bindless revalidation) | same heap code our bindless tests run | 2027-01-01 02:26 | open, 538346ca8a6; with our branch 34 pass, 2 skip on two Mesas; nobody asked, no comment |
 | #33522 (Stan) | kept-owner try_emplace | 2026-12-31 11:36 | closed as duplicate; #33465 merged |
