@@ -1,0 +1,133 @@
+diff --git a/core/shader/recompiler/Optimization/src/ResourceTracker.cpp b/core/shader/recompiler/Optimization/src/ResourceTracker.cpp
+index 09e19ae9cb0..b46310e38c1 100644
+--- a/core/shader/recompiler/Optimization/src/ResourceTracker.cpp
++++ b/core/shader/recompiler/Optimization/src/ResourceTracker.cpp
+@@ -1805,6 +1805,11 @@ private:
+     }
+ 
+     bool SrtWord(const IrValue* value, const IrValue*& pointer, std::uint64_t& byte) const {
++        const IrValue* offset = nullptr;
++        return SrtWord(value, pointer, offset, byte) && offset == nullptr;
++    }
++
++    bool SrtWord(const IrValue* value, const IrValue*& pointer, const IrValue*& offset, std::uint64_t& byte) const {
+         value = value->Resolve();
+         std::uint32_t slot = 0;
+         if (value->Opcode() != IrOpcode::ReadConst || value->ArgumentCount() != 2u || value->Argument(0)->Resolve()->Opcode() != IrOpcode::GetSrtResource || !immediateU32(value->Argument(1), slot)) {
+@@ -1817,9 +1822,10 @@ private:
+         const IrValue& read = *reads[slot].value;
+         const auto index = read.Flags<MemoryFlags>().index;
+         std::uint32_t addend = 0;
+-        if (!Detail::IsRawRead(m_program.Resources(), read) || read.ArgumentCount() < 2u || !immediateU32(read.Argument(1), addend)) {
++        if (!Detail::IsRawRead(m_program.Resources(), read) || read.ArgumentCount() < 2u) {
+             return false;
+         }
++        offset = immediateU32(read.Argument(1), addend) ? nullptr : read.Argument(1)->Resolve();
+         pointer = read.Argument(0)->Resolve();
+         byte = static_cast<std::uint64_t>(m_program.Resources().memoryInfo[index].offset) + addend;
+         return true;
+@@ -2868,9 +2874,66 @@ private:
+         if (phis.empty()) {
+             return;
+         }
+-        if (!SplitDescriptorEdges(inst, handles, split, handleCount, phis)) {
+-            SplitDescriptorWeb(inst, handles, split, handleCount, foldedImage);
++        if (SplitDescriptorEdges(inst, handles, split, handleCount, phis)) {
++            return;
++        }
++        if (!StrictDescriptorWebs() && FlattenBufferReads(handles, split, handleCount)) {
++            m_droppedValues = true;
++            if (SplitDescriptorEdges(inst, handles, split, handleCount, CollectHandlePhis(handles, handleCount, split, foldedImage))) {
++                return;
++            }
+         }
++        SplitDescriptorWeb(inst, handles, split, handleCount, foldedImage);
++    }
++
++    bool FlattenBufferReads(const std::array<IrValue*, 2>& handles, const std::array<bool, 2>& split, std::uint32_t handleCount) {
++        constexpr SrtWalker walker;
++        std::vector<IrValue*> pending;
++        for (std::uint32_t slot = 0; slot < handleCount; slot++) {
++            if (split[slot]) {
++                pending.push_back(handles[slot]);
++            }
++        }
++        std::unordered_set<const IrValue*> visited;
++        bool flattened = false;
++        while (!pending.empty()) {
++            IrValue* user = pending.back();
++            pending.pop_back();
++            if (!visited.insert(user).second) {
++                continue;
++            }
++            for (std::size_t index = 0; index < user->ArgumentCount(); index++) {
++                IrValue* value = user->Argument(index)->Resolve();
++                if (value->Opcode() == IrOpcode::ReadConstBuffer && Detail::IsRawRead(m_program.Resources(), *value) && walker.ValidateRuntimeValue(m_program.Resources(), value)) {
++                    user->ReplaceArgument(index, &FlatBufferRead(*value));
++                    flattened = true;
++                } else if (value->IsPhi() || Detail::IsRuntimeUniformOp(value->Opcode())) {
++                    pending.push_back(value);
++                }
++            }
++        }
++        return flattened;
++    }
++
++    IrValue& FlatBufferRead(IrValue& read) {
++        if (const auto known = m_flatBufferReads.find(&read); known != m_flatBufferReads.end()) {
++            return *known->second;
++        }
++        auto& reads = m_program.Resources().srtReads;
++        auto slot = static_cast<std::uint32_t>(std::ranges::find_if(reads, [&](const auto& known) { return known.value != nullptr && EquivalentValue(m_program.Resources(), known.value, &read); }) - reads.begin());
++        if (slot == reads.size()) {
++            const std::vector<IrValue*> arguments(read.Arguments().begin(), read.Arguments().end());
++            IrValue* copy = EmitCopy(read, arguments, read);
++            const std::array<IrValue*, 1> kept {copy};
++            EmitBefore(read, IrOpcode::ReferenceU32, IrType::Void, kept);
++            reads.push_back({copy, slot});
++            m_guardedSlots.reset();
++        }
++        IrValue* resource = EmitBefore(read, IrOpcode::GetSrtResource, IrType::SrtResource, {});
++        const std::array<IrValue*, 2> arguments {resource, &m_builder.Constant(slot)};
++        IrValue* flat = EmitBefore(read, IrOpcode::ReadConst, IrType::U32, arguments);
++        m_flatBufferReads.emplace(&read, flat);
++        return *flat;
+     }
+ 
+     bool SplitDescriptorEdges(IrValue& inst, const std::array<IrValue*, 2>& handles, const std::array<bool, 2>& split, std::uint32_t handleCount, const std::vector<IrValue*>& phis, FirstLane lane = {}) {
+@@ -3301,19 +3364,23 @@ private:
+ 
+     struct DescriptorOrigin {
+         const IrValue* pointer = nullptr;
++        const IrValue* offset = nullptr;
+         std::uint64_t byte = 0;
+         std::vector<IrValue*> dwords;
+     };
+ 
+     std::vector<DescriptorOrigin>::iterator FindOrigin(std::vector<DescriptorOrigin>& origins, const IrValue& value, std::size_t dword, DescriptorOrigin& origin) const {
+-        const auto offset = static_cast<std::uint64_t>(dword) * sizeof(std::uint32_t);
+-        if (!SrtWord(&value, origin.pointer, origin.byte) || origin.byte < offset) {
++        const auto first = static_cast<std::uint64_t>(dword) * sizeof(std::uint32_t);
++        if (!SrtWord(&value, origin.pointer, origin.offset, origin.byte) || origin.byte < first) {
+             origin.pointer = nullptr;
+             return origins.end();
+         }
+-        origin.byte -= offset;
++        origin.byte -= first;
++        const auto same = [&](const IrValue* left, const IrValue* right) {
++            return left == right || (left != nullptr && right != nullptr && EquivalentValue(m_program.Resources(), left, right));
++        };
+         return std::ranges::find_if(origins, [&](const DescriptorOrigin& known) {
+-            return known.byte == origin.byte && (known.pointer == origin.pointer || EquivalentValue(m_program.Resources(), known.pointer, origin.pointer));
++            return known.byte == origin.byte && same(known.pointer, origin.pointer) && same(known.offset, origin.offset);
+         });
+     }
+ 
+@@ -4572,6 +4639,7 @@ private:
+     std::vector<EdgeSelectorEntry> m_edgeSelectors;
+     std::unordered_map<const IrValue*, std::string> m_splitFailures;
+     bool m_droppedValues = false;
++    std::unordered_map<const IrValue*, IrValue*> m_flatBufferReads;
+     std::vector<DescriptorGuard> m_descriptorGuards;
+ };
+ 
