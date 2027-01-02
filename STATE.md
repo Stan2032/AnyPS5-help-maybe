@@ -20,13 +20,14 @@ Treat every line as a dated snapshot; re-check live before acting. Results and h
 - **#13538**: Stan posted NIR vs ACO memory + nir-pass-rss patch (7416017778); waiting on Tamalero.
 
 ## Next (rewritten 2027-01-02 11:38 UTC; the full list is PLAN.md, made from page/plan.py; gaps in GAPS.md, links in map/CONNECTIONS.md)
-Main: 4e4f7ecbfc1 (4 tool commits over 30c88dff335, 13:25). Fork main synced to it. Stan's open PRs: #35408, #35407 (draft), #35376 (draft), #35212, #35010, #33977, #28866. Nobody is waiting for a reply from Stan (checked 2 Jan 11:34).
+Main: f1b2b8a70fb (15:20; one commit over 4e4f7ecbfc1, not in our files). Stan's open PRs: #35408, #35407 (draft), #35376 (draft), #35212, #35010, #33977, #28866. Nobody is waiting for a reply from Stan (checked 2 Jan 11:34).
 1. Rounding: #35376, open as a draft (Depends on #35010). Branch fix/shader-table-store-rounding efe50843bed on origin. When #35010 merges: merge main in, test again, Stan presses Ready for review.
 2. "Skipped" fix: #35408, open, needs a review. Branch fix/shader-skipped-descriptor-load 80b7b701a44 on origin; text data/skipped-load/pr_body.md.
 3. "Pointers" fix: ON THE PAGE since 13:41 (ticket ppointers, normal PR), all checks done. Branch fix/shader-split-descriptor-guards bf7349324ee on origin, on main 848cce6735e; text data/pointers/pr_body.md. When Stan opens it: verify, move to Posted, watch.
 4. Choice: #35407, open as a draft (Depends on #34602). Branch fix/shader-lane-descriptor-choice 9e2aea87cb6 on origin; text data/lane-choice/pr_body.md. When #34602 merges: merge main in, test again, Ready for review.
 5. Evergate (descriptor web limits): one commit 2f8c48fc18c, branch fix/shader-descriptor-web-limit (local, ts tree) on Pointers bf7349324ee. 300 random programs: 7 refused (178 before), 0 wrong. full.sh runs the full suite in wmain (detached at that commit; go back to the Pointers branch afterwards). Next: 32 lanes random, overlap, text data/web-limit/pr_body.md. Draft PR only once Pointers is open.
-5b. Computed (descriptor from a buffer read at a register offset, on a branch): prototype works, see LOG 2 Jan and data/computed. Next: own branch on newest main (wbase tree), tests in tests/execution, fuzz with null V#, 32 lanes, full run, debt entry 'Descriptor web paths', overlap, text.
+5b. Computed (T# from a buffer read at a computed offset, on a branch): branch fix/shader-computed-descriptor-offset (local wip commits, wbase tree) on Pointers bf7349324ee. Rules, tests and safeguard removals done (LOG 2 Jan). Left: read the paired runs, full run in wmain after Registers, fingerprints against Pointers, cost, text data/computed/pr_body.md. Draft PR only once Pointers is open.
+5c. Registers (called Branches on the page; S#/T# loaded at a user data register's offset on several branches; silent wrong S# on main): branch fix/shader-web-check-live-words ce4d8a15fc4 (local, ts tree) on main 4e4f7ecbfc1. Own test on 4 renderers, 487 programs identical to main, overlap by code clean. Left: paired runs, full run (reg_full.sh in wmain after Evergate's), text data/rawoffset/pr_body.md, second read. Normal PR, independent of the others.
 6. #28866: maintainers merge main; hands off. After it: lane masks, PR 9 (Watch Dogs). After #35010: PR 12.
 
 Older plans and states are in LOG.md.

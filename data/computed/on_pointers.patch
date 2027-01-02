@@ -231,7 +231,7 @@ index 24198e49d9b..1ff9b9d2f84 100644
  }
  
 diff --git a/core/shader/recompiler/Optimization/src/ResourceTracker.cpp b/core/shader/recompiler/Optimization/src/ResourceTracker.cpp
-index c4cceca3d4b..df705df8491 100644
+index c4cceca3d4b..2ae463e6eee 100644
 --- a/core/shader/recompiler/Optimization/src/ResourceTracker.cpp
 +++ b/core/shader/recompiler/Optimization/src/ResourceTracker.cpp
 @@ -2868,9 +2868,131 @@ private:
@@ -377,16 +377,20 @@ index c4cceca3d4b..df705df8491 100644
          std::vector<std::vector<IrValue*>> arms;
          std::map<std::vector<IrValue*>, IrValue*> selectors;
          std::vector<std::pair<IrBlock*, IrValue*>> phis;
-@@ -3130,7 +3254,7 @@ private:
+@@ -3130,9 +3254,10 @@ private:
              return LaneSelector(tuple, *lane, web, position);
          }
          if (phi == tuple.end()) {
 -            if (std::ranges::any_of(tuple, [](IrValue* value) { return Detail::HoldsFoldableValue(value, phiSearchDepth); })) {
-+            if (UnusableBufferRead(std::span(tuple).first(web.imageWords), web.foldBufferReads) || std::ranges::any_of(tuple, [](IrValue* value) { return Detail::HoldsFoldableValue(value, phiSearchDepth); })) {
++            const bool unusable = UnusableBufferRead(std::span(tuple).first(web.imageWords), web.foldBufferReads);
++            if (unusable || std::ranges::any_of(tuple, [](IrValue* value) { return Detail::HoldsFoldableValue(value, phiSearchDepth); })) {
                  if (StrictDescriptorWebs()) {
-                     return GiveUp(web, "a descriptor dword depends on the program counter, EXEC, a lane mask, the lane index or texels");
+-                    return GiveUp(web, "a descriptor dword depends on the program counter, EXEC, a lane mask, the lane index or texels");
++                    return GiveUp(web, unusable ? "a path takes only part of its T# from a buffer read at a computed offset" : "a descriptor dword depends on the program counter, EXEC, a lane mask, the lane index or texels");
                  }
-@@ -3293,6 +3417,25 @@ private:
+                 web.foldedValue = true;
+                 return &m_builder.Constant(DescriptorWeb::foldedArm);
+@@ -3293,6 +3418,25 @@ private:
          return &node;
      }
  
@@ -412,13 +416,13 @@ index c4cceca3d4b..df705df8491 100644
      void SplitDescriptorWeb(IrValue& inst, const std::array<IrValue*, 2>& handles, const std::array<bool, 2>& split, std::uint32_t handleCount, bool foldedImage) {
          std::vector<IrValue*> tuple;
          std::array<std::size_t, 2> offsets {};
-@@ -3303,7 +3446,15 @@ private:
+@@ -3303,7 +3447,15 @@ private:
              }
          }
          DescriptorWeb web;
 +        web.imageWords = split[0] ? handles[0]->ArgumentCount() : 0u;
          IrValue* selector = WebSelector(tuple, web, inst);
-+        if (selector == nullptr && split[0] && HoldsFlatBufferRead(*handles[0])) {
++        if (selector == nullptr && !StrictDescriptorWebs() && split[0] && HoldsFlatBufferRead(*handles[0])) {
 +            DropSelectors(web);
 +            web = {};
 +            web.imageWords = handles[0]->ArgumentCount();
@@ -428,7 +432,7 @@ index c4cceca3d4b..df705df8491 100644
          const bool firstLane = (selector == nullptr || web.arms.empty() || web.foldedValue) && SplitFirstLaneEdges(inst, handles, split, handleCount, foldedImage);
          const bool select = !firstLane && selector != nullptr && !web.arms.empty() && (web.arms.size() > 1u || web.foldedValue);
          if (select) {
-@@ -3318,22 +3469,7 @@ private:
+@@ -3318,22 +3470,7 @@ private:
                  }
              }
          } else {
@@ -452,7 +456,7 @@ index c4cceca3d4b..df705df8491 100644
          }
          if (firstLane) {
              m_droppedValues = true;
-@@ -3363,7 +3499,11 @@ private:
+@@ -3363,7 +3500,11 @@ private:
              conditions.push_back(EmitBefore(inst, IrOpcode::IEqual32, IrType::Bool, compare));
          }
          ReplaceWithArmCopies(inst, handles, split, handleCount, conditions, true, [&](std::uint32_t arm, std::uint32_t slot, std::size_t dword) {
@@ -465,7 +469,7 @@ index c4cceca3d4b..df705df8491 100644
          });
      }
  
-@@ -4427,6 +4567,8 @@ private:
+@@ -4427,6 +4568,8 @@ private:
      std::vector<EdgeSelectorEntry> m_edgeSelectors;
      std::unordered_map<const IrValue*, std::string> m_splitFailures;
      bool m_droppedValues = false;
