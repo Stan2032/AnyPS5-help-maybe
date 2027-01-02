@@ -56,6 +56,36 @@ alignas(256) constexpr std::array<std::uint32_t, 29> UnscaledCode{
     0x00050008u, 0xbf8c0000u, 0xe0700000u, 0x80020000u, 0xbf810000u,
 };
 
+alignas(256) constexpr std::array<std::uint32_t, 25> SubtractCode{
+    0xf4080100u, 0xfa000000u, 0xf4080200u, 0xfa000010u, 0xf4080300u, 0xfa000020u, 0xbf8c0000u, 0x7e100280u,
+    0x7e120280u, 0xe0300000u, 0x80030a00u, 0xbf8c0000u, 0x7e20050au, 0x8f108510u, 0x8010ff10u, 0xffffffe0u,
+    0xf42c0502u, 0x20000000u, 0xbf8c0000u, 0xf0001f08u, 0x00050008u, 0xbf8c0000u, 0xe0700000u, 0x80020000u,
+    0xbf810000u,
+};
+
+alignas(256) constexpr std::array<std::uint32_t, 34> TwoLoadsCode{
+    0xf4080100u, 0xfa000000u, 0xf4080200u, 0xfa000010u, 0xf4080300u, 0xfa000020u, 0xbf8c0000u, 0x7e100280u,
+    0x7e120280u, 0xe0304000u, 0x80030a00u, 0xe0304004u, 0x80030b00u, 0xbf8c0000u, 0xe0704000u, 0x80030b00u,
+    0xbf8c0000u, 0xbbfd0000u, 0xe0304000u, 0x80030c00u, 0xbf8c0000u, 0x34141485u, 0x34181885u, 0x4a14190au,
+    0x7e20050au, 0xf42c0502u, 0x20000000u, 0xbf8c0000u, 0xf0001f08u, 0x00050008u, 0xbf8c0000u, 0xe0700000u,
+    0x80020000u, 0xbf810000u,
+};
+
+alignas(256) constexpr std::array<std::uint32_t, 37> PointerCode{
+    0xf4080100u, 0xfa000000u, 0xf4080200u, 0xfa000010u, 0xf4080300u, 0xfa000020u, 0xbf8c0000u, 0x7e100280u,
+    0x7e120280u, 0xe0300000u, 0x80030a00u, 0xbf8c0000u, 0x7e20050au, 0xe0300004u, 0x80030a00u, 0xbf8c0000u,
+    0x7e22050au, 0xe0300008u, 0x80030a00u, 0xbf8c0000u, 0x7e24050au, 0x8705ff05u, 0x0000ffffu, 0x8f108510u,
+    0xbf068012u, 0xbf850001u, 0x8f108511u, 0x8010a010u, 0xf40c0502u, 0x20000000u, 0xbf8c0000u, 0xf0001f08u,
+    0x00050008u, 0xbf8c0000u, 0xe0700000u, 0x80020000u, 0xbf810000u,
+};
+
+alignas(256) constexpr std::array<std::uint32_t, 26> CarryCode{
+    0xf4080100u, 0xfa000000u, 0xf4080200u, 0xfa000010u, 0xf4080300u, 0xfa000020u, 0xbf8c0000u, 0x7e100280u,
+    0x7e120280u, 0xe0300000u, 0x80030a00u, 0xbf8c0000u, 0x7e20050au, 0x8f108510u, 0x8011ff10u, 0xffffffe0u,
+    0x82108010u, 0xf42c0502u, 0x20000000u, 0xbf8c0000u, 0xf0001f08u, 0x00050008u, 0xbf8c0000u, 0xe0700000u,
+    0x80020000u, 0xbf810000u,
+};
+
 std::array<std::uint32_t, 8> ImageDescriptor(const std::array<std::uint8_t, 256>& texture) {
     const auto address = static_cast<std::uint64_t>(reinterpret_cast<std::uintptr_t>(texture.data()));
     return {static_cast<std::uint32_t>(address >> 8u), static_cast<std::uint32_t>((address >> 40u) & 0xffu) | (Format8888UNorm << 20u) | (3u << 30u), 3u << 14u, 0xfacu | (Type2D << 28u), 0u, 0u, 0u, 0u};
@@ -106,6 +136,17 @@ void RequireTexel(std::uint32_t word, std::size_t entry, const std::string& what
     Require(std::fabs(std::bit_cast<float>(word) - expected) < 0.001f, "table offsets: " + what + " did not read entry " + std::to_string(entry) + " (word " + std::to_string(word) + ")");
 }
 
+template <std::size_t CodeWords>
+void RequireRefused(AgcDriver::VulkanDevice& device, const std::array<std::uint32_t, CodeWords>& code, std::array<std::uint32_t, 4> keys, const std::string& what) {
+    std::string refusal;
+    try {
+        static_cast<void>(Run(device, code, keys));
+    } catch (const std::exception& error) {
+        refusal = error.what();
+    }
+    Require(refusal.find("GetImageResource dword 0 is not a valid runtime value") != std::string::npos, "table offsets: " + what + " was not refused: " + refusal);
+}
+
 void RunTests(AgcDriver::VulkanDevice& device) {
     for (std::uint32_t key = 0; key + 1u < Texels.size(); key++) {
         RequireTexel(Run(device, SumCode, {key, 0u, 0u, 0u})[0], key + 1u, "s_add_u32 of 32 to the scaled key " + std::to_string(key));
@@ -115,13 +156,17 @@ void RunTests(AgcDriver::VulkanDevice& device) {
     }
     const auto loop = Run(device, LoopCode, {});
     for (std::size_t entry = 0; entry < Texels.size(); entry++) RequireTexel(loop[entry], entry, "a loop that adds 32 to the offset, pass " + std::to_string(entry));
-    std::string refusal;
-    try {
-        static_cast<void>(Run(device, UnscaledCode, {32u, 0u, 0u, 0u}));
-    } catch (const std::exception& error) {
-        refusal = error.what();
+    for (std::uint32_t key = 1; key < Texels.size(); key++) {
+        RequireTexel(Run(device, SubtractCode, {key, 0u, 0u, 0u})[0], key - 1u, "s_add_u32 of -32 to the scaled key " + std::to_string(key));
     }
-    Require(refusal.find("GetImageResource dword 0 is not a valid runtime value") != std::string::npos, "table offsets: an offset that one path leaves unscaled was not refused: " + refusal);
+    for (const auto& keys : {std::array<std::uint32_t, 2>{1u, 2u}, {2u, 1u}, {0u, 1u}}) {
+        RequireTexel(Run(device, TwoLoadsCode, {keys[0], keys[1], 0u, 0u})[0], keys[0] + keys[1], "the sum of two keys loaded from one address around a store, " + std::to_string(keys[0]) + " and " + std::to_string(keys[1]));
+    }
+    for (std::uint32_t second = 0; second < 2u; second++) {
+        RequireTexel(Run(device, PointerCode, {2u, 0u, second, 0u})[0], second == 0u ? 3u : 1u, "an s_load offset that two paths scale, path " + std::to_string(second));
+    }
+    RequireRefused(device, UnscaledCode, {32u, 0u, 0u, 0u}, "an offset that one path leaves unscaled");
+    RequireRefused(device, CarryCode, {0u, 0u, 0u, 0u}, "a scaled key plus the carry of an s_add_u32");
 }
 
 }
