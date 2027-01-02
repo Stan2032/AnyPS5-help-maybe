@@ -1,0 +1,162 @@
+diff --git a/core/libs/prx/libSceAgcDriver/tests/ShaderMemory.cpp b/core/libs/prx/libSceAgcDriver/tests/ShaderMemory.cpp
+index a48cb6d23b4..cab53db56b2 100644
+--- a/core/libs/prx/libSceAgcDriver/tests/ShaderMemory.cpp
++++ b/core/libs/prx/libSceAgcDriver/tests/ShaderMemory.cpp
+@@ -4164,6 +4164,37 @@ void verifyGuardedDescriptorSources() {
+     require(storePlan->info.images.size() == 2u && storePlan->descriptorSources.size() == 1u, "guarded images: the two stores were not planned as two images of one T#");
+     static_cast<void>(compileStore(1u));
+     expectFailure([&] { static_cast<void>(compileStore(0u)); }, "incompatible with the static runtime image interface", "guarded images: a store of the wrong dimension behind a taken branch was accepted");
++
++    std::vector<std::uint32_t> featureCode(300u, 0xbec60380u);
++    featureCode.insert(featureCode.end(), {0xf4080700u, 0xfa000050u, 0xf40c0200u, 0xfa000000u, 0xf4080500u, 0xfa000020u, 0xf4080600u, 0xfa000040u, 0xbf8c0000u, 0xbf06801cu, 0xbf850014u, 0xf4040080u, 0xfa000070u, 0xbf8c0000u, 0xf4080501u, 0xfa000000u, 0xbf06801du, 0xbf850006u, 0xf4040080u, 0xfa000068u, 0xbf8c0000u, 0xf40c0201u, 0xfa000000u, 0xbf820002u, 0x7d88001eu, 0xbf87000du, 0xf4040080u, 0xfa000060u, 0xbf8c0000u, 0xf40c0201u, 0xfa000000u, 0xbf8c0000u, 0x7e140280u, 0x7e160280u, 0xf09c0f08u, 0x00a2000au, 0xbf8c0000u, 0xe0700000u, 0x80060000u, 0xbf810000u});
++    auto featureRequest = request;
++    featureRequest.shader = {ShaderStage::Compute, 0x2a000u, featureCode, 0, {}};
++    const auto featurePlan = GetResourcePlan(featureRequest);
++    require(featurePlan->info.images.size() > 1u, "skipped sources: the image read was not copied onto the paths that reach it");
++    const auto setPointer = [&](std::uint32_t word, const auto* target) {
++        const auto address = static_cast<std::uint64_t>(reinterpret_cast<std::uintptr_t>(target));
++        srt[word] = static_cast<std::uint32_t>(address);
++        srt[word + 1u] = static_cast<std::uint32_t>(address >> 32u);
++    };
++    const auto captureFeature = [&](std::uint32_t feature, const std::uint32_t* image, const std::uint32_t* featureSampler) {
++        fill(valid, feature);
++        setPointer(24u, image);
++        setPointer(26u, image);
++        setPointer(28u, featureSampler);
++        AgcDriver::ShaderMemory memory({});
++        return memory.Capture(featureRequest);
++    };
++    auto featureImage = valid;
++    featureImage[3] = 0xfacu ^ 0x208u ^ (Type2D << 28u);
++    const auto holds = [](const ResourceCapture& capture, const std::array<std::uint32_t, 8>& image) {
++        return std::ranges::any_of(capture.snapshot.images, [&](const DescriptorValue& value) { return std::equal(image.begin(), image.end(), value.dwords.begin()); });
++    };
++    const auto skippedFeature = captureFeature(0u, featureImage.data(), nullptr);
++    require(skippedFeature->snapshot.srtPoison.empty() && holds(*skippedFeature, valid), "skipped sources: a null sampler pointer behind a skipped branch was reported, or the default T# was not read");
++    const auto takenFeature = captureFeature(1u, featureImage.data(), sampler.data());
++    require(takenFeature->snapshot.srtPoison.empty() && holds(*takenFeature, featureImage), "skipped sources: the T# behind a taken branch was not read");
++    const auto faultingFeature = captureFeature(1u, featureImage.data(), nullptr);
++    require(std::ranges::any_of(faultingFeature->snapshot.srtPoison, [](const SrtReadPoison& entry) { return entry.address == 0u; }), "skipped sources: a null sampler pointer behind a taken branch was not recorded");
+ }
+ 
+ bool readDirect(void*, std::uint64_t address, std::uint32_t* value) {
+diff --git a/core/libs/prx/libSceAgcDriver/tests/SrtFailedValues.cpp b/core/libs/prx/libSceAgcDriver/tests/SrtFailedValues.cpp
+index f00ea5e9a09..5c477e301f3 100644
+--- a/core/libs/prx/libSceAgcDriver/tests/SrtFailedValues.cpp
++++ b/core/libs/prx/libSceAgcDriver/tests/SrtFailedValues.cpp
+@@ -1,4 +1,5 @@
+ #include "IntermediateRepresentation/IrProgram.hpp"
++#include "Optimization/SrtWalker/SrtDescriptorEvaluation.hpp"
+ #include "Optimization/SrtWalker/SrtEvaluator.hpp"
+ 
+ #include <cstdint>
+@@ -158,6 +159,45 @@ void NullRootIsCountedWhereItFails() {
+     }
+ }
+ 
++void SkippedReadIsNotMissed() {
++    for (const bool taken : {false, true}) {
++        for (const bool recorded : {false, true}) {
++            Plan program;
++            auto& plan = program.plan;
++            auto* read = program.Read(program.Read(program.Word(PointerAddress)));
++            plan.srtReads = {{read, 0u}};
++            plan.srtPlanComplete = true;
++            plan.descriptorSources.resize(1);
++            plan.descriptorSources[0].dwordCount = 1u;
++            plan.descriptorSources[0].dwords[0] = recorded ? read : program.Read(program.Read(program.Word(PointerAddress + 4u)));
++            plan.controlFlow.resize(3);
++            plan.controlFlow[0].condition = program.Emit(IrOpcode::IEqual32, IrType::Bool, {program.Word(taken ? 1u : 0u), program.Word(1u)});
++            plan.controlFlow[0].successors = {1u, 2u};
++            plan.controlFlow[1].flatSlots = {0u};
++            plan.controlFlow[1].successors = {2u};
++            plan.controlFlow[2].sources = {0u};
++            Guest guest;
++            guest.mapped = false;
++            auto runtime = RuntimeOf(guest);
++            runtime.readSpecializationMemory = &ReadWord;
++            const std::vector<std::uint32_t> sources {0u};
++            std::vector<DescriptorValue> results;
++            std::vector<std::uint32_t> flat;
++            std::vector<std::uint8_t> active;
++            std::vector<SrtReadPoison> poison;
++            const bool evaluated = Detail::EvaluateRuntimeSourcesImpl(plan, sources, runtime, results, flat, true, {}, active, &poison);
++            const auto which = std::string(taken ? "a taken" : "a skipped") + " block's read, " + (recorded ? "recorded" : "not recorded") + " by the descriptor's slot";
++            Require(evaluated == recorded, which + ": " + (evaluated ? "the capture was accepted" : Detail::RuntimeSourceFailureReason()));
++            if (!evaluated) {
++                Require(Detail::RuntimeSourceFailureReason().ends_with("which no flat SRT slot records"), which + ": " + Detail::RuntimeSourceFailureReason());
++                continue;
++            }
++            Require(results.size() == 1u && results[0].dwords[0] == 0u && flat.size() == 1u && flat[0] == 0u, which + ": the words are not zero");
++            Require(poison == (taken ? std::vector<SrtReadPoison>{{0u, ReadPc, PointerWord & ~3u}} : std::vector<SrtReadPoison>{}), which + ": " + std::to_string(poison.size()) + " faults");
++        }
++    }
++}
++
+ }
+ 
+ int main() {
+@@ -166,6 +206,7 @@ int main() {
+         RefusedReadIsTriedOncePerWalk();
+         NullRootIsCountedWhereItFails();
+         LaneMasksAreWalkedOnce();
++        SkippedReadIsNotMissed();
+     } catch (const std::exception& error) {
+         std::fprintf(stderr, "%s\n", error.what());
+         return 1;
+diff --git a/core/shader/recompiler/Optimization/include/Optimization/SrtWalker/SrtEvaluator.hpp b/core/shader/recompiler/Optimization/include/Optimization/SrtWalker/SrtEvaluator.hpp
+index fcb2372093c..306927f069b 100644
+--- a/core/shader/recompiler/Optimization/include/Optimization/SrtWalker/SrtEvaluator.hpp
++++ b/core/shader/recompiler/Optimization/include/Optimization/SrtWalker/SrtEvaluator.hpp
+@@ -75,6 +75,7 @@ struct InaccessibleRead {
+     bool active = false;
+     std::uint32_t pc = 0;
+     std::uint64_t address = 0;
++    const void* read = nullptr;
+ };
+ 
+ enum class EvaluatorReads : std::uint8_t {
+diff --git a/core/shader/recompiler/Optimization/src/SrtWalker/SrtDescriptorEvaluation.cpp b/core/shader/recompiler/Optimization/src/SrtWalker/SrtDescriptorEvaluation.cpp
+index cd48a2a26b1..14a6c6ef470 100644
+--- a/core/shader/recompiler/Optimization/src/SrtWalker/SrtDescriptorEvaluation.cpp
++++ b/core/shader/recompiler/Optimization/src/SrtWalker/SrtDescriptorEvaluation.cpp
+@@ -199,9 +199,16 @@ bool evaluateRuntimeSources(const IrResourcePlan& program, std::span<const std::
+                 return Fail(std::string(clean ? "clean " : "") + "SRT read at flat offset " + std::to_string(read.flatOffset) + ": " + DescribeValue(TNode::SrtRead(program, slot), 4));
+             }
+         }
++        const auto skipped = [&](const void* read) {
++            for (std::uint32_t slot = 0; slot < program.srtReads.size(); ++slot) {
++                const auto offset = program.srtReads[slot].flatOffset;
++                if (offset < activeFlat.size() && activeFlat[offset] == 0u && TNode::SrtRead(program, slot).Identity() == read) return true;
++            }
++            return false;
++        };
+         for (const auto& [sourceIndex, read] : zeroedSources) {
+             const auto pc = read.pc;
+-            if (std::none_of(poisoned.begin(), poisoned.end(), [&](const SrtReadPoison& entry) { return entry.pc == pc && entry.address == read.address; })) {
++            if (!skipped(read.read) && std::none_of(poisoned.begin(), poisoned.end(), [&](const SrtReadPoison& entry) { return entry.pc == pc && entry.address == read.address; })) {
+                 char address[64];
+                 std::snprintf(address, sizeof(address), "0x%llx at pc 0x%x", static_cast<unsigned long long>(read.address), pc);
+                 return Fail("descriptor source " + std::to_string(sourceIndex) + " reads inaccessible " + address + ", which no flat SRT slot records");
+diff --git a/core/shader/recompiler/Optimization/src/SrtWalker/SrtEvaluator.cpp b/core/shader/recompiler/Optimization/src/SrtWalker/SrtEvaluator.cpp
+index f71b003be0d..fed198946ba 100644
+--- a/core/shader/recompiler/Optimization/src/SrtWalker/SrtEvaluator.cpp
++++ b/core/shader/recompiler/Optimization/src/SrtWalker/SrtEvaluator.cpp
+@@ -293,7 +293,7 @@ bool BasicEvaluator<TNode>::EvaluateRawRead(const TNode& inst, std::uint64_t& re
+         const auto relative = (immediate & ~std::int64_t {3}) + static_cast<std::int64_t>(static_cast<std::uint32_t>(offset) & ~3u);
+         if (!AddSignedAddress(base & ~std::uint64_t {3}, relative, address)) {
+             if (_inaccessible != nullptr && _runtime.accessible != nullptr && LoadedFromMemoryNode(handle)) {
+-                NoteInaccessible({true, inst.template Flags<MemoryFlags>().pc, ((base & ~std::uint64_t {3}) + static_cast<std::uint64_t>(relative)) & AddressMask});
++                NoteInaccessible({true, inst.template Flags<MemoryFlags>().pc, ((base & ~std::uint64_t {3}) + static_cast<std::uint64_t>(relative)) & AddressMask, inst.Identity()});
+             }
+             return false;
+         }
+@@ -305,7 +305,7 @@ bool BasicEvaluator<TNode>::EvaluateRawRead(const TNode& inst, std::uint64_t& re
+     }
+     if (_runtime.userDataUse != nullptr) _runtime.userDataUse->reads.emplace_back(address, origin);
+     if (_inaccessible != nullptr && _runtime.accessible != nullptr && !_runtime.accessible(_runtime.userContext, address, sizeof(std::uint32_t)) && LoadedFromMemoryNode(handle)) {
+-        NoteInaccessible({true, inst.template Flags<MemoryFlags>().pc, address});
++        NoteInaccessible({true, inst.template Flags<MemoryFlags>().pc, address, inst.Identity()});
+         return false;
+     }
+     if (auto* trace = _runtime.readTrace; trace != nullptr) {

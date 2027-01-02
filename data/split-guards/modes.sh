@@ -1,0 +1,2 @@
+S=/tmp/claude-0/s/148478877255/scratchpad; v=$1; : > $S/wv/fpm/$v.txt; : > $S/wv/fpm/$v.rc
+while read -r a; do (cd $S/wv/h2_$v && env LD_LIBRARY_PATH=$S/wv/h2_$v APS5_HASH_FILE=$S/wv/fpm/$v.txt ANYPS5_NO_SHADER_CACHE=1 XDG_RUNTIME_DIR=$S/flip/xdg setarch -R timeout 60 ./agc_shader_memory_tests $a > $S/wv/fpm/$v.log 2>&1; echo "$? $a" >> $S/wv/fpm/$v.rc); done < $S/wv/modes.txt; echo "$v modes $(wc -l < $S/wv/fpm/$v.rc), not 0: $(grep -vc '^0 ' $S/wv/fpm/$v.rc), lines $(wc -l < $S/wv/fpm/$v.txt)"
