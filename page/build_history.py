@@ -46,6 +46,8 @@ t(MINE, TEX, 'pull', 28866, '', 'open', 'Compile texture-table loops that some l
 t(MINE, FAST, 'pull', 35212, '', 'open', 'Shaders with many memory writes compile faster', [('1 Jan', 'Opened', '')])
 t(MINE, FAST, 'pull', 33977, '', 'open', 'Large shaders compile with less work and memory', [
   ('31 Dec', "Reply to videogamer10293's test report", c+'8262310303'), ('28 Dec', 'Opened', '')])
+t(MINE, IMG, 'pull', 35376, '', 'open', 'Table image writes round colours the way direct writes do', [
+  ('2 Jan', 'Opened as a draft', '')])
 t(MINE, IMG, 'pull', 35010, '', 'open', 'Table image writes put the wrong value in some colour channels', [
   ('1 Jan', 'One line in the description corrected', ''), ('31 Dec', 'Opened', '')])
 t(MINE, IMG, 'pull', 32972, '', 'merged 27 Dec', 'The d16_depth_copy fix', [('26 Dec', 'Opened', '')])
@@ -118,14 +120,15 @@ t(ISSUE, SOFT, 'issues', 28761, 'you', 'closed 6 Dec', 'Six tests fail from Mesa
   ('3 Dec', 'Correction for d16_depth_copy', c+'7376929144'),
   ('3 Dec', 'Opened', '')])
 
-WORD = {35184: 'Loops', 28866: 'Lanes', 35212: 'Writes', 33977: 'Headers', 35010: 'Channels', 32972: 'Depth',
+WORD = {35376: 'Rounding', 35184: 'Loops', 28866: 'Lanes', 35212: 'Writes', 33977: 'Headers', 35010: 'Channels', 32972: 'Depth',
         33737: 'Snapshots', 33522: 'Allocations', 35094: 'Unskip', 33740: 'Queue', 33739: 'Bounds', 33738: 'Busy',
         28235: 'Recipe', 34931: 'Compare',
         31953: 'Nesting', 21776: 'Tables', 28861: 'Rolling', 28476: 'Budget', 28469: 'Reads', 22944: 'Tracking',
         33465: 'Allocations', 28316: 'Ordering', 29281: 'Merging', 32147: 'Division', 29202: 'Flushing', 28967: 'Skips',
         28515: 'PPSA01859', 21176: 'Watch Dogs', 13538: 'Ratchet', 7345: 'Resident Evil', 28200: 'Dumps',
         32136: 'Division', 30095: 'Apertures', 29543: 'Bindless', 28761: 'Mesa'}
-NOW = {28866: 'The maintainers will merge main into it. Nothing for you to do.',
+NOW = {35376: 'A draft until Channels merges. Then I update it, test it again, and tell you when to press Ready for review.',
+       28866: 'The maintainers will merge main into it. Nothing for you to do.',
        35010: "Waiting for a review. B-Howell's test on an RTX 4080 SUPER passed.",
        35212: 'fromthemoonx looked at it and found no fault. It still needs before-and-after numbers from a real game.',
        33977: 'Needs before-and-after numbers from a real game, then a review.',
@@ -134,12 +137,12 @@ NOW = {28866: 'The maintainers will merge main into it. Nothing for you to do.',
        13538: 'Still open. No news since 9 December.',
        29543: 'One test stays skipped until a Mesa fix (MR 45970) is released.',
        21176: 'The shader fix is written and waits for Lanes.'}
-LINKED = [(28866, 21776), (28866, 28515), (28866, 7345), (28866, 21176), (21776, 21176), (33522, 33465), (32147, 32136),
+LINKED = [(35376, 35010), (28866, 21776), (28866, 28515), (28866, 7345), (28866, 21176), (21776, 21176), (33522, 33465), (32147, 32136),
           (32972, 28761), (28967, 28316), (28967, 33739), (28316, 33739), (28861, 30095), (34931, 33977), (34931, 35212),
           (35212, 13538), (13538, 28469)]
 # (thread or plan.py key, what it needs, 'then' = builds on the step above it); dashed = not posted yet
 LANES = [('Textures', [(28866, 'Maintainers merge main', ''), (21176, 'Held for Lanes', 'then')]),
-         ('Images', [(35010, 'Needs a review', ''), ('rounding', 'Yours to open as a draft', 'then'), ('stores', 'Held for Channels', '')]),
+         ('Images', [(35010, 'Needs a review', ''), (35376, 'Draft, waits for Channels', 'then'), ('stores', 'Held for Channels', '')]),
          ('Speed', [(33977, 'Needs game numbers', ''), (35212, 'Needs game numbers', '')]),
          ('Coming', [('pointers', 'Last checks', ''), ('skipped', 'Full test run', ''), ('evergate', 'Held for Pointers', 'then')])]
 GROUPS = [(MINE, 'Yours', 'Your pull request', [TEX, FAST, IMG, MEM, TEST, TOOL]),

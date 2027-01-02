@@ -21,7 +21,7 @@ Treat every line as a dated snapshot; re-check live before acting. Results and h
 
 ## Next (rewritten 2027-01-02 11:38 UTC; the full list is PLAN.md, made from page/plan.py; gaps in GAPS.md, links in map/CONNECTIONS.md)
 Main: 30c88dff335. Fork main synced to it. Stan's open PRs: #35212, #35010, #33977, #28866. Nobody is waiting for a reply from Stan (checked 2 Jan 11:34).
-1. Rounding: on the page, to be opened as a draft (Depends on #35010). Branch fix/shader-table-store-rounding efe50843bed on origin. When #35010 merges: merge main in, test again, Stan presses Ready for review.
+1. Rounding: #35376, open as a draft (Depends on #35010). Branch fix/shader-table-store-rounding efe50843bed on origin. When #35010 merges: merge main in, test again, Stan presses Ready for review.
 2. "Skipped" fix: $S/wbase, branch fix/shader-skipped-descriptor-load 80b7b701a44 (local). Full run going; then the new tests on other Mesa versions and 32 lanes, registration and skip checks, text, gate, ticket.
 3. "Pointers" fix: $S/wmain, branch fix/shader-split-descriptor-guards bf7349324ee (local) on main 848cce6735e. Building; then repeat its checks, text, gate, ticket.
 4. Choice: local/pick-v2 on the newest main + #34602, then a second draft PR (Depends on #34602).
@@ -72,5 +72,5 @@ Fork PR bodies 3-5 had bare upstream #N, and those did show on upstream pages (#
 - Scheduled wake-ups into this session fail (ACCESS_DENIED) since ~1 Dec; all self-reminders disabled. Fresh-session scheduled task offered to Stan, no answer yet.
 - No upstream posting from here (needs push access). Upstream REST and attachments blocked; git fetch, search API and web-fetch work.
 
-## Ready for Stan / open PRs (2 Jan 11:38, 20 allowed): open #28866 (maintainers merge main; hands off), #33977 and #35212 (need title numbers), #35010 (needs a review). Merged: #32972, #33737-#33740, #34931, #35094, #35184. On the page: Rounding as a draft. PR 6 shelved 31 Dec. Below: older queue text
+## Ready for Stan / open PRs (2 Jan 11:38, 20 allowed): open #28866 (maintainers merge main; hands off), #33977 and #35212 (need title numbers), #35010 (needs a review). Merged: #32972, #33737-#33740, #34931, #35094, #35184. Draft: #35376 (Rounding, waits for #35010). PR 6 shelved 31 Dec. Below: older queue text
 One open PR allowed until one merges (#28866 is open). Queue, each verified on main and pushed to the fork: 1) PR 5 BDA one write lookup -> topic/shader-bda-store-one-lookup-on-main 1541f0d (#22944 merged 20 Dec); 2) PR 7 roundedShift d16 fix (page ticket p28761); 3) flat-lds skip removal; 4) PR 9 Watch Dogs nested join (after #28866 merges). 5) table image_store shared texel (23 Dec) -> topic/shader-table-store-shared-texel 7675f2a8cce, fork PR 12; conflicts with 19096 if that merges first; not measured on a title.

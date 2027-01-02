@@ -55,10 +55,10 @@ p('choice', 'next', 'Choice', 'Each lane picks its own texture without a branch'
   'Main refuses these shaders. No game is known to need it.',
   'Test again on top of #34602 and on the newest main. Then it can go up as a draft, like Rounding.', needs="oneandonlydean's #34602 to merge before this one can.",
   wrong='It picks a texture made of two halves from different lanes.')
-p('rounding', 'now', 'Rounding', 'Writes through an image table round colours the same way direct writes do',
+p('rounding', 'held', 'Rounding', 'Writes through an image table round colours the same way direct writes do',
   'Without it, some colours are stored one step too low. No game is known to show it.',
-  'Checked on 2 Jan and on the Board to open as a draft. When Channels merges: update it, test again, then press Ready for review.', needs='You to open the draft. Then Channels (#35010) to merge.',
-  wrong='A real graphics card already rounds these the right way, so nothing changes there.', links=(35010,))
+  'Open as a draft since 2 Jan. When Channels merges: I update it and test again, then you press Ready for review.', needs='Channels (#35010) to merge.',
+  wrong='A real graphics card already rounds these the right way, so nothing changes there.', links=(35376, 35010))
 p('stores', 'held', 'Stores', 'Image writes through a table compile to less code',
   'Much smaller on shaders I made up. It changed nothing in the two game shaders I had.',
   'After Channels merges: check again that it is worth having.', needs='Channels (#35010) to merge.',
