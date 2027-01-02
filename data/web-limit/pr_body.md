@@ -1,4 +1,4 @@
-**Please do not merge this before #PTR_NUMBER.** This PR is built on it and stays a draft until it is merged. Only the last commit, `COMMIT`, is new here.
+**Please do not merge this before #35549.** This PR is built on it and stays a draft until it is merged. Only the last commit, `a3b275f680b`, is new here.
 
 ### What
 
@@ -16,7 +16,7 @@ When the limit is reached, the descriptor is now split by its complete reads ins
 
 ### Tested
 
-**Setup:** Linux, GCC 13 Release, `ANYPS5_ENABLE_SPIRV_TOOLS=ON`, shader cache off, on `main` 848cce6735e with #PTR_NUMBER.
+**Setup:** Linux, GCC 13 Release, `ANYPS5_ENABLE_SPIRV_TOOLS=ON`, shader cache off, on `main` 848cce6735e with #35549.
 
 **New cases:**
 
@@ -54,7 +54,7 @@ When the limit is reached, the descriptor is now split by its complete reads ins
 - [x] No notes, investigation `.md` files or images added to the repository (attach them to this PR)
 - [x] New third-party code is a submodule built from source
 - [x] Generic behaviour, not specific to one title
-- [x] Depends on: #PTR_NUMBER
+- [x] Depends on: #35549
 - [x] Fixes: none
 - [x] Unblocks: none
 - [x] GPUs tested: Mesa lavapipe 26.2.6, 26.0.8 and 25.2.8 (software) on Linux

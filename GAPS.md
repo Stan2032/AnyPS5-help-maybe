@@ -129,3 +129,8 @@ Missing: a full run, a title, S# (still faults: all 116 leftovers).
 - Halves of two T#s: every test record has the same size and format, so a T# made from two records samples like the first one. A check that such a mixture is *refused* needs the plan, not the picture.
 - webfuzz with RAW=1 was wrong until 2027-01-02 16:30 (offset registers reused). Every number before that is void.
 - The driver prints a fault only about three times per process, so "fault" and "nothing stored" are one category.
+
+## Q. Table offsets (Sums)
+- No report has this exact chain, so how common it is in games is unknown. s_add_u32 is the ordinary scalar add, which makes it likely, not proven.
+- Unknown: why it was never reported. Perhaps compilers fold the addend into the load's own offset field, so the add disappears.
+- Stride found as a common divisor can be smaller than the record; then the table holds more entries than the game has. Cost not measured yet.

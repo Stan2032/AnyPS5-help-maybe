@@ -1,4 +1,4 @@
-**Please do not merge this before #PTR_NUMBER.** This PR is built on it and stays a draft until it is merged. Only the last commit, `COMMIT`, is new here.
+**Please do not merge this before #35549.** This PR is built on it and stays a draft until it is merged. Only the last commit, `72fd796ecf9`, is new here.
 
 ### What
 
@@ -23,7 +23,7 @@ Three things change for a path that is taken:
 
 ### Tested
 
-**Setup:** Linux, GCC 13 Release, `ANYPS5_ENABLE_SPIRV_TOOLS=ON`, shader cache off, on `main` 848cce6735e with #PTR_NUMBER.
+**Setup:** Linux, GCC 13 Release, `ANYPS5_ENABLE_SPIRV_TOOLS=ON`, shader cache off, on `main` 848cce6735e with #35549.
 
 **New cases** in `agc_driver_descriptor_web_faults`, one shader with a fixed T# on one path and a T# from a buffer on the other:
 
@@ -33,9 +33,9 @@ Three things change for a path that is taken:
 - I removed each check of the new code once, and the test failed each time.
 - It passes on lavapipe 26.2.6, 26.0.8 and 25.2.8 at 8 lanes and on a 32-lane build, without validation errors.
 
-**Generated compute shaders**, lavapipe 26.2.6, without the validation layer: 260 programs, 2,559 runs (60 of the programs at 32 lanes), the same ones on #PTR_NUMBER and on this PR. They load whole or partial T#s and S#s by pointer or from a buffer along branches and loops.
+**Generated compute shaders**, lavapipe 26.2.6, without the validation layer: 260 programs, 2,559 runs (60 of the programs at 32 lanes), the same ones on #35549 and on this PR. They load whole or partial T#s and S#s by pointer or from a buffer along branches and loops.
 
-| Runs that only use complete descriptors (1,284) | #PTR_NUMBER | This PR |
+| Runs that only use complete descriptors (1,284) | #35549 | This PR |
 |---|---|---|
 | Right texture | 980 | 1,052 |
 | Stopped | 174 | 116 |
@@ -59,7 +59,7 @@ Three things change for a path that is taken:
 - [x] No notes, investigation `.md` files or images added to the repository (attach them to this PR)
 - [x] New third-party code is a submodule built from source
 - [x] Generic behaviour, not specific to one title
-- [x] Depends on: #PTR_NUMBER
+- [x] Depends on: #35549
 - [x] Fixes: none
 - [x] Unblocks: none
 - [x] GPUs tested: Mesa lavapipe 26.2.6, 26.0.8 and 25.2.8 (software) on Linux
