@@ -19,6 +19,15 @@ def prog2(second,skip='s_cmp_eq_u32 s16, 2'):
     return HEAD+['s_bitcmp1_b32 s16, 0','s_cbranch_scc0 '+X,full,'s_waitcnt 0',X+':','s_bitcmp1_b32 s16, 1','s_cbranch_scc0 '+Y,second,'s_waitcnt 0',Y+':',S1,'s_waitcnt 0','buffer_store_dword v0, off, s[24:27], 0','s_endpgm']
 P['BufferTableSameCode']=prog2(full)
 P['BufferTableTailCode']=prog2('s_buffer_load_dwordx4 s[12:15], s[28:31], s17 offset:0x10')
+P['BufferTableSamplerCode']=prog(full)[:-5-3]  # replaced below
+def branch(loads):
+    global k; k+=1; X='Lx%d'%k
+    return HEAD+['s_cmp_eq_u32 s16, 0','s_cbranch_scc1 '+X]+loads+['s_waitcnt 0',X+':',S1,'s_waitcnt 0','buffer_store_dword v0, off, s[24:27], 0','s_endpgm']
+P['BufferTableSamplerCode']=branch([full,'s_buffer_load_dwordx4 s[20:23], s[28:31], 0x60'])
+P['BufferTablePointerCode']=branch(['s_load_dwordx2 s[2:3], s[0:1], 0xb8','s_waitcnt 0','s_load_dwordx4 s[28:31], s[2:3], 0x0','s_waitcnt 0',full])
+P['BufferTableHalvesCode']=branch(['s_load_dword s18, s[0:1], 0xb4','s_waitcnt 0','s_buffer_load_dwordx4 s[8:11], s[28:31], s17','s_buffer_load_dwordx4 s[12:15], s[28:31], s18 offset:0x10'])
+V=['s_load_dwordx2 s[2:3], s[0:1], 0xb8','s_waitcnt 0','s_load_dwordx4 s[28:31], s[2:3], 0x0','s_waitcnt 0']
+P['BufferTablePointersCode']=HEAD+['s_load_dwordx8 s[32:39], s[0:1], 0x0','s_load_dword s18, s[0:1], 0xb4','s_cmp_eq_u32 s16, 0','s_cbranch_scc1 Lw1']+V+[full,'s_waitcnt 0','Lw1:',S1,'s_waitcnt 0','buffer_store_dword v0, off, s[24:27], 0','s_cmp_eq_u32 s16, 0','s_cbranch_scc1 Lw2']+V+['s_buffer_load_dwordx8 s[32:39], s[28:31], s18','s_waitcnt 0','Lw2:',S1.replace('s[8:15]','s[32:39]'),'s_waitcnt 0','buffer_store_dword v0, off, s[24:27], 4','s_endpgm']
 codes=assemble([(32,p) for p in P.values()])
 out=''
 for n,c in zip(P,codes):

@@ -51,6 +51,8 @@ def emit(g,body,st):
         elif t in 'BV':
             first=(8 if n[1]<5 else 20)+n[2]; dst='s%d'%first if n[3]==1 else 's[%d:%d]'%(first,first+n[3]-1)
             byte=32*n[1]+4*n[2]; soff=(77 if n[1]%2 else 76) if t=='V' else None
+            if t=='V' and os.environ.get('RAW'):
+                imm=byte-(32 if n[1]%2 else 64); L+=['s_load_dword%s %s, s[78:79], s%d%s'%('' if n[3]==1 else 'x%d'%n[3],dst,3 if n[1]%2 else 2,' offset:0x%x'%imm if imm>0 else ' offset:-0x%x'%-imm if imm<0 else ''),'s_waitcnt 0']; continue
             L+=['s_buffer_load_dword%s %s, s[72:75], %s'%('' if n[3]==1 else 'x%d'%n[3],dst,'s%d'%soff if t=='V' and byte-(32 if soff==77 else 64)==0 else '0x%x'%byte if t=='B' else 's%d offset:0x%x'%(soff,byte-(32 if soff==77 else 64))),'s_waitcnt 0']
         elif t=='J': L+=['s_mov_b32 s%d, s31'%n[1]]
         elif t=='IF':
@@ -87,7 +89,7 @@ def conds(body,out):
     return out
 def build(seed,i):
     r=random.Random('web%d/%d'%(seed,i)); g=Gen(r); body=g.program(); st={'n':0,'id':str(i)}
-    lines=HEAD+(['s_load_dwordx4 s[72:75], s[0:1], 0xc0','s_load_dwordx2 s[76:77], s[0:1], 0xd0','s_waitcnt 0'] if g.tables else [])+([] if g.inline else ['s_load_dwordx16 s[40:55], s[0:1], 0x60','s_waitcnt 0'])+emit(g,body,st)+['s_endpgm']
+    lines=HEAD+(['s_load_dwordx4 s[72:75], s[0:1], 0xc0','s_load_dwordx2 s[76:77], s[0:1], 0xd0','s_waitcnt 0','s_mov_b32 s78, s72','s_and_b32 s79, s73, 0xffff'] if g.tables else [])+([] if g.inline else ['s_load_dwordx16 s[40:55], s[0:1], 0x60','s_waitcnt 0'])+emit(g,body,st)+['s_endpgm']
     C=conds(body,[]); runs=[]; seen=set()
     for k in range(6):
         d=r.choice((.15,.4,.7)); on={c for c,w in C if r.random()<d and (k%3==2 or w)}; sel=[0,0,0,0]
