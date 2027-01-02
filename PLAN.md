@@ -6,11 +6,12 @@ Made from `page/plan.py` by `page/build_history.py`; edit that file, not this on
 Being worked on.
 
 - **Pointers** (checked 2 Jan): A shader no longer stops because of a texture it never uses. Main stops a whole shader when a texture address on a path it did not take is empty. Random tests found it. No game is known to hit it. *Next step:* Checked on today's main and on the page since 2 Jan. Stan opens it, then I answer the review. *Wrong if:* A bad address the shader really uses goes unreported.
+- **Evergate** (checked 2 Jan): Shaders that choose between very many textures compile. The game Evergate stops at a fixed limit in the shader code. Nobody has a pull request for it. *Next step:* Of 300 random shaders, main refuses 178 and the fix 7, and none read a wrong texture. A full run of every graphics test is next. It opens as a draft once Pointers is open. *Needs:* Someone with a capture of the game to replay it. JJenkx and ciurlaro have one. *Wrong if:* The real shader needs more than 64 textures at one place, or has another shape.
+- **Computed** (checked 2 Jan): A branch can pick its texture from a list by a number worked out while running. Main treats such a path as never taken, so the shader stops if it is. Evergate uses reads of this kind. My first version would have broken shaders that work today, which an existing test caught. *Next step:* The safer version passes its own tests, with seven kinds of bad data in the list. Now comparing random shaders run by run. It goes on top of Pointers. *Wrong if:* It stops a shader that works today because unused data in the list is bad.
 
 ## Next
 In this order, more or less.
 
-- **Evergate** (checked 2 Jan): Shaders that choose between very many textures compile. The game Evergate stops at a fixed limit in the shader code. Nobody has a pull request for it. *Next step:* Its own tests pass on all renderer versions, and on random shaders main refuses 178 of 300 and the fix 51. Next: find out what those 51 share, compile time, a full run. It goes on top of Pointers. *Needs:* Someone with a capture of the game to replay it. JJenkx and ciurlaro have one. *Wrong if:* It makes ordinary shaders slower to compile, or the real shader has another shape.
 - **Spans** (checked 2 Jan): Check Remi-Bon's faster memory reads next to our faster writes. Their #35256 is the reading half of what Writes does. The two should work together. *Next step:* Run the memory tests with both. Comment only if it finds a fault. *Threads:* #35212
 - **Coverage** (checked 2 Jan): Map which shader instructions no test reaches. It shows where hidden bugs are most likely, instead of guessing. *Next step:* List every instruction the code handles, and count how often the tests run each one. *Wrong if:* The map only repeats what the test names already say.
 - **Formats** (checked 2 Jan): Random tests for typed memory reads and writes. Random tests have found several real bugs. This part has had none. *Next step:* Write the generator and compare two renderer versions.
@@ -30,6 +31,7 @@ Waiting for someone or something.
 ## Ideas
 Not started, and may come to nothing.
 
+- **Samplers** (checked 2 Jan): Bad sampler settings on an unused path no longer refuse a shader. Main forgives a bad texture on a path that is not taken, but not a bad sampler. Seen while testing Computed. *Next step:* Find out whether the same check can be made for samplers while the shader runs.
 - **Trend** (checked 2 Jan): Measure compile cost on the same shaders every week. #32760 made a big shader 7% more work to compile in December. A weekly number would show that at once. *Next step:* Pick about ten fixed shaders and record the numbers per main version. *Wrong if:* The numbers jump around more than real changes do. *Threads:* #33977
 - **Daily** (checked 2 Jan): Run every graphics test on the newest main once a day. A break is easiest to fix on the day it lands. *Next step:* Reuse the full-run script and report only new failures. *Needs:* It uses a good part of an hour of this machine's time.
 - **Survey** (checked 2 Jan): Count open game reports by cause again. The biggest cause is the best next target. The last count is from early December. *Next step:* Sort the open reports by error message and pick the largest group nobody works on.

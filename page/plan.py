@@ -25,11 +25,15 @@ p('skipped', 'held', 'Skipped', 'A job is no longer refused because of a load th
   'A second bug in main, next to Pointers: the whole job is refused before it runs. It happens in programs of a certain size, when the compiler copies the texture read onto each path. Found by the same random tests. No game is known to hit it.',
   'Open since 2 Jan. I answer anything the review finds.', needs='A review.', links=(35408,),
   wrong='The job runs, but reads a texture that should have been loaded.')
-p('evergate', 'next', 'Evergate', 'Shaders that choose between very many textures compile',
+p('evergate', 'now', 'Evergate', 'Shaders that choose between very many textures compile',
   'The game Evergate stops at a fixed limit in the shader code. Nobody has a pull request for it.',
-  'Its own tests pass on all renderer versions, and on random shaders main refuses 178 of 300 and the fix 51. Next: find out what those 51 share, compile time, a full run. It goes on top of Pointers.',
+  'Of 300 random shaders, main refuses 178 and the fix 7, and none read a wrong texture. A full run of every graphics test is next. It opens as a draft once Pointers is open.',
   needs='Someone with a capture of the game to replay it. JJenkx and ciurlaro have one.',
-  wrong='It makes ordinary shaders slower to compile, or the real shader has another shape.')
+  wrong='The real shader needs more than 64 textures at one place, or has another shape.')
+p('computed', 'now', 'Computed', 'A branch can pick its texture from a list by a number worked out while running',
+  'Main treats such a path as never taken, so the shader stops if it is. Evergate uses reads of this kind. My first version would have broken shaders that work today, which an existing test caught.',
+  'The safer version passes its own tests, with seven kinds of bad data in the list. Now comparing random shaders run by run. It goes on top of Pointers.',
+  wrong='It stops a shader that works today because unused data in the list is bad.')
 p('spans', 'next', 'Spans', "Check Remi-Bon's faster memory reads next to our faster writes",
   'Their #35256 is the reading half of what Writes does. The two should work together.',
   'Run the memory tests with both. Comment only if it finds a fault.', links=(35212,))
@@ -67,6 +71,9 @@ p('re4', 'held', 'Resident Evil', 'Resident Evil 4 and 2: shader errors',
   'Lanes may already fix it. Nobody has tried it yet.',
   'Read the result when someone posts it.', needs='Someone with the game.', links=(7345, 28866))
 
+p('samplers', 'idea', 'Samplers', 'Bad sampler settings on an unused path no longer refuse a shader',
+  'Main forgives a bad texture on a path that is not taken, but not a bad sampler. Seen while testing Computed.',
+  'Find out whether the same check can be made for samplers while the shader runs.')
 p('trend', 'idea', 'Trend', 'Measure compile cost on the same shaders every week',
   '#32760 made a big shader 7% more work to compile in December. A weekly number would show that at once.',
   'Pick about ten fixed shaders and record the numbers per main version.', wrong='The numbers jump around more than real changes do.', links=(33977,))
