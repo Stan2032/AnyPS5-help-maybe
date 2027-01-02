@@ -1,0 +1,14 @@
+diff --git a/core/shader/recompiler/Optimization/src/ResourceTracker.cpp b/core/shader/recompiler/Optimization/src/ResourceTracker.cpp
+index eac1391225c..5c47ae5d400 100644
+--- a/core/shader/recompiler/Optimization/src/ResourceTracker.cpp
++++ b/core/shader/recompiler/Optimization/src/ResourceTracker.cpp
+@@ -883,7 +883,8 @@ private:
+ 
+     bool MatchFirstLaneOffset(IrValue* value, IrValue*& key, std::uint32_t& stride) const {
+         value = value->Resolve();
+-        if (value->Opcode() != IrOpcode::ReadFirstLane || value->ArgumentCount() != 2u || value->Type() != IrType::U32) {
++        const bool firstLane = value->Opcode() == IrOpcode::ReadFirstLane && value->ArgumentCount() == 2u;
++        if ((!firstLane && !value->IsPhi() && value->Opcode() != IrOpcode::SelectU32) || value->Type() != IrType::U32) {
+             return false;
+         }
+         MultipleSearch search;
