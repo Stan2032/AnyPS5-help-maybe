@@ -1,0 +1,386 @@
+From 8e3ac06a364b0c7bfcb4832600b834c7ebf07424 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 1 Jan 2027 23:34:14 +0000
+Subject: [PATCH] wip: split a descriptor web past the path limit by whole
+ descriptor
+
+---
+ .../libSceAgcDriver/tests/ShaderMemory.cpp    |  34 ++++
+ .../tests/execution/DescriptorWebFaults.cpp   |  82 +++++++++-
+ .../Optimization/src/ResourceTracker.cpp      | 150 +++++++++++++++++-
+ 3 files changed, 256 insertions(+), 10 deletions(-)
+
+diff --git a/core/libs/prx/libSceAgcDriver/tests/ShaderMemory.cpp b/core/libs/prx/libSceAgcDriver/tests/ShaderMemory.cpp
+index 9d47091926c..6d938f48b58 100644
+--- a/core/libs/prx/libSceAgcDriver/tests/ShaderMemory.cpp
++++ b/core/libs/prx/libSceAgcDriver/tests/ShaderMemory.cpp
+@@ -11019,6 +11019,40 @@ void verifyDescriptorPhis() {
+     expectFailure([&] { static_cast<void>(planImages(splitReloads(260u))); }, "GetImageResource dword 0 is not a valid runtime value", "descriptor Phi: a web over more than 512 descriptor tuples was accepted");
+     expectFailure([&] { static_cast<void>(planImages(splitReloads(260u))); }, "; descriptor web: more than 512 descriptor states", "descriptor Phi: the failure did not name the state limit");
+ 
++    const auto planReused = [&](std::uint32_t images, std::uint32_t samplers) {
++        std::vector<std::uint32_t> code(prologue.begin(), prologue.end());
++        const auto loadUnlessZero = [&](std::uint32_t load, std::uint32_t offset) {
++            code.insert(code.end(), {0xbf068014u, 0xbf850002u, load, 0xfa000000u + offset});
++        };
++        for (std::uint32_t load = 1; load < std::max(images, samplers); load++) {
++            if (load < images) {
++                loadUnlessZero(0xf40c0200u, 0x1000u + load * 0x20u);
++                loadUnlessZero(0xf4040200u, 0x3000u + load * 0x10u);
++                loadUnlessZero(0xf4000280u, 0x3008u + load * 0x10u);
++                loadUnlessZero(0xf40002c0u, 0x300cu + load * 0x10u);
++            }
++            if (load < samplers) {
++                loadUnlessZero(0xf4080500u, 0x4000u + load * 0x10u);
++                loadUnlessZero(0xf4000500u, 0x5000u + load * 0x10u);
++                loadUnlessZero(0xf4000540u, 0x5004u + load * 0x10u);
++                loadUnlessZero(0xf4040580u, 0x5008u + load * 0x10u);
++            }
++        }
++        code.insert(code.end(), epilogue.begin(), epilogue.end());
++        return GetResourcePlan(makeRequest(code));
++    };
++    const auto requireReused = [&](std::uint32_t images, std::uint32_t samplers) {
++        const auto plan = planReused(images, samplers);
++        const auto message = "descriptor Phi: " + std::to_string(images) + " T#s and " + std::to_string(samplers) + " S#s in registers that other paths reuse in part were not each planned with a fault for the mixtures";
++        require(plan->info.images.size() == images && plan->info.samplers.size() == samplers && plan->info.sampledPairs.size() == static_cast<std::size_t>(images) * samplers && plan->info.usesFaultBuffer, message.c_str());
++    };
++    requireReused(8u, 1u);
++    requireReused(1u, 8u);
++    requireReused(8u, 8u);
++    requireReused(64u, 1u);
++    expectFailure([&] { static_cast<void>(planReused(65u, 1u)); }, "; descriptor web: more than ", "descriptor Phi: more than 64 T#s in registers that other paths reuse in part were accepted");
++    expectFailure([&] { static_cast<void>(planReused(9u, 8u)); }, "; descriptor web: more than ", "descriptor Phi: more than 64 pairs of a T# and an S# in registers that other paths reuse in part were accepted");
++
+     static constexpr std::array<std::uint32_t, 33> rawCode{
+         0xbe8803ffu, 0x00021000u, 0xbe8903ffu, 0x03c00000u, 0xbe8a03ffu, 0x0000003fu, 0xbe8b03ffu, 0x9000003fu,
+         0xbe8c03ffu, 0x00000000u, 0xbe8d03ffu, 0x00000000u, 0xbe8e03ffu, 0x00000000u, 0xbe8f03ffu, 0x00000000u,
+diff --git a/core/libs/prx/libSceAgcDriver/tests/execution/DescriptorWebFaults.cpp b/core/libs/prx/libSceAgcDriver/tests/execution/DescriptorWebFaults.cpp
+index 5262db0a310..0f3b016dc12 100644
+--- a/core/libs/prx/libSceAgcDriver/tests/execution/DescriptorWebFaults.cpp
++++ b/core/libs/prx/libSceAgcDriver/tests/execution/DescriptorWebFaults.cpp
+@@ -135,6 +135,39 @@ alignas(256) constexpr std::array<std::uint32_t, 27> SamplerBufferDataNoLaneWebC
+     return code;
+ }();
+ 
++constexpr std::uint32_t PathImages = 8;
++constexpr std::uint32_t PathSteps = 4;
++
++alignas(256) std::array<std::array<std::uint8_t, 256>, PathImages> PathTextures{};
++alignas(256) std::array<std::uint32_t, 128> PathRecords{};
++
++std::vector<std::uint32_t> PathCode(bool lanes) {
++    std::vector<std::uint32_t> code{0xf4000400u, 0xfa000050u, 0xf4040080u, 0xfa000054u, 0xf4080500u, 0xfa000020u, 0xf4080600u, 0xfa000040u, 0xbf8cc07fu, 0xf40c0201u, 0xfa000000u};
++    std::uint32_t bit = 0;
++    const auto loadIfSet = [&](std::uint32_t load, std::uint32_t offset) {
++        code.insert(code.end(), {0xbf0d8010u + (bit++ << 8u), 0xbf840002u, load, 0xfa000000u + offset});
++    };
++    for (std::uint32_t image = 1; image < PathImages; image++) {
++        const std::uint32_t other = PathImages * 32u + image * 16u;
++        loadIfSet(0xf40c0201u, image * 32u);
++        loadIfSet(0xf4040201u, other);
++        loadIfSet(0xf4000281u, other + 8u);
++        loadIfSet(0xf40002c1u, other + 12u);
++    }
++    code.push_back(0xbf8cc07fu);
++    if (!lanes) code.push_back(0xbefe0380u);
++    code.insert(code.end(), {0xf09c0f08u, 0x00a20000u, 0xbf8c3f70u, 0xe0700000u, 0x80060000u, 0xbf810000u});
++    return code;
++}
++
++constexpr std::uint32_t PathWhole(std::uint32_t image) {
++    return 1u << ((image - 1u) * PathSteps);
++}
++
++constexpr std::uint32_t PathParts(std::uint32_t image) {
++    return 0xeu << ((image - 1u) * PathSteps);
++}
++
+ class StderrCapture {
+ public:
+     StderrCapture() {
+@@ -217,14 +250,9 @@ void FillTable() {
+     std::copy(keys.begin(), keys.end(), Root.begin() + 4);
+ }
+ 
+-template <std::size_t CodeWords>
+-Outcome Run(AgcDriver::VulkanDevice& device, const std::array<std::uint32_t, CodeWords>& code, std::uint32_t second, std::uint32_t selector, bool table = false) {
+-    Root = {};
+-    if (table) FillTable();
+-    FillWeb(table ? 32u : 0u, second, selector);
++Outcome Execute(AgcDriver::VulkanDevice& device, std::span<const std::uint32_t> span, bool table) {
+     const auto root = static_cast<std::uint64_t>(reinterpret_cast<std::uintptr_t>(Root.data()));
+     const std::array<std::uint32_t, 2> userData{static_cast<std::uint32_t>(root), static_cast<std::uint32_t>(root >> 32u)};
+-    const std::span<const std::uint32_t> span(code);
+     const ShaderRecompiler::ShaderComputeStageInfo compute{{Lanes, 1, 1}, table ? 64u : 0u, {table, false, false}, false, 1};
+     ShaderRecompiler::RecompileRequest request{
+         {ShaderStage::Compute, reinterpret_cast<std::uintptr_t>(span.data()), span, 0, {}},
+@@ -255,6 +283,34 @@ Outcome Run(AgcDriver::VulkanDevice& device, const std::array<std::uint32_t, Cod
+     return outcome;
+ }
+ 
++template <std::size_t CodeWords>
++Outcome Run(AgcDriver::VulkanDevice& device, const std::array<std::uint32_t, CodeWords>& code, std::uint32_t second, std::uint32_t selector, bool table = false) {
++    Root = {};
++    if (table) FillTable();
++    FillWeb(table ? 32u : 0u, second, selector);
++    return Execute(device, code, table);
++}
++
++constexpr std::uint32_t PathTexel(std::uint32_t image) {
++    return 0x11u * (image + 1u);
++}
++
++Outcome RunPath(AgcDriver::VulkanDevice& device, std::uint32_t selector, bool lanes = true) {
++    Root = {};
++    FillWeb(0u, Format8888UNorm, selector);
++    for (std::uint32_t image = 0; image < PathImages; image++) {
++        PathTextures[image].fill(static_cast<std::uint8_t>(PathTexel(image)));
++        const auto descriptor = ImageDescriptor(PathTextures[image], Format8888UNorm);
++        const std::array<std::uint32_t, 4> parts{0x1000u + image, 0x2000u + image, 0x3000u + image, 0x4000u + image};
++        std::copy(descriptor.begin(), descriptor.end(), PathRecords.begin() + image * 8u);
++        std::copy(parts.begin(), parts.end(), PathRecords.begin() + PathImages * 8u + image * 4u);
++    }
++    const auto records = static_cast<std::uint64_t>(reinterpret_cast<std::uintptr_t>(PathRecords.data()));
++    Root[21] = static_cast<std::uint32_t>(records);
++    Root[22] = static_cast<std::uint32_t>(records >> 32u);
++    return Execute(device, PathCode(lanes), false);
++}
++
+ bool Reads(std::uint32_t word, std::uint32_t texel) {
+     return std::fabs(std::bit_cast<float>(word) - static_cast<float>(texel) / 255.0f) < 0.001f;
+ }
+@@ -338,6 +394,20 @@ void RunTests(AgcDriver::VulkanDevice& device) {
+     Require(Faulted(laneFolded.log, LaneIndexSamplePc), "descriptor web faults: a lane on the lane-index path did not fault at the read:\n" + laneFolded.log);
+     const auto laneFoldedNoLanes = Run(device, NoLaneLaneIndexWebCode, Format8888UNorm, FoldedSelector);
+     Require(Clean(laneFoldedNoLanes.log) && laneFoldedNoLanes.word == Untouched, "descriptor web faults: the lane-index path faulted or wrote with no lane enabled:\n" + laneFoldedNoLanes.log);
++
++    const auto pathPc = static_cast<std::uint32_t>((PathCode(true).size() - 6u) * sizeof(std::uint32_t));
++    const auto unchanged = RunPath(device, 0u);
++    Require(Clean(unchanged.log) && Reads(unchanged.word, PathTexel(0u)), "descriptor web faults: past the path limit, a T# that no path replaced faulted or did not read its texture:\n" + unchanged.log);
++    for (std::uint32_t image = 1; image < PathImages; image++) {
++        const auto replaced = RunPath(device, PathWhole(image));
++        Require(Clean(replaced.log) && Reads(replaced.word, PathTexel(image)), "descriptor web faults: past the path limit, T# " + std::to_string(image) + " faulted or did not read its texture:\n" + replaced.log);
++        const auto mixed = RunPath(device, PathWhole(image) | PathParts(image));
++        Require(Faulted(mixed.log, pathPc), "descriptor web faults: past the path limit, T# " + std::to_string(image) + " with its first dwords replaced did not fault at the read:\n" + mixed.log);
++    }
++    const auto reloaded = RunPath(device, PathParts(PathImages - 2u) | PathWhole(PathImages - 1u));
++    Require(Clean(reloaded.log) && Reads(reloaded.word, PathTexel(PathImages - 1u)), "descriptor web faults: past the path limit, a T# loaded over replaced dwords faulted or did not read its texture:\n" + reloaded.log);
++    const auto mixedNoLanes = RunPath(device, PathParts(1u), false);
++    Require(Clean(mixedNoLanes.log) && mixedNoLanes.word == Untouched, "descriptor web faults: past the path limit, a T# with replaced dwords faulted or wrote with no lane enabled:\n" + mixedNoLanes.log);
+ }
+ 
+ }
+diff --git a/core/shader/recompiler/Optimization/src/ResourceTracker.cpp b/core/shader/recompiler/Optimization/src/ResourceTracker.cpp
+index 313b3f60b24..d3feb24dd67 100644
+--- a/core/shader/recompiler/Optimization/src/ResourceTracker.cpp
++++ b/core/shader/recompiler/Optimization/src/ResourceTracker.cpp
+@@ -2938,6 +2938,7 @@ private:
+         static constexpr std::size_t maxArms = 64u;
+         static constexpr std::uint32_t foldedArm = 0xffffffffu;
+         std::string failure;
++        bool exhausted = false;
+         bool foldedValue = false;
+         std::vector<std::vector<IrValue*>> arms;
+         std::map<std::vector<IrValue*>, IrValue*> selectors;
+@@ -2962,6 +2963,11 @@ private:
+         return nullptr;
+     }
+ 
++    static IrValue* Exhaust(DescriptorWeb& web, std::string reason) {
++        web.exhausted = true;
++        return GiveUp(web, std::move(reason));
++    }
++
+     std::string RebuildBlocker(IrValue* value, std::uint32_t depth) const {
+         value = value->Resolve();
+         if (value->HasImmediate()) {
+@@ -3064,7 +3070,7 @@ private:
+                 return &m_builder.Constant(static_cast<std::uint32_t>(same - web.arms.begin()));
+             }
+             if (web.arms.size() == DescriptorWeb::maxArms) {
+-                return GiveUp(web, "more than 64 distinct descriptors");
++                return Exhaust(web, "more than 64 distinct descriptors");
+             }
+             web.arms.push_back(std::move(tuple));
+             return &m_builder.Constant(static_cast<std::uint32_t>(web.arms.size() - 1u));
+@@ -3088,7 +3094,7 @@ private:
+             return GiveUp(web, "a descriptor Phi has no block");
+         }
+         if (web.selectors.size() >= DescriptorWeb::maxStates) {
+-            return GiveUp(web, "more than 512 descriptor states");
++            return Exhaust(web, "more than 512 descriptor states");
+         }
+         const auto& predecessors = block->Predecessors();
+         if (predecessors.size() < 2u) {
+@@ -3145,7 +3151,7 @@ private:
+             return GiveUp(web, "a per-lane descriptor selection has an unexpected form");
+         }
+         if (web.selectors.size() >= DescriptorWeb::maxStates) {
+-            return GiveUp(web, "more than 512 descriptor states");
++            return Exhaust(web, "more than 512 descriptor states");
+         }
+         IrValue* shared = first.Argument(select ? 0u : 1u);
+         std::vector<IrValue*> left;
+@@ -3189,7 +3195,7 @@ private:
+             }
+         }
+         if (web.selectors.size() >= DescriptorWeb::maxStates) {
+-            return GiveUp(web, "more than 512 descriptor states");
++            return Exhaust(web, "more than 512 descriptor states");
+         }
+         if (select) {
+             node.AddArgument(shared);
+@@ -3204,6 +3210,139 @@ private:
+         return &node;
+     }
+ 
++    struct DescriptorOrigin {
++        const IrValue* pointer = nullptr;
++        std::uint64_t byte = 0;
++        std::vector<IrValue*> dwords;
++    };
++
++    std::vector<DescriptorOrigin>::iterator FindOrigin(std::vector<DescriptorOrigin>& origins, const IrValue& value, std::size_t dword, DescriptorOrigin& origin) const {
++        const auto offset = static_cast<std::uint64_t>(dword) * sizeof(std::uint32_t);
++        if (!SrtWord(&value, origin.pointer, origin.byte) || origin.byte < offset) {
++            origin.pointer = nullptr;
++            return origins.end();
++        }
++        origin.byte -= offset;
++        return std::ranges::find_if(origins, [&](const DescriptorOrigin& known) {
++            return known.byte == origin.byte && (known.pointer == origin.pointer || EquivalentValue(m_program.Resources(), known.pointer, origin.pointer));
++        });
++    }
++
++    static std::vector<IrValue*> PhiWeb(IrValue* value) {
++        std::vector<IrValue*> web {value->Resolve()};
++        std::unordered_set<const IrValue*> visited {web.front()};
++        for (std::size_t index = 0; index < web.size(); index++) {
++            if (!web[index]->IsPhi()) {
++                continue;
++            }
++            for (IrValue* argument : web[index]->Arguments()) {
++                if (visited.insert(argument->Resolve()).second) {
++                    web.push_back(argument->Resolve());
++                }
++            }
++        }
++        return web;
++    }
++
++    std::vector<DescriptorOrigin> DescriptorOrigins(const IrValue& handle) const {
++        std::vector<DescriptorOrigin> origins;
++        for (std::size_t dword = 0; dword < handle.ArgumentCount(); dword++) {
++            for (IrValue* value : PhiWeb(handle.Argument(dword))) {
++                DescriptorOrigin origin;
++                const auto found = FindOrigin(origins, *value, dword, origin);
++                if (found != origins.end() && found->dwords.size() == dword) {
++                    found->dwords.push_back(value);
++                } else if (found == origins.end() && dword == 0u && origin.pointer != nullptr) {
++                    origin.dwords.push_back(value);
++                    origins.push_back(std::move(origin));
++                }
++            }
++            std::erase_if(origins, [&](const DescriptorOrigin& origin) { return origin.dwords.size() != dword + 1u; });
++        }
++        return origins;
++    }
++
++    IrValue& OriginSelector(const IrValue& handle, std::size_t dword, std::vector<DescriptorOrigin>& origins) {
++        const auto web = PhiWeb(handle.Argument(dword));
++        std::unordered_map<const IrValue*, IrValue*> selectors;
++        for (const IrValue* value : web) {
++            DescriptorOrigin origin;
++            const auto found = value->IsPhi() ? origins.end() : FindOrigin(origins, *value, dword, origin);
++            const auto index = found == origins.end() ? DescriptorWeb::foldedArm : static_cast<std::uint32_t>(found - origins.begin());
++            selectors.emplace(value, value->IsPhi() ? &m_program.CreateValue(IrOpcode::Phi, IrType::U32) : &m_builder.Constant(index));
++        }
++        for (const IrValue* value : web) {
++            if (!value->IsPhi()) {
++                continue;
++            }
++            for (std::size_t index = 0; index < value->PhiBlockCount(); index++) {
++                selectors.at(value)->AddPhiOperand(value->PhiBlock(index), selectors.at(value->Argument(index)->Resolve()));
++            }
++            value->Parent()->InsertInstructionBefore(nullptr, selectors.at(value));
++        }
++        return *selectors.at(web.front());
++    }
++
++    bool SplitDescriptorOrigins(IrValue& inst, const std::array<IrValue*, 2>& handles, const std::array<bool, 2>& split, std::uint32_t handleCount) {
++        std::array<std::vector<DescriptorOrigin>, 2> origins;
++        std::size_t armCount = 1u;
++        for (std::uint32_t slot = 0; slot < handleCount; slot++) {
++            if (!split[slot]) {
++                continue;
++            }
++            origins[slot] = DescriptorOrigins(*handles[slot]);
++            armCount *= origins[slot].size();
++            if (origins[slot].size() < 2u || armCount > DescriptorWeb::maxArms) {
++                return false;
++            }
++        }
++
++        const auto compare = [&](IrValue* left, IrValue* right) {
++            const std::array<IrValue*, 2> arguments {left, right};
++            return EmitBefore(inst, IrOpcode::IEqual32, IrType::Bool, arguments);
++        };
++        const auto combine = [&](IrOpcode op, IrValue* left, IrValue* right) {
++            const std::array<IrValue*, 2> arguments {left, right};
++            return left == nullptr ? right : EmitBefore(inst, op, IrType::Bool, arguments);
++        };
++        std::array<std::vector<IrValue*>, 2> selected;
++        IrValue* mixed = nullptr;
++        for (std::uint32_t slot = 0; slot < handleCount; slot++) {
++            if (!split[slot]) {
++                continue;
++            }
++            IrValue& first = OriginSelector(*handles[slot], 0u, origins[slot]);
++            IrValue* whole = nullptr;
++            for (std::size_t dword = 1u; dword < handles[slot]->ArgumentCount(); dword++) {
++                whole = combine(IrOpcode::LogicalAnd, whole, compare(&OriginSelector(*handles[slot], dword, origins[slot]), &first));
++            }
++            const std::array<IrValue*, 1> same {whole};
++            mixed = combine(IrOpcode::LogicalOr, mixed, EmitBefore(inst, IrOpcode::LogicalNot, IrType::Bool, same));
++            mixed = combine(IrOpcode::LogicalOr, mixed, compare(&first, &m_builder.Constant(DescriptorWeb::foldedArm)));
++            for (std::uint32_t index = 0; index < origins[slot].size(); index++) {
++                selected[slot].push_back(compare(&first, &m_builder.Constant(index)));
++            }
++        }
++        const IrValue& live = *handles[split[0] ? 0u : 1u];
++        EmitDescriptorFault(inst, *mixed, *live.Argument(0), *live.Argument(1));
++
++        const std::size_t samplers = split[1] ? origins[1].size() : 1u;
++        const auto indexOf = [&](std::size_t arm, std::uint32_t slot) { return slot == 0u ? arm / samplers : arm % samplers; };
++        std::vector<IrValue*> conditions;
++        for (std::size_t arm = 0; arm + 1u < armCount; arm++) {
++            IrValue* condition = nullptr;
++            for (std::uint32_t slot = 0; slot < handleCount; slot++) {
++                condition = split[slot] ? combine(IrOpcode::LogicalAnd, condition, selected[slot][indexOf(arm, slot)]) : condition;
++            }
++            conditions.push_back(condition);
++        }
++        m_droppedValues = true;
++        ReplaceWithArmCopies(inst, handles, split, handleCount, conditions, true, [&](std::uint32_t arm, std::uint32_t slot, std::size_t dword) {
++            return Rematerialize(origins[slot][indexOf(arm, slot)].dwords[dword], inst, true, descriptorDwordDepth);
++        });
++        return true;
++    }
++
+     void SplitDescriptorWeb(IrValue& inst, const std::array<IrValue*, 2>& handles, const std::array<bool, 2>& split, std::uint32_t handleCount, bool foldedImage) {
+         std::vector<IrValue*> tuple;
+         std::array<std::size_t, 2> offsets {};
+@@ -3251,6 +3390,9 @@ private:
+             return;
+         }
+         if (selector == nullptr || web.arms.empty()) {
++            if (web.exhausted && !StrictDescriptorWebs() && SplitDescriptorOrigins(inst, handles, split, handleCount)) {
++                return;
++            }
+             const std::string reason = !web.failure.empty() ? web.failure : web.foldedValue ? std::string("no path's descriptor can be rebuilt from supported runtime values") : std::string("no descriptor was found on any path");
+             for (std::uint32_t slot = 0; slot < handleCount; slot++) {
+                 if (split[slot]) {
+-- 
+2.43.0
+

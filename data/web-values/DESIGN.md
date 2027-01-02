@@ -10,7 +10,7 @@ Started 2027-01-01 23:15 UTC. Issue 7459 (still open): Evergate (PPSA01886) is r
 ## Reading of those numbers (a guess until someone replays the capture)
 At most 8 whole T#s reach the read. The rest are mixtures: the low four registers were reused for other values (an S# or V# is 4 dwords) on some paths. The search multiplies these per path.
 
-## Idea (second version, 23:50 UTC)
+## Idea (second version, 23:25 UTC)
 When the path search overflows, collect the whole descriptors whose every dword reaches the read (same pointer, consecutive words). Give every dword a number beside it, through the same joins: which whole descriptor its value was loaded from, or "none". At the read: all numbers equal and not "none" -> that descriptor's own read. Otherwise InvalidDescriptor fault.
 Size grows with the sum of the joins per dword, not with their product.
 

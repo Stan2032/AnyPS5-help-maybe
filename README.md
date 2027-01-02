@@ -9,7 +9,7 @@ Notes that keep Claude's AnyPS5 work going across sessions. Cloud containers are
 | [FINDINGS.md](FINDINGS.md) | Measured results and how they were measured, so nothing has to be rerun to be quoted |
 | [LOG.md](LOG.md) | Dated history: what was done, decided or dropped, and why |
 
-Stan's copy-ready comment queue (private page): https://claude.ai/artifact/5dwtgX2ohM9439ZDDNMJ9y. To update: edit COMMENTS.md, run `python3 page/refresh.py`, then publish `page/comments.html` to that URL (pass it as `url` from a new session).
+Stan's copy-ready comment queue (private page): https://claude.ai/artifact/5dwtgX2ohM9439ZDDNMJ9y. Do now / Waiting tickets are edited in `page/comments.html`; everything already posted lives in `page/build_history.py` (yours / others' / issues, then topic, then thread): add the entry there, run `python3 page/build_history.py`, then publish `page/comments.html` to that artifact. (`page/refresh.py` is from the old layout.)
 
 Watch list: WATCH.md (read it before every update check).
 

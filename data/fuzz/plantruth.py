@@ -1,10 +1,17 @@
 """Plan verdict against the truth, no GPU.  plantruth.py TOOL SEED COUNT GEN(lw|wf|valid) WAVE INPUTS
-Truth: at an image read, every active lane must have been in EXEC at the latest execution of the instruction that wrote the T# VGPRs it reads.
+Truth: at an image read there must be ONE load instruction whose latest execution gave every active lane the T# VGPRs it reads
+(a load that ran with no lanes on changes nothing, so the load before it can still be that one).
 A program planned as tables with a lane that was not is UNSOUND.  A refused program without such a lane on any input is only 'not proven'."""
 import sys; argv = sys.argv[1:]; sys.argv = ['x']; import scramble; from scramble import *; import gen, tempfile, time
 class Watch(rdna.CPU):
-    def __init__(self, inp, wave): super().__init__(inp, wave); self.last = {}; self.src = {}; self.bad = 0; self.reads = 0
-    def wv(self, n, x): self.last[n] = self.exec; super().wv(n, x)
+    def __init__(self, inp, wave): super().__init__(inp, wave); self.who = {}; self.runs = {}; self.at = -1; self.src = {}; self.bad = 0; self.reads = 0
+    def wv(self, n, x):
+        w = self.who.setdefault(n, {}); k = (self.at, self.runs.get(self.at, 0))
+        for l in range(self.w): w.update({l: k}) if self.exec >> l & 1 else None
+        super().wv(n, x)
+    def one(self, n):
+        w = self.who.get(n, {}); k = {w.get(l) for l in range(self.w) if self.exec >> l & 1}
+        return len(k) == 1 and None not in k and self.runs[next(iter(k))[0]] == next(iter(k))[1]
 def watched(lines, inp, wave, cap):
     c = Watch(inp, wave); P, L = [], {}
     for l in lines:
@@ -26,8 +33,8 @@ def watched(lines, inp, wave, cap):
             b = int(re.search(r's\[(\d+):', a[2])[1]); v = [c.src.get(b + j) for j in range(8)]
             if None not in v:
                 c.reads += 1
-                if any(c.exec & ~c.last.get(x, 0) & c.full for x in v): c.bad += 1
-        rdna.step(c, op, a)
+                if not all(c.one(x) for x in v): c.bad += 1
+        c.at = pc; c.runs[pc] = c.runs.get(pc, 0) + 1; rdna.step(c, op, a)
         if op in ('v_readfirstlane_b32', 'v_readlane_b32'): c.src[int(a[0][1:])] = int(a[1][1:])
         elif op.startswith('s_buffer_load'): b = int(rdna.REG.match(a[0])[4]); [c.src.pop(b + j, None) for j in range(8)]
     return c
