@@ -1,5 +1,5 @@
 import sys
-ms=['none','null','unmapped','range','huge','rubbish','float','zero']; a,b=sys.argv[1:3]
+ms=['none','null','unmapped','range','rubbish','float','random','dangling','zero']; a,b=sys.argv[1:3]
 def rd(n,m):
     d={}
     for l in open(f'/tmp/claude-0/s/148478877255/scratchpad/wl/junk_{n}_{m}.txt').read().split('\n')[1:]:

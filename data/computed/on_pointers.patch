@@ -1,0 +1,445 @@
+diff --git a/core/libs/prx/libSceAgcDriver/tests/execution/DescriptorWebFaults.cpp b/core/libs/prx/libSceAgcDriver/tests/execution/DescriptorWebFaults.cpp
+index 24198e49d9b..27ec07c455a 100644
+--- a/core/libs/prx/libSceAgcDriver/tests/execution/DescriptorWebFaults.cpp
++++ b/core/libs/prx/libSceAgcDriver/tests/execution/DescriptorWebFaults.cpp
+@@ -12,6 +12,7 @@
+ #include <iostream>
+ #include <span>
+ #include <string>
++#include <utility>
+ #include <vector>
+ #ifdef _WIN32
+ #include <io.h>
+@@ -37,6 +38,9 @@ constexpr std::uint32_t FirstTexel = 0xffu;
+ constexpr std::uint32_t SecondTexel = 0x80u;
+ constexpr std::uint32_t ThirdTexel = 0x40u;
+ constexpr std::uint32_t UnmappedReason = 1;
++constexpr std::uint32_t UndefinedRecord = 2;
++constexpr std::uint32_t RubbishRecord = 3;
++constexpr std::uint32_t UnsupportedRecord = 4;
+ constexpr std::uint32_t DescriptorReason = 8;
+ 
+ alignas(256) std::array<std::uint8_t, 256> FirstTexture{};
+@@ -52,6 +56,7 @@ constexpr std::uint32_t TableTexel = 0x1234u;
+ alignas(256) std::array<std::uint32_t, 64 * 4> TableTexels{};
+ alignas(256) std::array<std::uint32_t, TableStride / 4> Table{};
+ alignas(256) std::array<std::uint32_t, 8> Keys{};
++alignas(256) std::array<std::uint32_t, 40> Records{};
+ 
+ alignas(256) constexpr std::array<std::uint32_t, 24> WebCode{
+     0xf4000400u, 0xfa000050u, 0xf4080500u, 0xfa000020u, 0xf4080600u, 0xfa000040u, 0xf40c0200u, 0xfa000000u,
+@@ -203,6 +208,58 @@ struct PointerPath {
+     std::uint32_t loadPc;
+ };
+ 
++alignas(256) constexpr std::array<std::uint32_t, 24> BufferTableCode{
++    0xf4000400u, 0xfa000050u, 0xf4000440u, 0xfa0000b0u, 0xf4080500u, 0xfa000020u, 0xf4080600u, 0xfa000040u,
++    0xf4080700u, 0xfa0000a0u, 0xf40c0200u, 0xfa000000u, 0xbf8c0000u, 0xbf068010u, 0xbf850003u, 0xf42c020eu,
++    0x22000000u, 0xbf8c0000u, 0xf09c0f08u, 0x00a2000au, 0xbf8c0000u, 0xe0700000u, 0x80060000u, 0xbf810000u,
++};
++
++alignas(256) constexpr std::array<std::uint32_t, 29> BufferTableTwiceCode{
++    0xf4000400u, 0xfa000050u, 0xf4000440u, 0xfa0000b0u, 0xf4080500u, 0xfa000020u, 0xf4080600u, 0xfa000040u,
++    0xf4080700u, 0xfa0000a0u, 0xf40c0200u, 0xfa000000u, 0xbf8c0000u, 0xbf068010u, 0xbf850003u, 0xf42c020eu,
++    0x22000000u, 0xbf8c0000u, 0xf09c0f08u, 0x00a2000au, 0xbf8c0000u, 0xe0700000u, 0x80060000u, 0xf09c0f08u,
++    0x00a2000au, 0xbf8c0000u, 0xe0700000u, 0x84060000u, 0xbf810000u,
++};
++
++alignas(256) constexpr std::array<std::uint32_t, 24> BufferTableHalfCode{
++    0xf4000400u, 0xfa000050u, 0xf4000440u, 0xfa0000b0u, 0xf4080500u, 0xfa000020u, 0xf4080600u, 0xfa000040u,
++    0xf4080700u, 0xfa0000a0u, 0xf40c0200u, 0xfa000000u, 0xbf8c0000u, 0xbf068010u, 0xbf850003u, 0xf428020eu,
++    0x22000000u, 0xbf8c0000u, 0xf09c0f08u, 0x00a2000au, 0xbf8c0000u, 0xe0700000u, 0x80060000u, 0xbf810000u,
++};
++
++alignas(256) constexpr std::array<std::uint32_t, 25> BufferTableNoLaneCode{
++    0xf4000400u, 0xfa000050u, 0xf4000440u, 0xfa0000b0u, 0xf4080500u, 0xfa000020u, 0xf4080600u, 0xfa000040u,
++    0xf4080700u, 0xfa0000a0u, 0xf40c0200u, 0xfa000000u, 0xbf8c0000u, 0xbf068010u, 0xbf850003u, 0xf42c020eu,
++    0x22000000u, 0xbf8c0000u, 0xbefe0380u, 0xf09c0f08u, 0x00a2000au, 0xbf8c0000u, 0xe0700000u, 0x80060000u,
++    0xbf810000u,
++};
++
++alignas(256) constexpr std::array<std::uint32_t, 29> BufferTableSameCode{
++    0xf4000400u, 0xfa000050u, 0xf4000440u, 0xfa0000b0u, 0xf4080500u, 0xfa000020u, 0xf4080600u, 0xfa000040u,
++    0xf4080700u, 0xfa0000a0u, 0xf40c0200u, 0xfa000000u, 0xbf8c0000u, 0xbf0d8010u, 0xbf840003u, 0xf42c020eu,
++    0x22000000u, 0xbf8c0000u, 0xbf0d8110u, 0xbf840003u, 0xf42c020eu, 0x22000000u, 0xbf8c0000u, 0xf09c0f08u,
++    0x00a2000au, 0xbf8c0000u, 0xe0700000u, 0x80060000u, 0xbf810000u,
++};
++
++alignas(256) constexpr std::array<std::uint32_t, 29> BufferTableTailCode{
++    0xf4000400u, 0xfa000050u, 0xf4000440u, 0xfa0000b0u, 0xf4080500u, 0xfa000020u, 0xf4080600u, 0xfa000040u,
++    0xf4080700u, 0xfa0000a0u, 0xf40c0200u, 0xfa000000u, 0xbf8c0000u, 0xbf0d8010u, 0xbf840003u, 0xf42c020eu,
++    0x22000000u, 0xbf8c0000u, 0xbf0d8110u, 0xbf840003u, 0xf428030eu, 0x22000010u, 0xbf8c0000u, 0xf09c0f08u,
++    0x00a2000au, 0xbf8c0000u, 0xe0700000u, 0x80060000u, 0xbf810000u,
++};
++
++constexpr std::size_t ManyBranches = 70;
++
++alignas(256) constexpr std::array<std::uint32_t, 19 + ManyBranches * 5> BufferTableManyCode = [] {
++    std::array<std::uint32_t, 19 + ManyBranches * 5> code{};
++    auto end = std::copy_n(BufferTableSameCode.begin(), 13, code.begin());
++    for (std::size_t branch = 0; branch < ManyBranches; branch++) {
++        end = std::copy_n(BufferTableSameCode.begin() + 13, 5, end);
++    }
++    std::copy(BufferTableSameCode.end() - 6, BufferTableSameCode.end(), end);
++    return code;
++}();
++
+ class StderrCapture {
+ public:
+     StderrCapture() {
+@@ -341,6 +398,29 @@ Outcome RunPointers(AgcDriver::VulkanDevice& device, std::span<const std::uint32
+     return Execute(device, code, false);
+ }
+ 
++Outcome RunBufferTable(AgcDriver::VulkanDevice& device, std::span<const std::uint32_t> code, std::uint32_t selector, std::uint32_t record, bool mapped = true) {
++    Root = {};
++    FillWeb(0u, Format8888UNorm, selector);
++    ThirdTexture.fill(static_cast<std::uint8_t>(ThirdTexel));
++    const auto second = ImageDescriptor(SecondTexture, Format8888UNorm);
++    const auto third = ImageDescriptor(ThirdTexture, Format8888UNorm);
++    const auto undefined = ImageDescriptor(ThirdTexture, UndefinedFormat);
++    std::copy(second.begin(), second.end(), Records.begin());
++    std::copy(third.begin(), third.end(), Records.begin() + 8);
++    std::copy(undefined.begin(), undefined.end(), Records.begin() + UndefinedRecord * 8u);
++    std::fill_n(Records.begin() + RubbishRecord * 8u, 8u, Untouched);
++    std::copy_n(third.begin(), 4, Records.begin() + UnsupportedRecord * 8u);
++    std::fill_n(Records.begin() + UnsupportedRecord * 8u + 4u, 4u, Untouched);
++    auto table = BufferDescriptor(Records.data(), static_cast<std::uint32_t>(sizeof(Records)));
++    if (!mapped) {
++        table[0] = 0x10000u;
++        table[1] = 0u;
++    }
++    std::copy(table.begin(), table.end(), Root.begin() + 40);
++    Root[44] = record * 32u;
++    return Execute(device, code, false);
++}
++
+ bool Reads(std::uint32_t word, std::uint32_t texel) {
+     return std::fabs(std::bit_cast<float>(word) - static_cast<float>(texel) / 255.0f) < 0.001f;
+ }
+@@ -482,6 +562,54 @@ void TestStorePointer(AgcDriver::VulkanDevice& device) {
+     Require(Faulted(unmapped.log, 0x4cu, UnmappedReason) && unmapped.word == Untouched, "descriptor web faults: a storage T# did not fault at its load through a null pointer, or the shader went on:\n" + unmapped.log);
+ }
+ 
++void TestBufferTable(AgcDriver::VulkanDevice& device) {
++    constexpr std::uint32_t KeepSelector = 0;
++    constexpr std::uint32_t TableSelector = 1;
++    constexpr std::uint32_t SamplePc = 0x48u;
++    constexpr std::uint32_t TailSamplePc = 0x5cu;
++    const std::string name = "descriptor web faults: a T# one path reads from a buffer at a computed offset";
++    for (const auto& [record, texel] : {std::pair{0u, SecondTexel}, std::pair{1u, ThirdTexel}}) {
++        const auto taken = RunBufferTable(device, BufferTableCode, TableSelector, record);
++        Require(Clean(taken.log) && Reads(taken.word, texel), name + " faulted or did not read the texture of record " + std::to_string(record) + ":\n" + taken.log);
++        const auto twice = RunBufferTable(device, BufferTableTwiceCode, TableSelector, record);
++        Require(Clean(twice.log) && Reads(twice.word, texel) && Reads(Output[1], texel), name + " and two samples use faulted or did not read its texture twice:\n" + twice.log);
++    }
++    for (const auto record : {0u, UndefinedRecord, RubbishRecord, UnsupportedRecord, 64u}) {
++        for (const bool mapped : {true, false}) {
++            const auto kept = RunBufferTable(device, BufferTableCode, KeepSelector, record, mapped);
++            Require(Clean(kept.log) && Reads(kept.word, FirstTexel), name + " changed the other path's read, record " + std::to_string(record) + (mapped ? "" : " of an unmapped buffer") + ":\n" + kept.log);
++            const auto keptTwice = RunBufferTable(device, BufferTableTwiceCode, KeepSelector, record, mapped);
++            Require(Clean(keptTwice.log) && Reads(keptTwice.word, FirstTexel) && Reads(Output[1], FirstTexel), name + " changed the other path's two reads, record " + std::to_string(record) + (mapped ? "" : " of an unmapped buffer") + ":\n" + keptTwice.log);
++        }
++    }
++    for (const auto record : {UndefinedRecord, RubbishRecord}) {
++        const auto invalid = RunBufferTable(device, BufferTableCode, TableSelector, record);
++        Require(Faulted(invalid.log, SamplePc), name + " did not fault at the read, invalid record " + std::to_string(record) + ":\n" + invalid.log);
++        const auto noLanes = RunBufferTable(device, BufferTableNoLaneCode, TableSelector, record);
++        Require(Clean(noLanes.log) && noLanes.word == Untouched, name + " faulted or wrote with no lane enabled, invalid record " + std::to_string(record) + ":\n" + noLanes.log);
++    }
++    const auto unmapped = RunBufferTable(device, BufferTableCode, TableSelector, 0u, false);
++    Require(!Clean(unmapped.log) && unmapped.word == Untouched, name + " did not fault through an unmapped buffer, or wrote:\n" + unmapped.log);
++    constexpr std::uint32_t FirstOnly = 1;
++    constexpr std::uint32_t SecondOnly = 2;
++    for (const auto selector : {FirstOnly, SecondOnly, FirstOnly | SecondOnly}) {
++        const auto same = RunBufferTable(device, BufferTableSameCode, selector, 1u);
++        Require(Clean(same.log) && Reads(same.word, ThirdTexel), name + " on two branches faulted or did not read its texture, branches " + std::to_string(selector) + ":\n" + same.log);
++    }
++    const auto tail = RunBufferTable(device, BufferTableTailCode, FirstOnly, 1u);
++    Require(Clean(tail.log) && Reads(tail.word, ThirdTexel), name + " faulted or did not read its texture when a skipped branch reloads its last words:\n" + tail.log);
++    for (const auto record : {1u, UnsupportedRecord}) {
++        const auto mixed = RunBufferTable(device, BufferTableTailCode, SecondOnly, record);
++        Require(Faulted(mixed.log, TailSamplePc), name + " did not fault at the read with only its last words from the buffer, record " + std::to_string(record) + ":\n" + mixed.log);
++    }
++    const auto many = RunBufferTable(device, BufferTableManyCode, KeepSelector, RubbishRecord);
++    Require(Clean(many.log) && Reads(many.word, FirstTexel), name + " on more branches than a web holds changed the other path's read:\n" + many.log);
++    const auto half = RunBufferTable(device, BufferTableHalfCode, TableSelector, 0u);
++    Require(Faulted(half.log, SamplePc), name + " did not fault at the read with only half of its words from the buffer:\n" + half.log);
++    const auto halfKept = RunBufferTable(device, BufferTableHalfCode, KeepSelector, RubbishRecord);
++    Require(Clean(halfKept.log) && Reads(halfKept.word, FirstTexel), name + " for half of its words changed the other path's read:\n" + halfKept.log);
++}
++
+ void RunPointerTests(AgcDriver::VulkanDevice& device) {
+     TestPointers(device, TwoPointerCode, std::array{PointerPath{ValidSelector, FirstTexel, 0x40u}, PointerPath{SecondSelector, SecondTexel, 0x34u}});
+     TestPointers(device, ThreePointerCode, std::array{PointerPath{ValidSelector, FirstTexel, 0x58u}, PointerPath{SecondSelector, SecondTexel, 0x48u}, PointerPath{FoldedSelector, ThirdTexel, 0x3cu}});
+@@ -489,6 +617,7 @@ void RunPointerTests(AgcDriver::VulkanDevice& device) {
+     TestReloadedPointer(device);
+     TestStorePointer(device);
+     TestPointers(device, LaneSamplerPointerCode, std::array{PointerPath{ValidSelector, FirstTexel, 0x4cu}, PointerPath{SecondSelector, FirstTexel, 0x38u}});
++    TestBufferTable(device);
+     TestPointers(device, WaterfallPointerCode, std::array{PointerPath{ValidSelector, FirstTexel, 0x38u}, PointerPath{SecondSelector, SecondTexel, 0x6cu}});
+ }
+ 
+diff --git a/core/shader/recompiler/Optimization/src/ResourceTracker.cpp b/core/shader/recompiler/Optimization/src/ResourceTracker.cpp
+index c4cceca3d4b..81832a0eda0 100644
+--- a/core/shader/recompiler/Optimization/src/ResourceTracker.cpp
++++ b/core/shader/recompiler/Optimization/src/ResourceTracker.cpp
+@@ -2725,6 +2725,9 @@ private:
+         if (m_pathLoads.contains(&original)) {
+             copy->SetFlags(SrtReadFlags {true});
+         }
++        if (const auto origin = m_readOrigins.find(&original); origin != m_readOrigins.end()) {
++            m_readOrigins.emplace(copy, origin->second);
++        }
+         return copy;
+     }
+ 
+@@ -2868,9 +2871,133 @@ private:
+         if (phis.empty()) {
+             return;
+         }
+-        if (!SplitDescriptorEdges(inst, handles, split, handleCount, phis)) {
+-            SplitDescriptorWeb(inst, handles, split, handleCount, foldedImage);
++        const bool checked = split[0] && HoldsFlatBufferRead(*handles[0]);
++        if (!checked && SplitDescriptorEdges(inst, handles, split, handleCount, phis)) {
++            return;
++        }
++        if (split[0]) {
++            FlattenBufferReads(*handles[0]);
++        }
++        SplitDescriptorWeb(inst, handles, split, handleCount, foldedImage);
++    }
++
++    struct BufferWord {
++        IrValue* user = nullptr;
++        std::size_t index = 0;
++        IrValue* read = nullptr;
++        std::size_t dword = 0;
++    };
++
++    template <typename TVisitor>
++    static void VisitPhiLeaves(IrValue& handle, std::size_t dword, TVisitor&& visit) {
++        std::vector<std::pair<IrValue*, std::size_t>> pending {{&handle, dword}};
++        std::unordered_set<const IrValue*> visited;
++        while (!pending.empty()) {
++            const auto [user, index] = pending.back();
++            pending.pop_back();
++            IrValue* value = user->Argument(index)->Resolve();
++            if (!value->IsPhi()) {
++                visit(*user, index, *value);
++            } else if (visited.insert(value).second) {
++                for (std::size_t edge = 0; edge < value->ArgumentCount(); edge++) {
++                    pending.emplace_back(value, edge);
++                }
++            }
++        }
++    }
++
++    bool HoldsFlatBufferRead(IrValue& handle) const {
++        bool found = false;
++        for (std::size_t dword = 0; dword < handle.ArgumentCount(); dword++) {
++            VisitPhiLeaves(handle, dword, [&](const IrValue&, std::size_t, const IrValue& value) {
++                found = found || m_flatBufferWords.contains(&value);
++            });
++        }
++        return found;
++    }
++
++    void FlattenBufferReads(IrValue& handle) {
++        constexpr SrtWalker walker;
++        const auto& resources = m_program.Resources();
++        std::vector<std::vector<BufferWord>> dwords(handle.ArgumentCount());
++        for (std::size_t dword = 0; dword < dwords.size(); dword++) {
++            VisitPhiLeaves(handle, dword, [&](IrValue& user, std::size_t index, IrValue& value) {
++                if (value.Opcode() == IrOpcode::ReadConstBuffer && Detail::IsRawRead(resources, value) && walker.ValidateRuntimeValue(resources, &value)) {
++                    dwords[dword].push_back({&user, index, &value, dword});
++                }
++            });
++        }
++        for (const auto& first : dwords.front()) {
++            const auto follows = [&](const BufferWord& word) {
++                return FollowsBufferRead(*first.read, *word.read, word.dword);
++            };
++            if (!std::ranges::all_of(dwords, [&](const auto& words) { return std::ranges::any_of(words, follows); })) {
++                continue;
++            }
++            for (const auto& words : dwords) {
++                for (const auto& word : words) {
++                    if (follows(word)) {
++                        word.user->ReplaceArgument(word.index, &FlatBufferRead(*word.read));
++                        m_droppedValues = true;
++                    }
++                }
++            }
++        }
++    }
++
++    IrValue& FlatBufferRead(IrValue& read) {
++        if (const auto known = m_flatBufferReads.find(&read); known != m_flatBufferReads.end()) {
++            return *known->second;
++        }
++        auto& reads = m_program.Resources().srtReads;
++        auto slot = static_cast<std::uint32_t>(std::ranges::find_if(reads, [&](const auto& known) { return known.value != nullptr && EquivalentValue(m_program.Resources(), known.value, &read); }) - reads.begin());
++        if (slot == reads.size()) {
++            const std::vector<IrValue*> arguments(read.Arguments().begin(), read.Arguments().end());
++            IrValue* copy = EmitCopy(read, arguments, read);
++            const std::array<IrValue*, 1> kept {copy};
++            EmitBefore(read, IrOpcode::ReferenceU32, IrType::Void, kept);
++            reads.push_back({copy, slot});
++            m_guardedSlots.reset();
+         }
++        IrValue* resource = EmitBefore(read, IrOpcode::GetSrtResource, IrType::SrtResource, {});
++        const std::array<IrValue*, 2> arguments {resource, &m_builder.Constant(slot)};
++        IrValue* flat = EmitBefore(read, IrOpcode::ReadConst, IrType::U32, arguments);
++        m_flatBufferReads.emplace(&read, flat);
++        m_flatBufferWords.emplace(flat, &read);
++        m_readOrigins.emplace(flat, read.Parent());
++        return *flat;
++    }
++
++    const IrBlock* BufferWordBlock(const IrValue& word) const {
++        const auto found = m_flatBufferWords.find(word.Resolve());
++        return found == m_flatBufferWords.end() ? nullptr : found->second->Parent();
++    }
++
++    bool UnusableBufferRead(std::span<IrValue* const> words, bool fold) const {
++        const auto source = [&](const IrValue* word) {
++            const auto found = m_flatBufferWords.find(word->Resolve());
++            return found == m_flatBufferWords.end() ? nullptr : found->second;
++        };
++        if (std::ranges::none_of(words, [&](const IrValue* word) { return source(word) != nullptr; })) {
++            return false;
++        }
++        if (fold) {
++            return true;
++        }
++        const IrValue* first = source(words.front());
++        for (std::size_t dword = 0; dword < words.size(); dword++) {
++            const IrValue* read = source(words[dword]);
++            if (first == nullptr || read == nullptr || !FollowsBufferRead(*first, *read, dword)) {
++                return true;
++            }
++        }
++        return false;
++    }
++
++    bool FollowsBufferRead(const IrValue& first, const IrValue& read, std::size_t dword) const {
++        const auto& resources = m_program.Resources();
++        const auto byte = [&](const IrValue& value) { return static_cast<std::uint64_t>(resources.memoryInfo[value.Flags<MemoryFlags>().index].offset); };
++        return byte(read) == byte(first) + dword * sizeof(std::uint32_t) && EquivalentValue(resources, read.Argument(0), first.Argument(0)) && EquivalentValue(resources, read.Argument(1), first.Argument(1));
+     }
+ 
+     bool SplitDescriptorEdges(IrValue& inst, const std::array<IrValue*, 2>& handles, const std::array<bool, 2>& split, std::uint32_t handleCount, const std::vector<IrValue*>& phis, FirstLane lane = {}) {
+@@ -3028,6 +3155,8 @@ private:
+         static constexpr std::uint32_t foldedArm = 0xffffffffu;
+         std::string failure;
+         bool foldedValue = false;
++        bool foldBufferReads = false;
++        std::size_t imageWords = 0;
+         std::vector<std::vector<IrValue*>> arms;
+         std::map<std::vector<IrValue*>, IrValue*> selectors;
+         std::vector<std::pair<IrBlock*, IrValue*>> phis;
+@@ -3130,7 +3259,7 @@ private:
+             return LaneSelector(tuple, *lane, web, position);
+         }
+         if (phi == tuple.end()) {
+-            if (std::ranges::any_of(tuple, [](IrValue* value) { return Detail::HoldsFoldableValue(value, phiSearchDepth); })) {
++            if (UnusableBufferRead(std::span(tuple).first(web.imageWords), web.foldBufferReads) || std::ranges::any_of(tuple, [](IrValue* value) { return Detail::HoldsFoldableValue(value, phiSearchDepth); })) {
+                 if (StrictDescriptorWebs()) {
+                     return GiveUp(web, "a descriptor dword depends on the program counter, EXEC, a lane mask, the lane index or texels");
+                 }
+@@ -3147,7 +3276,7 @@ private:
+                 }
+             }
+             const auto same = std::ranges::find_if(web.arms, [&](const std::vector<IrValue*>& arm) {
+-                return std::ranges::equal(tuple, arm, [&](IrValue* left, IrValue* right) { return EquivalentValue(m_program.Resources(), left, right); });
++                return std::ranges::equal(tuple, arm, [&](IrValue* left, IrValue* right) { return EquivalentValue(m_program.Resources(), left, right) && BufferWordBlock(*left) == BufferWordBlock(*right); });
+             });
+             if (same != web.arms.end()) {
+                 return &m_builder.Constant(static_cast<std::uint32_t>(same - web.arms.begin()));
+@@ -3293,6 +3422,25 @@ private:
+         return &node;
+     }
+ 
++    static void DropSelectors(const DescriptorWeb& web) {
++        for (const auto& [block, phi] : web.phis) {
++            for (std::size_t index = 0; index < phi->ArgumentCount(); index++) {
++                phi->ReplaceArgument(index, nullptr);
++            }
++        }
++        for (const auto& [block, before, node] : web.lanes) {
++            for (std::size_t index = 0; index < node->ArgumentCount(); index++) {
++                node->ReplaceArgument(index, nullptr);
++            }
++        }
++        for (const auto& [block, phi] : web.phis) {
++            phi->Invalidate();
++        }
++        for (const auto& [block, before, node] : web.lanes) {
++            node->Invalidate();
++        }
++    }
++
+     void SplitDescriptorWeb(IrValue& inst, const std::array<IrValue*, 2>& handles, const std::array<bool, 2>& split, std::uint32_t handleCount, bool foldedImage) {
+         std::vector<IrValue*> tuple;
+         std::array<std::size_t, 2> offsets {};
+@@ -3303,7 +3451,15 @@ private:
+             }
+         }
+         DescriptorWeb web;
++        web.imageWords = split[0] ? handles[0]->ArgumentCount() : 0u;
+         IrValue* selector = WebSelector(tuple, web, inst);
++        if (selector == nullptr && split[0] && HoldsFlatBufferRead(*handles[0])) {
++            DropSelectors(web);
++            web = {};
++            web.imageWords = handles[0]->ArgumentCount();
++            web.foldBufferReads = true;
++            selector = WebSelector(tuple, web, inst);
++        }
+         const bool firstLane = (selector == nullptr || web.arms.empty() || web.foldedValue) && SplitFirstLaneEdges(inst, handles, split, handleCount, foldedImage);
+         const bool select = !firstLane && selector != nullptr && !web.arms.empty() && (web.arms.size() > 1u || web.foldedValue);
+         if (select) {
+@@ -3318,22 +3474,7 @@ private:
+                 }
+             }
+         } else {
+-            for (const auto& [block, phi] : web.phis) {
+-                for (std::size_t index = 0; index < phi->ArgumentCount(); index++) {
+-                    phi->ReplaceArgument(index, nullptr);
+-                }
+-            }
+-            for (const auto& [block, before, node] : web.lanes) {
+-                for (std::size_t index = 0; index < node->ArgumentCount(); index++) {
+-                    node->ReplaceArgument(index, nullptr);
+-                }
+-            }
+-            for (const auto& [block, phi] : web.phis) {
+-                phi->Invalidate();
+-            }
+-            for (const auto& [block, before, node] : web.lanes) {
+-                node->Invalidate();
+-            }
++            DropSelectors(web);
+         }
+         if (firstLane) {
+             m_droppedValues = true;
+@@ -4427,6 +4568,8 @@ private:
+     std::vector<EdgeSelectorEntry> m_edgeSelectors;
+     std::unordered_map<const IrValue*, std::string> m_splitFailures;
+     bool m_droppedValues = false;
++    std::unordered_map<const IrValue*, IrValue*> m_flatBufferReads;
++    std::unordered_map<const IrValue*, const IrValue*> m_flatBufferWords;
+     std::vector<DescriptorGuard> m_descriptorGuards;
+ };
+ 
+diff --git a/docs/dev/debt/changes/shader-computed-descriptor-offset.md b/docs/dev/debt/changes/shader-computed-descriptor-offset.md
+new file mode 100644
+index 00000000000..7027a0a26b9
+--- /dev/null
++++ b/docs/dev/debt/changes/shader-computed-descriptor-offset.md
+@@ -0,0 +1,5 @@
++# shader
++
++## change [Descriptor web paths]
++
++- [Descriptor web paths](../../../core/shader/recompiler/Optimization/src/ResourceTracker.cpp) whose T# or S# dwords are not rebuilt from user data, the SRT and uniform operations select the first descriptor at compile time, where the console would read through those values. This assumes the path never reaches the read, which is unproven. It covers dwords from the program counter, EXEC, a lane mask, the lane index, an image load, sample, gather or atomic, and buffer memory at a run-time offset, unless all words of a T# come from one such read. A lane that takes such a path records an `InvalidDescriptor` BDA fault. Webs with no rebuildable arm, over 512 states or over 64 descriptors still fail to compile. Splits that substitute each incoming edge are not folded: a program-counter arm there stays a mandatory T#. PPSA23566 (UFC 6) needs this for compute shader 0x1163c84000, PPSA26344 for 0x800037fe00 (an image load). `APS5_STRICT_DESCRIPTOR_WEBS` makes such a read throw.

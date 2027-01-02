@@ -112,6 +112,8 @@ int main(int argc, char** argv) {
             if (mode == "huge") { Root[52] = 0xfffffff0u; Root[53] = 0xfffffff0u; }
             if (mode == "rubbish") std::fill_n(table, 64u, 0xdeadbeefu);
             if (mode == "float") std::fill_n(table, 64u, 0x3f800000u);
+            if (mode == "random") for (std::uint32_t word = 0, state = 12345u; word < 64u; word++) table[word] = state = state * 1664525u + 1013904223u;
+            if (mode == "dangling") for (std::uint32_t record = 0; record < 8u; record++) { table[record * 8u] = 0x00500000u; table[record * 8u + 1u] &= ~0xffu; }
             if (mode == "zero") std::fill_n(table, 64u, 0u);
             Output.fill(0xdeadbeefu);
             std::uint32_t status = 0;
