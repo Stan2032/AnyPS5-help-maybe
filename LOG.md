@@ -706,3 +706,19 @@ Everything below is the general lane-mask check (data/lanes/, private branch loc
 - **Cost:** a PR from a fork can only target an upstream branch, so its diff shows the base PR's changes until that merges; every change to the base means a new merge and new tests.
 - **Per item:** rounding fix (on 35010, Stan's own): worth it, it corrects wrong colours and is small; refresh onto 35010's head 1e63fb390fe and retest first. Per-lane choice (on 34602, someone else's): worth it once its checks are finished. PR 12: no, a third speed PR without game numbers. Watch Dogs (PR 9): no, 28866 is about to be merged by the maintainers and lane masks probably replaces it. Evergate: no, Pointers is not open yet.
 - **Limit:** 20 open PRs (8 merged), 4 open now.
+
+## 2027-01-02 11:05 UTC: Rounding goes first (Stan: "Go ahead with Rounding"), as a draft that depends on 35010
+- **Branch:** `fix/shader-table-store-rounding` = 35010 head 1e63fb390fe + main 848cce6735e + one commit (efe50843bed), not pushed yet.
+- **Own review found a dead edit:** the old version also changed the BY2/BY4 store path. Stores of that kind through a table are refused (`UnsupportedStores` in ImageTablePacked.cpp checks it), so the edit could never run. Removed.
+- **Kinds are complete:** over all 512 format codes none throws and none differs from the bound store's words; the 12 rounded ones (1 2 7 8 14 15 23 24 56 57 65 66) are exactly the 12 the test stores.
+- **With the fix, main 848cce6735e:** 292 of 292 and 76 of 76 (D16) comparisons equal on Mesa 26.2.6, 26.0.8 and 25.2.8, no validation message. Without it: running.
+- **Pointers:** patch applies to today's main; its tests now sit in their own function (`RunPointerTests`), so it merges cleanly with 34602, which it did not before. Patch: data/split-guards/fix_on_main.patch. Not rebuilt yet.
+- **Overlap:** no open PR or issue works on Rounding, Skipped or Pointers (searches by function names and messages).
+
+## 2027-01-02 11:08 UTC: Rounding measured against 35010 alone; Pointers committed on today's main
+- **Without the fix (35010 alone, same test):** 30 of 292 and 24 of 76 (D16) comparisons differ, the same on Mesa 26.2.6, 26.0.8 and 25.2.8. They are every comparison of a rounded format and nothing else (checked per line). With it: none differ, also at 32 lanes (26.2.6 private build).
+- **What differs:** the 6 NaN inputs (bound 0, table the largest value) and values whose exact product is just above half a step (0.3 in 8_UNORM: 76.500003, bound 0x4d, table 0x4c).
+- **The bound rule is not a console measurement:** 22604 and 32272 round to nearest in the shader because Vulkan lets a device return either neighbour; both say table stores are not covered. The PR text says the reference is the bound store.
+- **Running:** 872 related tests on the rounding branch (26.2.6), then the module size with and without; the Skipped fix's full run (535 of about 4,100 done).
+- **Pointers:** ad72f77d4dd on main 848cce6735e, conventions pass, not built yet.
+- **Mistake:** the first size probe failed because that test links the recompiler statically and the library was still the old one ("the map header is wrong"). Queued again after a full build.
