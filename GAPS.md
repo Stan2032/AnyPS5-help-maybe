@@ -115,15 +115,15 @@ Would be wrong if: a run that is right on main changes, or any run samples a tex
 | Offsets | user-data registers only. An offset the shader loads itself faults when the path is taken, on main too (offs.py) | - |
 | Renderers | own test on 26.2.6, 26.0.8, 25.2.8 at 8 lanes and at 32 lanes | hardware, a title |
 
-## N. "Evergate": more than 64 descriptors (fix/shader-descriptor-web-limit 2f8c48fc18c on Pointers)
+## N. "Evergate": more than 64 descriptors (fix/shader-descriptor-web-limit a3b275f680b on Pointers)
 Would be wrong if: past the limit a lane gets a texture made from two reads.
 Known: 300 programs, 178 refused before and 3 now, none newly refused, 0 wrong; 494 of 494 programs identical. Each mixed run that gave a value uses only a read main accepts by itself (mixsplit.py).
-Missing: how many pairs Evergate's own shader has (limit 64 pairs); each safeguard removed once (running); a full run; a title.
+Missing: how many pairs Evergate's own shader has (limit 64 pairs); a full run (each safeguard was removed once, LOG 2 Jan 17:30); a title.
 
 ## O. "Computed": a T# read from a buffer at an offset computed in the shader, on one path (fix/shader-computed-descriptor-offset on Pointers, not squashed)
 Would be wrong if: bad data in a list on a skipped path stops the shader, or two halves from two reads count as one T#.
 Known: every safeguard removal is caught; pairs against Pointers lose nothing but the unmapped case (a list behind an unmapped pointer faults at the load); 494 of 494 programs identical.
-Missing: compile cost, a full run, a title, S# (still faults).
+Missing: a full run, a title, S# (still faults: all 116 leftovers).
 
 ## P. What my testers can't see
 - Halves of two T#s: every test record has the same size and format, so a T# made from two records samples like the first one. A check that such a mixture is *refused* needs the plan, not the picture.

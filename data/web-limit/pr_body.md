@@ -18,7 +18,12 @@ When the limit is reached, the descriptor is now split by its complete reads ins
 
 **Setup:** Linux, GCC 13 Release, `ANYPS5_ENABLE_SPIRV_TOOLS=ON`, shader cache off, on `main` 848cce6735e with #PTR_NUMBER.
 
-**New cases** in `agc_driver_descriptor_web_faults` and `agc_shader_memory`: TO FILL (what they cover, control, four renderers).
+**New cases:**
+
+- `agc_driver_descriptor_web_faults`: a shader with seven T#s, each reloaded whole or in parts on its own branches. Every T# reads its own texture. A T# with words from a second read faults: its first half, only its last dword, or all eight dwords from two partial reads. With no lane enabled nothing faults.
+- `agc_shader_memory`: past the limit, a shader is still refused when it has only one complete T# and one complete S#, 65 T#s, or 72 pairs of a T# and an S#.
+- I removed each check of the new code once. Every removal that could pick a wrong texture or lift a limit fails a test. Not covered by a test: the `APS5_STRICT_DESCRIPTOR_WEBS` switch (checked by hand: 27 of 40 generated shaders refused with it, 1 of 40 without), entering the new code only at a limit, and the clean-up of unused values.
+- Both tests pass on lavapipe 26.2.6, 26.0.8 and 25.2.8 at 8 lanes, and the first one on a 32-lane build, without validation errors.
 
 **Generated compute shaders**, lavapipe 26.2.6, without the validation layer. Each reloads whole or partial T#s and S#s along branches and loops, with some of the pointers null. "Refused" counts programs:
 
