@@ -24,7 +24,7 @@ A load at a register offset on one branch, or on both sides of an if/else, alrea
 
 **Hand-written compute shaders**, lavapipe 26.2.6, without the validation layer. 16 shapes with one to three branches, each run with every combination of branches. On `main`, 7 fail with the pipeline error, 1 samples the wrong texture (two branches reload the second half of one T#) and 8 are right. With this PR all 16 are right.
 
-**Generated compute shaders**, same setup. 230 shaders that reload T#s and S#s on branches, whole or in part, about half of the loads at register offsets. The table counts the 1,164 runs in which the sampled T# and S# are each loaded whole through valid pointers, so a sampled value is the only right answer:
+**Generated compute shaders**, same setup. 230 shaders that reload T#s and S#s on branches, whole or in part, about a third of the loads at register offsets. The table counts the 1,164 runs in which the sampled T# and S# are each loaded whole through valid pointers, so a sampled value is the only right answer:
 
 | | Right | Wrong texture or sampler | Pipeline error | Fault, no sample | Refused |
 |---|---|---|---|---|---|

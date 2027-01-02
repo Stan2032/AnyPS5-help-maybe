@@ -1,4 +1,4 @@
-**Please do not merge this before #34602.** It builds on that PR's change to descriptor webs, and until #34602 is merged the diff here also shows its changes. This PR's own change is the last two commits. It stays a draft until then.
+**Please do not merge this before #34602.** It builds on that PR's change to descriptor webs, and until #34602 is merged the diff here also shows its changes. This PR's own change is the last three commits. It stays a draft until then.
 
 ### What
 
@@ -9,6 +9,7 @@ A shader can pick a texture or sampler per lane without a branch: `v_cndmask_b32
 It stays strict:
 - **Every choice must be rebuilt** from user data, the SRT and uniform operations. Otherwise the shader is refused, as it is now.
 - **Every dword must come from the same lane and the same pick.** Halves read from different lanes are refused.
+- **A lane number that is loaded twice counts as two lanes**, because the shader may have overwritten it in between. CodeRabbit found that the first version treated them as one and could sample with the wrong sampler.
 - **What main accepts keeps its path.** A T# picked by `s_cselect_b32` on user data is still one texture.
 
 Not covered, and still refused:

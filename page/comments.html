@@ -85,9 +85,9 @@ textarea{display:block;width:100%;border:0;margin:0;padding:18px 22px;font:16px/
 textarea[rows="2"]{height:auto;min-height:0}
 </style>
 <header><div class="wrap">
-<h1><!-- TITLE START -->1 to post<!-- TITLE END --></h1>
+<h1><!-- TITLE START -->2 to post<!-- TITLE END --></h1>
 <div class="views" role="group" aria-label="View"><button type="button" data-view="board" aria-pressed="true">Board</button><button type="button" data-view="plan" aria-pressed="false">Plan</button></div>
-<p class="lead">Checked <!-- CHECKED START -->2 Jan, 15:34 UTC<!-- CHECKED END --></p>
+<p class="lead">Checked <!-- CHECKED START -->2 Jan, 16:53 UTC<!-- CHECKED END --></p>
 </div></header>
 <section class="post"><div class="wrap"><div class="queue">
 <!-- POST START -->
@@ -149,6 +149,84 @@ One difference to expect: a path that loads such a word through a bad pointer no
 - [x] New third-party code is a submodule built from source
 - [x] Generic behaviour, not specific to one title
 - [x] Depends on: none
+- [x] Fixes: none
+- [x] Unblocks: none
+- [x] GPUs tested: Mesa lavapipe 26.2.6, 26.0.8 and 25.2.8 (software) on Linux
+- [x] AI-assisted: yes
+</textarea>
+</section>
+<section class="ticket own" id="p35407text">
+ <div class="head"><div class="num">2</div><div>
+  <span class="stamp">Checked, gaps below</span>
+  <h2>New text for a PR you already opened (Choice, #35407)</h2>
+  <p class="who"><b>Why:</b> CodeRabbit found a real mistake in this PR, and I could reproduce it. If a shader loads a lane number, overwrites it and loads it again, the PR could draw with the wrong sampler. I fixed that and pushed it to the PR, with a test that fails without the fix.</p>
+  <p class="who"><b>What changes in the text:</b> one new line about the fix, and "the last two commits" becomes "the last three commits". Everything else stays the same.</p>
+  <p class="who"><b>Checked again after the fix:</b> all 1,560 random shaders give the same result as before, the 483 programs I compared come out exactly the same, and the PR's tests pass on four versions of the software renderer.</p>
+  <p class="who"><b>Not tested:</b> a real game or graphics card, as before.</p>
+ </div></div>
+ <ol class="steps"><li>Press <b>Open the PR</b>. On the first post, press the three dots, then <b>Edit</b>.</li><li>Press <b>Copy text</b> here, replace everything in the box with it, and press <b>Update comment</b>.</li><li>If you want CodeRabbit to look at the fix, post <code>@coderabbitai review</code> as a new comment, like you did before.</li><li>It stays a draft. Tell me when it's done and I'll check it.</li></ol>
+ <div class="actions"><a class="btn" href="https://github.com/boykopovar/AnyPS5/pull/35407" target="_blank" rel="noopener">Open the PR</a><button class="btn ghost" data-copy="p35407textb">Copy text</button><span class="copied" role="status"></span></div>
+ <textarea id="p35407textb" readonly rows="18" aria-label="PR text">**Please do not merge this before #34602.** It builds on that PR&#x27;s change to descriptor webs, and until #34602 is merged the diff here also shows its changes. This PR&#x27;s own change is the last three commits. It stays a draft until then.
+
+### What
+
+A shader can pick a texture or sampler per lane without a branch: `v_cndmask_b32` chooses each descriptor dword, and `v_readfirstlane_b32` or `v_readlane_b32` reads the result, usually inside a waterfall loop. Main refuses such a shader with `GetImageResource dword 0 is not a valid runtime value`. The same choice made with a branch already works, because descriptor webs only start from a Phi.
+
+`SplitDescriptorPhi` now also starts from a T# or S# that is picked or read per lane and that the final check would refuse. The image is read once per choice, and the pick of the lane being read selects the result.
+
+It stays strict:
+- **Every choice must be rebuilt** from user data, the SRT and uniform operations. Otherwise the shader is refused, as it is now.
+- **Every dword must come from the same lane and the same pick.** Halves read from different lanes are refused.
+- **A lane number that is loaded twice counts as two lanes**, because the shader may have overwritten it in between. CodeRabbit found that the first version treated them as one and could sample with the wrong sampler.
+- **What main accepts keeps its path.** A T# picked by `s_cselect_b32` on user data is still one texture.
+
+Not covered, and still refused:
+- buffers, image stores and atomics;
+- a per-lane table read as one of the choices;
+- a choice written by both sides of an if/else whose registers held other data before.
+
+### Tested
+
+**Setup:** Linux, GCC 13 Release, `BUILD_TESTING=ON`, shader cache off, on `main` 30c88dff335 with #34602 at 224e155b2a2.
+
+**New cases** in three tests. Each test fails without this change, with the refusal above:
+
+| Test | Lanes | With this change |
+|---|---|---|
+| `agc_shader_memory` (the plans) | no GPU work | passes |
+| `agc_driver_descriptor_web_faults` | 8 and 32 | passes |
+| `agc_driver_waterfall_images` | 32 | passes; skips at 8 lanes, so it skips on CI |
+
+The 8-lane runs are Mesa lavapipe 26.2.6, 26.0.8 and 25.2.8. The 32-lane run uses a local lavapipe build with 32 lanes. The Khronos validation layer was loaded in all four, with no messages (`VUID-`).
+
+**Generated shaders, 32 lanes:** 1,560 compute shaders that pick their texture in 22 ways, wave32 and wave64, some inside an if or a loop, some with other data in the registers before. The same shaders on both builds:
+
+| | Right | Refused | Wrong |
+|---|---|---|---|
+| `main` with #34602 | 195 | 1,365 | 0 |
+| This PR | 943 | 617 | 0 |
+
+No shader that compiled before is refused now. The 617 are:
+- 216 with a per-lane table read as one of the choices;
+- 215 with halves read from different lanes;
+- 162 with an if/else over registers that held other data;
+- 24 wave64 loops over a single per-lane table read, which is not a choice between textures and which this PR does not touch.
+
+**Shaders that compiled before are unchanged:** the SPIR-V is the same, compared by hash, for all 483 programs that both builds compile in `agc_shader_memory`, `agc_driver_image_table`, `agc_driver_waterfall_images` and `agc_driver_descriptor_web_faults`, and for 44 generated ones.
+
+**Related tests**, lavapipe 26.2.6 at 8 lanes, validation layer loaded: of the 886 tests whose names contain descriptor, waterfall, image, sampl, shader_memory, texture, srt, bindless, lane, resource or heap, 801 pass, 84 skip and 1 runs into its 30 s limit on this machine. That one is `agc_driver_image_table`. It passes in 34 s when run alone without the limit, and it runs into the limit without this change too. No validation messages.
+
+**Not tested:** a title, or a hardware GPU. I found this with generated shaders and do not know of a title that needs it.
+
+### Checklist
+- [x] Based on current `main`; no other open PR implements the same functions
+- [x] One topic per PR; follow-ups go in a new PR
+- [x] No comments in code except [technical debt](https://github.com/boykopovar/AnyPS5/blob/main/docs/dev/CONVENTIONS.md) and the licence notice of code adapted from upstream (see AGENTS.md)
+- [x] Unimplemented paths throw (`NotImplemented_nid_no_patch`); silent stubs are listed under Silent stubs in their library&#x27;s [technical debt](https://github.com/boykopovar/AnyPS5/tree/main/docs/dev/debt) file
+- [x] No notes, investigation `.md` files or images added to the repository (attach them to this PR)
+- [x] New third-party code is a submodule built from source
+- [x] Generic behaviour, not specific to one title
+- [x] Depends on: #34602
 - [x] Fixes: none
 - [x] Unblocks: none
 - [x] GPUs tested: Mesa lavapipe 26.2.6, 26.0.8 and 25.2.8 (software) on Linux

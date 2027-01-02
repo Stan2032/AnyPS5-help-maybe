@@ -27,7 +27,25 @@ def ticket(id, number, heading, who, branch, title, body_file, draft=False, afte
  <textarea id="{id}b" readonly rows="18" aria-label="PR text">{html.escape(body)}</textarea>
 </section>
 '''
+def edit(id, number, heading, who, pr, body_file, after=()):
+    """Replace the text of an open PR: no form link, one text box."""
+    body = pathlib.Path(body_file).read_text().strip() + '\n'
+    assert 'TOFILL' not in body and 'TO FILL' not in body, 'unfilled text'
+    steps = ['Press <b>Open the PR</b>. On the first post, press the three dots, then <b>Edit</b>.', 'Press <b>Copy text</b> here, replace everything in the box with it, and press <b>Update comment</b>.', *after]
+    who = '\n'.join(f'  <p class="who"><b>{a}</b> {b}</p>' for a, b in who)
+    return f'''<section class="ticket own" id="{id}">
+ <div class="head"><div class="num">{number}</div><div>
+  <span class="stamp">Checked, gaps below</span>
+  <h2>{heading}</h2>
+{who}
+ </div></div>
+ <ol class="steps">{''.join(f'<li>{s}</li>' for s in steps)}</ol>
+ <div class="actions"><a class="btn" href="https://github.com/boykopovar/AnyPS5/pull/{pr}" target="_blank" rel="noopener">Open the PR</a><button class="btn ghost" data-copy="{id}b">Copy text</button><span class="copied" role="status"></span></div>
+ <textarea id="{id}b" readonly rows="18" aria-label="PR text">{html.escape(body)}</textarea>
+</section>
+'''
 def check(t):
+    if 'compare/main...' not in t: return 'edit', True
     url = html.unescape(re.search(r'class="btn" href="([^"]*)"', t).group(1)); box = [html.unescape(b) for b in re.findall(r'<textarea[^>]*>(.*?)</textarea>', t, re.S)]
     got = urllib.parse.parse_qs(urllib.parse.urlsplit(url).query, keep_blank_values=True)
     assert got['title'][0] == box[0], 'title differs'
