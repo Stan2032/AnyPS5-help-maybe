@@ -24,20 +24,20 @@ When the limit is reached, the descriptor is now split by its complete reads ins
 
 | Programs | Refused before | Refused with this PR |
 |---|---|---|
-| 300, up to 30 reloads | 178 | 7 |
+| 300, 4 to 26 steps | 178 | 3 |
 | 180 more, other seeds | 113 | 2 |
-| 60, 30 to 50 reloads | not run | 1 |
+| 60, 30 to 50 steps | not run | 1 |
 | 80, at 32 lanes | not run | 1 |
 
-- Every run that only uses complete descriptors and finished gave the right value: TO FILL.
+- Of the 4,253 runs of the first 300, 2,152 only use complete descriptors. 2,142 of them give the right value and 10 are refused. No program is newly refused.
 - No run on either build read a wrong texture.
-- A run whose words come from two reads faults or is refused, unless the two reads hold the same words.
+- Past the limit, a lane whose words come from two reads faults. Below it such mixtures still work as before: I checked each of the 16 mixed runs that gave a value in a program `main` refuses, and the mixed read was one `main` accepts on its own.
 
 **Compile time**, one shader, whole process on lavapipe: 40 reloads and 8 samples take 2.9 s (57,461 SPIR-V words), and 150 reloads and 8 samples take 6.7 s (147,595 words). `main` refuses both.
 
 **All graphics and shader tests**, lavapipe 26.2.6, with the validation layer: TO FILL.
 
-**Shaders accepted before:** TO FILL (fingerprints).
+**Shaders accepted before:** I compared the final SPIR-V of every program in five existing tests, with and without the last commit. All 494 are identical (`agc_shader_memory` 363, `agc_driver_image_table` 76, `agc_driver_waterfall_images` 18, `agc_driver_descriptor_web_faults` 26, `agc_driver_guarded_descriptor_source` 11).
 
 **Not tested:** a title, or a hardware GPU.
 
