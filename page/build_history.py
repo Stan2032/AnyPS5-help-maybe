@@ -144,7 +144,7 @@ LINKED = [(35376, 35010), (28866, 21776), (28866, 28515), (28866, 7345), (28866,
 LANES = [('Textures', [(28866, 'Maintainers merge main', ''), (21176, 'Held for Lanes', 'then')]),
          ('Images', [(35010, 'Needs a review', ''), (35376, 'Draft, waits for Channels', 'then'), ('stores', 'Held for Channels', '')]),
          ('Speed', [(33977, 'Needs game numbers', ''), (35212, 'Needs game numbers', '')]),
-         ('Coming', [('pointers', 'Last checks', ''), ('skipped', 'Yours to open', ''), ('evergate', 'Held for Pointers', 'then')])]
+         ('Coming', [('skipped', 'Yours to open', ''), ('choice', 'Yours to open, as a draft', ''), ('pointers', 'Full run going', ''), ('evergate', 'Held for Pointers', 'then')])]
 GROUPS = [(MINE, 'Yours', 'Your pull request', [TEX, FAST, IMG, MEM, TEST, TOOL]),
           (OTHER, 'Others', 'Pull request by ', [TEX, MEM, FAST, CALL, TEST]),
           (ISSUE, 'Issues', 'Issue by ', [GAME, IMG, SOFT])]

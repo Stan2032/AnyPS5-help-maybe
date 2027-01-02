@@ -23,7 +23,7 @@ How to check (cheap first):
 | #33739 (Stan) | stop skipping four tests that work again; fix/agc-flat-lds-bounds-run-on-lavapipe 8f3899aa029 | 2026-12-31 11:36 | merged, done |
 | #33740 (Stan) | three tests that fail at random on main; fix/agc-tests-dma-queue-empty 33fdf8721dc | 2026-12-31 11:36 | merged, done |
 | #35212 (Stan, PR 5, one BDA write lookup) | tested on main 9576b38e3cf; overlaps #32535 | 2027-01-02 09:55 | open, head 9c060de42b9, clean with main 273b365bdce; 2 Jan fromthemoonx: no fault found, 261 tests pass on an RTX 3060, their three titles do not use the code; perf numbers missing; github-actions lists #33865 as overlapping |
-| #34602 (oneandonlydean, descriptor webs under one EXEC) | my per-lane texture choice builds on it | 2027-01-01 19:00 | open, head 224e155b2a2, merges cleanly with main, no human approval yet |
+| #34602 (oneandonlydean, descriptor webs under one EXEC) | my per-lane texture choice builds on it | 2027-01-02 12:52 | open, head 224e155b2a2, merges cleanly with main, no human approval yet |
 | #28242 (notaxeltv, ReadLane as a table key) | neighbour of the same work, other functions | 2027-01-01 19:00 | open, head 2a9077ef246, needs rebase |
 | #35184 (Stan, in-place texel waterfalls) | tested on main 3a1e7586c0e, driver unchanged to 9576b38e3cf; merges and passes with #28866 locally | 2027-01-02 09:55 | MERGED 2 Jan 05:14 UTC by oneandonlydean (1cfbe45054e) | done; watch for follow-up breakage |
 | #35094 (Stan, bindless tests back on lavapipe) | passes on main 84064b08c32; test files only; watch agc_driver_bindless_images_heap and runtime_address_sync in CI | 2027-01-02 01:00 | merged 1 Jan; nothing to watch unless CI skips or fails the tests |

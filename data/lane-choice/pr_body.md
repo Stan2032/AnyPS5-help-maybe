@@ -18,7 +18,7 @@ Not covered, and still refused:
 
 ### Tested
 
-**Setup:** Linux, GCC 13 Release, `BUILD_TESTING=ON`, Khronos validation layer loaded, shader cache off, on `main` 30c88dff335 with #34602 at 224e155b2a2.
+**Setup:** Linux, GCC 13 Release, `BUILD_TESTING=ON`, shader cache off, on `main` 30c88dff335 with #34602 at 224e155b2a2.
 
 **New cases** in three tests. Each test fails without this change, with the refusal above:
 
@@ -28,7 +28,7 @@ Not covered, and still refused:
 | `agc_driver_descriptor_web_faults` | 8 and 32 | passes |
 | `agc_driver_waterfall_images` | 32 | passes; skips at 8 lanes, so it skips on CI |
 
-The 8-lane runs are Mesa lavapipe 26.2.6, 26.0.8 and 25.2.8. The 32-lane runs use a local lavapipe build with 32 lanes. No validation messages (`VUID-`) in any run.
+The 8-lane runs are Mesa lavapipe 26.2.6, 26.0.8 and 25.2.8. The 32-lane run uses a local lavapipe build with 32 lanes. The Khronos validation layer was loaded in all four, with no messages (`VUID-`).
 
 **Generated shaders, 32 lanes:** 1,560 compute shaders that pick their texture in 22 ways, wave32 and wave64, some inside an if or a loop, some with other data in the registers before. The same shaders on both builds:
 
@@ -43,9 +43,9 @@ No shader that compiled before is refused now. The 617 are:
 - 162 with an if/else over registers that held other data;
 - 24 wave64 loops over a single per-lane table read, which is not a choice between textures and which this PR does not touch.
 
-**Unchanged modules:** TO FILL (same SPIR-V for everything main compiles)
+**Shaders that compiled before are unchanged:** the SPIR-V is the same, compared by hash, for all 483 programs that both builds compile in `agc_shader_memory`, `agc_driver_image_table`, `agc_driver_waterfall_images` and `agc_driver_descriptor_web_faults`, and for 44 generated ones.
 
-**Related tests**, lavapipe 26.2.6: TO FILL
+**Related tests**, lavapipe 26.2.6 at 8 lanes, validation layer loaded: of the 886 tests whose names contain descriptor, waterfall, image, sampl, shader_memory, texture, srt, bindless, lane, resource or heap, 801 pass, 84 skip and 1 runs into its 30 s limit on this machine. That one is `agc_driver_image_table`. It passes in 34 s when run alone without the limit, and it runs into the limit without this change too. No validation messages.
 
 **Not tested:** a title, or a hardware GPU. I found this with generated shaders and do not know of a title that needs it.
 

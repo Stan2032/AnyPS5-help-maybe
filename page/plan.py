@@ -19,7 +19,7 @@ def p(key, stage, word, title, why, step, needs='', wrong='', links=(), checked=
 
 p('pointers', 'now', 'Pointers', 'A shader no longer stops because of a texture it never uses',
   'Main stops a whole shader when a texture address on a path it did not take is empty. Random tests found it. No game is known to hit it.',
-  'The random tests and a full graphics run held up on an older main. It is being built on today\'s main now. Next: repeat the checks there, then a ticket.',
+  'On today\'s main its own test and 37,996 random runs hold up. The full graphics run is going now. Then a ticket.',
   wrong='A bad address the shader really uses goes unreported.')
 p('skipped', 'now', 'Skipped', 'A job is no longer refused because of a load that was skipped',
   'A second bug in main, next to Pointers: the whole job is refused before it runs. It happens in programs of a certain size, when the compiler copies the texture read onto each path. Found by the same random tests. No game is known to hit it.',
@@ -51,9 +51,9 @@ p('masks', 'held', 'Masks', 'One proof for which lanes loaded a texture, in plac
 p('watchdogs', 'held', 'Watch Dogs', 'The shader that stops Watch Dogs: Legion',
   'A small fix is written. Masks would cover it too, so only one of the two will go up.',
   'Decide between them once Lanes has merged.', needs='Lanes (#28866) to merge, and the shader file again if it still exists.', links=(28866, 21176))
-p('choice', 'next', 'Choice', 'Each lane picks its own texture without a branch',
+p('choice', 'now', 'Choice', 'Each lane picks its own texture without a branch',
   'Main refuses these shaders. No game is known to need it.',
-  'Test again on top of #34602 and on the newest main. Then it can go up as a draft, like Rounding.', needs="oneandonlydean's #34602 to merge before this one can.",
+  'Checked on 2 Jan on top of #34602 and on the Board to open as a draft. When #34602 merges: I update it, test again, then you press Ready for review.', needs="oneandonlydean's #34602 to merge before this one can.",
   wrong='It picks a texture made of two halves from different lanes.')
 p('rounding', 'held', 'Rounding', 'Writes through an image table round colours the same way direct writes do',
   'Without it, some colours are stored one step too low. No game is known to show it.',

@@ -20,11 +20,11 @@ Treat every line as a dated snapshot; re-check live before acting. Results and h
 - **#13538**: Stan posted NIR vs ACO memory + nir-pass-rss patch (7416017778); waiting on Tamalero.
 
 ## Next (rewritten 2027-01-02 11:38 UTC; the full list is PLAN.md, made from page/plan.py; gaps in GAPS.md, links in map/CONNECTIONS.md)
-Main: 30c88dff335. Fork main synced to it. Stan's open PRs: #35212, #35010, #33977, #28866. Nobody is waiting for a reply from Stan (checked 2 Jan 11:34).
+Main: 5e1489c8a41 (3 tool commits over 30c88dff335). Fork main synced to it. Stan's open PRs: #35212, #35010, #33977, #28866. Nobody is waiting for a reply from Stan (checked 2 Jan 11:34).
 1. Rounding: #35376, open as a draft (Depends on #35010). Branch fix/shader-table-store-rounding efe50843bed on origin. When #35010 merges: merge main in, test again, Stan presses Ready for review.
 2. "Skipped" fix: on the page, normal PR. Branch fix/shader-skipped-descriptor-load 80b7b701a44 on origin; text data/skipped-load/pr_body.md.
-3. "Pointers" fix: $S/wmain, branch fix/shader-split-descriptor-guards bf7349324ee (local) on main 848cce6735e. Building; then repeat its checks, text, gate, ticket.
-4. Choice: local/pick-v2 on the newest main + #34602, then a second draft PR (Depends on #34602).
+3. "Pointers" fix: $S/wmain, branch fix/shader-split-descriptor-guards bf7349324ee (local) on main 848cce6735e. Control, generated programs and overlap done; full run full_pt_2626 going since 12:40; then fingerprints, text (data/pointers/pr_body_draft.md, two TO FILL), push, ticket.
+4. Choice: on the page, to open as a draft (Depends on #34602). Branch fix/shader-lane-descriptor-choice 9e2aea87cb6 on origin; text data/lane-choice/pr_body.md. When #34602 merges: merge main in, test again, Ready for review.
 5. Evergate (descriptor web limits) on top of Pointers.
 6. #28866: maintainers merge main; hands off. After it: lane masks, PR 9 (Watch Dogs). After #35010: PR 12.
 

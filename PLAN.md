@@ -5,8 +5,9 @@ Made from `page/plan.py` by `page/build_history.py`; edit that file, not this on
 ## Now
 Being worked on.
 
-- **Pointers** (checked 2 Jan): A shader no longer stops because of a texture it never uses. Main stops a whole shader when a texture address on a path it did not take is empty. Random tests found it. No game is known to hit it. *Next step:* The random tests and a full graphics run held up on an older main. It is being built on today's main now. Next: repeat the checks there, then a ticket. *Wrong if:* A bad address the shader really uses goes unreported.
+- **Pointers** (checked 2 Jan): A shader no longer stops because of a texture it never uses. Main stops a whole shader when a texture address on a path it did not take is empty. Random tests found it. No game is known to hit it. *Next step:* On today's main its own test and 37,996 random runs hold up. The full graphics run is going now. Then a ticket. *Wrong if:* A bad address the shader really uses goes unreported.
 - **Skipped** (checked 2 Jan): A job is no longer refused because of a load that was skipped. A second bug in main, next to Pointers: the whole job is refused before it runs. It happens in programs of a certain size, when the compiler copies the texture read onto each path. Found by the same random tests. No game is known to hit it. *Next step:* Checked on 2 Jan and on the Board to open. The full graphics run, two older renderer versions and the random tests hold up. *Wrong if:* The job runs, but reads a texture that should have been loaded.
+- **Choice** (checked 2 Jan): Each lane picks its own texture without a branch. Main refuses these shaders. No game is known to need it. *Next step:* Checked on 2 Jan on top of #34602 and on the Board to open as a draft. When #34602 merges: I update it, test again, then you press Ready for review. *Needs:* oneandonlydean's #34602 to merge before this one can. *Wrong if:* It picks a texture made of two halves from different lanes.
 
 ## Next
 In this order, more or less.
@@ -16,7 +17,6 @@ In this order, more or less.
 - **Coverage** (checked 2 Jan): Map which shader instructions no test reaches. It shows where hidden bugs are most likely, instead of guessing. *Next step:* List every instruction the code handles, and count how often the tests run each one. *Wrong if:* The map only repeats what the test names already say.
 - **Formats** (checked 2 Jan): Random tests for typed memory reads and writes. Random tests have found several real bugs. This part has had none. *Next step:* Write the generator and compare two renderer versions.
 - **Rare** (checked 2 Jan): Random tests for the rarer instructions. Small-field maths, 64-bit numbers, scratch memory and append counters are barely tested. *Next step:* Start with whatever Coverage shows as never run.
-- **Choice** (checked 2 Jan): Each lane picks its own texture without a branch. Main refuses these shaders. No game is known to need it. *Next step:* Test again on top of #34602 and on the newest main. Then it can go up as a draft, like Rounding. *Needs:* oneandonlydean's #34602 to merge before this one can. *Wrong if:* It picks a texture made of two halves from different lanes.
 
 ## Held
 Waiting for someone or something.

@@ -10,11 +10,24 @@ One difference to expect: a path that loads its descriptor through a bad pointer
 
 ### Tested
 
-Linux, Mesa lavapipe 26.2.6, Khronos validation layer loaded, no messages.
-- **New cases** in `agc_driver_descriptor_web_faults`: [TO FILL after the rerun on today's main]. They fail without the change.
-- [TO FILL: full graphics run on today's main]
-- **Generated programs** (up to 8 pointers, branches, loops; unused pointers empty): with good pointers wherever the shader follows one, main stops 3,469 of 10,540 runs and this PR none. No run gave a wrong value, and none that follows an empty pointer finished as if it were good. [RECOUNT for this PR alone on today's main; refused runs listed apart]
-- **Shaders main already compiles:** of 361 plan-test programs, 360 come out identical. The other one differs only in where the check stands.
+**Setup:** Linux, GCC 13 Release, `BUILD_TESTING=ON`, shader cache off, on `main` 848cce6735e.
+
+**New cases** in `agc_driver_descriptor_web_faults`: paths that each load their T# or S# through their own pointer, with the pointers of the other paths null. Without this change the test fails: the shader faults at address 0 on a path it does not take. With it, the test passes on Mesa lavapipe 26.2.6, 26.0.8 and 25.2.8 at 8 lanes and on a local 32-lane build, with the Khronos validation layer loaded and no messages.
+
+**Generated compute shaders**, lavapipe 26.2.6: up to 8 pointers per shader, behind branches and loops, run with different pointers set to null. The same 37,996 runs on both builds. Runs where the shader only follows good pointers:
+
+| | Right | Stopped | Refused |
+|---|---|---|---|
+| `main` | 9,970 | 4,836 | 238 |
+| This PR | 14,806 | 0 | 238 |
+
+- No run gave a wrong value, on either build.
+- In 8,539 more runs the shader uses a texture from a null pointer. None of them finished as if the pointer were good.
+- The refusals are the same messages and counts on both builds.
+
+**Shaders main already compiles:** TO FILL (fingerprints on today's main)
+
+**All graphics tests**, lavapipe 26.2.6: TO FILL
 
 **Not tested:** a title, or a hardware GPU. I found this with generated shaders and do not know of a title that hits it.
 
@@ -29,5 +42,5 @@ Linux, Mesa lavapipe 26.2.6, Khronos validation layer loaded, no messages.
 - [x] Depends on: none
 - [x] Fixes: none
 - [x] Unblocks: none
-- [x] GPUs tested: Mesa lavapipe 26.2.6 (software) on Linux
+- [x] GPUs tested: Mesa lavapipe 26.2.6, 26.0.8 and 25.2.8 (software) on Linux
 - [x] AI-assisted: yes
