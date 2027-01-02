@@ -8,9 +8,14 @@ from gen import assemble
 from ptrfuzz import texel, label, HEAD
 LO,HI=map(int,os.environ.get('STEPS','4,26').split(','))
 class Gen:
-    def __init__(g,r): g.r=r; g.bits=0; g.samples=0; g.inline=r.random()<.4; g.parts=r.choice((.25,.5,.7)); g.junk=r.choice((0,0,.15))
+    def __init__(g,r): g.r=r; g.bits=0; g.samples=0; g.inline=r.random()<.4; g.parts=r.choice((.25,.5,.7)); g.junk=r.choice((0,0,.15)); g.tables=float(os.environ.get('TABLES','0'))*r.choice((0,.5,1))
     def step(g):
         r=g.r; image=r.random()<.65; k=r.random()
+        if g.tables and r.random()<g.tables:
+            kind=r.choice(os.environ.get('TKINDS','BV')); t=r.randrange(5) if image else r.randrange(5,8)
+            if kind=='V' : t=r.choice((1,2,3,4)) if image else r.choice((6,7))
+            a,n=((0,8) if r.random()<.6 else r.choice(((0,4),(4,4),(0,2)))) if image else ((0,4) if r.random()<.6 else (0,2))
+            return (kind,t,a,n)
         if k<g.junk: return ('J',r.choice((8,9,12,15) if image else (20,22)))
         whole=r.random()>g.parts
         if image:
@@ -43,6 +48,10 @@ def emit(g,body,st):
             elif g.inline: L+=['s_load_dwordx2 s[2:3], s[0:1], 0x%x'%(0x60+8*n[1]),'s_waitcnt 0']; p,off='s[2:3]',0
             else: p,off='s[%d:%d]'%(40+2*n[1],41+2*n[1]),0
             a=first+n[2]; L+=['s_load_dword%s %s, %s, 0x%x'%('' if n[3]==1 else 'x%d'%n[3],'s%d'%a if n[3]==1 else 's[%d:%d]'%(a,a+n[3]-1),p,off+4*n[2]),'s_waitcnt 0']
+        elif t in 'BV':
+            first=(8 if n[1]<5 else 20)+n[2]; dst='s%d'%first if n[3]==1 else 's[%d:%d]'%(first,first+n[3]-1)
+            byte=32*n[1]+4*n[2]; soff=(77 if n[1]%2 else 76) if t=='V' else None
+            L+=['s_buffer_load_dword%s %s, s[72:75], %s'%('' if n[3]==1 else 'x%d'%n[3],dst,'s%d'%soff if t=='V' and byte-(32 if soff==77 else 64)==0 else '0x%x'%byte if t=='B' else 's%d offset:0x%x'%(soff,byte-(32 if soff==77 else 64))),'s_waitcnt 0']
         elif t=='J': L+=['s_mov_b32 s%d, s31'%n[1]]
         elif t=='IF':
             a=label(st); b=label(st); L+=['s_bitcmp1_b32 s%d, %d'%(30+n[1]//32,n[1]%32),'s_cbranch_scc0 '+a]+emit(g,n[2],st)
@@ -50,6 +59,7 @@ def emit(g,body,st):
         elif t=='LOOP': a=label(st); L+=['s_mov_b32 s36, %d'%n[1],a+':']+emit(g,n[2],st)+['s_sub_u32 s36, s36, 1','s_cmp_lg_u32 s36, 0','s_cbranch_scc1 '+a]
         elif t=='X': L+=['image_sample_lz v[0:3], v[10:11], s[8:15], s[20:23] dmask:0xf dim:SQ_RSRC_IMG_2D','s_waitcnt 0','buffer_store_dword v0, off, s[24:27], %d'%(4*n[1]),'s_waitcnt 0']
     return L
+plain=lambda x: x[1] if isinstance(x,tuple) else x
 def model(body,sel):
     T=[None]*8; Q=[('d',i) for i in range(4)]; ran=set(); used=set(); out={}; kinds=set(); taken=[]
     def go(b):
@@ -57,23 +67,27 @@ def model(body,sel):
             t=n[0]
             if t=='L': T[n[2]:n[2]+n[3]]=[(n[1],i) for i in range(n[2],n[2]+n[3])]; ran.add(n[1]); taken.append(n)
             elif t=='S': Q[n[2]:n[2]+n[3]]=[(n[1],i) for i in range(n[2],n[2]+n[3])]; ran.add(n[1]); taken.append(n)
+            elif t in 'BV':
+                key=(t,n[1]); taken.append(n)
+                if n[1]<5: T[n[2]:n[2]+n[3]]=[(key,i) for i in range(n[2],n[2]+n[3])]
+                else: Q[n[2]:n[2]+n[3]]=[(key,i) for i in range(n[2],n[2]+n[3])]
             elif t=='J': (T if n[1]<20 else Q)[n[1]-(8 if n[1]<20 else 20)]=('junk',0); taken.append(n)
             elif t=='IF': go(n[2] if sel[2+n[1]//32]>>(n[1]%32)&1 else n[3])
             elif t=='LOOP':
                 for _ in range(n[1]): go(n[2])
             elif t=='X':
                 o={x[0] for x in T}; q={x[0] for x in Q}; used.update(o|q)
-                kinds.add('junk' if 'junk' in o|q else 'mixed' if len(o)>1 or len(q)>1 else 'whole'); out[n[1]]=None if 'junk' in o|q else texel(T[0][0],Q[0][0])
-    go(body); ran.discard('d'); used-={'d','junk'}
+                kinds.add('junk' if 'junk' in o|q else 'mixed' if len(o)>1 or len(q)>1 else 'whole'); out[n[1]]=None if 'junk' in o|q else texel(plain(T[0][0]),plain(Q[0][0]))
+    go(body); ran.discard('d'); used={x for x in used if isinstance(x,int)}
     return ran,used,out,'junk' if 'junk' in kinds else 'mixed' if 'mixed' in kinds else 'whole'
 def conds(body,out):
     for n in body:
-        if n[0]=='IF': out.append((n[1],all(x[0]!='J' and not(x[0] in 'LS' and x[3]!=(8 if x[0]=='L' else 4)) for x in n[2]))); conds(n[2],out)
+        if n[0]=='IF': out.append((n[1],all(x[0]!='J' and not(x[0] in 'LSBV' and x[3]!=(8 if x[0]=='L' else 4)) for x in n[2]))); conds(n[2],out)
         elif n[0]=='LOOP': conds(n[2],out)
     return out
 def build(seed,i):
     r=random.Random('web%d/%d'%(seed,i)); g=Gen(r); body=g.program(); st={'n':0,'id':str(i)}
-    lines=HEAD+([] if g.inline else ['s_load_dwordx16 s[40:55], s[0:1], 0x60','s_waitcnt 0'])+emit(g,body,st)+['s_endpgm']
+    lines=HEAD+(['s_load_dwordx4 s[72:75], s[0:1], 0xc0','s_load_dwordx2 s[76:77], s[0:1], 0xd0','s_waitcnt 0'] if g.tables else [])+([] if g.inline else ['s_load_dwordx16 s[40:55], s[0:1], 0x60','s_waitcnt 0'])+emit(g,body,st)+['s_endpgm']
     C=conds(body,[]); runs=[]; seen=set()
     for k in range(6):
         d=r.choice((.15,.4,.7)); on={c for c,w in C if r.random()<d and (k%3==2 or w)}; sel=[0,0,0,0]
@@ -94,7 +108,8 @@ if __name__=='__main__':
             for sel,n,*_ in runs: h.write(struct.pack('<5I',*sel,n))
     env=dict(os.environ,GALLIUM_OVERRIDE_CPU_CAPS='avx',LP_NATIVE_VECTOR_WIDTH='256',MESA_SHADER_CACHE_DISABLE='true',ANYPS5_REQUIRE_VULKAN='1',ANYPS5_NO_SHADER_CACHE='1',APS5_NO_PIPELINE_JOURNAL='1',XDG_RUNTIME_DIR=S+'/flip/xdg',VK_ICD_FILENAMES=icd)
     if lib!='-': env['LD_LIBRARY_PATH']=lib
-    p=subprocess.run([binary,tag+'.in',tag+'.out'],env=env,capture_output=True,timeout=3000)
+    if os.environ.get('WIDE'): env.pop('GALLIUM_OVERRIDE_CPU_CAPS'); env['LP_NATIVE_VECTOR_WIDTH']='1024'
+    p=subprocess.run([os.environ.get('RUNNER',binary),tag+'.in',tag+'.out'],env=env,capture_output=True,timeout=3000)
     if p.returncode: print('exit',p.returncode,p.stderr.decode(errors='replace')[-400:])
     o=open(tag+'.out','rb').read(); at=0; C=collections.Counter(); shown=0; R=collections.Counter(); pr=collections.defaultdict(set)
     for i,(b,l,runs) in zip(index,P):
@@ -113,6 +128,7 @@ if __name__=='__main__':
             elif kind=='junk': res='wrote (any value is legal)'
             else: res='WRONG'
             C[(kind,res)]+=1
+            if os.environ.get('EACH'): print('EACH',i,k,kind.replace(' ','_'),res.replace(' ','_'),','.join('%08x'%x for x in w),sep='|')
             legal={'whole':('right','refused'),'mixed':('right','fault','nothing stored','refused'),'junk':('fault','nothing stored','refused','wrote (any value is legal)','right','fault, but wrote'),'null used':('fault','nothing stored','refused')}[kind]
             if res not in legal and shown<int(os.environ.get('SHOW','4')): shown+=1; print('!!',kind,'->',res,'program',i,'run',k,'nulls',bin(nulls),'want',out,'got',[('%08x'%x if x==0xdeadbeef else '%.3f'%y) for x,y in zip(w,f)],log[:200].replace('\n',' '))
             if only: print(k,kind,res,['%x'%x for x in sel],bin(nulls),log[:240].replace('\n',' '))
