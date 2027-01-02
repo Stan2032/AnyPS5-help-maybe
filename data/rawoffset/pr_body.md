@@ -7,7 +7,7 @@ A shader that loads a texture or sampler on two or more branches gets the wrong 
 
 The check now takes the words the shader itself loaded whenever a copy is for planning only. Paths whose loads sit in different blocks are no longer merged. Without the second part, the first would turn the failed pipeline into a texture that silently reads black.
 
-A load at a register offset on one branch, or on both sides of an if/else, already worked and still does.
+A load at a register offset on one branch, or on both sides of an if/else, already worked and still does. So do buffers (V#) loaded this way.
 
 ### Tested
 
