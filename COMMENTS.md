@@ -444,3 +444,6 @@ Comment on https://github.com/boykopovar/AnyPS5/issues/28515. Short: what fails,
 - 2 Jan, #35376 (draft PR, Rounding), text data/tablernd/pr_body.md. POSTED by Stan.
 - 2 Jan, #35408 (PR, Skipped), text data/skipped-load/pr_body.md. POSTED by Stan.
 - 2 Jan, #35407 (draft PR, Choice), text data/lane-choice/pr_body.md. POSTED by Stan.
+- 2 Jan, #35549 (PR, Pointers), text data/pointers/pr_body.md. POSTED by Stan.
+- 2 Jan, #35550 (PR, Branches), text data/rawoffset/pr_body.md. POSTED by Stan.
+- 2 Jan, #35407: description replaced by Stan with data/lane-choice/pr_body.md.

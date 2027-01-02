@@ -17,21 +17,21 @@ def p(key, stage, word, title, why, step, needs='', wrong='', links=(), checked=
     assert key not in P and stage in {s[0] for s in STAGES}
     P[key] = dict(stage=stage, word=word, title=title, why=why, step=step, needs=needs, wrong=wrong, links=links, checked=checked)
 
-p('pointers', 'now', 'Pointers', 'A shader no longer stops because of a texture it never uses',
+p('pointers', 'held', 'Pointers', 'A shader no longer stops because of a texture it never uses',
   'Main stops a whole shader when a texture address on a path it did not take is empty. Random tests found it. No game is known to hit it.',
-  'Checked on today\'s main and on the page since 2 Jan. Stan opens it, then I answer the review.',
+  'Open since 2 Jan. I answer anything the review finds.', needs='A review.', links=(35549,),
   wrong='A bad address the shader really uses goes unreported.')
 p('skipped', 'held', 'Skipped', 'A job is no longer refused because of a load that was skipped',
   'A second bug in main, next to Pointers: the whole job is refused before it runs. It happens in programs of a certain size, when the compiler copies the texture read onto each path. Found by the same random tests. No game is known to hit it.',
   'Open since 2 Jan. I answer anything the review finds.', needs='A review.', links=(35408,),
   wrong='The job runs, but reads a texture that should have been loaded.')
-p('branches', 'now', 'Branches', 'A sampler or texture loaded on two branches is the right one on both',
+p('branches', 'held', 'Branches', 'A sampler or texture loaded on two branches is the right one on both',
   'A third bug in main, and the only one that gives a wrong picture without any error. If two branches load the same sampler and only the second one runs, the shader uses a blank sampler. The same thing with a texture stops the job from being built. Found while testing Computed. No game is known to hit it.',
-  'On the page since 2 Jan, after random shaders and a full run of every graphics test. Stan opens it, then I answer the review.',
+  'Open since 2 Jan. I answer anything the review finds.', needs='A review.', links=(35550,),
   wrong='It keeps apart paths that should be one, so a big shader passes the limit on textures.')
 p('evergate', 'now', 'Evergate', 'Shaders that choose between very many textures compile',
   'The game Evergate stops at a fixed limit in the shader code. Nobody has a pull request for it.',
-  'Of 300 random shaders, main refuses 178 and the fix 3, and none read a wrong texture. Each safety check was removed once, which showed three missing tests, now added. A full run of every graphics test is next. It opens as a draft once Pointers is open.',
+  'Of 300 random shaders, main refuses 178 and the fix 3, and none read a wrong texture. Each safety check was removed once, which showed three missing tests, now added. A full run of every graphics test is next. It opens as a draft on top of Pointers.',
   needs='Someone with a capture of the game to replay it. JJenkx and ciurlaro have one.',
   wrong='The real shader needs more than 64 textures at one place, or has another shape.')
 p('computed', 'now', 'Computed', 'A branch can pick its texture from a list by a number worked out while running',

@@ -20,14 +20,15 @@ Treat every line as a dated snapshot; re-check live before acting. Results and h
 - **#13538**: Stan posted NIR vs ACO memory + nir-pass-rss patch (7416017778); waiting on Tamalero.
 
 ## Next (updated 2027-01-02 17:45 UTC; the full list is PLAN.md, made from page/plan.py; gaps in GAPS.md, links in map/CONNECTIONS.md)
-Main: e21252e161d (2 Jan 17:36; fork main synced). Stan's open PRs: #35408, #35407 (draft), #35376 (draft), #35212, #35010, #33977, #28866. Nobody is waiting for a reply from Stan (checked 2 Jan 16:53). Page: 3 to post (Pointers, Branches, new text for #35407).
+Main: e21252e161d (2 Jan 17:36; fork main synced). Stan's open PRs: #35550 (Branches), #35549 (Pointers), #35408, #35407 (draft), #35376 (draft), #35212, #35010, #33977, #28866. Nobody is waiting for a reply from Stan (checked 2 Jan 16:53). Page: nothing to post (all 3 done 17:52).
 1. Rounding: #35376, open as a draft (Depends on #35010). Branch fix/shader-table-store-rounding efe50843bed on origin. When #35010 merges: merge main in, test again, Stan presses Ready for review.
 2. "Skipped" fix: #35408, open, needs a review. Branch fix/shader-skipped-descriptor-load 80b7b701a44 on origin; text data/skipped-load/pr_body.md.
-3. "Pointers" fix: ON THE PAGE since 13:41 (ticket ppointers, normal PR), all checks done. Branch fix/shader-split-descriptor-guards bf7349324ee on origin, on main 848cce6735e; text data/pointers/pr_body.md. When Stan opens it: verify, move to Posted, watch.
-4. Choice: #35407, open as a draft (Depends on #34602). Branch fix/shader-lane-descriptor-choice a072e4903ac on origin (CodeRabbit's lane-number finding fixed 2 Jan); new text on the page (ticket p35407text). When #34602 merges: merge main in, test again, Ready for review.
+3. "Pointers" fix: #35549, open, needs a review. Branch fix/shader-split-descriptor-guards bf7349324ee on origin; text data/pointers/pr_body.md.
+4. Choice: #35407, open as a draft (Depends on #34602). Branch fix/shader-lane-descriptor-choice a072e4903ac on origin (CodeRabbit's lane-number finding fixed 2 Jan); new text in place since 17:52. When #34602 merges: merge main in, test again, Ready for review.
 5. Evergate (descriptor web limits): one commit a3b275f680b, branch fix/shader-descriptor-web-limit (local) on Pointers bf7349324ee. 300 random programs: 3 refused (178 before), 0 wrong; 494 programs identical; safeguards removed one by one. Left: full run (the joined run covers it), agc_shader_memory on all four renderers. Text data/web-limit/pr_body.md. Draft PR only once Pointers is open.
 5b. Computed (T# from a buffer read at a computed offset, on a branch): one commit 72fd796ecf9, branch fix/shader-computed-descriptor-offset (local, wbase) on Pointers bf7349324ee. Everything filled in data/computed/pr_body.md but the full run. Draft PR only once Pointers is open. Follow-up idea: samplers read this way (all 116 leftovers).
-5c. Registers (called Branches on the page): ON THE PAGE since 2 Jan 17:44, ticket pbranches, normal PR. Branch fix/shader-web-check-live-words ce4d8a15fc4 on origin. When Stan opens it: verify, move to Posted, watch.
+5c. Registers (called Branches on the page): #35550, open, needs a review. Branch fix/shader-web-check-live-words ce4d8a15fc4 on origin; text data/rawoffset/pr_body.md.
+5e. Scaled (table offset already scaled when branches join): one-condition prototype in wbase (uncommitted, on the joined tree), driver copy wv/ms1. Next: clean branch from main, why the original condition was there, refusal tests, random tests.
 5d. Joined run: local/joined-0102 c09962ebb76 (all six fixes on main e21252e161d), building in wmain, then `bash $S/wv/full.sh $S/wmain $S/mesa/lvp26.2.6.json full_join_2626` as its own task.
 6. #28866: maintainers merge main; hands off. After it: lane masks, PR 9 (Watch Dogs). After #35010: PR 12.
 

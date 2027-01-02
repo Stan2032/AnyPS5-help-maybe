@@ -15,8 +15,10 @@ How to check (cheap first):
 |---|---|---|---|---|
 | #32972 (Stan) | d16_depth_copy fix (fork PR 7) | 2026-12-31 11:36 | merged, done |
 | #33737 (Stan) | draws can reuse an old copy of game memory; topic/agc-draw-snapshot-epoch-zero 716486ad2ca | 2026-12-31 11:36 | merged 28 Dec, done |
+| #35550 (Stan) | Branches, normal PR; answer review | 2027-01-02 17:53 | open, head ce4d8a15fc4, body as prepared, c=0 |
+| #35549 (Stan) | Pointers, normal PR; answer review; Evergate and Computed go on top as drafts | 2027-01-02 17:53 | open, head bf7349324ee, body as prepared, c=0 |
 | #35408 (Stan) | Skipped, normal PR; answer review | 2027-01-02 13:26 | open, head 80b7b701a44, body as prepared, c=1 (page shows no human comment or review) |
-| #35407 (Stan) | Choice, DRAFT, depends on #34602; update, re-test and tell Stan to press Ready for review when #34602 merges | 2027-01-02 16:53 | open draft, head a072e4903ac (lane number fix pushed 16:52), c=3: CodeRabbit finding confirmed and fixed; new text on the page |
+| #35407 (Stan) | Choice, DRAFT, depends on #34602; update, re-test and tell Stan to press Ready for review when #34602 merges | 2027-01-02 16:53 | open draft, head a072e4903ac (lane number fix pushed 16:52), c=3: CodeRabbit finding confirmed and fixed; text replaced by Stan 17:52, checked the same |
 | #35376 (Stan) | Rounding, DRAFT, depends on #35010; update, re-test and tell Stan to press Ready for review when #35010 merges | 2027-01-02 16:53 | open draft, head efe50843bed, c=3 (CodeRabbit review: no actionable comments, risk 1 of 5; overlap bot lists PRs touching agc_driver_image_table_tests.cmake); no person yet; bots only on 2 Jan 15:42, nothing to act on |
 | #35010 (Stan) | table store DST_SEL channel rule; PR 12 and the rounding fix build on it | 2027-01-02 16:53 | open, head 1e63fb390fe, clean with main 273b365bdce, 3 comments (B-Howell RTX 4080 SUPER pass, two bots); nobody asks anything; bots only on 2 Jan 15:42, nothing to act on |
 | #34931 (Stan) | capture-pair tool; watch Windows/macOS test results, CodeRabbit | 2027-01-02 01:00 | merged 1 Jan; nothing to watch unless someone reports a fault in the tool |

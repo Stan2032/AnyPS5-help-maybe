@@ -28,8 +28,10 @@ GAME = 'Games'
 SOFT = 'Renderer'
 
 t(MINE, TEX, 'pull', 35184, '', 'merged 2 Jan', 'Stop refusing some texture-picking loops', [('1 Jan', 'Opened', '')])
+t(MINE, TEX, 'pull', 35550, '', 'open', 'Load the right texture or sampler when two branches read it at a register offset', [('2 Jan', 'Opened', '')])
+t(MINE, TEX, 'pull', 35549, '', 'open', 'Do not stop a shader because of a texture it never uses', [('2 Jan', 'Opened', '')])
 t(MINE, TEX, 'pull', 35408, '', 'open', 'Do not refuse a job because of a load the shader skips', [('2 Jan', 'Opened', '')])
-t(MINE, TEX, 'pull', 35407, '', 'open', 'Let each lane pick its own texture without a branch', [('2 Jan', 'Opened as a draft', '')])
+t(MINE, TEX, 'pull', 35407, '', 'open', 'Let each lane pick its own texture without a branch', [('2 Jan', 'Opened as a draft', ''), ('2 Jan', 'New text, after fixing a mistake the review bot found', '')])
 t(MINE, TEX, 'pull', 28866, '', 'open', 'Compile texture-table loops that some lanes skip (the fix for #28515)', [
   ('28 Dec', 'Reply to IvanFogel on the merge order', c+'8152193710'),
   ('27 Dec', 'Reopened', ''),
@@ -122,14 +124,16 @@ t(ISSUE, SOFT, 'issues', 28761, 'you', 'closed 6 Dec', 'Six tests fail from Mesa
   ('3 Dec', 'Correction for d16_depth_copy', c+'7376929144'),
   ('3 Dec', 'Opened', '')])
 
-WORD = {35408: 'Skipped', 35407: 'Choice', 35376: 'Rounding', 35184: 'Loops', 28866: 'Lanes', 35212: 'Writes', 33977: 'Headers', 35010: 'Channels', 32972: 'Depth',
+WORD = {35550: 'Branches', 35549: 'Pointers', 35408: 'Skipped', 35407: 'Choice', 35376: 'Rounding', 35184: 'Loops', 28866: 'Lanes', 35212: 'Writes', 33977: 'Headers', 35010: 'Channels', 32972: 'Depth',
         33737: 'Snapshots', 33522: 'Allocations', 35094: 'Unskip', 33740: 'Queue', 33739: 'Bounds', 33738: 'Busy',
         28235: 'Recipe', 34931: 'Compare',
         31953: 'Nesting', 21776: 'Tables', 28861: 'Rolling', 28476: 'Budget', 28469: 'Reads', 22944: 'Tracking',
         33465: 'Allocations', 28316: 'Ordering', 29281: 'Merging', 32147: 'Division', 29202: 'Flushing', 28967: 'Skips',
         28515: 'PPSA01859', 21176: 'Watch Dogs', 13538: 'Ratchet', 7345: 'Resident Evil', 28200: 'Dumps',
         32136: 'Division', 30095: 'Apertures', 29543: 'Bindless', 28761: 'Mesa'}
-NOW = {35408: 'Waiting for a maintainer to review it.',
+NOW = {35550: 'Waiting for a maintainer to review it.',
+       35549: 'Waiting for a maintainer to review it. Evergate and Computed build on it.',
+       35408: 'Waiting for a maintainer to review it.',
        35407: 'A draft until #34602 (by oneandonlydean) merges. Then I update it, test it again, and tell you when to press Ready for review.',
        35376: 'A draft until Channels merges. Then I update it, test it again, and tell you when to press Ready for review.',
        28866: 'The maintainers will merge main into it. Nothing for you to do.',
@@ -141,14 +145,14 @@ NOW = {35408: 'Waiting for a maintainer to review it.',
        13538: 'Still open. No news since 9 December.',
        29543: 'One test stays skipped until a Mesa fix (MR 45970) is released.',
        21176: 'The shader fix is written and waits for Lanes.'}
-LINKED = [(35407, 28866), (35376, 35010), (28866, 21776), (28866, 28515), (28866, 7345), (28866, 21176), (21776, 21176), (33522, 33465), (32147, 32136),
+LINKED = [(35549, 35550), (35549, 35408), (35407, 28866), (35376, 35010), (28866, 21776), (28866, 28515), (28866, 7345), (28866, 21176), (21776, 21176), (33522, 33465), (32147, 32136),
           (32972, 28761), (28967, 28316), (28967, 33739), (28316, 33739), (28861, 30095), (34931, 33977), (34931, 35212),
           (35212, 13538), (13538, 28469)]
 # (thread or plan.py key, what it needs, 'then' = builds on the step above it); dashed = not posted yet
-LANES = [('Textures', [(35408, 'Needs a review', ''), (35407, 'Draft, waits for #34602', ''), (28866, 'Maintainers merge main', ''), (21176, 'Held for Lanes', 'then')]),
+LANES = [('Textures', [(35549, 'Needs a review', ''), (35550, 'Needs a review', ''), (35408, 'Needs a review', ''), (35407, 'Draft, waits for #34602', ''), (28866, 'Maintainers merge main', ''), (21176, 'Held for Lanes', 'then')]),
          ('Images', [(35010, 'Needs a review', ''), (35376, 'Draft, waits for Channels', 'then'), ('stores', 'Held for Channels', '')]),
          ('Speed', [(33977, 'Needs game numbers', ''), (35212, 'Needs game numbers', '')]),
-         ('Coming', [('branches', 'On the page, to open', ''), ('pointers', 'On the page, to open', ''), ('evergate', 'Held for Pointers', 'then'), ('computed', 'Held for Pointers', '')])]
+         ('Coming', [('evergate', 'Full test run first', ''), ('computed', 'Full test run first', '')])]
 GROUPS = [(MINE, 'Yours', 'Your pull request', [TEX, FAST, IMG, MEM, TEST, TOOL]),
           (OTHER, 'Others', 'Pull request by ', [TEX, MEM, FAST, CALL, TEST]),
           (ISSUE, 'Issues', 'Issue by ', [GAME, IMG, SOFT])]
