@@ -5,12 +5,12 @@ Made from `page/plan.py` by `page/build_history.py`; edit that file, not this on
 ## Now
 Being worked on.
 
-- **Pointers** (checked 2 Jan): A shader no longer stops because of a texture it never uses. Main stops a whole shader when a texture address on a path it did not take is empty. Random tests found it. No game is known to hit it. *Next step:* On today's main its own test and 37,996 random runs hold up. The full graphics run is going now. Then a ticket. *Wrong if:* A bad address the shader really uses goes unreported.
+- **Pointers** (checked 2 Jan): A shader no longer stops because of a texture it never uses. Main stops a whole shader when a texture address on a path it did not take is empty. Random tests found it. No game is known to hit it. *Next step:* Checked on today's main and on the page since 2 Jan. Stan opens it, then I answer the review. *Wrong if:* A bad address the shader really uses goes unreported.
 
 ## Next
 In this order, more or less.
 
-- **Evergate** (checked 2 Jan): Shaders that choose between very many textures compile. The game Evergate stops at a fixed limit in the shader code. Nobody has a pull request for it. *Next step:* Find out why one of my own checks fails, then test on all renderer versions. It goes on top of Pointers. *Needs:* Someone with a capture of the game to replay it. JJenkx and ciurlaro have one. *Wrong if:* It makes ordinary shaders slower to compile, or the real shader has another shape.
+- **Evergate** (checked 2 Jan): Shaders that choose between very many textures compile. The game Evergate stops at a fixed limit in the shader code. Nobody has a pull request for it. *Next step:* Its own tests pass on all renderer versions, and on random shaders main refuses 178 of 300 and the fix 51. Next: find out what those 51 share, compile time, a full run. It goes on top of Pointers. *Needs:* Someone with a capture of the game to replay it. JJenkx and ciurlaro have one. *Wrong if:* It makes ordinary shaders slower to compile, or the real shader has another shape.
 - **Spans** (checked 2 Jan): Check Remi-Bon's faster memory reads next to our faster writes. Their #35256 is the reading half of what Writes does. The two should work together. *Next step:* Run the memory tests with both. Comment only if it finds a fault. *Threads:* #35212
 - **Coverage** (checked 2 Jan): Map which shader instructions no test reaches. It shows where hidden bugs are most likely, instead of guessing. *Next step:* List every instruction the code handles, and count how often the tests run each one. *Wrong if:* The map only repeats what the test names already say.
 - **Formats** (checked 2 Jan): Random tests for typed memory reads and writes. Random tests have found several real bugs. This part has had none. *Next step:* Write the generator and compare two renderer versions.

@@ -19,7 +19,7 @@ def p(key, stage, word, title, why, step, needs='', wrong='', links=(), checked=
 
 p('pointers', 'now', 'Pointers', 'A shader no longer stops because of a texture it never uses',
   'Main stops a whole shader when a texture address on a path it did not take is empty. Random tests found it. No game is known to hit it.',
-  'On today\'s main its own test and 37,996 random runs hold up. The full graphics run is going now. Then a ticket.',
+  'Checked on today\'s main and on the page since 2 Jan. Stan opens it, then I answer the review.',
   wrong='A bad address the shader really uses goes unreported.')
 p('skipped', 'held', 'Skipped', 'A job is no longer refused because of a load that was skipped',
   'A second bug in main, next to Pointers: the whole job is refused before it runs. It happens in programs of a certain size, when the compiler copies the texture read onto each path. Found by the same random tests. No game is known to hit it.',
@@ -27,7 +27,7 @@ p('skipped', 'held', 'Skipped', 'A job is no longer refused because of a load th
   wrong='The job runs, but reads a texture that should have been loaded.')
 p('evergate', 'next', 'Evergate', 'Shaders that choose between very many textures compile',
   'The game Evergate stops at a fixed limit in the shader code. Nobody has a pull request for it.',
-  'Find out why one of my own checks fails, then test on all renderer versions. It goes on top of Pointers.',
+  'Its own tests pass on all renderer versions, and on random shaders main refuses 178 of 300 and the fix 51. Next: find out what those 51 share, compile time, a full run. It goes on top of Pointers.',
   needs='Someone with a capture of the game to replay it. JJenkx and ciurlaro have one.',
   wrong='It makes ordinary shaders slower to compile, or the real shader has another shape.')
 p('spans', 'next', 'Spans', "Check Remi-Bon's faster memory reads next to our faster writes",

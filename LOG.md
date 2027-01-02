@@ -773,3 +773,12 @@ Everything below is the general lane-mask check (data/lanes/, private branch loc
   - Control: the same test program on the driver without the change stops with "GetImageResource dword 0 is not a valid runtime value ... descriptor web: more than 64 distinct descriptors"; with it, it passes.
   - Random programs without the change: 178 of 300 refused, 2,584 of 4,237 runs, all from the 64-descriptor limit; no wrong texel in the others. Same seeds on the change are running.
   - Pointers: the 88 differing bytes between two builds of the same source are the embedded commit number and the build id, nothing else. The three timeouts pass alone (40.2 s, 24.9 s, 40.5 s; rc 0, 0 VUID).
+
+## 2027-01-02 13:41 UTC: Pointers on the page
+- **SPIR-V against main 848cce6735e:** identical for 475 of 476 programs (agc_shader_memory 362 of 363, image_table 76, waterfall_images 18, descriptor_web_faults 19 existing). The one that differs (code 663670eb8893b41b, 2,731 to 2,738 words) was read in both versions: the same SRT check with the same fault word, moved from the image read to the loading path, plus one bool Phi. In descriptor_web_faults the new TwoPointerCode also differs, as meant, and main stops there, so six new programs exist on one side only. Earlier notes said this difference was "not looked at yet"; now it is.
+- **Run by run (seeds 11-13, 16,216 runs on both):** null loaded but unused, 1,583 runs: 187 stop on main and finish with the fix, 44 finish on main and stop with the fix, 826 right on both, 54 refused on both, rest stopped on both. Only good pointers, at least one null: 2,162 stop on main, all right with the fix. In the PR text.
+- **Second read, what changed in the text:** the table's runs are those with at least one null pointer; validation layer said per bullet; the 44 runs; exact times of the three reruns; "now faults" limited to words only some paths load.
+- **Fresh overlap search 13:40:** nothing opened since 10:00 does this. Main 4e4f7ecbfc1: no shader or driver change since 848cce6735e, branch clean.
+- Branch fix/shader-split-descriptor-guards pushed (bf7349324ee). Ticket "ppointers", normal PR.
+- **Evergate, random programs with the change (same seeds):** whole descriptors 1,878 right (922 before), 268 refused (1,224 before), none wrong; 51 of 300 programs still refused (178 before). Descriptors mixed from two records fault or give the right texel. Pairing and a list of what the 51 share are running (data/web-limit/each.sh).
+- Not done for Pointers: a title, hardware.

@@ -20,12 +20,12 @@ Treat every line as a dated snapshot; re-check live before acting. Results and h
 - **#13538**: Stan posted NIR vs ACO memory + nir-pass-rss patch (7416017778); waiting on Tamalero.
 
 ## Next (rewritten 2027-01-02 11:38 UTC; the full list is PLAN.md, made from page/plan.py; gaps in GAPS.md, links in map/CONNECTIONS.md)
-Main: 5e1489c8a41 (3 tool commits over 30c88dff335). Fork main synced to it. Stan's open PRs: #35408, #35407 (draft), #35376 (draft), #35212, #35010, #33977, #28866. Nobody is waiting for a reply from Stan (checked 2 Jan 11:34).
+Main: 4e4f7ecbfc1 (4 tool commits over 30c88dff335, 13:25). Fork main synced to it. Stan's open PRs: #35408, #35407 (draft), #35376 (draft), #35212, #35010, #33977, #28866. Nobody is waiting for a reply from Stan (checked 2 Jan 11:34).
 1. Rounding: #35376, open as a draft (Depends on #35010). Branch fix/shader-table-store-rounding efe50843bed on origin. When #35010 merges: merge main in, test again, Stan presses Ready for review.
 2. "Skipped" fix: #35408, open, needs a review. Branch fix/shader-skipped-descriptor-load 80b7b701a44 on origin; text data/skipped-load/pr_body.md.
-3. "Pointers" fix: $S/wmain, branch fix/shader-split-descriptor-guards bf7349324ee (local) on main 848cce6735e. Control, generated programs and overlap done; full run full_pt_2626 going since 12:40; then fingerprints, text (data/pointers/pr_body_draft.md, two TO FILL), push, ticket.
+3. "Pointers" fix: ON THE PAGE since 13:41 (ticket ppointers, normal PR), all checks done. Branch fix/shader-split-descriptor-guards bf7349324ee on origin, on main 848cce6735e; text data/pointers/pr_body.md. When Stan opens it: verify, move to Posted, watch.
 4. Choice: #35407, open as a draft (Depends on #34602). Branch fix/shader-lane-descriptor-choice 9e2aea87cb6 on origin; text data/lane-choice/pr_body.md. When #34602 merges: merge main in, test again, Ready for review.
-5. Evergate (descriptor web limits): $S/ts, local/web-values-now on top of Pointers. Plan test passes (the old failure was the test's own addresses). Next: execution tests, control, generated programs, fingerprints, compile time.
+5. Evergate (descriptor web limits): $S/ts, local/web-values-now 00f918242bd on top of Pointers. Done: own tests on 4 renderers, control, 300 random programs (refused 178 to 51, 0 wrong). Next: what the 51 share (data/web-limit/each.sh), fingerprints, compile time, 32 lanes, full run, overlap, text. Draft PR only once Pointers is open.
 6. #28866: maintainers merge main; hands off. After it: lane masks, PR 9 (Watch Dogs). After #35010: PR 12.
 
 Older plans and states are in LOG.md.
