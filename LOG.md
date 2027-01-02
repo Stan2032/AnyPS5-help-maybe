@@ -782,3 +782,8 @@ Everything below is the general lane-mask check (data/lanes/, private branch loc
 - Branch fix/shader-split-descriptor-guards pushed (bf7349324ee). Ticket "ppointers", normal PR.
 - **Evergate, random programs with the change (same seeds):** whole descriptors 1,878 right (922 before), 268 refused (1,224 before), none wrong; 51 of 300 programs still refused (178 before). Descriptors mixed from two records fault or give the right texel. Pairing and a list of what the 51 share are running (data/web-limit/each.sh).
 - Not done for Pointers: a title, hardware.
+- **2027-01-02 13:44: Evergate, what the 51 refused programs share, and a rule changed.** Paired run by run: nothing that was right before changed (922 whole and 240 mixed runs right on both; the 81 differing runs are null pointers, fault against nothing stored, where the driver prints only a few messages per process). 956 whole runs went from refused to right.
+  - Refused: nearly all have at most one complete S# (or T#) besides partial reloads. My change asked for two complete candidates per slot.
+  - **Dead end:** "at least one per slot" makes the existing test "a web over more than 512 descriptor tuples was accepted" fail. There a shader builds one T# from two places on purpose; accepting it would turn a clear refusal into a fault at run time.
+  - **Rule now:** at least two complete candidates over T# and S# together (commit on local/web-values-now). Plan test passes with 8 T#s and one S# reused in part, and still refuses one T# with one S#.
+  - Queue (third.sh): same seeds, new seeds 21-23 on both builds, longer programs (30 to 50 reloads).
