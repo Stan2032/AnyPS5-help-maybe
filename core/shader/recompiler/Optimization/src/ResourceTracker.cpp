@@ -3215,10 +3215,10 @@ private:
         if (!select) {
             armLanes.mask = shared->Resolve();
         }
-        const bool sameLanes = select || (lanes.mask != nullptr && EquivalentValue(m_program.Resources(), lanes.mask, shared));
+        const bool sameLanes = select || (lanes.mask != nullptr && EquivalentValue(m_program.Resources(), lanes.mask, shared, RuntimeReadComparison::SameInstruction));
         for (std::size_t index = 0; index < tuple.size(); index++) {
             IrValue* value = tuple[index];
-            if (value->Opcode() == op && value->Parent() == block && value->ArgumentCount() == first.ArgumentCount() && EquivalentValue(m_program.Resources(), value->Argument(select ? 0u : 1u), shared)) {
+            if (value->Opcode() == op && value->Parent() == block && value->ArgumentCount() == first.ArgumentCount() && EquivalentValue(m_program.Resources(), value->Argument(select ? 0u : 1u), shared, RuntimeReadComparison::SameInstruction)) {
                 left.push_back(value->Argument(select ? 1u : 0u));
                 if (select) {
                     right.push_back(value->Argument(2u));
