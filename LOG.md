@@ -700,3 +700,9 @@ Everything below is the general lane-mask check (data/lanes/, private branch loc
 - **The one plan-test shader "Pointers" changes:** same check, moved from the image read to the load, plus one OpPhi.
 - **The rule "Pointers" restores is already written down:** debt shader.md, "A flat SRT read through a null or unmapped pointer loaded from memory raises a BDA fault only if the program executes it".
 - **Drafts:** data/skipped-load/pr_body_draft.md, data/pointers/pr_body_draft.md, both with TO FILL marks.
+
+## 2027-01-02 10:49 UTC: Stan asked whether waiting PRs can be opened early, marked "do not merge yet", and whether it is worth it
+- **How upstream does it:** checklist line `Depends on: #N` (CONTRIBUTING.md 117) plus a draft PR. tools/pr_ready.py blocks drafts from the review queue but never reads "Depends on", so a non-draft dependent PR would be queued as if it could be merged. GitHub refuses to merge a draft. Drafts are exempt from the stale label. Examples: 34465, 34466, 34260 (on 31021), 31753 ("its two commits are included here until it merges").
+- **Cost:** a PR from a fork can only target an upstream branch, so its diff shows the base PR's changes until that merges; every change to the base means a new merge and new tests.
+- **Per item:** rounding fix (on 35010, Stan's own): worth it, it corrects wrong colours and is small; refresh onto 35010's head 1e63fb390fe and retest first. Per-lane choice (on 34602, someone else's): worth it once its checks are finished. PR 12: no, a third speed PR without game numbers. Watch Dogs (PR 9): no, 28866 is about to be merged by the maintainers and lane masks probably replaces it. Evergate: no, Pointers is not open yet.
+- **Limit:** 20 open PRs (8 merged), 4 open now.
