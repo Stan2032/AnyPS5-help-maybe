@@ -21,9 +21,9 @@ p('pointers', 'now', 'Pointers', 'A shader no longer stops because of a texture 
   'Main stops a whole shader when a texture address on a path it did not take is empty. Random tests found it. No game is known to hit it.',
   'On today\'s main its own test and 37,996 random runs hold up. The full graphics run is going now. Then a ticket.',
   wrong='A bad address the shader really uses goes unreported.')
-p('skipped', 'now', 'Skipped', 'A job is no longer refused because of a load that was skipped',
+p('skipped', 'held', 'Skipped', 'A job is no longer refused because of a load that was skipped',
   'A second bug in main, next to Pointers: the whole job is refused before it runs. It happens in programs of a certain size, when the compiler copies the texture read onto each path. Found by the same random tests. No game is known to hit it.',
-  'Checked on 2 Jan and on the Board to open. The full graphics run, two older renderer versions and the random tests hold up.',
+  'Open since 2 Jan. I answer anything the review finds.', needs='A review.', links=(35408,),
   wrong='The job runs, but reads a texture that should have been loaded.')
 p('evergate', 'next', 'Evergate', 'Shaders that choose between very many textures compile',
   'The game Evergate stops at a fixed limit in the shader code. Nobody has a pull request for it.',
@@ -51,9 +51,9 @@ p('masks', 'held', 'Masks', 'One proof for which lanes loaded a texture, in plac
 p('watchdogs', 'held', 'Watch Dogs', 'The shader that stops Watch Dogs: Legion',
   'A small fix is written. Masks would cover it too, so only one of the two will go up.',
   'Decide between them once Lanes has merged.', needs='Lanes (#28866) to merge, and the shader file again if it still exists.', links=(28866, 21176))
-p('choice', 'now', 'Choice', 'Each lane picks its own texture without a branch',
+p('choice', 'held', 'Choice', 'Each lane picks its own texture without a branch',
   'Main refuses these shaders. No game is known to need it.',
-  'Checked on 2 Jan on top of #34602 and on the Board to open as a draft. When #34602 merges: I update it, test again, then you press Ready for review.', needs="oneandonlydean's #34602 to merge before this one can.",
+  'Open as a draft since 2 Jan. When #34602 merges: I update it and test again, then you press Ready for review.', needs="oneandonlydean's #34602 to merge.", links=(35407,),
   wrong='It picks a texture made of two halves from different lanes.')
 p('rounding', 'held', 'Rounding', 'Writes through an image table round colours the same way direct writes do',
   'Without it, some colours are stored one step too low. No game is known to show it.',

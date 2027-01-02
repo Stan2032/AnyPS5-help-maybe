@@ -442,3 +442,5 @@ Comment on https://github.com/boykopovar/AnyPS5/issues/28515. Short: what fails,
 - 1 Jan, PR #35212 (PR 5) opened by Stan, text data/pr5/pr_body.md. Verified.
 
 - 2 Jan, #35376 (draft PR, Rounding), text data/tablernd/pr_body.md. POSTED by Stan.
+- 2 Jan, #35408 (PR, Skipped), text data/skipped-load/pr_body.md. POSTED by Stan.
+- 2 Jan, #35407 (draft PR, Choice), text data/lane-choice/pr_body.md. POSTED by Stan.

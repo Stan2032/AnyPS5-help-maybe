@@ -20,11 +20,11 @@ Treat every line as a dated snapshot; re-check live before acting. Results and h
 - **#13538**: Stan posted NIR vs ACO memory + nir-pass-rss patch (7416017778); waiting on Tamalero.
 
 ## Next (rewritten 2027-01-02 11:38 UTC; the full list is PLAN.md, made from page/plan.py; gaps in GAPS.md, links in map/CONNECTIONS.md)
-Main: 5e1489c8a41 (3 tool commits over 30c88dff335). Fork main synced to it. Stan's open PRs: #35212, #35010, #33977, #28866. Nobody is waiting for a reply from Stan (checked 2 Jan 11:34).
+Main: 5e1489c8a41 (3 tool commits over 30c88dff335). Fork main synced to it. Stan's open PRs: #35408, #35407 (draft), #35376 (draft), #35212, #35010, #33977, #28866. Nobody is waiting for a reply from Stan (checked 2 Jan 11:34).
 1. Rounding: #35376, open as a draft (Depends on #35010). Branch fix/shader-table-store-rounding efe50843bed on origin. When #35010 merges: merge main in, test again, Stan presses Ready for review.
-2. "Skipped" fix: on the page, normal PR. Branch fix/shader-skipped-descriptor-load 80b7b701a44 on origin; text data/skipped-load/pr_body.md.
+2. "Skipped" fix: #35408, open, needs a review. Branch fix/shader-skipped-descriptor-load 80b7b701a44 on origin; text data/skipped-load/pr_body.md.
 3. "Pointers" fix: $S/wmain, branch fix/shader-split-descriptor-guards bf7349324ee (local) on main 848cce6735e. Control, generated programs and overlap done; full run full_pt_2626 going since 12:40; then fingerprints, text (data/pointers/pr_body_draft.md, two TO FILL), push, ticket.
-4. Choice: on the page, to open as a draft (Depends on #34602). Branch fix/shader-lane-descriptor-choice 9e2aea87cb6 on origin; text data/lane-choice/pr_body.md. When #34602 merges: merge main in, test again, Ready for review.
+4. Choice: #35407, open as a draft (Depends on #34602). Branch fix/shader-lane-descriptor-choice 9e2aea87cb6 on origin; text data/lane-choice/pr_body.md. When #34602 merges: merge main in, test again, Ready for review.
 5. Evergate (descriptor web limits) on top of Pointers.
 6. #28866: maintainers merge main; hands off. After it: lane masks, PR 9 (Watch Dogs). After #35010: PR 12.
 
@@ -72,5 +72,5 @@ Fork PR bodies 3-5 had bare upstream #N, and those did show on upstream pages (#
 - Scheduled wake-ups into this session fail (ACCESS_DENIED) since ~1 Dec; all self-reminders disabled. Fresh-session scheduled task offered to Stan, no answer yet.
 - No upstream posting from here (needs push access). Upstream REST and attachments blocked; git fetch, search API and web-fetch work.
 
-## Ready for Stan / open PRs (2 Jan 11:38, 20 allowed): open #28866 (maintainers merge main; hands off), #33977 and #35212 (need title numbers), #35010 (needs a review). Merged: #32972, #33737-#33740, #34931, #35094, #35184. Draft: #35376 (Rounding, waits for #35010). PR 6 shelved 31 Dec. Below: older queue text
+## Ready for Stan / open PRs (2 Jan 11:38, 20 allowed): open #28866 (maintainers merge main; hands off), #33977 and #35212 (need title numbers), #35010 (needs a review). Merged: #32972, #33737-#33740, #34931, #35094, #35184. #35408 (Skipped, needs a review). Drafts: #35376 (Rounding, waits for #35010), #35407 (Choice, waits for #34602). PR 6 shelved 31 Dec. Below: older queue text
 One open PR allowed until one merges (#28866 is open). Queue, each verified on main and pushed to the fork: 1) PR 5 BDA one write lookup -> topic/shader-bda-store-one-lookup-on-main 1541f0d (#22944 merged 20 Dec); 2) PR 7 roundedShift d16 fix (page ticket p28761); 3) flat-lds skip removal; 4) PR 9 Watch Dogs nested join (after #28866 merges). 5) table image_store shared texel (23 Dec) -> topic/shader-table-store-shared-texel 7675f2a8cce, fork PR 12; conflicts with 19096 if that merges first; not measured on a title.
