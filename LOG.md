@@ -727,3 +727,4 @@ Everything below is the general lane-mask check (data/lanes/, private branch loc
 - Pointers: the FormatVersion raise was not needed (the stored format does not change; the key holds a hash of the compiler source, and #35263, #34829, #35027, #35023, #34613 changed output without it). Removed, now bf7349324ee.
 - #33977 (11:03) was two automatic labels; #28866 (11:09) no new comment (34, newest eudaryon 31 Dec). Nobody waits for Stan.
 - New: page/ticket.py writes PR tickets (form link and text boxes from one body file, draft steps).
+- **2027-01-02 11:40: Skipped, other renderers.** The five capture tests (descriptor_web_faults, shader_memory, shader_memory_coherent_atomic_loads, srt_failed_values, srt_tape_operations) pass on Mesa 26.0.8, 25.2.8 and the private 32-lane build, 0 VUID. Full run at 2,387 of 4,102, two over the 30 s limit so far (image_table, alpha_to_coverage_sample_mask_export; to rerun alone).
